@@ -294,9 +294,9 @@
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
             <top>50%</top>
-            <bottom>-320</bottom>
+            <bottom>0</bottom>
             <include content="OSD_BackgroundFade_Bottom">
-                <param name="height">480</param>
+                <param name="height">0</param>
             </include>
         </control>
         <control type="group">
@@ -304,7 +304,7 @@
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
             <visible>Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1145) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml)</visible>
             <include content="OSD_BackgroundFade_Bottom">
-                <param name="height">480</param>
+                <param name="height">0</param>
             </include>
         </control>
     </include>
@@ -661,9 +661,9 @@
                     <param name="colordiffuse">osd_fg</param>  <!-- ABUKARIM: brighter over video -->
                     <param name="listitem">VideoPlayer</param>
                     <param name="width">info_panel_w</param>
-                    <param name="include_main">!VideoPlayer.Content(episodes)</param>
+                    <param name="include_main">VideoPlayer.Content(movies) | VideoPlayer.Content(livetv)</param>
                     <param name="include_episode">VideoPlayer.Content(episodes)</param>
-                    <param name="include_other">false</param>
+                    <param name="include_other">VideoPlayer.Content(files) | VideoPlayer.Content(musicvideos)</param>
                     <param name="override">true</param>
                 </include>
 
@@ -1073,7 +1073,14 @@
         <animation effect="fade" time="200" delay="200" end="100" start="0" condition="!$EXP[Exp_OSD_HideControls]" reversible="false">Conditional</animation>
     </include>
 
-
+    <include name="OSD_CloseOnMouseOver">
+        <control type="button">
+            <right>$PARAM[right]</right>
+            <texturefocus />
+            <texturenofocus />
+            <onfocus>Close</onfocus>
+        </control>
+    </include>
 
     <include name="OSD_TitleDetails">
         <control type="grouplist">
