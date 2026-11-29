@@ -77,12 +77,13 @@
     </variable>
 
     <variable name="Label_Setting_InfoTags_Style">
-        <value condition="!Skin.HasSetting(InfoTags.DisableTags)">$LOCALIZE[31882]</value>
-        <value>$LOCALIZE[31329]</value>
+        <value condition="Skin.String(InfoTags.Style,Pill)">$LOCALIZE[31882]</value>
+        <value condition="Skin.String(InfoTags.Style,Text)">$LOCALIZE[31329]</value>
+        <value>$LOCALIZE[31942]</value>
     </variable>
 
     <variable name="Label_Setting_Hub_LiveTV_Search">
-        <value condition="!$EXP[Exp_HubsWindow_Mode_Standard]">$LOCALIZE[137]</value>
+        <value condition="!$EXP[Exp_HubsWindow_Mode_Standard] + !$EXP[Exp_HubsWindow_Mode_Simple]">$LOCALIZE[137]</value>
         <value>$LOCALIZE[568]</value>
     </variable>
 
@@ -109,7 +110,7 @@
         <value condition="Skin.String(Background.Style,bauhaus)">$LOCALIZE[31853]</value>
         <value condition="Skin.String(Background.Style,expressionist)">$LOCALIZE[31855]</value>
         <value condition="Skin.String(Background.Style,mosaic)">$LOCALIZE[31857]</value>
-        <value condition="Skin.String(Background.Style,surrealist) | String.IsEmpty(Skin.String(Background.Style))">$LOCALIZE[31860]</value>
+        <value condition="Skin.String(Background.Style,surrealist)">$LOCALIZE[31860]</value>
         <value condition="Skin.String(Background.Style,couture)">$LOCALIZE[31869]</value>
         <value condition="Skin.String(Background.Style,masquerade)">$LOCALIZE[31870]</value>
         <value condition="Skin.String(Background.Style,anime)">$LOCALIZE[31884]</value>
@@ -144,6 +145,7 @@
     <variable name="Label_Setting_Home_Mode">
         <value condition="String.IsEqual(Skin.String(HomeSwitcher.Home.Mode),Combined)">$LOCALIZE[31845]</value>
         <value condition="String.IsEqual(Skin.String(HomeSwitcher.Home.Mode),Wall)">$LOCALIZE[31008]</value>
+        <value condition="String.IsEqual(Skin.String(HomeSwitcher.Home.Mode),Simple)">$LOCALIZE[31438]</value>
         <value>$LOCALIZE[602]</value>
     </variable>
 
@@ -184,6 +186,33 @@
         <value>$LOCALIZE[31755]</value>
     </variable>
 
+    <!-- Viewtype selector: rows and walls describe their layout then their tiles, lists describe themselves -->
+    <variable name="Label_Viewtype_Description">
+        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,500) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,506)">$LOCALIZE[31908] $VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,510) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,516)">$LOCALIZE[31909] $VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,520) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,526)">$LOCALIZE[31910] $VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(Container(3).ListItem.Icon,550) + Integer.IsLessOrEqual(Container(3).ListItem.Icon,556)">$LOCALIZE[31911] $VAR[Label_Viewtype_Tiles]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,580)">$LOCALIZE[31919]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,581)">$LOCALIZE[31920]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,582)">$LOCALIZE[31921]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,583)">$LOCALIZE[31922]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,584)">$LOCALIZE[31923]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,585)">$LOCALIZE[31924]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,527)">$LOCALIZE[31925]</value>
+        <value condition="Integer.IsEqual(Container(3).ListItem.Icon,528)">$LOCALIZE[31926]</value>
+    </variable>
+
+    <!-- Row and wall viewtypes share their last digit for the same tile shape -->
+    <variable name="Label_Viewtype_Tiles">
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,0)">$LOCALIZE[31912]</value>
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,1)">$LOCALIZE[31913]</value>
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,2)">$LOCALIZE[31914]</value>
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,3)">$LOCALIZE[31915]</value>
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,4)">$LOCALIZE[31916]</value>
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,5)">$LOCALIZE[31917]</value>
+        <value condition="String.EndsWith(Container(3).ListItem.Icon,6)">$LOCALIZE[31918]</value>
+    </variable>
+
     <variable name="Label_SetupWizard_WidgetGroup">
         <value condition="Skin.String(SetupWizard.WidgetGroup,library)">$LOCALIZE[31761]</value>
         <value condition="Skin.String(SetupWizard.WidgetGroup,discover)">$LOCALIZE[31762]</value>
@@ -205,9 +234,17 @@
         <value>$LOCALIZE[602]</value>
     </variable>
 
+    <variable name="Label_Setting_FlixArt_Visibility">
+        <value condition="$EXP[Exp_FlixArt_IsAlways]">$LOCALIZE[20422]</value>
+        <value condition="Skin.String(Skin.FlixArt.Visibility,RowOnly)">$LOCALIZE[31105]</value>
+        <value condition="$EXP[Exp_FlixArt_IsOff]">$LOCALIZE[31623]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
     <variable name="Label_Setting_Hub_Mode">
         <value condition="$EXP[Exp_HubsWindow_Mode_Combined]">$LOCALIZE[31845]</value>
         <value condition="$EXP[Exp_HubsWindow_Mode_Wall]">$LOCALIZE[31008]</value>
+        <value condition="$EXP[Exp_HubsWindow_Mode_Simple]">$LOCALIZE[31438]</value>
         <value>$LOCALIZE[602]</value>
     </variable>
 
@@ -252,7 +289,7 @@
         <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[38079])">$INFO[ListItem.OriginalDate]</value>
         <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[20359])">$INFO[ListItem.Episode]</value>
         <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[20074])">$INFO[ListItem.MPAA]</value>
-        <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[38018])">$INFO[ListItem.UserRating]</value>
+        <value condition="String.IsEqual(Container.SortMethod,$LOCALIZE[38018])">$INFO[ListItem.UserRating,,.0]</value>
         <value>$INFO[ListItem.SortLetter]</value>
     </variable>
 
@@ -352,6 +389,10 @@
     </variable>
 
     <!-- Spotlight label of the focused hub in the hubs window (1115) -->
+    <!-- Widget count of a custom hub for its Widgets button in the hubs window (1115). Live tv and add-ons hubs have sections instead -->
+    <variable name="Label_HubsWindow_Widgets">
+        <value condition="$EXP[Exp_HubsWindow_Type_Custom]">$INFO[Container(30921).NumItems,, $LOCALIZE[31022]]</value>
+    </variable>
     <variable name="Label_HubsWindow_Spotlight">
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),home) + !String.IsEmpty(Skin.String(HomeSwitcher.home.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.home.Spotlight.Label)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1101) + !String.IsEmpty(Skin.String(HomeSwitcher.1101.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1101.Spotlight.Label)]</value>
@@ -363,6 +404,20 @@
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1108) + !String.IsEmpty(Skin.String(HomeSwitcher.1108.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1108.Spotlight.Label)]</value>
         <value condition="String.IsEqual(Container(30000).ListItem.Property(window),1109) + !String.IsEmpty(Skin.String(HomeSwitcher.1109.Spotlight.Label))">$INFO[Skin.String(HomeSwitcher.1109.Spotlight.Label)]</value>
         <value>$LOCALIZE[16018]</value>
+    </variable>
+
+    <variable name="Label_HubsWindow_PlayAction">
+        <value condition="$EXP[Exp_HubsWindow_PlayAction_Info]">$LOCALIZE[19033]</value>
+        <value condition="$EXP[Exp_HubsWindow_PlayAction_Context]">$LOCALIZE[31928]</value>
+        <value condition="$EXP[Exp_HubsWindow_PlayAction_Plot]">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
+    <variable name="Label_HubsWindow_BrowseAction">
+        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Info]">$LOCALIZE[19033]</value>
+        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Context]">$LOCALIZE[31928]</value>
+        <value condition="$EXP[Exp_HubsWindow_BrowseAction_Plot]">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
     </variable>
 
     <!-- Hubs window (1115) settings header: Add hub shows the Power entry listed just above it -->
@@ -766,14 +821,9 @@
     </variable>
 
     <!-- Player process info lines. Each value starts from the first available part so the • only sits between parts -->
-    <variable name="Label_PlayerProcess_OutputDetails">
-        <value condition="!String.IsEmpty(Player.Process(videodar))">$INFO[Player.Process(videodar),, $LOCALIZE[31260]]$INFO[Player.Process(videofps), • , $LOCALIZE[31259]]$VAR[Label_PlayerProcess_AmlogicEOTF, • ,]</value>
-        <value condition="!String.IsEmpty(Player.Process(videofps))">$INFO[Player.Process(videofps),, $LOCALIZE[31259]]$VAR[Label_PlayerProcess_AmlogicEOTF, • ,]</value>
-        <value>$VAR[Label_PlayerProcess_AmlogicEOTF]</value>
-    </variable>
     <variable name="Label_PlayerProcess_CPU">
-        <value condition="!String.IsEmpty(System.CpuUsage)">$INFO[System.CpuUsage]$INFO[System.CpuFrequency, • ,]$VAR[Label_System_Temp, • ,]</value>
-        <value condition="!String.IsEmpty(System.CpuFrequency)">$INFO[System.CpuFrequency]$VAR[Label_System_Temp, • ,]</value>
+        <value condition="!String.IsEmpty(System.CpuFrequency)">$INFO[System.CpuFrequency]$INFO[System.CpuUsage, • ,]$VAR[Label_System_Temp, • ,]</value>
+        <value condition="!String.IsEmpty(System.CpuUsage)">$INFO[System.CpuUsage]$VAR[Label_System_Temp, • ,]</value>
         <value>$VAR[Label_System_Temp]</value>
     </variable>
     <variable name="Label_PlayerProcess_Channel">
@@ -789,11 +839,18 @@
         <value condition="!String.IsEmpty(PVR.ActStreamMux)">$INFO[PVR.ActStreamMux,$LOCALIZE[19100] ,]$INFO[PVR.ActStreamEncryptionName, • ,]</value>
         <value>$INFO[PVR.ActStreamEncryptionName]</value>
     </variable>
+    <!-- Player process info: the focused category list names the spotlight -->
+    <variable name="Label_PlayerProcess_Heading">
+        <value condition="Control.HasFocus(6)">$LOCALIZE[292] $LOCALIZE[31940]</value>
+        <value condition="Control.HasFocus(7)">$LOCALIZE[13000] $LOCALIZE[31940]</value>
+        <value condition="Control.HasFocus(8)">$LOCALIZE[31085] $LOCALIZE[31940]</value>
+        <value>$LOCALIZE[291] $LOCALIZE[31940]</value>
+    </variable>
 
-    <!-- Stream row title: slider rows show their name with the value on the right, and window rows keep their case -->
+    <!-- Stream row title: slider rows show their name with the value on the right, and window and process rows keep their case -->
     <variable name="Label_StreamLanguage">
         <value condition="!String.IsEmpty(ListItem.Property(slider))">$INFO[ListItem.Label2]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(window))">$INFO[ListItem.Label]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(window)) | $EXP[Exp_StreamRow_IsProcess]">$INFO[ListItem.Label]</value>
         <value condition="!String.IsEmpty(ListItem.Label)">$INFO[ListItem.Label,[UPPERCASE],[/UPPERCASE]]</value>
         <value>UNK</value>
     </variable>
@@ -898,7 +955,7 @@
 
     <variable name="Label_VideoPlayer_AudioChannels">
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,10)">9.1</value>
-        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,9)">8.1</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,9)">$INFO[VideoPlayer.AudioChannels]</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,7)">6.1</value>
         <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
@@ -908,7 +965,7 @@
     </variable>
     <variable name="Label_ListItem_AudioChannels">
         <value condition="Integer.IsEqual(ListItem.AudioChannels,10)">9.1</value>
-        <value condition="Integer.IsEqual(ListItem.AudioChannels,9)">8.1</value>
+        <value condition="Integer.IsEqual(ListItem.AudioChannels,9)">$INFO[ListItem.AudioChannels]</value>
         <value condition="Integer.IsEqual(ListItem.AudioChannels,8)">7.1</value>
         <value condition="Integer.IsEqual(ListItem.AudioChannels,7)">6.1</value>
         <value condition="Integer.IsEqual(ListItem.AudioChannels,6)">5.1</value>
@@ -933,6 +990,12 @@
         <value condition="!String.IsEmpty(Window.Property(tvshowtitle))">$INFO[Window.Property(tvshowtitle)]$VAR[Label_OSD_UpNext_Plot_Episode_Number, [COLOR=main_fg_30]•[/COLOR] ,]$INFO[Window.Property(year), [COLOR=main_fg_30]•[/COLOR] ,]$INFO[Window.Property(rating), [COLOR=main_fg_30]•[/COLOR] ,]</value>
         <value condition="!String.IsEmpty(Window.Property(year))">$INFO[Window.Property(year)]$INFO[Window.Property(rating), [COLOR=main_fg_30]•[/COLOR] ,]</value>
         <value>$INFO[Window.Property(rating)]</value>
+    </variable>
+
+    <variable name="Label_OSD_JellyfinSkip_SubTitle">
+        <value condition="!String.IsEmpty(VideoPlayer.TvShowTitle)">$INFO[VideoPlayer.TvShowTitle]$VAR[Label_OSD_Plot_Episode_Number, [COLOR=main_fg_30]•[/COLOR] ,]$INFO[VideoPlayer.Year, [COLOR=main_fg_30]•[/COLOR] ,]$INFO[VideoPlayer.Rating, [COLOR=main_fg_30]•[/COLOR] ,]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Year)">$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Rating, [COLOR=main_fg_30]•[/COLOR] ,]</value>
+        <value>$INFO[VideoPlayer.Rating]</value>
     </variable>
 
 
@@ -1091,7 +1154,7 @@
 
     <variable name="Label_ListItem_StreamChannels">
         <value condition="Integer.IsEqual(ListItem.Property(channels),10)">9.1</value>
-        <value condition="Integer.IsEqual(ListItem.Property(channels),9)">8.1</value>
+        <value condition="Integer.IsEqual(ListItem.Property(channels),9)">$INFO[ListItem.Property(channels)]</value>
         <value condition="Integer.IsEqual(ListItem.Property(channels),8)">7.1</value>
         <value condition="Integer.IsEqual(ListItem.Property(channels),7)">6.1</value>
         <value condition="Integer.IsEqual(ListItem.Property(channels),6)">5.1</value>
@@ -1140,12 +1203,11 @@
         <value>$INFO[Control.GetLabel(12)]</value>
     </variable>
 
-    <!-- Playback speed (1149): tempo 0.80 to 1.50 when tempo is enabled, otherwise rewind and fast forward speeds -->
+    <!-- Playback speed (1149): tempo 0.80 to 1.50 when tempo is enabled, otherwise rewind and fast forward speeds. Normal speed reads Default -->
     <variable name="Label_OSD_PlaybackSpeed">
         <value condition="Player.Forwarding | Player.Rewinding">$VAR[Label_OSD_SeekSpeed]</value>
-        <value condition="Player.TempoEnabled + !String.IsEmpty(Player.PlaySpeed) + !String.IsEqual(Player.PlaySpeed,0.00)">$INFO[Player.PlaySpeed]×</value>
-        <value condition="Player.TempoEnabled">1.00×</value>
-        <value>1×</value>
+        <value condition="Player.TempoEnabled + !String.IsEmpty(Player.PlaySpeed) + !String.IsEqual(Player.PlaySpeed,0.00) + !String.IsEqual(Player.PlaySpeed,1.00)">$INFO[Player.PlaySpeed]×</value>
+        <value>$LOCALIZE[571]</value>
     </variable>
     <!-- Ruler steps from normal speed, as the ruler fills from a value of zero. Tempo: one step per 0.10 -->
     <variable name="Value_OSD_TempoStep">
@@ -1187,8 +1249,11 @@
         <value>0</value>
     </variable>
     <!-- Ruler tick labels for each step that has a major tick in some scale: 180px scales every ten steps,
-         144px scales every eight. Empty where the scale has no major tick at the step -->
+         144px scales every eight. Empty where the scale has no major tick at the step.
+         The playback speed ruler (1149) has no heading, so its values come first -->
     <variable name="Label_DialogSlider_RulerTick_0">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.70</value>
+        <value condition="Window.IsVisible(1149)">RW 32×</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">&#8722;1.00</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">&#8722;4.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">&#8722;2.0</value>
@@ -1197,59 +1262,59 @@
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">0</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">0</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.70</value>
-        <value condition="Window.IsVisible(1149)">32×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_8">
+        <value condition="Window.IsVisible(1149)">16×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">10</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.1</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">6</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">0.5</value>
-        <value condition="Window.IsVisible(1149)">16×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_10">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.80</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">&#8722;0.75</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">&#8722;3.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">&#8722;1.5</value>
         <value condition="$EXP[Exp_DialogSlider_Zoom]">0.6</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.80</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_16">
+        <value condition="Window.IsVisible(1149)">8×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">20</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.2</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">12</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">1.0</value>
-        <value condition="Window.IsVisible(1149)">8×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_20">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.90</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">&#8722;0.50</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">&#8722;2.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">&#8722;1.0</value>
         <value condition="$EXP[Exp_DialogSlider_Zoom]">0.8</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">0.90</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_24">
+        <value condition="Window.IsVisible(1149)">4×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">30</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.3</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">18</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">1.5</value>
-        <value condition="Window.IsVisible(1149)">4×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_30">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.00</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">&#8722;0.25</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">&#8722;1.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">&#8722;0.5</value>
         <value condition="$EXP[Exp_DialogSlider_Zoom]">1.0</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.00</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_32">
+        <value condition="Window.IsVisible(1149)">2×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">40</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.4</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">24</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">2.0</value>
-        <value condition="Window.IsVisible(1149)">2×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_40">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.10</value>
+        <value condition="Window.IsVisible(1149)">1×</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">0</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">0</value>
@@ -1258,59 +1323,59 @@
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.5</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">30</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">2.5</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.10</value>
-        <value condition="Window.IsVisible(1149)">1×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_48">
+        <value condition="Window.IsVisible(1149)">2×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">60</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.6</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">36</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">3.0</value>
-        <value condition="Window.IsVisible(1149)">2×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_50">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.20</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+0.25</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+1.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+0.5</value>
         <value condition="$EXP[Exp_DialogSlider_Zoom]">1.4</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.20</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_56">
+        <value condition="Window.IsVisible(1149)">4×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">70</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.7</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">42</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">3.5</value>
-        <value condition="Window.IsVisible(1149)">4×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_60">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.30</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+0.50</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+2.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+1.0</value>
         <value condition="$EXP[Exp_DialogSlider_Zoom]">1.6</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.30</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_64">
+        <value condition="Window.IsVisible(1149)">8×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">80</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.8</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">48</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">4.0</value>
-        <value condition="Window.IsVisible(1149)">8×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_70">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.40</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+0.75</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+3.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+1.5</value>
         <value condition="$EXP[Exp_DialogSlider_Zoom]">1.8</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.40</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_72">
+        <value condition="Window.IsVisible(1149)">16×</value>
         <value condition="$EXP[Exp_DialogSlider_Adjustment]">90</value>
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">0.9</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">54</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">4.5</value>
-        <value condition="Window.IsVisible(1149)">16×</value>
     </variable>
     <variable name="Label_DialogSlider_RulerTick_80">
+        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.50</value>
+        <value condition="Window.IsVisible(1149)">FF 32×</value>
         <value condition="$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_Sharpness]">+1.00</value>
         <value condition="$EXP[Exp_DialogSlider_SubtitleDelay]">+4.0</value>
         <value condition="$EXP[Exp_DialogSlider_VerticalShift]">+2.0</value>
@@ -1319,22 +1384,22 @@
         <value condition="$EXP[Exp_DialogSlider_NoiseReduction]">1.0</value>
         <value condition="$EXP[Exp_DialogSlider_VolumeAmp]">60</value>
         <value condition="$EXP[Exp_DialogSlider_ToneMap]">5.0</value>
-        <value condition="Window.IsVisible(1149) + Player.TempoEnabled">1.50</value>
-        <value condition="Window.IsVisible(1149)">32×</value>
     </variable>
 
-    <!-- Right aligned codec and channel tags, or a row's own tags -->
+    <!-- Right aligned status, codec and channel tags, or a row's own tags -->
     <variable name="Label_StreamRow_Tags">
         <value condition="!String.IsEmpty(ListItem.Property(tags))">$INFO[ListItem.Property(tags)]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(codec))">$VAR[Label_ListItem_StreamCodec,&#x200E;&#x2002;,&#x2000;&#x200E;&#x2005;&#x2005;&#x2005;]$VAR[Label_ListItem_StreamChannels,&#x200E;&#x2002;,&#x2000;&#x200E;]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(codec))">$VAR[Label_StreamRow_Status]$VAR[Label_ListItem_StreamCodec,&#x2005;&#x2005;&#x2005;&#x200E;&#x2002;,&#x2000;&#x200E;]$VAR[Label_ListItem_StreamChannels,&#x2005;&#x2005;&#x2005;&#x200E;&#x2002;,&#x2000;&#x200E;]</value>
+        <value>$VAR[Label_StreamRow_Status]</value>
     </variable>
 
     <variable name="Label_StreamRow_Status">
-        <value>$VAR[Label_PlayerStream_IsImpaired,&#x200E;&#x2002;,&#x2000;&#x200E;&#x2005;&#x2005;&#x2005;]$VAR[Label_PlayerStream_IsForced,&#x200E;&#x2002;,&#x2000;&#x200E;&#x2005;&#x2005;&#x2005;]$VAR[Label_PlayerStream_IsDefault,&#x200E;&#x2002;,&#x2000;&#x200E;&#x2005;&#x2005;&#x2005;]$VAR[Label_PlayerStream_IsOriginal,&#x200E;&#x2002;,&#x2000;&#x200E;]</value>
+        <value>$VAR[Label_PlayerStream_IsImpaired,&#x200E;&#x2002;,&#x2000;&#x200E;]$VAR[Label_PlayerStream_IsForced,&#x2005;&#x2005;&#x2005;&#x200E;&#x2002;,&#x2000;&#x200E;]$VAR[Label_PlayerStream_IsDefault,&#x2005;&#x2005;&#x2005;&#x200E;&#x2002;,&#x2000;&#x200E;]$VAR[Label_PlayerStream_IsOriginal,&#x2005;&#x2005;&#x2005;&#x200E;&#x2002;,&#x2000;&#x200E;]</value>
     </variable>
 
     <variable name="Label_StreamRow_Detail">
         <value condition="!String.IsEmpty(ListItem.Property(slider))">$INFO[ListItem.Property(detail)]</value>
+        <value condition="$EXP[Exp_StreamRow_IsProcess]">$INFO[ListItem.Property(hint)]$INFO[ListItem.Property(sub), • ,]</value>
         <value>$INFO[ListItem.Label2]</value>
     </variable>
 

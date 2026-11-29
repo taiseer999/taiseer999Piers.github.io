@@ -1387,7 +1387,7 @@
         <!-- ABK Kodi 22 logo -->
         <control type="grouplist">
             <height>128</height>
-            <centertop>350</centertop>
+            <centertop>420</centertop>  <!-- ABUKARIM: upstream position -->
             <orientation>vertical</orientation>
             <align>center</align>
             <control type="image">
@@ -1398,16 +1398,17 @@
                 <texture>special://skin/extras/icons/kodi.png</texture>
             </control>
             <control type="label">
-                <height>30</height>
+                <height>32</height>
                 <textcolor>main_fg_100</textcolor>
+                <shadowcolor>main_bg_30</shadowcolor>
                 <label>KODI</label>
                 <font>font_logo_large</font>
                 <align>center</align>
             </control>
         </control>
         <control type="grouplist">
-            <height>140</height>
-            <centertop>47%</centertop>
+            <height>80</height>
+            <centertop>540</centertop>  <!-- ABUKARIM: upstream position -->
             <orientation>horizontal</orientation>
             <itemgap>10</itemgap>
             <align>center</align>
@@ -1415,8 +1416,9 @@
                 <aligny>center</aligny>
                 <align>center</align>
                 <width>auto</width>
-                <font>font_info_black</font>
+                <font>font_title_huge</font>  <!-- ABUKARIM: upstream size (was the 130px font_info_black) -->
                 <textcolor>$VAR[ColorHighlight]</textcolor>
+                <shadowcolor>main_bg_30</shadowcolor>
                 <label>[COLOR=main_logo]Arctic[/COLOR] Fuse</label>
             </control>
             <control type="label">
@@ -1424,7 +1426,8 @@
                 <height>50</height>
                 <align>center</align>
                 <width>auto</width>
-                <font>font_huge_bold</font>
+                <font>abk_splash_version</font>  <!-- ABUKARIM: upstream size, any fontset -->
+                <shadowcolor>main_bg_30</shadowcolor>
                 <textcolor>$VAR[ColorHighlight]</textcolor>
                 <label>$NUMBER[3]</label>
             </control>
@@ -1712,6 +1715,53 @@
         </definition>
     </include>
 
+    <include name="ABK_Percent_Bar">
+        <param name="bar_right">100</param>
+        <definition>
+            <!-- ABUKARIM: Netflix-style progress bar on the bottom edge, leading into the circle
+                     (AB Tools "AF3: Watched percentage" > Bar: abk.percentbar) -->
+                <control type="group">
+                    <visible>Skin.HasSetting(abk.percentbar) + !Skin.HasSetting(abk.hidepercent)</visible>
+                    <control type="progress">
+                        <left>16</left>
+                        <right>$PARAM[bar_right]</right>
+                        <centerbottom>0</centerbottom>
+                        <height>6</height>
+                        <texturebg colordiffuse="b3000000" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                        <include content="Texture_Progress_Mid">
+                            <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
+                        </include>
+                        <info>ListItem.Property(WatchedEpisodePercent)</info>
+                        <visible>!Skin.HasSetting(Indicator.DisableEpisodes) + !String.IsEmpty(ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)</visible>
+                    </control>
+                    <control type="progress">
+                        <left>16</left>
+                        <right>$PARAM[bar_right]</right>
+                        <centerbottom>0</centerbottom>
+                        <height>6</height>
+                        <texturebg colordiffuse="b3000000" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                        <include content="Texture_Progress_Mid">
+                            <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
+                        </include>
+                        <info>ListItem.PercentPlayed</info>
+                        <visible>![!Skin.HasSetting(Indicator.DisableEpisodes) + !String.IsEmpty(ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)] + !Skin.HasSetting(Indicator.DisableProgress) + !String.IsEmpty(ListItem.PercentPlayed) + [!Integer.IsEqual(ListItem.PercentPlayed,0) | ListItem.IsResumable]</visible>
+                    </control>
+                    <control type="progress">
+                        <left>16</left>
+                        <right>$PARAM[bar_right]</right>
+                        <centerbottom>0</centerbottom>
+                        <height>6</height>
+                        <texturebg colordiffuse="b3000000" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                        <include content="Texture_Progress_Mid">
+                            <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
+                        </include>
+                        <info>ListItem.Property(WatchedProgress)</info>
+                        <visible>![!Skin.HasSetting(Indicator.DisableEpisodes) + !String.IsEmpty(ListItem.Property(WatchedEpisodePercent)) + !Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),0) + !Integer.IsEqual(ListItem.Property(WatchedEpisodePercent),100)] + ![!Skin.HasSetting(Indicator.DisableProgress) + !String.IsEmpty(ListItem.PercentPlayed) + [!Integer.IsEqual(ListItem.PercentPlayed,0) | ListItem.IsResumable]] + !Skin.HasSetting(Indicator.DisableProgress) + !String.IsEmpty(ListItem.Property(WatchedProgress)) + !Integer.IsEqual(ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(ListItem.Property(WatchedProgress),100)</visible>
+                    </control>
+                </control>
+        </definition>
+    </include>
+
     <include name="Object_Indicator">
         <param name="affix" />
         <param name="selected">false</param>
@@ -1719,7 +1769,13 @@
         <param name="shadow">true</param>
         <param name="backing">true</param>
         <param name="right">25</param>
+        <param name="bar">true</param>
+        <param name="bar_right">100</param>
         <definition>
+            <!-- ABUKARIM: Netflix-style progress bar (ABK_Percent_Bar) -->
+            <include content="ABK_Percent_Bar" condition="$PARAM[bar]">
+                <param name="bar_right">$PARAM[bar_right]</param>
+            </include>
             <control type="group">
                 <nested />
                 <centerbottom>0</centerbottom>
@@ -1730,6 +1786,46 @@
                 <!-- Visibility of Group -->
                 <include content="Object_Indicator_Visible">
                 </include>
+
+                <!-- ABUKARIM: watched percentage - a capsule joined to the progress circle (the circle sits on
+                     its right end). Default: focused item only; abk.percentall = every item; abk.hidepercent = off
+                     (AB Tools "AF3: Watched percentage") -->
+                <control type="group">
+                    <right>30</right>
+                    <centertop>50%</centertop>
+                    <width>104</width>
+                    <height>36</height>
+                    <visible>!Skin.HasSetting(abk.hidepercent) + [$PARAM[selected] | Skin.HasSetting(abk.percentall)]</visible>
+                    <include content="Object_Indicator_Visible">
+                        <param name="include_type">Percentage</param>
+                    </include>
+                    <animation effect="fade" start="0" end="100" time="200" delay="150" condition="$PARAM[selected]">Visible</animation>
+                    <animation effect="fade" start="0" end="100" time="200" delay="150" condition="$PARAM[selected]">Focus</animation>
+                    <control type="image">
+                        <texture colordiffuse="e6202020" border="18">abk_percent/pill.png</texture>
+                    </control>
+                    <control type="label">
+                        <left>6</left>
+                        <right>32</right>
+                        <font>font_tiny_bold</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$VAR[Defs_PercentPlayed$PARAM[affix],,%]</label>
+                        <visible>[!String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season)] | String.IsEmpty(ListItem.Property(TotalEpisodes))</visible>
+                    </control>
+                    <!-- ABUKARIM: shows / seasons - watched episodes out of all (3/10) -->
+                    <control type="label">
+                        <left>6</left>
+                        <right>32</right>
+                        <font>font_tiny_bold</font>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$INFO[ListItem.Property(WatchedEpisodes)]$INFO[ListItem.Property(TotalEpisodes),/]</label>
+                        <visible>[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Property(TotalEpisodes))</visible>
+                    </control>
+                </control>
 
                 <!-- Focused Item -->
                 <include content="Object_Indicator_Selected" condition="$PARAM[selected]">

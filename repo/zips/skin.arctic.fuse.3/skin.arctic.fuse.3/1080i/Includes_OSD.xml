@@ -39,6 +39,47 @@
         </control>
     </include>
 
+    <include name="OSD_JellyfinSkip_Buttons">
+        <control type="group">
+            <include>OSD_Info_Dimensions</include>
+            <control type="grouplist" id="4000">
+                <top>300</top>
+                <bottom>-80</bottom>
+                <orientation>horizontal</orientation>
+                <left>30</left>
+
+                <include content="DialogInfo_Button">
+                    <param name="vertical">false</param>
+                    <param name="icon">special://skin/extras/icons/play2.png</param>
+                    <param name="id">3012</param>
+                    <param name="groupid">5012</param>
+                    <param name="label">$ADDON[plugin.video.jellyfin 33256]</param>
+                    <param name="include_hintlabel">true</param>
+                    <onleft>3013</onleft>
+                    <onright>3013</onright>
+                    <onup>3012</onup>
+                    <ondown>3012</ondown>
+                </include>
+
+                <control type="group" id="4099">
+                    <width>osd_itemgap</width>
+                    <left>-20</left>
+                </control>
+
+                <include content="DialogInfo_Button">
+                    <param name="vertical">false</param>
+                    <param name="icon">special://skin/extras/icons/xmark.png</param>
+                    <param name="id">3013</param>
+                    <param name="groupid">5013</param>
+                    <onleft>3012</onleft>
+                    <onright>3012</onright>
+                    <onup>3013</onup>
+                    <ondown>3013</ondown>
+                </include>
+            </control>
+        </control>
+    </include>
+
     <include name="OSD_UpNext_Progress">
         <control type="group">
             <height>view_landscape_item_h</height>
@@ -58,6 +99,7 @@
 
     <include name="OSD_CastInfo_HintText_DirectionLabel">
         <control type="label">
+            <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
             <textcolor>main_fg_30</textcolor>
             <width>auto</width>
             <font>font_tiny_bold</font>
@@ -107,6 +149,7 @@
                     </control>
                     <include>OSD_CastInfo_HintText_DirectionLabel_$PARAM[arrow_direction]</include>
                     <control type="label">
+                        <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
                         <top>-2</top>
                         <textcolor>main_fg_30</textcolor>
                         <width>auto</width>
@@ -208,6 +251,7 @@
         <param name="textcolor">dialog_bg_70</param>
         <definition>
             <control type="label">
+                <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
                 <font>font_tiny</font>
                 <label>$PARAM[label]</label>
                 <include content="Object_TextColor" condition="$PARAM[selected]">
@@ -246,30 +290,138 @@
     </include>
 
     <include name="OSD_BackgroundFade_Seekbar">
-        <control type="image">
-            <bottom>0</bottom>
-            <height>256</height>
-            <texture colordiffuse="shadow_full" border="4,0,4,0">common/gradient-v.png</texture>
+        <control type="group">
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
+            <top>50%</top>
+            <bottom>-320</bottom>
+            <include content="OSD_BackgroundFade_Bottom">
+                <param name="height">480</param>
+            </include>
         </control>
+        <control type="group">
+            <include>Animation_OSD_Fullscreen_Change</include>
+            <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
+            <visible>Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1145) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml)</visible>
+            <include content="OSD_BackgroundFade_Bottom">
+                <param name="height">480</param>
+            </include>
+        </control>
+    </include>
 
+    <!-- Right side fade behind the OSD layout, or a full dim for the full width subtitles layout. Drawn in the seekbar layer so the seekbar and clock sit above it -->
+    <include name="OSD_BackgroundFade_Settings">
+        <control type="group">
+            <left>0</left>
+            <right>0</right>
+            <visible>$EXP[Exp_OSD_SpotlightList]</visible>
+            <include>Animation_FadeIn</include>
+            <include>Animation_FadeOut</include>
+            <include content="OSD_BackgroundFade_Right">
+                <param name="width">960</param>
+            </include>
+        </control>
+        <control type="group">
+            <left>0</left>
+            <right>0</right>
+            <visible>$EXP[Exp_OSD_SpotlightList] + $EXP[Exp_OSD_DialogSubtitles]</visible>
+            <include>Animation_FadeIn</include>
+            <include>Animation_FadeOut</include>
+            <include content="OSD_BackgroundFade_Right">
+                <param name="width">1280</param>
+            </include>
+        </control>
+    </include>
+
+    <include name="OSD_BackgroundFade_Left">
+        <control type="image">
+            <left>0</left>
+            <width>$PARAM[width]</width>
+            <texture colordiffuse="shadow_full">common/white.png</texture>
+        </control>
+        <control type="image">
+            <left>$PARAM[width]</left>
+            <right>0</right>
+            <texture colordiffuse="shadow_full" border="0,4,0,4" flipx="true">common/gradient-h.png</texture>
+        </control>
+    </include>
+
+    <include name="OSD_BackgroundFade_Right">
+        <control type="image">
+            <right>0</right>
+            <width>$PARAM[width]</width>
+            <texture colordiffuse="shadow_full">common/white.png</texture>
+        </control>
+        <control type="image">
+            <right>$PARAM[width]</right>
+            <left>0</left>
+            <texture colordiffuse="shadow_full" border="0,4,0,4">common/gradient-h.png</texture>
+        </control>
+    </include>
+
+    <include name="OSD_BackgroundFade_Bottom">
         <control type="image">
             <bottom>0</bottom>
-            <height>768</height>
-            <texture colordiffuse="shadow_full" border="4,0,4,0">common/gradient-v.png</texture>
-            <include>Animation_OSD_Fullscreen_Change</include>
-            <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
-            <visible>Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143) | Window.IsActive(1144) | Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsActive(1149) | Window.IsActive(1159) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(DialogSlider.xml)</visible>
+            <height>$PARAM[height]</height>
+            <texture colordiffuse="shadow_full">common/white.png</texture>
         </control>
+        <control type="image">
+            <bottom>$PARAM[height]</bottom>
+            <top>0</top>
+            <texture colordiffuse="shadow_full" border="4,0,4,0">common/gradient-v.png</texture>
+        </control>
+    </include>
+
+    <!-- ABUKARIM: kept (upstream 3.5.12 dropped it as unused) - AB Tools PPI / Lucent Player use it -->
+    <include name="OSD_Codecs">
+        <param name="anchor">true</param>
+        <param name="include_fps">true</param>
+        <param name="textcolor_sub">main_fg_70</param>
+        <param name="textcolor_top">main_fg_90</param>
+        <param name="itemgap">15</param>
+        <param name="align">center</param>
+        <definition>
+            <control type="group">
+                <centertop>50%</centertop>
+                <height>80</height>
+
+                <include content="Furniture_Codecs">
+                    <param name="colordiffuse">$PARAM[textcolor_top]</param>
+                    <param name="infolabel_videoresolution">VideoPlayer.VideoResolution</param>
+                    <param name="infolabel_videoaspect">VideoPlayer.VideoAspect</param>
+                    <param name="infolabel_videocodec">VideoPlayer.VideoCodec</param>
+                    <param name="infolabel_audiocodec">VideoPlayer.AudioCodec</param>
+                    <param name="infolabel_audiochannels">VideoPlayer.AudioChannels</param>
+                    <param name="itemgap">$PARAM[itemgap]</param>
+                    <param name="align">$PARAM[align]</param>
+                </include>
+
+                <!-- <include content="Object_InfoCircle">
+                    <param name="name">[UPPERCASE]$INFO[VideoPlayer.VideoResolution]$INFO[VideoPlayer.VideoCodec, • ,]$INFO[VideoPlayer.VideoAspect, • ,:1]$INFO[VideoPlayer.AudioCodec, • ,]$VAR[Label_VideoPlayer_AudioChannels, • ,][/UPPERCASE]</param>
+                    <param name="role">$INFO[VideoPlayer.VideoVersionName]</param>
+                    <param name="icon">special://skin/extras/icons/photo-film.png</param>
+                    <param name="fallback_role">$LOCALIZE[31207]</param>
+                    <param name="textcolor_top">$PARAM[textcolor_top]</param>
+                    <param name="textcolor_sub">$PARAM[textcolor_sub]</param>
+                </include> -->
+            </control>
+        </definition>
     </include>
 
     <include name="OSD_Stream_Row">
         <param name="enabled">true</param>
+        <param name="onleft">noop</param>
+        <param name="onright">noop</param>
+        <param name="scrollbar">61</param>
+        <param name="visible_animation">true</param>
         <definition>
             <visible>!Window.IsVisible(DialogSettings.xml) + !$EXP[Exp_OSD_DialogSelect] + !$EXP[Exp_OSD_DialogSubtitles]</visible>
-            <include>Animation_SlideIn_Dialog</include>
+            <include content="Animation_SlideIn_Dialog">
+                <param name="visible_condition">$PARAM[visible_animation]</param>
+                <param name="windowopen_condition">!$EXP[Exp_OSD_SpotlightBelow]</param>
+            </include>
             <animation effect="fade" start="100" end="0" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,0)">Conditional</animation>
+
 
             <control type="group">
                 <include content="OSD_Stream_ListSlide">
@@ -296,11 +448,11 @@
                 <width>osd_streamrow_w</width>
                 <top>180</top>
                 <height>400</height>
-                <pagecontrol>61</pagecontrol>
+                <pagecontrol>$PARAM[scrollbar]</pagecontrol>
                 <ondown>$PARAM[buttonid]</ondown>
                 <onup>noop</onup>
-                <onleft>noop</onleft>
-                <onright>noop</onright>
+                <onleft>$PARAM[onleft]</onleft>
+                <onright>$PARAM[onright]</onright>
                 <include content="OSD_Stream_ListSlide">
                     <param name="id">$PARAM[id]</param>
                 </include>
@@ -308,6 +460,7 @@
             </include>
 
             <include content="DialogSettings_OSD_Scrollbar">
+                <param name="id">$PARAM[scrollbar]</param>
                 <top>180</top>
                 <bottom>500</bottom>
                 <centerright>-60</centerright>
@@ -317,24 +470,32 @@
 
     <!-- Kept out of the list's group with no Visible animation, so it stays put when a slider opens and the slider shows the same spotlight in its place -->
     <include name="OSD_Stream_Spotlight">
-        <control type="group">
-            <visible>!Window.IsVisible(DialogSettings.xml) + !$EXP[Exp_OSD_SliderVisible] + !$EXP[Exp_OSD_DialogSelect] + !$EXP[Exp_OSD_DialogSubtitles]</visible>
-            <include content="Animation_SlideIn_Dialog">
-                <param name="visible_condition">false</param>
-            </include>
-            <include content="DialogSettings_OSD_Spotlight">
-                <param name="id">0</param>
-                <param name="label">$PARAM[header]</param>
-            </include>
-        </control>
+        <param name="hint">&#9650;&#9660;  $LOCALIZE[424]</param>
+        <definition>
+            <control type="group">
+                <visible>!Window.IsVisible(DialogSettings.xml) + !$EXP[Exp_OSD_SliderVisible] + !$EXP[Exp_OSD_DialogSelect] + !$EXP[Exp_OSD_DialogSubtitles]</visible>
+                <include content="Animation_SlideIn_Dialog">
+                    <param name="visible_condition">false</param>
+                    <param name="windowopen_condition">!$EXP[Exp_OSD_SpotlightBelow]</param>
+                </include>
+                <include content="DialogSettings_OSD_Spotlight">
+                    <param name="id">0</param>
+                    <param name="label">$PARAM[header]</param>
+                    <param name="hint">$PARAM[hint]</param>
+                </include>
+            </control>
+        </definition>
     </include>
 
     <!-- Short lists sit one 80px row lower for each row under five, so they end just above the spotlight -->
     <include name="OSD_Stream_ListSlide">
-        <animation effect="slide" end="0,320" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,1)">Conditional</animation>
-        <animation effect="slide" end="0,240" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
-        <animation effect="slide" end="0,160" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
-        <animation effect="slide" end="0,80" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+        <param name="condition">true</param>
+        <definition>
+            <animation effect="slide" end="0,320" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,1)">Conditional</animation>
+            <animation effect="slide" end="0,240" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,2)">Conditional</animation>
+            <animation effect="slide" end="0,160" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,3)">Conditional</animation>
+            <animation effect="slide" end="0,80" condition="[$PARAM[condition]] + Integer.IsEqual(Container($PARAM[id]).NumItems,4)">Conditional</animation>
+        </definition>
     </include>
 
     <!-- Download row after the offset row, opening Kodi's subtitle search -->
@@ -345,6 +506,7 @@
                 <label2>$LOCALIZE[24134]</label2>
                 <icon>special://skin/extras/icons/download.png</icon>
                 <property name="window">subtitlesearch</property>
+                <visible>!VideoPlayer.HasSubtitles</visible>
             </item>
         </content>
     </include>
@@ -367,6 +529,7 @@
                             <label2>$PARAM[slider_header]</label2>
                             <icon>special://skin/extras/icons/stopwatch.png</icon>
                             <property name="slider">$PARAM[slider]</property>
+                            <visible>$PARAM[enabled]</visible>
                         </item>
                     </content>
                     <include condition="$PARAM[download]">OSD_Stream_DownloadRow</include>
@@ -491,11 +654,11 @@
                     <param name="colordiffuse">main_fg</param>
                     <param name="container" />
                     <param name="listitem">VideoPlayer</param>
-                    <param name="override">true</param>
+                    <param name="player">true</param>
                 </include>
 
                 <include content="Info_Plot" condition="$PARAM[plot_visible]">
-                    <param name="colordiffuse">main_fg</param>
+                    <param name="colordiffuse">osd_fg</param>  <!-- ABUKARIM: brighter over video -->
                     <param name="listitem">VideoPlayer</param>
                     <param name="width">info_panel_w</param>
                     <param name="include_main">!VideoPlayer.Content(episodes)</param>
@@ -505,9 +668,10 @@
                 </include>
 
                 <control type="label">
+                    <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
                     <label>$INFO[VideoPlayer.Season,,x]$INFO[VideoPlayer.Episode,,. ]$INFO[VideoPlayer.Title]</label>
                     <height>40</height>
-                    <colordiffuse>main_fg_70</colordiffuse>
+                    <colordiffuse>osd_fg_70</colordiffuse>
                     <left>40</left>
                     <width>info_panel_w</width>
                     <visible>![$PARAM[plot_visible]]</visible>
@@ -516,9 +680,10 @@
                 </control>
 
                 <control type="label">
+                    <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
                     <label>$INFO[VideoPlayer.Tagline]</label>
                     <height>40</height>
-                    <colordiffuse>main_fg_70</colordiffuse>
+                    <colordiffuse>osd_fg_70</colordiffuse>
                     <left>40</left>
                     <width>info_panel_w</width>
                     <visible>![$PARAM[plot_visible]]</visible>
@@ -527,7 +692,7 @@
                 </control>
 
                 <include content="Info_Meta">
-                    <param name="colordiffuse">main_fg</param>
+                    <param name="colordiffuse">osd_fg</param>  <!-- ABUKARIM -->
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
                     <param name="source_prefix">TMDbHelper.Player.</param>
@@ -546,6 +711,7 @@
 
     <include name="OSD_Progress_Labels">
         <control type="label">
+            <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
             <height>12</height>
             <left>view_pad</left>
             <right>view_pad</right>
@@ -557,6 +723,7 @@
             <font>font_main</font>
         </control>
         <control type="label">
+            <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
             <height>12</height>
             <left>view_pad</left>
             <right>view_pad</right>
@@ -575,6 +742,20 @@
         <righttexture colordiffuse="main_fg_100">progress/seek_nib.png</righttexture>
         <lefttexture />
         <midtexture />
+    </include>
+
+    <include name="OSD_Progress_Markers">
+        <param name="texture">progress/marker-dot.png</param>
+        <param name="colordiffuse">ffffffff</param>
+        <definition>
+            <control type="ranges">
+                <width>100%</width>
+                <height>12</height>
+                <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
+                <righttexture colordiffuse="$PARAM[colordiffuse]">$PARAM[texture]</righttexture>
+                <info>$PARAM[info]</info>
+            </control>
+        </definition>
     </include>
 
     <include name="OSD_Progress_BarControls">
@@ -619,20 +800,21 @@
             <visible>Pvr.IsPlayingTv</visible>
             <texturebg colordiffuse="00ffffff" border="12,0,12,0">progress/progress-nib.png</texturebg>
         </control>
-        <!-- CutList and Chapters Range -->
-        <control type="ranges">
-            <width>100%</width>
-            <height>12</height>
-            <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
-            <righttexture colordiffuse="main_fg_50">progress/marker.png</righttexture>
-            <info>Player.CutList</info>
-        </control>
-        <control type="ranges">
-            <width>100%</width>
-            <height>12</height>
-            <texturebg colordiffuse="00ffffff">progress/marker-bg.png</texturebg>
-            <righttexture colordiffuse="main_fg_50">progress/marker.png</righttexture>
-            <info>Player.Chapters</info>
+
+        <include content="OSD_Progress_Markers">
+            <param name="info">Player.Chapters</param>
+            <param name="texture">progress/marker.png</param>
+            <param name="colordiffuse">main_fg_50</param>
+        </include>
+
+        <control type="group">
+            <visible>Player.HasVideo + !Pvr.IsPlayingTv</visible>
+            <include content="OSD_Progress_Markers">
+                <param name="info">Player.Cuts</param>
+            </include>
+            <include content="OSD_Progress_Markers">
+                <param name="info">Player.SceneMarkers</param>
+            </include>
         </control>
 
         <!-- Seek Nib -->
@@ -675,41 +857,6 @@
                 <include>OSD_Progress_BarControls</include>
             </control>
         </control>
-    </include>
-
-    <include name="OSD_Codecs">
-        <param name="anchor">true</param>
-        <param name="include_fps">true</param>
-        <param name="textcolor_sub">main_fg_70</param>
-        <param name="textcolor_top">main_fg_90</param>
-        <param name="itemgap">15</param>
-        <param name="align">center</param>
-        <definition>
-            <control type="group">
-                <centertop>50%</centertop>
-                <height>80</height>
-
-                <include content="Furniture_Codecs">
-                    <param name="colordiffuse">$PARAM[textcolor_top]</param>
-                    <param name="infolabel_videoresolution">VideoPlayer.VideoResolution</param>
-                    <param name="infolabel_videoaspect">VideoPlayer.VideoAspect</param>
-                    <param name="infolabel_videocodec">VideoPlayer.VideoCodec</param>
-                    <param name="infolabel_audiocodec">VideoPlayer.AudioCodec</param>
-                    <param name="infolabel_audiochannels">VideoPlayer.AudioChannels</param>
-                    <param name="itemgap">$PARAM[itemgap]</param>
-                    <param name="align">$PARAM[align]</param>
-                </include>
-
-                <!-- <include content="Object_InfoCircle">
-                    <param name="name">[UPPERCASE]$INFO[VideoPlayer.VideoResolution]$INFO[VideoPlayer.VideoCodec, • ,]$INFO[VideoPlayer.VideoAspect, • ,:1]$INFO[VideoPlayer.AudioCodec, • ,]$VAR[Label_VideoPlayer_AudioChannels, • ,][/UPPERCASE]</param>
-                    <param name="role">$INFO[VideoPlayer.VideoVersionName]</param>
-                    <param name="icon">special://skin/extras/icons/photo-film.png</param>
-                    <param name="fallback_role">$LOCALIZE[31207]</param>
-                    <param name="textcolor_top">$PARAM[textcolor_top]</param>
-                    <param name="textcolor_sub">$PARAM[textcolor_sub]</param>
-                </include> -->
-            </control>
-        </definition>
     </include>
 
     <include name="OSD_TempoControl_FFRW_Steps">
@@ -847,6 +994,7 @@
         <param name="istempo">true</param>
         <definition>
             <control type="label">
+                <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
                 <font>font_tiny_bold</font>
                 <label>$LOCALIZE[31071]</label>
                 <include content="Object_TextColor" condition="$PARAM[selected]">
@@ -944,6 +1092,7 @@
                 <top>-10</top>
                 <height>50</height>
                 <control type="label">
+                    <shadowcolor>80000000</shadowcolor>  <!-- ABUKARIM: readable over video -->
                     <label>$PARAM[sub_label]</label>
                     <textcolor>main_fg_70</textcolor>
                     <font>font_main</font>
@@ -957,16 +1106,22 @@
         </control>
     </include>
 
+    <!-- Stands in for a VideoOSD button: closes this dialog and focuses the real button, which opens its own dialog.
+         stream: the button opens a stream dialog, so leaving one stream dialog for another marks the switch and the next opens without animating -->
     <include name="OSD_CustomDialog_FakeButton">
-        <control type="button" id="600$PARAM[id]">
-            <width>80</width>
-            <texturefocus />
-            <texturenofocus />
-            <font />
-            <label />
-            <onfocus>Close</onfocus>
-            <onfocus>SetFocus(600$PARAM[id])</onfocus>
-        </control>
+        <param name="stream">false</param>
+        <definition>
+            <control type="button" id="600$PARAM[id]">
+                <width>80</width>
+                <texturefocus />
+                <texturenofocus />
+                <font />
+                <label />
+                <onfocus condition="$PARAM[stream] + $EXP[Exp_OSD_StreamRows]">SetProperty(OSD.StreamSwitch,true,home)</onfocus>
+                <onfocus>Close</onfocus>
+                <onfocus>SetFocus(600$PARAM[id])</onfocus>
+            </control>
+        </definition>
     </include>
 
     <include name="OSD_CustomDialog_RealButton">
@@ -1100,6 +1255,7 @@
 
                 <include content="OSD_CustomDialog_FakeButton" condition="![$PARAM[button_6]]">
                     <param name="id">6</param>
+                    <param name="stream">true</param>
                 </include>
                 <include content="OSD_CustomDialog_RealButton" condition="$PARAM[button_6]">
                     <param name="id">6</param>
@@ -1114,6 +1270,7 @@
 
                 <include content="OSD_CustomDialog_FakeButton" condition="![$PARAM[button_7]]">
                     <param name="id">7</param>
+                    <param name="stream">true</param>
                 </include>
                 <include content="OSD_CustomDialog_RealButton" condition="$PARAM[button_7]">
                     <param name="id">7</param>
@@ -1128,6 +1285,7 @@
 
                 <include content="OSD_CustomDialog_FakeButton" condition="![$PARAM[button_8]]">
                     <param name="id">8</param>
+                    <param name="stream">true</param>
                 </include>
                 <include content="OSD_CustomDialog_RealButton" condition="$PARAM[button_8]">
                     <param name="id">8</param>
