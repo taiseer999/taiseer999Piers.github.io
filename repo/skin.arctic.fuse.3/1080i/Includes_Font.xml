@@ -216,6 +216,7 @@
             <param name="font_bold_lines">MOHAND-Bold-Lines.ttf</param>
             <param name="font_bold_lines_tiny">MOHAND-Bold-Lines-Tiny.ttf</param>
             <param name="style_light">light</param>
+            <param name="size_itsy">14</param>  <!-- ABUKARIM: upstream 12 is too small for Arabic -->
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
             <param name="size_tiny">21</param>
@@ -343,6 +344,12 @@
                 <filename>$PARAM[font_bold_lines]</filename>
                 <style>uppercase</style>
                 <size>$PARAM[size_hint]</size>
+            </font>
+            <font>
+                <name>font_itsy_bold_spaced</name>
+                <filename>$PARAM[font_bold]</filename>  <!-- ABUKARIM: the fontset's own bold (Inter-Bold-Spaced has no Arabic) -->
+                <style>uppercase</style>
+                <size>$PARAM[size_itsy]</size>
             </font>
 
 
