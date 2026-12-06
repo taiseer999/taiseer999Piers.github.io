@@ -85,7 +85,7 @@
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
                 <param name="label">$INFO[$PARAM[source].Premiered]</param>
-                <param name="caption">$LOCALIZE[20473]</param>
+                <param name="caption">Premiered</param>
                 <param name="tint">date</param>
             </include>
             <include content="$PARAM[item]">
@@ -95,14 +95,14 @@
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
                 <param name="label">$INFO[$PARAM[source].Year]</param>
-                <param name="caption">$LOCALIZE[562]</param>
+                <param name="caption">Year</param>
                 <param name="tint">date</param>
             </include>
             <include content="Info_Line_Caption_MPAA" condition="!Skin.String(InfoTags.Style)">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + !Skin.HasSetting(InfoLine.movie.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + !Skin.HasSetting(InfoLine.tvshow.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + !Skin.HasSetting(InfoLine.season.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + !Skin.HasSetting(InfoLine.set.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + !Skin.HasSetting(InfoLine.episode.DisableMPAA)]] + [!String.IsEmpty($PARAM[source].MPAA)]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
-                <param name="caption">$LOCALIZE[31943]</param>
+                <param name="caption">Rated</param>
                 <param name="tint">rating</param>
                 <param name="min_width">50</param>
             </include>
@@ -113,7 +113,7 @@
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
                 <param name="label">$INFO[$PARAM[source].MPAA]</param>
-                <param name="caption">$LOCALIZE[31943]</param>
+                <param name="caption">Rated</param>
                 <param name="tint">rating</param>
                 <param name="min_width">50</param>
             </include>
@@ -124,7 +124,7 @@
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
                 <param name="label"></param>
-                <param name="caption">$LOCALIZE[31944]</param>
+                <param name="caption">Runtime</param>
                 <param name="tint">runtime</param>
             </include>
             <include content="$PARAM[item]">
@@ -133,8 +133,8 @@
                 <param name="source">$PARAM[source]</param>
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
-                <param name="label">$INFO[$PARAM[source].Duration(mins),, $LOCALIZE[31073]]</param>
-                <param name="caption">$LOCALIZE[31944]</param>
+                <param name="label">$INFO[$PARAM[source].Duration(mins),, mins]</param>
+                <param name="caption">Runtime</param>
                 <param name="tint">runtime</param>
             </include>
             <include content="$PARAM[item]">
@@ -144,7 +144,7 @@
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
                 <param name="label">$INFO[$PARAM[source].Duration(hh:mm)]</param>
-                <param name="caption">$LOCALIZE[31944]</param>
+                <param name="caption">Runtime</param>
                 <param name="tint">runtime</param>
             </include>
         </definition>

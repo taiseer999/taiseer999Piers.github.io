@@ -285,6 +285,18 @@
                 <height>60</height>
                 <visible>$PARAM[visible]</visible>
 
+                <!-- ABUKARIM: raw end times (region format) read by Label_ABK_EndTime_EN_* to rebuild them as English h:mm AM/PM -->
+                <control type="label" id="7398">
+                    <left>-3000</left><width>300</width><height>10</height>
+                    <textcolor>00FFFFFF</textcolor>
+                    <label>$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume]</label>
+                </control>
+                <control type="label" id="7399">
+                    <left>-3000</left><width>300</width><height>10</height>
+                    <textcolor>00FFFFFF</textcolor>
+                    <label>$INFO[$PARAM[container]$PARAM[service].FinishTime]</label>
+                </control>
+
                 <control type="grouplist">
                     <!-- ABUKARIM: offset the row inside its fixed-height group (top+height override the definition's bottom),
                          so the parent vertical grouplist budget is untouched and the row is never culled -->
@@ -324,7 +336,7 @@
                     <include content="Info_Meta_Object" condition="![$PARAM[include_tmdbhelper]]">
                         <param name="bordersize">-12</param>
                         <param name="icon">special://skin/extras/icons/table-list.png</param>
-                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Property(totalepisodes),, $LOCALIZE[20360]]</param>
+                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Property(totalepisodes),, Episodes]</param>
                         <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)] + !String.IsEmpty($PARAM[container]$PARAM[listitem].Property(totalepisodes))</param>
                     </include>
 
@@ -339,12 +351,12 @@
                     <!-- EndTime -->
                     <include content="Info_Meta_Object">
                         <param name="icon">flags/$VAR[Color_Directory]/ratings/ends.png</param>
-                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume,$LOCALIZE[31600] ,]</param>
+                        <param name="label">Ends at $VAR[Label_ABK_EndTime_EN_7398]</param>  <!-- ABUKARIM: English regardless of language/region -->
                         <param name="visible">[[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) + !Skin.HasSetting(Ratings.Movies.DisableEndTime)] | [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) + !Skin.HasSetting(Ratings.Episodes.DisableEndTime)]] +!String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person) + !String.IsEmpty($PARAM[container]$PARAM[listitem].EndTimeResume)</param>
                     </include>
                     <include content="Info_Meta_Object">
                         <param name="icon">flags/$VAR[Color_Directory]/ratings/ends.png</param>
-                        <param name="label">$INFO[$PARAM[container]$PARAM[service].FinishTime,$LOCALIZE[31600] ,]</param>
+                        <param name="label">Ends at $VAR[Label_ABK_EndTime_EN_7399]</param>  <!-- ABUKARIM: English regardless of language/region -->
                         <param name="visible">[[[$PARAM[override_tvshow]] + !Skin.HasSetting(Ratings.Episodes.DisableEndTime)] | [[$PARAM[override_movie]] + !Skin.HasSetting(Ratings.Movies.DisableEndTime)]] + !String.IsEmpty($PARAM[container]$PARAM[listitem].FinishTime)</param>
                     </include>
 
@@ -856,7 +868,7 @@
                     <!-- Age -->
                     <include content="Info_Line_Label">
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                        <param name="label">$INFO[$PARAM[container]ListItem.Property(Age),, $LOCALIZE[31057]]</param>
+                        <param name="label">$INFO[$PARAM[container]ListItem.Property(Age),, Years Old]</param>
                         <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(age)) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)]</param>
                     </include>
 
@@ -910,12 +922,12 @@
                     </include>
                     <include content="Info_Line_Label">
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Duration(h),, $LOCALIZE[31074] ]$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, $LOCALIZE[31073]]</param>
+                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Duration(h),, hr ]$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, mins]</param>
                         <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(h),0) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | $PARAM[override]]</param>
                     </include>
                     <include content="Info_Line_Label">
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, $LOCALIZE[31073]]</param>
+                        <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, mins]</param>
                         <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(h),0) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | $PARAM[override]]</param>
                     </include>
         </definition>
@@ -980,7 +992,7 @@
                 <param name="font">$PARAM[font]</param>
                 <param name="caption">$PARAM[caption]</param>
                 <param name="tint">$PARAM[tint]</param>
-                <param name="label">$INFO[$PARAM[source].Duration(h),, $LOCALIZE[31074]]</param>  <!-- ABUKARIM: whole hours, no "0 minutes" -->
+                <param name="label">$INFO[$PARAM[source].Duration(h),, hr]</param>  <!-- ABUKARIM: whole hours, no "0 minutes" -->
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].Duration) + !Integer.IsEqual($PARAM[source].Duration(h),0) + Integer.IsEqual($PARAM[source].Duration(m),0)</param>
             </include>
             <include content="$PARAM[item]" condition="!$EXP[Exp_ABK_DefaultOSD_Tags]">
@@ -989,7 +1001,7 @@
                 <param name="caption">$PARAM[caption]</param>
                 <param name="tint">$PARAM[tint]</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].Duration) + !Integer.IsEqual($PARAM[source].Duration(h),0) + !Integer.IsEqual($PARAM[source].Duration(m),0)</param>
-                <param name="label">$INFO[$PARAM[source].Duration(h),, $LOCALIZE[31074] ]$INFO[$PARAM[source].Duration(m),, $LOCALIZE[31073]]</param>
+                <param name="label">$INFO[$PARAM[source].Duration(h),, hr ]$INFO[$PARAM[source].Duration(m),, mins]</param>
             </include>
             <include content="$PARAM[item]" condition="!$EXP[Exp_ABK_DefaultOSD_Tags]">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
@@ -997,7 +1009,7 @@
                 <param name="caption">$PARAM[caption]</param>
                 <param name="tint">$PARAM[tint]</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].Duration) + Integer.IsEqual($PARAM[source].Duration(h),0) + !Integer.IsEqual($PARAM[source].Duration(m),0)</param>  <!-- ABUKARIM: no "0 min" for items under a minute -->
-                <param name="label">$INFO[$PARAM[source].Duration(m),, $LOCALIZE[31073]]</param>
+                <param name="label">$INFO[$PARAM[source].Duration(m),, mins]</param>
             </include>
             <!-- ABUKARIM: the Default OSD tags are drawn in Inter (English): 2 HR 52 MINS, as in the English interface -->
             <include content="$PARAM[item]" condition="$EXP[Exp_ABK_DefaultOSD_Tags]">
