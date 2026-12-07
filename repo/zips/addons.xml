@@ -138,6 +138,27 @@
             <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
+</addon><addon id="resource.font.abukarim" name="ABUKARIM Fonts" version="1.0.0" provider-name="Taiseer (Abukarim)">
+    <requires>
+        <import addon="kodi.resource" version="1.0.0" />
+    </requires>
+
+    <extension point="kodi.resource.font" compile="false" />
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">ABUKARIM Arabic and Latin fonts</summary>
+        <summary lang="ar_SA">خطوط أبو كريم العربية واللاتينية</summary>
+        <description lang="en_GB">The Arabic and Latin fonts of the Piers build's Arctic Fuse 3: Monadi Poppins (default), Monadi, Amazon Ember, Hacen Promoter, Jazeerah, Tonos, MOHAND, iPhone Arabic, Noto, Roboto Noto Condensed and the icon fonts. Kept in their own add-on so skin updates stay small.</description>
+        <description lang="ar_SA">الخطوط العربية واللاتينية لسكن Arctic Fuse 3 في نسخة Piers: منادي بوبنز (الافتراضي)، ومنادي، وأمازون إمبر، وحسن بروموتر، والجزيرة، وتونس، ومهند، وخط آيفون العربي، ونوتو، وروبوتو نوتو المكثف، وخطوط الأيقونات. وُضعت في إضافة مستقلة ليصغر حجم تحديثات السكن.</description>
+        <platform>all</platform>
+        <license>OFL-1.1 (Poppins, Noto) and the licences of the individual fonts</license>
+        <forum />
+        <source />
+        <news>v1.0.0 - first release: the fonts moved out of skin.arctic.fuse.3 (55.12.47) the same way Arctic Fuse 3 moved Inter Unicode to resource.font.inter.unicode.</news>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
 </addon><addon id="resource.images.af3.classicflags" name="AF3 Classic OSD Flags" version="1.0.0" provider-name="ABUKARIM">
     <requires>
         <import addon="kodi.resource" version="1.0.0" />
@@ -828,7 +849,7 @@ BELANGRIJK: laad eerst je hele collectie in Seren (Films &gt; Mijn films (collec
             <icon>icon.png</icon>
         </assets>
     </extension>
-</addon><addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="55.12.46">
+</addon><addon id="skin.arctic.fuse.3" name="Arctic Fuse 3" provider-name="jurialmunkey" version="55.12.47">
     <requires>
         <import addon="xbmc.gui" version="5.17.0" />
         <import addon="script.skinvariables" version="2.3.12" />
@@ -838,6 +859,7 @@ BELANGRIJK: laad eerst je hele collectie in Seren (Films &gt; Mijn films (collec
         <import addon="resource.images.arctic.splash" version="1.1.1" />
         <import addon="resource.images.studios.coloured" version="0.0.1" />
         <import addon="resource.images.arctic.backgrounds.surrealist" version="1.0.0" />
+        <import addon="resource.font.abukarim" version="1.0.0" />
     </requires>
     <extension debugging="false" defaultthemename="Textures.xbt" effectslowdown="1" point="xbmc.gui.skin">
         <res aspect="16:9" default="true" folder="1080i" width="1920" height="1080" />

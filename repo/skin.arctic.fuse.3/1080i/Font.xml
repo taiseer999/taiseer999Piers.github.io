@@ -5,9 +5,9 @@
              MonadiPoppins-Regular = monadi-reg Arabic + Poppins Medium, MonadiPoppins-Bold = monadi BOLD Arabic + Poppins SemiBold.
              Sizes are the "منادي" fontset's. Amazon Ember (the previous default) stays as the "امازون" fontset -->
          <include content="Font_Default">
-            <param name="font_black">MonadiPoppins-Bold.ttf</param>
-            <param name="font_bold">MonadiPoppins-Bold.ttf</param>
-            <param name="font_regular">MonadiPoppins-Regular.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/MonadiPoppins-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/MonadiPoppins-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/MonadiPoppins-Regular.ttf</param>
             <param name="style_light" />
             <param name="size_hint">17</param>
             <param name="size_tiny">21</param>
@@ -44,7 +44,7 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
@@ -68,16 +68,16 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     
     <fontset id="الجزيرة" unicode="true">
         <include content="Font_Default">
-            <param name="font_black">Jazeerah bold.ttf</param>
-            <param name="font_bold">Jazeerah bold.ttf</param>
-            <param name="font_regular">Jazeerah.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/Jazeerah-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/Jazeerah-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/Jazeerah-Regular.ttf</param>
             <param name="style_light">light</param>
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
@@ -109,15 +109,15 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     <fontset id="منادي" unicode="true">
         <include content="Font_Default">
-            <param name="font_black">monadi BOLD.ttf</param>
-        <param name="font_bold">monadi BOLD.ttf</param>
-        <param name="font_regular">monadi-reg.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/Monadi-Bold.ttf</param>
+        <param name="font_bold">resource://resource.font.abukarim/Monadi-Bold.ttf</param>
+        <param name="font_regular">resource://resource.font.abukarim/Monadi-Regular.ttf</param>
         <param name="style_light" />
         <param name="size_hint">17</param>
         <param name="size_tiny">21</param>
@@ -150,15 +150,15 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     <fontset id="APPLE" unicode="true">
         <include content="Font_Default">
-            <param name="font_black">iphone.ttf</param>
-            <param name="font_bold">iphone.ttf</param>
-            <param name="font_regular">iphone-Regular.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/iPhone-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/iPhone-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/iPhone-Regular.ttf</param>
             <param name="style_light">light</param>
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
@@ -190,15 +190,15 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     <fontset id="امازون" unicode="true">
          <include content="Font_Default">
-            <param name="font_black">AmazonEmberV2-Bold.ttf</param>
-            <param name="font_bold">AmazonEmberV2-Bold.ttf</param>
-            <param name="font_regular">AmazonEmberV2-Medium.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/AmazonEmberV2-Medium.ttf</param>
             <param name="style_light">light</param>
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
@@ -231,16 +231,16 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     
     <fontset id="حسن" unicode="true">
         <include content="Font_Default">
-            <param name="font_black">Hacen-Promoter -Bold.ttf</param>
-            <param name="font_bold">Hacen-Promoter -Bold.ttf</param>
-            <param name="font_regular">Hacen-Promoter .ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/HacenPromoter-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/HacenPromoter-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/HacenPromoter-Regular.ttf</param>
             <param name="style_light">light</param>
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
@@ -272,15 +272,15 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     <fontset id="تونس" unicode="true">
         <include content="Font_Default">
-            <param name="font_black">tonos bold.ttf</param>
-            <param name="font_bold">tonos bold.ttf</param>
-            <param name="font_regular">tonos.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/Tonos-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/Tonos-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/Tonos-Regular.ttf</param>
             <param name="style_light">light</param>
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
@@ -312,15 +312,15 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>
     <fontset id="RobotoNotoCondensed" unicode="true">
         <include content="Font_Default">
-            <param name="font_black">RobotoNotoCondensed-Bold.ttf</param>
-            <param name="font_bold">RobotoNotoCondensed-Regular.ttf</param>
-            <param name="font_regular">RobotoNotoCondensed-Regular.ttf</param>
+            <param name="font_black">resource://resource.font.abukarim/RobotoNotoCondensed-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/RobotoNotoCondensed-Regular.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/RobotoNotoCondensed-Regular.ttf</param>
             <param name="style_light">light</param>
             <param name="size_hint">17</param>
             <param name="size_hint">15</param>
@@ -352,7 +352,7 @@
         </font>
         <font>  <!-- ABUKARIM: fixed font for the genre line (any fontset) -->
             <name>font_genre_hacen</name>
-            <filename>Hacen-Promoter -Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/HacenPromoter-Bold.ttf</filename>
             <size>29</size>
         </font>
     </fontset>

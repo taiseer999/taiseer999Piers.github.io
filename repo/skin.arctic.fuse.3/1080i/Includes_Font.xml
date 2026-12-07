@@ -27,16 +27,16 @@
          Value labels at size 20 (down from the stock iphone.ttf@24, which
          renders oversized); headers 22 bold. -->
     <include name="TinyPPI_Font_AmazonEmber">
-        <font><name>font_tiny_iconic_regular1</name><filename>AmazonEmberV2-Bold.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>AmazonEmberV2-Bold.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>AmazonEmberV2-Bold.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>AmazonEmberV2-Bold.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Hacen">
-        <font><name>font_tiny_iconic_regular1</name><filename>Hacen-Promoter .ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>Hacen-Promoter .ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>Hacen-Promoter .ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>Hacen-Promoter .ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/HacenPromoter-Regular.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/HacenPromoter-Regular.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/HacenPromoter-Regular.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/HacenPromoter-Regular.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Inter">
         <font><name>font_tiny_iconic_regular1</name><filename>Inter-Bold.ttf</filename><size>20</size></font>
@@ -45,40 +45,40 @@
         <font><name>font32</name><filename>Inter-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_iPhone">
-        <font><name>font_tiny_iconic_regular1</name><filename>iphone.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>iphone.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>iphone.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>iphone.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/iPhone-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/iPhone-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/iPhone-Bold.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/iPhone-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Mohand">
-        <font><name>font_tiny_iconic_regular1</name><filename>MOHANDbold.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>MOHANDbold.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>MOHANDbold.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>MOHANDbold.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/MOHAND-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/MOHAND-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/MOHAND-Bold.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/MOHAND-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Monadi">
-        <font><name>font_tiny_iconic_regular1</name><filename>monadi BOLD.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>monadi BOLD.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>monadi BOLD.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>monadi BOLD.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/Monadi-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/Monadi-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/Monadi-Bold.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/Monadi-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Roboto">
-        <font><name>font_tiny_iconic_regular1</name><filename>RobotoNotoCondensed-Bold.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>RobotoNotoCondensed-Bold.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>RobotoNotoCondensed-Bold.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>RobotoNotoCondensed-Bold.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/RobotoNotoCondensed-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/RobotoNotoCondensed-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/RobotoNotoCondensed-Bold.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/RobotoNotoCondensed-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Tonos">
-        <font><name>font_tiny_iconic_regular1</name><filename>tonos bold.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>tonos bold.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>tonos bold.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>tonos bold.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/Tonos-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/Tonos-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/Tonos-Bold.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/Tonos-Bold.ttf</filename><size>30</size></font>
     </include>
     <include name="TinyPPI_Font_Default">
-        <font><name>font_tiny_iconic_regular1</name><filename>iphone.ttf</filename><size>20</size></font>
-        <font><name>font10_bold</name><filename>Noto-Bold.ttf</filename><size>22</size></font>
-        <font><name>font23_narrow</name><filename>Noto-Regular.ttf</filename><size>22</size></font>
-        <font><name>font32</name><filename>Noto-Bold.ttf</filename><size>30</size></font>
+        <font><name>font_tiny_iconic_regular1</name><filename>resource://resource.font.abukarim/iPhone-Bold.ttf</filename><size>20</size></font>
+        <font><name>font10_bold</name><filename>resource://resource.font.abukarim/Noto-Bold.ttf</filename><size>22</size></font>
+        <font><name>font23_narrow</name><filename>resource://resource.font.abukarim/Noto-Regular.ttf</filename><size>22</size></font>
+        <font><name>font32</name><filename>resource://resource.font.abukarim/Noto-Bold.ttf</filename><size>30</size></font>
     </include>
 
 
@@ -137,7 +137,7 @@
             </font>
             <font>
                 <name>font_tiny_iconic_regular</name>
-                <filename>fa-regular-400.ttf</filename>
+                <filename>resource://resource.font.abukarim/fa-regular-400.ttf</filename>
                 <size>24</size>
             </font>
             <!-- font_tiny_iconic_regular1 is now emitted by the TinyPPI overlay
@@ -168,7 +168,7 @@
 
             <font>
             <name>font_info_black</name>
-            <filename>AmazonEmberV2-Bold.ttf</filename>
+            <filename>resource://resource.font.abukarim/AmazonEmberV2-Bold.ttf</filename>
             <size>130</size>
         </font>
 
@@ -208,13 +208,13 @@
     </include>
 
     <include name="Font_Default">
-        <param name="font_black">MOHANDbold.ttf</param>
-            <param name="font_bold">MOHANDbold.ttf</param>
-            <param name="font_regular">MOHAND-Regular.ttf</param>
+        <param name="font_black">resource://resource.font.abukarim/MOHAND-Bold.ttf</param>
+            <param name="font_bold">resource://resource.font.abukarim/MOHAND-Bold.ttf</param>
+            <param name="font_regular">resource://resource.font.abukarim/MOHAND-Regular.ttf</param>
             <!-- ABUKARIM: outlined tag fonts - line twins built from MOHANDbold itself (same advances, same
                  Arabic shaping, same vertical metrics), so every outline fits its text, Arabic and digits included -->
-            <param name="font_bold_lines">MOHAND-Bold-Lines.ttf</param>
-            <param name="font_bold_lines_tiny">MOHAND-Bold-Lines-Tiny.ttf</param>
+            <param name="font_bold_lines">resource://resource.font.abukarim/MOHAND-Bold-Lines.ttf</param>
+            <param name="font_bold_lines_tiny">resource://resource.font.abukarim/MOHAND-Bold-Lines-Tiny.ttf</param>
             <param name="style_light">light</param>
             <param name="size_itsy">14</param>  <!-- ABUKARIM: upstream 12 is too small for Arabic -->
             <param name="size_hint">17</param>
@@ -309,13 +309,13 @@
             <!-- ABUKARIM: Default OSD tags - MOHANDbold and its own line twin, so the outlines fit the text -->
             <font>
                 <name>font_tiny_tag</name>
-                <filename>MOHANDbold.ttf</filename>
+                <filename>resource://resource.font.abukarim/MOHAND-Bold.ttf</filename>
                 <size>21</size>
                 <style>uppercase</style>
             </font>
             <font>
                 <name>font_tiny_tag_lines</name>
-                <filename>MOHAND-Bold-Lines-Tiny.ttf</filename>
+                <filename>resource://resource.font.abukarim/MOHAND-Bold-Lines-Tiny.ttf</filename>
                 <size>21</size>
                 <style>uppercase</style>
             </font>
@@ -323,13 +323,13 @@
                  hint size 15 - at the fork's 17 the row ran past the 400px card -->
             <font>
                 <name>font_card_tag</name>
-                <filename>MOHANDbold.ttf</filename>
+                <filename>resource://resource.font.abukarim/MOHAND-Bold.ttf</filename>
                 <size>15</size>
                 <style>uppercase</style>
             </font>
             <font>
                 <name>font_card_tag_lines</name>
-                <filename>MOHAND-Bold-Lines.ttf</filename>
+                <filename>resource://resource.font.abukarim/MOHAND-Bold-Lines.ttf</filename>
                 <size>15</size>
                 <style>uppercase</style>
             </font>
