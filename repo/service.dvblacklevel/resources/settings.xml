@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+  <section id="service.dvblacklevel">
+    <category id="main" label="30000">
+      <group id="1">
+        <setting id="sdr_level" type="integer" label="30001" help="30011">
+          <level>0</level>
+          <default>4</default>
+          <control type="edit" format="integer"><heading>30001</heading></control>
+        </setting>
+        <setting id="hdr_level" type="integer" label="30002" help="30012">
+          <level>0</level>
+          <default>1</default>
+          <control type="edit" format="integer"><heading>30002</heading></control>
+        </setting>
+        <setting id="restart" type="boolean" label="30003" help="30013">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="restart_plugin" type="boolean" label="30004" help="30014">
+          <level>0</level>
+          <default>false</default>
+          <control type="toggle"/>
+        </setting>
+        <setting id="plugin_level" type="integer" label="30005" help="30015">
+          <level>0</level>
+          <default>-1</default>
+          <control type="edit" format="integer"><heading>30005</heading></control>
+        </setting>
+        <setting id="restart_delay" type="integer" label="30006" help="30016">
+          <level>0</level>
+          <default>2500</default>
+          <control type="edit" format="integer"><heading>30006</heading></control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

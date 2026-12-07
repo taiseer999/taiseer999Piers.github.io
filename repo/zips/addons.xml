@@ -801,6 +801,16 @@ BELANGRIJK: laad eerst je hele collectie in Seren (Films &gt; Mijn films (collec
     <fanart>fanart.jpg</fanart>
   </assets>
 </extension>
+</addon><addon id="service.dvblacklevel" name="DV Black Level Auto" version="1.0.8" provider-name="local">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+  </requires>
+  <extension point="xbmc.service" library="service.py" start="login" />
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Auto black level (VSVDB) for SDR and HDR converted to Dolby Vision</summary>
+    <description lang="en_GB">Switches CoreELEC samurihl setting coreelec.amlogic.dolbyvision.vsvdb.minlum depending on whether the playing video is SDR or HDR.</description>
+    <platform>all</platform>
+  </extension>
 </addon><addon id="service.subtitles.lucent" version="1.0.4" name="Lucent Subtitles" provider-name="Claude">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />

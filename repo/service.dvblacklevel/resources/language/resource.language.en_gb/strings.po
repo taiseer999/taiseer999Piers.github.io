@@ -1,0 +1,56 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#30000"
+msgid "General"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Black level value for SDR (minlum index)"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Black level value for HDR (minlum index)"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Restart playback when level had to change"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Value of coreelec.amlogic.dolbyvision.vsvdb.minlum for SDR (4 = 0.0047 nit, code 77)"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Value of coreelec.amlogic.dolbyvision.vsvdb.minlum for HDR (1 = code 64 on this display)"
+msgstr ""
+
+msgctxt "#30013"
+msgid "The level is read when the decoder opens, so switching type needs one quick restart"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Also restart plugin streams (YouTube etc.)"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Off by default: restarting a plugin stream can hang playback"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Level for plugin streams like YouTube (-1 = do not change)"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Fixed level for plugin streams (YouTube). -1 = auto-detect HDR (HdrType, pixel format 10-bit) and use HDR or SDR level"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Pause before reopening video after restart (ms)"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Time for Kodi to finish the HDMI/Dolby Vision mode switch after stop. Increase (e.g. 4000) if the screen is still black after the restart"
+msgstr ""
