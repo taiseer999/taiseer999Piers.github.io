@@ -3,11 +3,27 @@
 from json import loads
 from jurialmunkey.ftools import cached_property
 from jurialmunkey.futils import load_filecontent
-from resources.lib.skinsettings.items import DefinitionEntries, SkinSettingsCategory, SkinSettingsGroup, SETTING_CLASSES
+from resources.lib.skinsettings.grouplist import GroupListControl, ListedGroup
+from resources.lib.skinsettings.items import (
+    ButtonSetting,
+    DefinitionEntries,
+    RadioButtonSetting,
+    SkinSettingsCategory,
+    SkinSettingsGroup,
+    link_settings,
+)
 from resources.lib.skinsettings.search import SearchDisabled, get_search
+from resources.lib.skinsettings.slider import SliderSetting
 
 
 class SkinSettingsDefinition:
+    setting_classes = {
+        'button': ButtonSetting,
+        'radiobutton': RadioButtonSetting,
+        'slider': SliderSetting,
+    }
+    group_class = SkinSettingsGroup
+
     def __init__(self, filepath):
         self.filepath = filepath
 
@@ -52,7 +68,7 @@ class SkinSettingsDefinition:
 
     def get_groups(self):
         return [
-            SkinSettingsGroup(key, meta, rank, self.categories_by_key[meta['category']], self.search)
+            self.group_class(key, meta, rank, self.categories_by_key[meta['category']], self.search)
             for rank, (key, meta) in self.get_entries('groups')
         ]
 
@@ -65,10 +81,10 @@ class SkinSettingsDefinition:
         return self.get_settings()
 
     def get_settings(self):
-        return [
-            SETTING_CLASSES[meta['control']](key, meta, rank, self.groups_by_key[meta['group']], self.search)
+        return link_settings([
+            self.setting_classes[meta['control']](key, meta, rank, self.groups_by_key[meta['group']], self.search)
             for rank, (key, meta) in self.get_entries('settings')
-        ]
+        ])
 
     @cached_property
     def layout(self):
@@ -90,6 +106,33 @@ class SkinSettingsDefinition:
     def controls(self):
         return self.get_controls()
 
+    def get_control_items(self):
+        return self.categories + self.search.list_items + self.search.placed_items + self.groups + self.settings
+
     def get_controls(self):
-        items = self.categories + self.search.list_items + self.search.placed_items + self.groups + self.settings
-        return {item.control_id: item for item in items}
+        return {item.control_id: item for item in self.get_control_items()}
+
+
+class GroupListDefinition(SkinSettingsDefinition):
+    """Definition whose groups are listed in a group list placed by the skin rather than labelled in the settings."""
+
+    group_class = ListedGroup
+
+    @cached_property
+    def group_list(self):
+        return GroupListControl()
+
+    @cached_property
+    def ordered_groups(self):
+        """Groups in the order their settings appear in the settings list."""
+        return self.get_ordered_groups()
+
+    def get_ordered_groups(self):
+        return tuple(sorted(self.groups, key=lambda group: group.order))
+
+    def get_layout(self):
+        return self.search.list_items + self.ordered_settings
+
+    def get_control_items(self):
+        items = self.categories + self.search.list_items + self.search.placed_items + self.settings
+        return items + [self.group_list]

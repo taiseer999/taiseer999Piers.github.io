@@ -32,6 +32,12 @@ class Plugin():
         'get_number_sum': {
             'module_name': 'resources.lib.lists.koditools.numbers',
             'import_attr': 'ListGetNumberSum'},
+        'get_delay_label': {
+            'module_name': 'resources.lib.lists.koditools.numbers',
+            'import_attr': 'ListGetDelayLabel'},
+        'get_slider_ruler': {
+            'module_name': 'resources.lib.lists.koditools.numbers',
+            'import_attr': 'ListGetSliderRuler'},
         'get_refresh_counter': {
             'module_name': 'resources.lib.lists.koditools.numbers',
             'import_attr': 'ListGetRefreshCounter'},
@@ -56,6 +62,12 @@ class Plugin():
         'get_selected_item': {
             'module_name': 'resources.lib.lists.koditools.selected',
             'import_attr': 'ListGetSelectedItem'},
+        'get_first_position': {
+            'module_name': 'resources.lib.lists.koditools.position',
+            'import_attr': 'ListGetFirstPosition'},
+        'get_dummy_item': {
+            'module_name': 'resources.lib.lists.koditools.dummyitem',
+            'import_attr': 'ListGetDummyItem'},
         'get_dotted_properties': {
             'module_name': 'resources.lib.lists.koditools.dotted',
             'import_attr': 'ListGetDottedProperties'},

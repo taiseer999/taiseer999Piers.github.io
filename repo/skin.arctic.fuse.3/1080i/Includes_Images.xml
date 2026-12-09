@@ -82,6 +82,35 @@
         <value condition="String.IsEqual(ListItem.Label,War)">$VAR[Image_StyledBackground_Path,,genres/war.jpg]</value>
         <value condition="String.IsEqual(ListItem.Label,War &amp; Politics) | String.IsEqual(ListItem.Label,War and Politics)">$VAR[Image_StyledBackground_Path,,genres/war-politics.jpg]</value>
         <value condition="String.IsEqual(ListItem.Label,Western)">$VAR[Image_StyledBackground_Path,,genres/western.jpg]</value>
+        <!-- ABUKARIM: Arabic genre names (TMDb / Kodi in Arabic) - matched by word stem; order matters:
+             combined genres first, animation before action (متحركة contains حركة), reality before TV movie -->
+        <value condition="[String.Contains(ListItem.Label,حرب)] + [String.Contains(ListItem.Label,سياس)]">$VAR[Image_StyledBackground_Path,,genres/war-politics.jpg]</value>
+        <value condition="[String.Contains(ListItem.Label,علمي)] + [String.Contains(ListItem.Label,فانتاز) | String.Contains(ListItem.Label,وخيال) | String.Contains(ListItem.Label,و خيال)]">$VAR[Image_StyledBackground_Path,,genres/sci-fi-fantasy.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,علمي)">$VAR[Image_StyledBackground_Path,,genres/science-fiction.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,رسوم) | String.Contains(ListItem.Label,متحرك) | String.Contains(ListItem.Label,أنمي) | String.Contains(ListItem.Label,انمي)">$VAR[Image_StyledBackground_Path,,genres/animation.jpg]</value>
+        <value condition="[String.Contains(ListItem.Label,حركة) | String.Contains(ListItem.Label,أكشن) | String.Contains(ListItem.Label,اكشن)] + [String.Contains(ListItem.Label,مغامر)]">$VAR[Image_StyledBackground_Path,,genres/action-adventure.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,حركة) | String.Contains(ListItem.Label,أكشن) | String.Contains(ListItem.Label,اكشن)">$VAR[Image_StyledBackground_Path,,genres/action.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,مغامر)">$VAR[Image_StyledBackground_Path,,genres/adventure.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,واقع)">$VAR[Image_StyledBackground_Path,,genres/reality.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,تلفزيون) | String.Contains(ListItem.Label,تليفزيون)">$VAR[Image_StyledBackground_Path,,genres/tv-movie.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,كوميد)">$VAR[Image_StyledBackground_Path,,genres/comedy.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,جريم) | String.Contains(ListItem.Label,جرائم)">$VAR[Image_StyledBackground_Path,,genres/crime.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,وثائق)">$VAR[Image_StyledBackground_Path,,genres/documentary.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,دراما)">$VAR[Image_StyledBackground_Path,,genres/drama.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,عائل)">$VAR[Image_StyledBackground_Path,,genres/family.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,فانتاز) | String.Contains(ListItem.Label,خيال)">$VAR[Image_StyledBackground_Path,,genres/fantasy.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,تاريخ)">$VAR[Image_StyledBackground_Path,,genres/history.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,رعب)">$VAR[Image_StyledBackground_Path,,genres/horror.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,أطفال) | String.Contains(ListItem.Label,اطفال)">$VAR[Image_StyledBackground_Path,,genres/kids.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,موسيق)">$VAR[Image_StyledBackground_Path,,genres/music.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,غموض)">$VAR[Image_StyledBackground_Path,,genres/mystery.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,أخبار) | String.Contains(ListItem.Label,اخبار)">$VAR[Image_StyledBackground_Path,,genres/news.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,رومانس) | String.Contains(ListItem.Label,رومنس)">$VAR[Image_StyledBackground_Path,,genres/romance.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,صابون) | String.Contains(ListItem.Label,مسلسلات طويلة)">$VAR[Image_StyledBackground_Path,,genres/soap.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,حوار) | String.Contains(ListItem.Label,حديث)">$VAR[Image_StyledBackground_Path,,genres/talk.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,إثارة) | String.Contains(ListItem.Label,اثارة) | String.Contains(ListItem.Label,تشويق)">$VAR[Image_StyledBackground_Path,,genres/thriller.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,حرب)">$VAR[Image_StyledBackground_Path,,genres/war.jpg]</value>
+        <value condition="String.Contains(ListItem.Label,غرب)">$VAR[Image_StyledBackground_Path,,genres/western.jpg]</value>
         <value>$VAR[Image_StyledBackground_Path,,content/genres.jpg]</value>
     </variable>
 

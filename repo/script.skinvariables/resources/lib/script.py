@@ -28,6 +28,8 @@ class Script(object):
             lambda **kwargs: importmodule('resources.lib.methods.controls', 'set_animation')(**kwargs),
         'set_slider':
             lambda **kwargs: importmodule('resources.lib.methods.controls', 'set_slider')(**kwargs),
+        'run_sliderruler':
+            lambda **kwargs: importmodule('resources.lib.sliderruler.monitor', 'run_sliderruler')(**kwargs),
         'run_executebuiltin':
             lambda **kwargs: importmodule('resources.lib.methods.builtins', 'run_executebuiltin')(**kwargs),
         'run_dialog':
@@ -50,6 +52,10 @@ class Script(object):
             lambda **kwargs: importmodule('resources.lib.methods.settings', 'set_kodisetting')(**kwargs),
         'run_skinsettings':
             lambda **kwargs: importmodule('resources.lib.skinsettings.controller', 'run_skinsettings')(**kwargs),
+        'run_settingsearch':
+            lambda **kwargs: importmodule('resources.lib.settingsearch.controller', 'run_settingsearch')(**kwargs),
+        'run_multisearch':
+            lambda **kwargs: importmodule('resources.lib.multisearch.controller', 'run_multisearch')(**kwargs),
         'add_skinstring_history':
             lambda **kwargs: importmodule('resources.lib.methods.history', 'add_skinstring_history')(**kwargs),
         'set_shortcut':

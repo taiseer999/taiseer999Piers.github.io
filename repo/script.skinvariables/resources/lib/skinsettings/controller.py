@@ -2,9 +2,15 @@
 # License: GPL v.3 https://www.gnu.org/copyleft/gpl.html
 from jurialmunkey.ftools import cached_property
 from resources.lib.scriptwindow.controller import ScriptWindowController, ScriptWindowFile
-from resources.lib.skinsettings.definition import SkinSettingsDefinition
+from resources.lib.skinsettings.definition import GroupListDefinition, SkinSettingsDefinition
+from resources.lib.skinsettings.state import SkinSettingsViewState
 from resources.lib.skinsettings.template import get_skinsettings_template
-from resources.lib.skinsettings.window import SkinSettingsWindow
+from resources.lib.skinsettings.window import (
+    SkinSettingsGroupListWindow,
+    SkinSettingsGroupMenuWindow,
+    SkinSettingsGroupPopupWindow,
+    SkinSettingsWindow,
+)
 
 
 class SkinSettingsWindowFile(ScriptWindowFile):
@@ -22,13 +28,14 @@ class SkinSettingsWindowFile(ScriptWindowFile):
 class SkinSettingsController(ScriptWindowController):
     window_file_class = SkinSettingsWindowFile
     window_class = SkinSettingsWindow
+    definition_class = SkinSettingsDefinition
 
     def __init__(self, filepath):
         self.filepath = filepath
 
     @cached_property
     def definition(self):
-        return SkinSettingsDefinition(self.filepath)
+        return self.definition_class(self.filepath)
 
     def get_window_file(self, folder):
         return SkinSettingsWindowFile(folder, self.definition)
@@ -36,6 +43,42 @@ class SkinSettingsController(ScriptWindowController):
     def get_window_kwargs(self):
         return {'definition': self.definition}
 
+    def get_view_state(self):
+        """View of the newly opened window."""
+        return SkinSettingsViewState()
 
-def run_skinsettings(run_skinsettings, **kwargs):
-    SkinSettingsController(run_skinsettings).run()
+    def run(self):
+        # Kodi keeps the window open when the skin reloads so the window restores its own view.
+        self.write()
+        return self.show(view_state=self.get_view_state())
+
+
+class SkinSettingsGroupListController(SkinSettingsController):
+    """Settings window whose groups are listed in a group list placed by the skin."""
+
+    window_class = SkinSettingsGroupListWindow
+    definition_class = GroupListDefinition
+
+
+class SkinSettingsGroupMenuController(SkinSettingsGroupListController):
+    """Settings window that shows the group list until a group is clicked, then the settings of that group."""
+
+    window_class = SkinSettingsGroupMenuWindow
+
+
+class SkinSettingsGroupPopupController(SkinSettingsGroupMenuController):
+    """Settings window that opens the settings of a clicked group over the group list, which stays shown."""
+
+    window_class = SkinSettingsGroupPopupWindow
+
+
+# Controllers by the groups param. Group labels are shown in the settings list when the param is not given.
+GROUP_CONTROLLER_CLASSES = {
+    'list': SkinSettingsGroupListController,
+    'drilldown': SkinSettingsGroupMenuController,
+    'popup': SkinSettingsGroupPopupController,
+}
+
+
+def run_skinsettings(run_skinsettings, groups=None, **kwargs):
+    GROUP_CONTROLLER_CLASSES.get(groups, SkinSettingsController)(run_skinsettings).run()

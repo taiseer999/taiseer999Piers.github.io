@@ -1,10 +1,14 @@
 # -*- coding: utf-8 -*-
 # License: GPL v.3 https://www.gnu.org/copyleft/gpl.html
+import re
 import xml.etree.ElementTree as ET
 from copy import deepcopy
 from jurialmunkey.ftools import cached_property
 from jurialmunkey.futils import load_filecontent
 from resources.lib.xmlhelper.serializer import XML_HEADER
+
+
+SUBSTITUTION_PATTERN = re.compile(r'\$SUBSTITUTE\[(\w+)\]')
 
 
 class TemplateControl:
@@ -29,13 +33,38 @@ class TemplateControl:
         element.text = text
         return element
 
-    def configure(self, control_id, overrides):
-        """Replace the template tags given by overrides. Includes receive them as nested content."""
-        tags = {tag for tag, text, attrib in overrides}
+    @staticmethod
+    def get_substituted_text(text, substitutions):
+        return SUBSTITUTION_PATTERN.sub(lambda match: substitutions[match.group(1)], text)
+
+    def substitute(self, substitutions):
+        """Replace $SUBSTITUTE[name] in the template text with the item's string value for name."""
+        for element in [element for element in self.element.iter() if element.text]:
+            element.text = self.get_substituted_text(element.text, substitutions)
+
+    @property
+    def tags(self):
+        return {child.tag for child in self.element}
+
+    def get_missing_defaults(self, defaults):
+        tags = self.tags
+        return [default for default in defaults if default[0] not in tags]
+
+    def remove_tags(self, tags):
         for child in [child for child in self.element if child.tag in tags]:
             self.element.remove(child)
-        self.element.extend(self.get_override_element(*override) for override in overrides)
-        self.set_control_id(control_id)
+
+    def get_targeted(self, control_type):
+        """Template whose generated id goes on its first control of the type rather than on the template itself."""
+        raise NotImplementedError
+
+    def configure(self, item):
+        """Configure the template for the item. Includes receive the overrides and defaults as nested content."""
+        self.substitute(item.substitutions)
+        defaults = self.get_missing_defaults(item.defaults)
+        self.remove_tags({tag for tag, text, attrib in item.overrides})
+        self.element.extend(self.get_override_element(*override) for override in item.overrides + defaults)
+        self.set_control_id(item.control_id)
         return self.element
 
 
@@ -46,6 +75,35 @@ class ElementControl(TemplateControl):
 
     def set_control_id(self, control_id):
         self.element.set('id', str(control_id))
+
+    def get_targeted(self, control_type):
+        return TargetedElementControl(self.element, control_type)
+
+
+class TargetedElementControl(ElementControl):
+    """Control whose generated id goes on its first control of the target type, which can be the control itself.
+
+    Lets a template group the target with labels while the script reads the target by the generated id.
+    """
+
+    def __init__(self, element, control_type):
+        super().__init__(element)
+        self.control_type = control_type
+
+    def clone(self):
+        return type(self)(deepcopy(self.element), self.control_type)
+
+    @cached_property
+    def target(self):
+        return self.get_target()
+
+    def get_target(self):
+        return next(element for element in self.element.iter('control') if element.get('type') == self.control_type)
+
+    def set_control_id(self, control_id):
+        # The template id only finds the template so it is removed from the clone in case the target is nested.
+        self.element.attrib.pop('id')
+        self.target.set('id', str(control_id))
 
 
 class IncludeControl(TemplateControl):
@@ -66,6 +124,10 @@ class IncludeControl(TemplateControl):
             return
         self.id_param.text = str(control_id)
 
+    def get_targeted(self, control_type):
+        # The skin's include places the id param so it already decides which control receives the id.
+        return self
+
 
 TEMPLATE_CONTROL_CLASSES = {
     'control': ElementControl,
@@ -78,6 +140,8 @@ class ScriptWindowTemplate:
 
     filename = ''
     template_ids = {}
+    # Control types by template name for templates whose generated id goes on a control of that type inside them.
+    target_types = {}
     # Template controls that are only sources for clones and are removed from the window.
     default_ids = ()
 
@@ -121,10 +185,11 @@ class ScriptWindowTemplate:
 
     def get_template(self, name):
         # Looked up on use so skins only need the templates for the controls they use.
-        return self.controls[self.template_ids[name]]
+        control = self.controls[self.template_ids[name]]
+        return control.get_targeted(self.target_types[name]) if name in self.target_types else control
 
     def get_element(self, item):
-        return self.get_template(item.template).clone().configure(item.control_id, item.overrides)
+        return self.get_template(item.template).clone().configure(item)
 
     @cached_property
     def placed_ids(self):
