@@ -30,10 +30,6 @@
             "label": "$LOCALIZE[31808]",
             "description": "$LOCALIZE[31647]"
         },
-        "widgets": {
-            "label": "$LOCALIZE[31103]",
-            "description": "$LOCALIZE[31648]"
-        },
         "details": {
             "label": "$LOCALIZE[33029]",
             "description": "$LOCALIZE[31649]"
@@ -101,7 +97,8 @@
         "interface_header": {
             "label": "$LOCALIZE[31208]",
             "category": "interface",
-            "icon": "special://skin/extras/icons/window-maximize.png"
+            "icon": "special://skin/extras/icons/window-maximize.png",
+            "direct": true
         },
         "interface_footer": {
             "label": "$LOCALIZE[31239]",
@@ -128,6 +125,7 @@
             "label": "$LOCALIZE[14125]",
             "category": "interface",
             "icon": "special://skin/extras/icons/arrow-pointer.png",
+            "direct": true,
             "tags": [
                 "$LOCALIZE[31174]"
             ]
@@ -136,8 +134,26 @@
             "label": "$LOCALIZE[31044]",
             "category": "views",
             "icon": "special://skin/extras/icons/grid.png",
+            "direct": true,
             "tags": [
                 "$LOCALIZE[31808]"
+            ]
+        },
+        "views_icons": {
+            "label": "$LOCALIZE[31890]",
+            "category": "views",
+            "icon": "special://skin/extras/icons/icons.png",
+            "direct": true,
+            "tags": [
+                "$LOCALIZE[31808]"
+            ]
+        },
+        "views_indicators": {
+            "label": "$LOCALIZE[31235]",
+            "category": "views",
+            "icon": "special://skin/extras/icons/cube.png",
+            "tags": [
+                "$LOCALIZE[19033]"
             ]
         },
         "views_navigation": {
@@ -152,13 +168,14 @@
             "label": "$LOCALIZE[31085]",
             "category": "views",
             "icon": "special://skin/extras/icons/tvguide.png",
+            "direct": true,
             "tags": [
                 "$LOCALIZE[31808]"
             ]
         },
         "widgets_widgets": {
             "label": "$LOCALIZE[31103]",
-            "category": "widgets",
+            "category": "views",
             "icon": "special://skin/extras/icons/layer-group.png",
             "tags": [
                 "$LOCALIZE[31103]"
@@ -166,7 +183,7 @@
         },
         "widgets_information": {
             "label": "$LOCALIZE[19033]",
-            "category": "widgets",
+            "category": "views",
             "icon": "special://skin/extras/icons/circle-info.png",
             "tags": [
                 "$LOCALIZE[19033]"
@@ -225,6 +242,7 @@
             "label": "$LOCALIZE[31769]",
             "category": "playback",
             "icon": "special://skin/extras/icons/images.png",
+            "direct": true,
             "tags": [
                 "$LOCALIZE[14086]"
             ]
@@ -233,15 +251,6 @@
             "label": "$LOCALIZE[31610]",
             "category": "tools",
             "icon": "special://skin/extras/icons/calendar.png",
-            "tags": [
-                "$LOCALIZE[31818]"
-            ]
-        },
-        "seasonal_effects": {
-            "label": "$LOCALIZE[31818]",
-            "category": "tools",
-            "icon": "special://skin/extras/icons/wand-magic-sparkles.png",
-            "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
             "tags": [
                 "$LOCALIZE[31818]"
             ]
@@ -266,6 +275,7 @@
             "label": "$LOCALIZE[13007]",
             "category": "tools",
             "icon": "special://skin/extras/icons/rotate-left.png",
+            "direct": true,
             "tags": [
                 "$LOCALIZE[14260]"
             ]
@@ -403,7 +413,7 @@
             ]
         },
         "home_side_left_action": {
-            "label": "$LOCALIZE[31980]",
+            "label": "$LOCALIZE[31995]",
             "control": "button",
             "group": "home_menu",
             "label2": "$VAR[Label_Setting_SideMenuLeftAction]",
@@ -680,6 +690,22 @@
                 "$LOCALIZE[31203]"
             ]
         },
+        "appearance_epg_event_icon": {
+            "label": "$LOCALIZE[31990]",
+            "control": "radiobutton",
+            "group": "appearance_backgrounds",
+            "description": "$LOCALIZE[31991]",
+            "selected": "!Skin.HasSetting(Background.DisableEPGEventIcon)",
+            "visible": "Skin.HasSetting(TMDbHelper.EnableBlur)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Background.DisableEPGEventIcon)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[31203]"
+            ]
+        },
         "interface_weather": {
             "label": "$LOCALIZE[12600]",
             "control": "radiobutton",
@@ -831,6 +857,21 @@
                 "$LOCALIZE[31808]"
             ]
         },
+        "interface_text_labels": {
+            "label": "$LOCALIZE[31292]",
+            "control": "button",
+            "group": "interface_text",
+            "description": "$LOCALIZE[31671]",
+            "label2": "$VAR[Label_Settings_TextViewMode]",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[31808]"
+            ]
+        },
         "interface_pointer_size": {
             "label": "$LOCALIZE[31094]",
             "control": "button",
@@ -866,22 +907,10 @@
                 }
             ]
         },
-        "views_text_labels": {
-            "label": "$LOCALIZE[31292]",
-            "control": "button",
-            "group": "views_viewtypes",
-            "description": "$LOCALIZE[31671]",
-            "label2": "$VAR[Label_Settings_TextViewMode]",
-            "onclick": [
-                {
-                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
-                }
-            ]
-        },
         "views_icon_style": {
             "label": "$LOCALIZE[31890]",
             "control": "button",
-            "group": "views_viewtypes",
+            "group": "views_icons",
             "description": "$LOCALIZE[31894]",
             "label2": "$VAR[Label_Setting_GenericStyle]",
             "onclick": [
@@ -890,24 +919,149 @@
                 }
             ]
         },
-        "views_indicators": {
-            "label": "$LOCALIZE[31235]",
-            "control": "button",
-            "group": "views_viewtypes",
-            "description": "$LOCALIZE[31672]",
+        "views_indicators_watched": {
+            "label": "$LOCALIZE[16102]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31974]",
+            "selected": "!Skin.HasSetting(Indicator.DisableWatched)",
             "onclick": [
                 {
-                    "action": "SetProperty(CustomDialogSettingsItems,DialogCustom_Settings_Items_Indicators,Home)"
-                },
-                {
-                    "action": "SetProperty(CustomDialogSettingsTitle,$LOCALIZE[31235],Home)"
-                },
-                {
-                    "action": "ActivateWindow(1118)"
+                    "action": "Skin.ToggleSetting(Indicator.DisableWatched)"
                 }
-            ],
-            "tags": [
-                "$LOCALIZE[19033]"
+            ]
+        },
+        "views_indicators_latest": {
+            "label": "$LOCALIZE[20382]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31975]",
+            "selected": "!Skin.HasSetting(Indicator.DisableLatest)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.DisableLatest)"
+                }
+            ]
+        },
+        "views_indicators_library": {
+            "label": "$LOCALIZE[14022]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31976]",
+            "selected": "!Skin.HasSetting(Indicator.DisableLibrary)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.DisableLibrary)"
+                }
+            ]
+        },
+        "views_indicators_collection": {
+            "label": "$LOCALIZE[31236]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31977]",
+            "selected": "!Skin.HasSetting(Indicator.DisableCollection)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.DisableCollection)"
+                }
+            ]
+        },
+        "views_indicators_progress": {
+            "label": "$LOCALIZE[31237]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31978]",
+            "selected": "!Skin.HasSetting(Indicator.DisableProgress)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.DisableProgress)"
+                }
+            ]
+        },
+        "views_indicators_episodes": {
+            "label": "$LOCALIZE[20360] ($LOCALIZE[31090]]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31979]",
+            "selected": "!Skin.HasSetting(Indicator.DisableEpisodes)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.DisableEpisodes)"
+                }
+            ]
+        },
+        "views_indicators_unwatched_count": {
+            "label": "$LOCALIZE[20360] ($LOCALIZE[16101]]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31980]",
+            "selected": "Skin.HasSetting(Indicator.EnableUnwatchedCount)",
+            "visible": "!Skin.HasSetting(Indicator.DisableEpisodes)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.EnableUnwatchedCount)"
+                }
+            ]
+        },
+        "views_indicators_catch_up": {
+            "label": "$LOCALIZE[31252] ($LOCALIZE[31000]]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31981]",
+            "selected": "!Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.DisablePVRGuideCatchUp)"
+                }
+            ]
+        },
+        "views_indicators_trakt_watchlist": {
+            "label": "Trakt $LOCALIZE[31122] (TMDbHelper $LOCALIZE[31022])",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31982]",
+            "selected": "Skin.HasSetting(Indicator.TraktWatchlist)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.TraktWatchlist)"
+                }
+            ]
+        },
+        "views_indicators_trakt_favourites": {
+            "label": "Trakt $LOCALIZE[1036] (TMDbHelper $LOCALIZE[31022])",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31983]",
+            "selected": "Skin.HasSetting(Indicator.TraktFavourites)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.TraktFavourites)"
+                }
+            ]
+        },
+        "views_indicators_episode_type": {
+            "label": "$LOCALIZE[31227] / $LOCALIZE[849] ($LOCALIZE[31230]]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31984]",
+            "selected": "Skin.HasSetting(Indicator.EpisodeTypeBanner)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.EpisodeTypeBanner)"
+                }
+            ]
+        },
+        "views_indicators_movie_version": {
+            "label": "$LOCALIZE[40012]",
+            "control": "radiobutton",
+            "group": "views_indicators",
+            "description": "$LOCALIZE[31985]",
+            "selected": "Skin.HasSetting(Indicator.MovieVersionBanner)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Indicator.MovieVersionBanner)"
+                }
             ]
         },
         "views_back_action": {
@@ -936,6 +1090,21 @@
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(Navigation.DisableAlphabetJump)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[31808]"
+            ]
+        },
+        "views_wall_orientation": {
+            "label": "$LOCALIZE[31986]",
+            "control": "button",
+            "group": "views_navigation",
+            "description": "$LOCALIZE[31987]",
+            "label2": "$VAR[Label_Settings_NavigationWallOrientation]",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(View.HorizontalWalls)"
                 }
             ],
             "tags": [
@@ -1561,7 +1730,7 @@
         "seasonal_overlay": {
             "label": "$LOCALIZE[31585]",
             "control": "radiobutton",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31714]",
             "selected": "!Skin.HasSetting(SeasonalTheme.DisableOverlay)",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
@@ -1577,7 +1746,7 @@
         "seasonal_atmosphere": {
             "label": "$LOCALIZE[31620]",
             "control": "radiobutton",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31715]",
             "selected": "!Skin.HasSetting(SeasonalTheme.DisableLoop)",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
@@ -1593,7 +1762,7 @@
         "seasonal_fly_bys": {
             "label": "$LOCALIZE[31621]",
             "control": "radiobutton",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31716]",
             "selected": "!Skin.HasSetting(SeasonalTheme.DisableFlyBy)",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
@@ -1606,7 +1775,7 @@
         "seasonal_falling_props": {
             "label": "$LOCALIZE[31622]",
             "control": "button",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31717]",
             "label2": "$VAR[Label_Setting_SeasonalThemesPropsDensity]",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
