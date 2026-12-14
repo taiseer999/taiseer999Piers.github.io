@@ -7,6 +7,8 @@
     <onload>SetProperty(SplashIsVisible,True,1198)</onload>
     <onload>AlarmClock(SplashTimeOut,noop,00:59,silent)</onload>
     <onload>SetProperty(InitStatus,$LOCALIZE[31145],1198)</onload>
+    <onload condition="$EXP[Exp_SkinUser_AutoLoginPending] + String.IsEmpty(Window(Home).Property(StartupReplaceWindow))">SetProperty(StartupReplaceWindow,1195,Home)</onload>
+    <onload condition="$EXP[Exp_SkinUser_AutoLoginPending] + String.IsEmpty(Window(Home).Property(StartupReplaceWindow))">SetProperty(SkinUserLogin.AutoLogin,True,Home)</onload>
 
     <include>Action_ButtonMenu_Onload</include>
 

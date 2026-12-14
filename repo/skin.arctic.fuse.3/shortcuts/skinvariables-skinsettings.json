@@ -231,6 +231,14 @@
                 "$LOCALIZE[19033]"
             ]
         },
+        "details_subline": {
+            "label": "$LOCALIZE[31996]",
+            "category": "details",
+            "icon": "special://skin/extras/icons/text-height.png",
+            "tags": [
+                "$LOCALIZE[31808]"
+            ]
+        },
         "details_information": {
             "label": "$LOCALIZE[19033]",
             "category": "details",
@@ -430,7 +438,7 @@
             ]
         },
         "home_side_left_action": {
-            "label": "$LOCALIZE[31995]",
+            "label": "$LOCALIZE[31920]",
             "control": "button",
             "group": "home_menu",
             "label2": "$VAR[Label_Setting_SideMenuLeftAction]",
@@ -663,7 +671,7 @@
             ]
         },
         "appearance_media_flags": {
-            "label": "$LOCALIZE[31999]",
+            "label": "$LOCALIZE[31923]",
             "control": "button",
             "group": "appearance_colours",
             "label2": "$VAR[Label_Setting_MediaFlags]",
@@ -750,7 +758,7 @@
             ]
         },
         "interface_sysstats_colored": {
-            "label": "$LOCALIZE[31997]",
+            "label": "$LOCALIZE[31921]",
             "control": "radiobutton",
             "group": "interface_header",
             "selected": "!Skin.HasSetting(sysstats.icons.mono)",
@@ -805,7 +813,7 @@
             "enabled": "System.AddonIsEnabled(resource.images.af3.classicflags)"
         },
         "interface_codec_logos": {
-            "label": "$LOCALIZE[31998]",
+            "label": "$LOCALIZE[31922]",
             "control": "radiobutton",
             "group": "interface_footer",
             "selected": "!Skin.HasSetting(Furniture.DisableCodecLogos)",
@@ -868,21 +876,6 @@
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(Labels.Autoscroll)"
-                }
-            ],
-            "tags": [
-                "$LOCALIZE[31808]"
-            ]
-        },
-        "interface_text_labels": {
-            "label": "$LOCALIZE[31292]",
-            "control": "button",
-            "group": "interface_text",
-            "description": "$LOCALIZE[31671]",
-            "label2": "$VAR[Label_Settings_TextViewMode]",
-            "onclick": [
-                {
-                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
                 }
             ],
             "tags": [
@@ -1506,6 +1499,75 @@
                 }
             ]
         },
+        "details_text_labels": {
+            "label": "$LOCALIZE[31292]",
+            "control": "button",
+            "group": "details_subline",
+            "description": "$LOCALIZE[31671]",
+            "label2": "$VAR[Label_Settings_TextViewMode]",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[31808]"
+            ]
+        },
+        "details_movie_subline": {
+            "label": "$LOCALIZE[342]",
+            "control": "button",
+            "group": "details_subline",
+            "description": "$LOCALIZE[31997]",
+            "visible": "Skin.HasSetting(View.UseDetailedListLabels)",
+            "label2": "$VAR[Label_Setting_Subline_Movies]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(Subline.Movie,Genre)",
+                    "condition": "String.IsEmpty(Skin.String(Subline.Movie))"
+                },
+                {
+                    "action": "Skin.Reset(Subline.Movie)",
+                    "condition": "Skin.String(Subline.Movie,Genre)"
+                }
+            ]
+        },
+        "details_tv_show_subline": {
+            "label": "$LOCALIZE[20343]",
+            "control": "button",
+            "group": "details_subline",
+            "description": "$LOCALIZE[31998]",
+            "visible": "Skin.HasSetting(View.UseDetailedListLabels)",
+            "label2": "$VAR[Label_Setting_Subline_TVShow]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(Subline.TVShow,Genre)",
+                    "condition": "String.IsEmpty(Skin.String(Subline.TVShow))"
+                },
+                {
+                    "action": "Skin.Reset(Subline.TVShow)",
+                    "condition": "Skin.String(Subline.TVShow,Genre)"
+                }
+            ]
+        },
+        "details_season_subline": {
+            "label": "$LOCALIZE[33054]",
+            "control": "button",
+            "group": "details_subline",
+            "description": "$LOCALIZE[31999]",
+            "visible": "Skin.HasSetting(View.UseDetailedListLabels)",
+            "label2": "$VAR[Label_Setting_Subline_Season]",
+            "onclick": [
+                {
+                    "action": "Skin.SetString(Subline.Season,Genre)",
+                    "condition": "String.IsEmpty(Skin.String(Subline.Season))"
+                },
+                {
+                    "action": "Skin.Reset(Subline.Season)",
+                    "condition": "Skin.String(Subline.Season,Genre)"
+                }
+            ]
+        },
         "details_tags": {
             "label": "$LOCALIZE[20459]",
             "control": "button",
@@ -1532,7 +1594,7 @@
             ]
         },
         "details_pillbox": {
-            "label": "$LOCALIZE[31994]",
+            "label": "$LOCALIZE[31919]",
             "control": "button",
             "group": "details_information",
             "visible": "!Skin.HasSetting(abk.defaultosd)",
