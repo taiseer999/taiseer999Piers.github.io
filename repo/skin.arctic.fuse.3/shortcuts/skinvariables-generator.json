@@ -14,54 +14,277 @@
         "hub_disabled_0": "$LOOKUP[disabled?menu=hubs&index=0]",
         "hub_disabled_1": "$LOOKUP[disabled?menu=hubs&index=1]",
         "hub_disabled_2": "$LOOKUP[disabled?menu=hubs&index=2]",
-        "hub_disabled_3": "$LOOKUP[disabled?menu=hubs&index=3]"
+        "hub_disabled_3": "$LOOKUP[disabled?menu=hubs&index=3]",
+        "hub_label_4": "$LOOKUP[label?menu=hubs&index=4]",
+        "hub_disabled_4": "$LOOKUP[disabled?menu=hubs&index=4]",
+        "hub_label_5": "$LOOKUP[label?menu=hubs&index=5]",
+        "hub_disabled_5": "$LOOKUP[disabled?menu=hubs&index=5]",
+        "hub_label_6": "$LOOKUP[label?menu=hubs&index=6]",
+        "hub_disabled_6": "$LOOKUP[disabled?menu=hubs&index=6]",
+        "hub_label_7": "$LOOKUP[label?menu=hubs&index=7]",
+        "hub_disabled_7": "$LOOKUP[disabled?menu=hubs&index=7]",
+        "hub_label_8": "$LOOKUP[label?menu=hubs&index=8]",
+        "hub_disabled_8": "$LOOKUP[disabled?menu=hubs&index=8]",
+        "hub_label_9": "$LOOKUP[label?menu=hubs&index=9]",
+        "hub_disabled_9": "$LOOKUP[disabled?menu=hubs&index=9]"
     },
     "consts": {
         "home_menu_item_w_home": [
-            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "$INFO[Skin.String(HomeSwitcher.Home.Name)]", "font": "font_main_bold", "pad": "30"}},
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "$INFO[Skin.String(HomeSwitcher.Home.Name)]",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
             "100"
         ],
         "home_menu_item_w_0": [
-            {"rules": ["{hub_disabled_0}==True"], "value": "0"},
-            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_0}", "font": "font_main_bold", "pad": "30"}},
+            {
+                "rules": [
+                    "{hub_disabled_0}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_0}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
             "100"
         ],
         "home_menu_item_w_1": [
-            {"rules": ["{hub_disabled_1}==True"], "value": "0"},
-            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_1}", "font": "font_main_bold", "pad": "30"}},
+            {
+                "rules": [
+                    "{hub_disabled_1}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_1}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
             "100"
         ],
         "home_menu_item_w_2": [
-            {"rules": ["{hub_disabled_2}==True"], "value": "0"},
-            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_2}", "font": "font_main_bold", "pad": "30"}},
+            {
+                "rules": [
+                    "{hub_disabled_2}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_2}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
             "100"
         ],
         "home_menu_item_w_3": [
-            {"rules": ["{hub_disabled_3}==True"], "value": "0"},
-            {"rules": ["!Skin.HasSetting(HomeSwitcher.EnableIcons)"], "value": {"content": "{hub_label_3}", "font": "font_main_bold", "pad": "30"}},
+            {
+                "rules": [
+                    "{hub_disabled_3}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_3}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
+            "100"
+        ],
+        "home_menu_item_w_4": [
+            {
+                "rules": [
+                    "{hub_disabled_4}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_4}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
+            "100"
+        ],
+        "home_menu_item_w_5": [
+            {
+                "rules": [
+                    "{hub_disabled_5}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_5}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
+            "100"
+        ],
+        "home_menu_item_w_6": [
+            {
+                "rules": [
+                    "{hub_disabled_6}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_6}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
+            "100"
+        ],
+        "home_menu_item_w_7": [
+            {
+                "rules": [
+                    "{hub_disabled_7}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_7}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
+            "100"
+        ],
+        "home_menu_item_w_8": [
+            {
+                "rules": [
+                    "{hub_disabled_8}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_8}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
+            "100"
+        ],
+        "home_menu_item_w_9": [
+            {
+                "rules": [
+                    "{hub_disabled_9}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "rules": [
+                    "!Skin.HasSetting(HomeSwitcher.EnableIcons)"
+                ],
+                "value": {
+                    "content": "{hub_label_9}",
+                    "font": "font_main_bold",
+                    "pad": "30"
+                }
+            },
             "100"
         ],
         "home_submenu_left_home": "$MATH[{home_menu_item_w_home} / 2 - 140]",
         "home_submenu_left_0": "$MATH[{home_menu_item_w_0} / 2 - 140]",
         "home_submenu_left_1": "$MATH[{home_menu_item_w_1} / 2 - 140]",
         "home_submenu_left_2": "$MATH[{home_menu_item_w_2} / 2 - 140]",
-        "home_submenu_left_3": "$MATH[{home_menu_item_w_3} / 2 - 140]"
+        "home_submenu_left_3": "$MATH[{home_menu_item_w_3} / 2 - 140]",
+        "home_submenu_left_4": "$MATH[{home_menu_item_w_4} / 2 - 140]",
+        "home_submenu_left_5": "$MATH[{home_menu_item_w_5} / 2 - 140]",
+        "home_submenu_left_6": "$MATH[{home_menu_item_w_6} / 2 - 140]",
+        "home_submenu_left_7": "$MATH[{home_menu_item_w_7} / 2 - 140]",
+        "home_submenu_left_8": "$MATH[{home_menu_item_w_8} / 2 - 140]",
+        "home_submenu_left_9": "$MATH[{home_menu_item_w_9} / 2 - 140]"
     },
     "global": {
-        "parts_visible": {"template": "True"},
-        "widget_category_visible": {"template": "True"}
+        "parts_visible": {
+            "template": "True"
+        },
+        "widget_category_visible": {
+            "template": "True"
+        }
     },
     "genxml": [
-        {"datafile": "generator/data/base/home_widgets.xml"},
-        {"datafile": "generator/data/base/home_submenu.xml"},
-        {"datafile": "generator/data/base/home_hubs.xml"},
-        {"datafile": "generator/data/base/home_hubs_controllist.xml"},
-        {"datafile": "generator/data/base/home_hubs_variables.xml"},
-        {"datafile": "generator/data/base/home_submenu_arrows.xml"},
-        {"datafile": "generator/data/base/power_main.xml"},
-        {"datafile": "generator/data/base/power_tray.xml"},
-        {"datafile": "generator/data/base/power_load.xml"},
-        {"datafile": "generator/data/base/ratings_includes.xml"},
-        {"datafile": "generator/data/base/ratings_monitor.xml"}
+        {
+            "datafile": "generator/data/base/home_widgets.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_submenu.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_hubs.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_hubs_controllist.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_hubs_variables.xml"
+        },
+        {
+            "datafile": "generator/data/base/home_submenu_arrows.xml"
+        },
+        {
+            "datafile": "generator/data/base/power_main.xml"
+        },
+        {
+            "datafile": "generator/data/base/power_tray.xml"
+        },
+        {
+            "datafile": "generator/data/base/power_load.xml"
+        },
+        {
+            "datafile": "generator/data/base/ratings_includes.xml"
+        },
+        {
+            "datafile": "generator/data/base/ratings_monitor.xml"
+        }
     ]
 }
