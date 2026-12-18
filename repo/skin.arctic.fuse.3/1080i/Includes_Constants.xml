@@ -98,6 +98,32 @@
     <constant name="view_gatefold_item_w">860</constant>
     <constant name="view_gatefold_movement">1</constant>
 
+    <!-- Gallery: 1 double height landscape card fills 1800 (Simple layout only) -->
+    <constant name="view_gallery_item_h">750</constant>
+    <constant name="view_gallery_itemlayout_h">790</constant>
+
+    <!-- Editorial: the Gallery card split at the seam into a text column and 1060 of fanart (diffuse editorial_w1060_h750).
+         The poster centred on the seam starts at 591.43, so the text column from 40 ends 31.43 before it -->
+    <constant name="view_editorial_seam">700</constant>
+    <constant name="view_editorial_text_w">520</constant>
+    <!-- The card's top in the Simple widget label group: label height (-20) + items top (30) + list offset_y (80) -->
+    <constant name="view_editorial_backing_t">90</constant>
+
+    <!-- Showcase: 2 Gallery height items on the Gatefold widths, each a 16:9 landscape (diffuse landscape_w860_h484) with the labels and plot below.
+         Below the artwork 266.25 is left: labels 90 (100 inset on a full size panel) and 4 lines of plot -->
+    <constant name="view_showcase_item_h">483.75</constant>
+    <constant name="view_showcase_plot_h">150</constant>
+
+    <!-- Accordion: the focused item opens to a 16:9 card at the gallery height (750 x 16 / 9), the rest are full height shelf spines.
+         The card and three spines fill 1800 (1373.33 + 3 x 140.26) -->
+    <constant name="view_accordion_item_w">1333.33</constant>
+    <constant name="view_accordion_itemlayout_w">1373.33</constant>
+
+    <!-- Almanac: full height poster width columns, 7 fill 1800. The genre and year head the column from 40 down,
+         the art spans the column below them (diffuse almanac_w217_h440) and the title and date follow it -->
+    <constant name="view_almanac_art_t">120</constant>
+    <constant name="view_almanac_art_h">440</constant>
+
     <constant name="view_landscape_itemlayout_w">450</constant>
     <constant name="view_landscape_item_w">410</constant>
     <constant name="view_landscape_item_h">230.625</constant>
@@ -116,6 +142,7 @@
     <constant name="view_listwall_itemlayout_w">613.33</constant>
 
     <constant name="view_banner_itemlayout_w">1800</constant>
+    <constant name="-view_banner_itemlayout_w">-1800</constant>
     <constant name="view_banner_item_w">1760</constant>
 
     <!-- Banner Wall: 2 items fill 1800; 3 rows end where the poster wall's 2 rows do (3 x 203.33 + 40 = 650) -->
@@ -177,8 +204,8 @@
     <constant name="-widget_items_t">-30</constant>
     <constant name="widget_items_h">1010</constant>  <!-- Widget position from bottom (570) [570] {1010} -->
     <constant name="-widget_items_h">-1010</constant>
-    <constant name="widget_items_h_gallery">1450</constant>
-    <constant name="-widget_items_h_gallery">-1450</constant>
+    <!-- Gallery: the spacer below the row adds the gallery itemlayout's extra height over the poster itemlayout (790 - 350) -->
+    <constant name="widget_spacer_h_gallery">440</constant>
 
     <!-- Keyboard -->
     <constant name="keyboard_pad">10</constant>
@@ -197,10 +224,6 @@
     <!-- OSD -->
     <constant name="osd_itemgap">37</constant>
     <constant name="-osd_itemgap">-37</constant>
-
-    <!-- OSD Stream Rows -->
-    <constant name="osd_streamrow_w">800</constant>
-    <constant name="osd_streamrow_h">80</constant>
 
     <!-- Background Fadetime -->
     <constant name="background_fadetime">400</constant>

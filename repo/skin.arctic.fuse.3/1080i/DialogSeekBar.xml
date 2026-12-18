@@ -31,8 +31,11 @@
                         <include>OSD_Progress_Labels</include>
                         <include>OSD_Progress_Bar</include>
 
+                        <!-- The playback status line stays with the player process info cards -->
                         <control type="group">
-                            <include>OSD_HideControls</include>
+                            <include content="OSD_HideControls">
+                                <param name="condition">$EXP[Exp_OSD_HideControls] + !Window.IsVisible(DialogPlayerProcessInfo.xml)</param>
+                            </include>
                             <include content="Furniture_Header">
                                 <param name="label">$VAR[Label_OSD_Header]</param>
                                 <param name="include_right">false</param>
@@ -44,7 +47,7 @@
 
                     <include content="OSD_CastInfo_HintText">
                         <param name="label">$VAR[Label_OSD_HintText]</param>
-                        <param name="visible">[Window.IsActive(videoosd) | Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(videobookmarks)] + !Window.IsActive(DialogPlayerProcessInfo.xml) + [!Window.IsVisible(1141) | Skin.String(VideoOSD.PersonCredits.CastCrew,cast)]</param>
+                        <param name="visible">[Window.IsActive(videoosd) | Window.IsVisible(1140) | Window.IsVisible(videobookmarks)] + !Window.IsActive(DialogPlayerProcessInfo.xml) + !Window.IsVisible(1141)</param>
                     </include>
 
                     <include content="OSD_CastInfo_HintText">

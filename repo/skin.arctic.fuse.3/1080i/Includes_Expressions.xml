@@ -3,8 +3,6 @@
 
     <!-- ABUKARIM: classic OSD/footer flag badges come from resource.images.af3.classicflags (AB Tools "AF3: Classic OSD Flags") -->
     <expression name="Exp_ABK_ClassicFlags">System.AddonIsEnabled(resource.images.af3.classicflags)</expression>
-    <!-- Keep the loaded textures and their tint in sync while the picker edits the next palette. -->
-    <expression name="Exp_Gradient">!String.IsEmpty(Skin.String(Gradient.Palette))</expression>
     <expression name="Exp_GradientPicker">String.IsEqual(Window(Home).Property(ColorPicker_Type),Gradient)</expression>
     <expression name="Exp_FocusStyle_Outlined">Skin.HasSetting(OutlinedFocusedStyle)</expression>
 
@@ -91,16 +89,10 @@
     <!-- ============== -->
     <expression name="Exp_DialogTheme_IsAdaptive">[$EXP[Exp_TMDbHelper_IsBlur] + Skin.String(Background.DialogImage,Adaptive)]</expression>
 
-    <expression name="Exp_ColourHighlight_IsAqua">[String.IsEqual(Skin.String(focuscolor.name),ff00b8d4) + Skin.HasSetting(RevertSelectedText)]</expression>
-    <expression name="Exp_ColourHighlight_IsTropical">[String.IsEqual(Skin.String(focuscolor.name),fff4511e) + Skin.HasSetting(RevertSelectedText)]</expression>
 
     <!-- ABUKARIM: addon/plugin icon tiles (non-Default PNG) under white highlight: keep dark tile, show focus border only -->
     <expression name="Exp_Focus_IconTileOnWhite">[!Skin.HasSetting(RevertSelectedText) + ListItem.IsFolder + String.IsEmpty(ListItem.DBType) + String.EndsWith(ListItem.Icon,.png) + !String.StartsWith(ListItem.Icon,Default)]</expression>
-    <expression name="Exp_ColourHighlight_IsWhite">[String.IsEmpty(Skin.String(focuscolor.name)) + !Skin.HasSetting(RevertSelectedText)]</expression>
-    <expression name="Exp_ColourHighlight_IsMiami">[String.IsEqual(Skin.String(focuscolor.name),ffe91e63) + Skin.HasSetting(RevertSelectedText)]</expression>
 
-    <expression name="Exp_ColourHighlight_IsBlue">[String.IsEqual(Skin.String(focuscolor.name),ff0091ea) + Skin.HasSetting(RevertSelectedText)]</expression>
-    <expression name="Exp_ColourHighlight_IsPurple">[String.IsEqual(Skin.String(focuscolor.name),ff5528a8) + Skin.HasSetting(RevertSelectedText)]</expression>
 
     <expression name="Exp_ColourPreset_BrightWhite">[$EXP[Exp_ColourHighlight_IsWhite] + [String.IsEmpty(Skin.String(Background.DialogImage)) | Skin.String(Background.DialogImage,Adaptive)] + [Skin.String(Background.Image,special://skin/extras/backgrounds/blur/purple_blur.jpg) | String.IsEmpty(Skin.String(Background.Image))]]</expression>
     <expression name="Exp_ColourPreset_MiamiVaporwave">[$EXP[Exp_ColourHighlight_IsMiami] + [String.IsEmpty(Skin.String(Background.DialogImage)) | Skin.String(Background.DialogImage,Adaptive)] + [Skin.String(Background.Image,special://skin/extras/backgrounds/blur/purple_blur.jpg) | String.IsEmpty(Skin.String(Background.Image))]]</expression>
@@ -260,6 +252,8 @@
     <expression name="Exp_ListItem_IsSingleLabel">[String.IsEmpty(ListItem.Label2) | String.IsEqual(ListItem.Label2,ListItem.Label)] + String.IsEmpty(ListItem.Property(Event.Description))</expression>
 
     <expression name="Exp_ListItem_HasBanner">[!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(season.banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner))]</expression>
+    <!-- Any clearlogo that Image_Clearlogo shows -->
+    <expression name="Exp_ListItem_HasClearlogo">[!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(artist.clearlogo))]</expression>
 
     <!-- Library types that the hub Play action and Browse action overrides apply to -->
     <expression name="Exp_Widget_Action_IsLibraryType">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,song)]</expression>
@@ -289,6 +283,8 @@
 
     <!-- ABUKARIM: Default OSD (AB Tools) with the Pill style chosen in skin settings - the info line draws upstream's outlined tags -->
     <expression name="Exp_ABK_DefaultOSD_Tags">[Skin.HasSetting(abk.defaultosd) + Skin.String(InfoTags.Style,Pill)]</expression>  <!-- ABUKARIM: upstream pill style (InfoTags.Style Pill; was the InfoTags.EnablePills bool) -->
+    <expression name="Exp_PVRChannelsOSD_NowPlaying">String.IsEmpty(Container(4000).ListItem.FolderPath)</expression>
+
     <expression name="Exp_OSD_DelayInfo_Timing">[[System.IdleTime(3)] | [System.IdleTime(2) + Skin.String(OSD.AutoOnPause.Delay,2s)] | [System.IdleTime(1) + Skin.String(OSD.AutoOnPause.Delay,1s)] | [System.IdleTime(0) + Skin.String(OSD.AutoOnPause.Delay,0s)]]</expression>
 
     <expression name="Exp_OSD_DelayInfo">[$EXP[Exp_OSD_DelayInfo_Timing] + Skin.String(OSD.AutoOnPause,Info) + Player.Paused + !$EXP[Exp_InfoDialogs]]</expression>
@@ -319,6 +315,10 @@
     <expression name="Exp_DialogSelect_Standard">[!Window.IsActive(12015) + ![Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamesaves) | Window.IsDialogTopMost(gamevideorotation) | Window.IsDialogTopMost(ingamesaves)]]</expression>
     <expression name="Exp_DialogSubtitles_NoResults">Integer.IsEqual(Container(120).NumItems,0)</expression>
     <expression name="Exp_OSD_StreamCovered">[Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSubtitles.xml) | [Window.IsVisible(DialogSelect.xml) + $EXP[Exp_DialogSelect_Standard]]]</expression>
+    <!-- Switching between the info and stream card dialogs: buttons 6005-6008 open them once the previous one has closed -->
+    <expression name="Exp_OSD_CardSwitch">Integer.IsGreater(Window(Home).Property(OSD.FocusOnClose),6004)</expression>
+    <!-- Visible rather than active so it covers the close animation -->
+    <expression name="Exp_OSD_CardDialog">[Window.IsVisible(1145) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148) | $EXP[Exp_OSD_CardSwitch]]</expression>
     <expression name="Exp_StreamRow_IsStream">!String.IsEmpty(ListItem.Property(isfolder))</expression>
     <expression name="Exp_OSD_HideControls">[Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(videobookmarks) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsActive(pvrosdguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml)]</expression>
 
