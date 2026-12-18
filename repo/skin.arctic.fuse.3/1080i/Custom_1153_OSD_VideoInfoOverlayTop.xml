@@ -3,7 +3,7 @@
     <zorder>1</zorder>
 
     <visible>[Window.IsVisible(videoosd) + Skin.HasSetting(OSD.DisplayInfoOnControls)]</visible>
-    <visible>!$EXP[Exp_OSD_StreamRows]</visible>
+    <visible>!$EXP[Exp_OSD_CardDialog]</visible>  <!-- ABUKARIM: out of the way of the info / stream cards -->
 
     <controls>
         <include content="Info_Meta_Ratings_Counters">
