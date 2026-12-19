@@ -3,7 +3,7 @@
     "output": "script-skinvariables-generator-includes-{skinuser}.xml",
     "header": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<includes>",
     "footer": "</includes>",
-    "buildv": "0.3.30",
+    "buildv": "0.3.30.1",
     "skinid": "skin.arctic.fuse.3",
     "getnfo": {},
     "lookup": {
@@ -242,7 +242,155 @@
         "home_submenu_left_6": "$MATH[{home_menu_item_w_6} / 2 - 140]",
         "home_submenu_left_7": "$MATH[{home_menu_item_w_7} / 2 - 140]",
         "home_submenu_left_8": "$MATH[{home_menu_item_w_8} / 2 - 140]",
-        "home_submenu_left_9": "$MATH[{home_menu_item_w_9} / 2 - 140]"
+        "home_submenu_left_9": "$MATH[{home_menu_item_w_9} / 2 - 140]",
+        "home_menu_item_xw_home": [
+            {
+                "content": "$INFO[Skin.String(HomeSwitcher.Home.Name)]",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_0": [
+            {
+                "rules": [
+                    "{hub_disabled_0}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_0}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_1": [
+            {
+                "rules": [
+                    "{hub_disabled_1}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_1}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_2": [
+            {
+                "rules": [
+                    "{hub_disabled_2}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_2}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_3": [
+            {
+                "rules": [
+                    "{hub_disabled_3}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_3}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_4": [
+            {
+                "rules": [
+                    "{hub_disabled_4}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_4}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_5": [
+            {
+                "rules": [
+                    "{hub_disabled_5}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_5}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_6": [
+            {
+                "rules": [
+                    "{hub_disabled_6}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_6}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_7": [
+            {
+                "rules": [
+                    "{hub_disabled_7}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_7}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_8": [
+            {
+                "rules": [
+                    "{hub_disabled_8}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_8}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_menu_item_xw_9": [
+            {
+                "rules": [
+                    "{hub_disabled_9}==True"
+                ],
+                "value": "0"
+            },
+            {
+                "content": "{hub_label_9}",
+                "font": "font_main_bold",
+                "pad": "55"
+            }
+        ],
+        "home_submenu_xleft_home": "$MATH[{home_menu_item_xw_home} / 2 - 140]",
+        "home_submenu_xleft_0": "$MATH[{home_menu_item_xw_0} / 2 - 140]",
+        "home_submenu_xleft_1": "$MATH[{home_menu_item_xw_1} / 2 - 140]",
+        "home_submenu_xleft_2": "$MATH[{home_menu_item_xw_2} / 2 - 140]",
+        "home_submenu_xleft_3": "$MATH[{home_menu_item_xw_3} / 2 - 140]",
+        "home_submenu_xleft_4": "$MATH[{home_menu_item_xw_4} / 2 - 140]",
+        "home_submenu_xleft_5": "$MATH[{home_menu_item_xw_5} / 2 - 140]",
+        "home_submenu_xleft_6": "$MATH[{home_menu_item_xw_6} / 2 - 140]",
+        "home_submenu_xleft_7": "$MATH[{home_menu_item_xw_7} / 2 - 140]",
+        "home_submenu_xleft_8": "$MATH[{home_menu_item_xw_8} / 2 - 140]",
+        "home_submenu_xleft_9": "$MATH[{home_menu_item_xw_9} / 2 - 140]"
     },
     "global": {
         "parts_visible": {

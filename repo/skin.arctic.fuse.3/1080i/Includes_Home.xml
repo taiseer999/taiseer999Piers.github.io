@@ -279,6 +279,7 @@
                         <param name="window">home</param>
                         <param name="id">00</param>
                         <param name="width">home_menu_item_w_home</param>
+                        <param name="item">home</param>
                     </include>
                     <include content="skinvariables-hubs-left">
                         <param name="include">Home_Object</param>
@@ -575,11 +576,15 @@
     </include>
 
     <!-- Horizontal menu item in a slot of its generated home_menu_item_w width, with its dim label or icon and the highlight of the open hub -->
+    <!-- ABUKARIM: expanded hub - with icons and "Show the name of the open hub", the open hub's slot widens
+         to its home_menu_item_xw width and shows a pill with the icon and the full name -->
     <include name="Home_Object">
         <param name="use_icons">Skin.HasSetting(HomeSwitcher.EnableIcons)</param>
+        <param name="item">home</param>
         <definition>
             <control type="group">
                 <width>$PARAM[width]</width>
+                <visible>![Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])]</visible>
                 <control type="group">
                     <include>Home_Object_Definition</include>
                     <control type="label">
@@ -603,6 +608,49 @@
                     <param name="window">$PARAM[window]</param>
                     <param name="use_icons">$PARAM[use_icons]</param>
                 </include>
+            </control>
+            <include content="Home_Object_Expanded">
+                <param name="window">$PARAM[window]</param>
+                <param name="item">$PARAM[item]</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- ABUKARIM: expanded hub - the open hub as a pill of its icon and full name -->
+    <include name="Home_Object_Expanded">
+        <definition>
+            <control type="group">
+                <width>home_menu_item_xw_$PARAM[item]</width>
+                <visible>Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])</visible>
+                <include content="Home_Object_Expanded_Highlight">
+                    <param name="window">$PARAM[window]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Object_Expanded_Highlight">
+        <definition>
+            <control type="group">
+                <include>Home_Object_Definition</include>
+                <left>10</left>
+                <right>10</right>
+                <control type="image">
+                    <include>Texture_Menu_Highlight_H</include>
+                </control>
+                <control type="group">
+                    <width>80</width>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="true" colordiffuse="$VAR[ColorSelected]">$VAR[Home_Icon_$PARAM[window]]</texture>
+                    </control>
+                </control>
+                <control type="label">
+                    <left>70</left>
+                    <font>font_main_bold</font>
+                    <textcolor>$VAR[ColorSelected]</textcolor>
+                    <label>$VAR[Hub_Label_$PARAM[window]]</label>
+                </control>
             </control>
         </definition>
     </include>
@@ -653,12 +701,25 @@
         <definition>
             <control type="group">
                 <width>$PARAM[width]</width>
+                <visible>![Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])]</visible>  <!-- ABUKARIM: expanded hub -->
                 <include content="Home_Submenu_Panel">
                     <param name="window">$PARAM[window]</param>
                     <param name="id">$PARAM[id]</param>
                     <param name="left">home_submenu_left_$PARAM[item]</param>
                 </include>
                 <include content="Home_Object_Highlight">
+                    <param name="window">$PARAM[window]</param>
+                </include>
+            </control>
+            <control type="group">  <!-- ABUKARIM: expanded hub - same slot at its full name width -->
+                <width>home_menu_item_xw_$PARAM[item]</width>
+                <visible>Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])</visible>
+                <include content="Home_Submenu_Panel">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                    <param name="left">home_submenu_xleft_$PARAM[item]</param>
+                </include>
+                <include content="Home_Object_Expanded_Highlight">
                     <param name="window">$PARAM[window]</param>
                 </include>
             </control>

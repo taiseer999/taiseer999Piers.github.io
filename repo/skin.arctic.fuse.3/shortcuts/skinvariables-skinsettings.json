@@ -387,6 +387,19 @@
                 }
             ]
         },
+        "home_style_expand": {
+            "label": "$LOCALIZE[31926]",
+            "control": "radiobutton",
+            "group": "home_menu",
+            "description": "$LOCALIZE[31934]",
+            "selected": "Skin.HasSetting(HomeSwitcher.ExpandHubLabel)",
+            "visible": "!Skin.HasSetting(HomeSwitcher.Vertical) + Skin.HasSetting(HomeSwitcher.EnableIcons)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(HomeSwitcher.ExpandHubLabel)"
+                }
+            ]
+        },
         "home_header": {
             "label": "$LOCALIZE[31208]",
             "control": "button",
