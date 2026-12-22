@@ -12,7 +12,7 @@
     },
     "actions": [
         {
-            "rules": ["{label_homeicons}!=", "{system_language}!=", "String.IsEmpty(Window(Home).Property(ABK.ShortcutsBuilding))", "Skin.String(ABK.PatchedFor,55.60.0) | String.IsEmpty(Skin.String(ABK.HoldsBuild)) | !System.AddonIsEnabled(plugin.program.abukarimtools)"],
+            "rules": ["{label_homeicons}!=", "{system_language}!=", "String.IsEmpty(Window(Home).Property(ABK.ShortcutsBuilding))", "Skin.String(ABK.PatchedFor,55.60.1) | String.IsEmpty(Skin.String(ABK.HoldsBuild)) | !System.AddonIsEnabled(plugin.program.abukarimtools)"],
             "value": [
                 "SetProperty(ABK.ShortcutsBuilding,1,Home)",
                 "route=run_executebuiltin=special://skin/shortcuts/skinvariables-migrate.json&use_rules=True",
