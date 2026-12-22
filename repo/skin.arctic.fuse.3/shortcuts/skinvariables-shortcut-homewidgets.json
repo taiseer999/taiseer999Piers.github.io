@@ -1,38 +1,70 @@
 [
     {
-        "label": "On Deck",
-        "icon": "",
-        "path": "special://skin/extras/playlists/InProgressMovies.xsp",
-        "target": "videos"
+        "label": "\u0645\u062a\u0627\u0628\u0639\u0629 \u0645\u0634\u0627\u0647\u062f\u0629 \u0627\u0644\u0623\u0641\u0644\u0627\u0645",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_inprogress&tmdb_type=movie&list_name=%D9%82%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85&tmdb_id=None&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "icon": "special://skin/extras/icons/inprogress.png",
+        "target": "videos",
+        "guid": "guid-6a233edb",
+        "widget_style": "Board",
+        "widget_limit": "",
+        "widget_combined": "False"
     },
     {
-        "label": "In-Progress",
-        "icon": "",
-        "path": "special://skin/extras/playlists/InProgressEpisodes.xsp",
-        "target": "videos"
+        "label": "\u0623\u0641\u0644\u0627\u0645\u064a",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=my+movies+.json&basedir=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.video.themoviedb.helper%2Fnodes%2F&widget=true&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]",
+        "icon": "special://home/addons/plugin.video.themoviedb.helper/resources/icons/themoviedb/default.png",
+        "target": "videos",
+        "guid": "guid-fa755c53",
+        "widget_style": "Landscape"
     },
     {
-        "label": "New Movies",
-        "icon": "",
-        "path": "special://skin/extras/playlists/NewMovies.xsp",
-        "target": "videos"
+        "label": "Stacked Folder",
+        "path": "Stacked_Folder",
+        "icon": "special://skin/extras/icons/list-ol.png",
+        "target": "",
+        "guid": "guid-a9bac87e",
+        "widget_style": "Board",
+        "disabled": ""
     },
     {
-        "label": "New Shows",
-        "icon": "",
-        "path": "special://skin/extras/playlists/NewShows.xsp",
-        "target": "videos"
+        "label": "\u0627\u0644\u062d\u0644\u0642\u0627\u062a",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_ondeck&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftvsort.png/",
+        "target": "videos",
+        "guid": "guid-a5d84f0b",
+        "widget_style": "Board"
     },
     {
-        "label": "Recent Shows",
-        "icon": "",
-        "path": "special://skin/extras/playlists/RecentTvShows.xsp",
-        "target": "videos"
+        "label": "\u0627\u0644\u062d\u0644\u0642\u0627\u062a \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_nextepisodes&tmdb_type=tv&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2finprogresse.png/",
+        "target": "videos",
+        "guid": "guid-e55b79f7",
+        "widget_style": "Board"
     },
     {
-        "label": "Top 250",
-        "icon": "",
-        "path": "special://skin/extras/playlists/Top250Movies.xsp",
-        "target": "videos"
+        "label": "\u0645\u062a\u0627\u0628\u0639\u0629 \u0645\u0634\u0627\u0647\u062f\u0629 \u0627\u0644\u0645\u0633\u0644\u0633\u0644\u0627\u062a",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_inprogress&tmdb_type=tv&list_name=%D9%82%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85&tmdb_id=None&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftv2.png/",
+        "target": "videos",
+        "guid": "guid-4a7a364e",
+        "widget_style": "Board"
+    },
+    {
+        "label": "\u0645\u0633\u0644\u0633\u0644\u0627\u062a\u064a",
+        "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=my+tv.json&plugin_category=My+TV&basedir=special%3A%2F%2Fprofile%2Faddon_data%2Fplugin.video.themoviedb.helper%2Fnodes%2F&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+        "icon": "image://special%3a%2f%2fhome%2faddons%2fplugin.video.themoviedb.helper%2fresources%2ficons%2fthemoviedb%2fdefault.png/",
+        "target": "videos",
+        "guid": "guid-ee901122",
+        "widget_style": "Landscape"
+    },
+    {
+        "label": "Stacked Folder",
+        "path": "Stacked_Folder",
+        "icon": "special://skin/extras/icons/list-ol.png",
+        "target": "",
+        "guid": "guid-c634c3ed",
+        "widget_style": "Board",
+        "disabled": ""
     }
 ]

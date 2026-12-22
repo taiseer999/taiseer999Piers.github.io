@@ -1,0 +1,346 @@
+[
+    {
+        "label": "أفلامي",
+        "path": "Custom_Submenu",
+        "icon": "special://skin/extras/icons/mymovies.png",
+        "target": "",
+        "guid": "guid-d6f05302",
+        "submenu": [
+            {
+                "label": "متابعة المشاهدة",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_inprogress&tmdb_type=movie&list_name=%D9%82%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85&tmdb_id=None&reload=$INFO[Window(Home).Property(TMDbHelper.Widgets.Reload)]&widget=true",
+                "icon": "special://skin/extras/icons/inprogress2.png",
+                "target": "videos",
+                "guid": "guid-c9510baf"
+            },
+            {
+                "label": "قائمة المشاهدة",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_watchlist_released&list_name=Watchlist%20(Released)&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fwatchlist2.png/",
+                "target": "videos",
+                "guid": "guid-2bd78386"
+            },
+            {
+                "label": "المفضلة",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_favorites&list_name=%d8%a7%d9%84%d8%a3%d9%81%d9%84%d8%a7%d9%85%20%d8%a7%d9%84%d9%85%d9%81%d8%b6%d9%84%d8%a9&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ffavourites2.png/",
+                "target": "videos",
+                "guid": "guid-d2393718"
+            },
+            {
+                "label": "المجموعة",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_collection&list_name=%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A3%D9%81%D9%84%D8%A7%D9%85&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fcollection.png/",
+                "target": "videos",
+                "guid": "guid-5f2ed159"
+            },
+            {
+                "label": "لأنك شاهدت كثيراً",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_becausemostwatched&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2frecommended2.png/",
+                "target": "videos",
+                "guid": "guid-af61c97d"
+            },
+            {
+                "label": "السجل",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_history&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmovieswatched.png/",
+                "target": "videos",
+                "guid": "guid-e55e67fe"
+            }
+        ]
+    },
+    {
+        "label": "القوائم",
+        "path": "Custom_Submenu",
+        "icon": "special://skin/extras/icons/moviesl.png",
+        "target": "",
+        "guid": "guid-ab82f2a7",
+        "submenu": [
+            {
+                "label": "القوائم",
+                "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=moviessort.json&info=dir_custom_node",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmoviesl.png/",
+                "target": "videos",
+                "guid": "guid-4b013273"
+            },
+            {
+                "label": "القوائم 2",
+                "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=list2.json&info=dir_custom_node",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmoviesl.png/",
+                "target": "videos",
+                "guid": "guid-25c30c26"
+            },
+            {
+                "label": "القوائم 3",
+                "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=list3.json&info=dir_custom_node",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmoviesl.png/",
+                "target": "videos",
+                "guid": "guid-9d60d420"
+            },
+            {
+                "label": "القوائم 4",
+                "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=list4.json&info=dir_custom_node",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmoviesl.png/",
+                "target": "videos",
+                "guid": "guid-032d2963"
+            },
+            {
+                "label": "القوائم 5",
+                "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=list5.json&info=dir_custom_node",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmoviesl.png/",
+                "target": "videos",
+                "guid": "guid-fe9442f6"
+            },
+            {
+                "label": "Rotten Tomatoes",
+                "path": "plugin://plugin.video.themoviedb.helper/?basedir=special%3a%2f%2fprofile%2faddon_data%2fplugin.video.themoviedb.helper%2fnodes%2f&filename=RT.json&info=dir_custom_node",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2frt.png/",
+                "target": "videos",
+                "guid": "guid-711ae9e7"
+            }
+        ]
+    },
+    {
+        "label": "الأصناف",
+        "path": "Custom_Submenu",
+        "icon": "special://skin/extras/icons/genre.png",
+        "target": "",
+        "guid": "guid-4838d92f",
+        "submenu": [
+            {
+                "label": "حركة",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=action&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fAction.png/",
+                "target": "videos",
+                "guid": "guid-958f46e7"
+            },
+            {
+                "label": "مغامرات",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=adventure&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fAdventure.png/",
+                "target": "videos",
+                "guid": "guid-2f5c0510"
+            },
+            {
+                "label": "رسوم متحركة",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=animation&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fAnimation.png/",
+                "target": "videos",
+                "guid": "guid-0f9b0996"
+            },
+            {
+                "label": "أنمي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=anime&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fAnime.png/",
+                "target": "videos",
+                "guid": "guid-f2654061"
+            },
+            {
+                "label": "كوميديا",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=comedy&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fComedy.png/",
+                "target": "videos",
+                "guid": "guid-0f92166e"
+            },
+            {
+                "label": "جريمة",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=crime&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fCrime.png/",
+                "target": "videos",
+                "guid": "guid-67ae96f6"
+            },
+            {
+                "label": "وثائقي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=documentary&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fDocumentary.png/",
+                "target": "videos",
+                "guid": "guid-c1a21fa4"
+            },
+            {
+                "label": "دراما",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=drama&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fDrama.png/",
+                "target": "videos",
+                "guid": "guid-78d0a9f1"
+            },
+            {
+                "label": "عائلي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=family&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fFamily.png/",
+                "target": "videos",
+                "guid": "guid-af70aa94"
+            },
+            {
+                "label": "خيال",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=fantasy&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fFantasy.png/",
+                "target": "videos",
+                "guid": "guid-483029d0"
+            },
+            {
+                "label": "تاريخ",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=history&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fHistory.png/",
+                "target": "videos",
+                "guid": "guid-8c537f6b"
+            },
+            {
+                "label": "رعب",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=horror&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fHorror.png/",
+                "target": "videos",
+                "guid": "guid-5238c1f0"
+            },
+            {
+                "label": "غموض",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=mystery&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fMystery.png/",
+                "target": "videos",
+                "guid": "guid-bc16b06b"
+            },
+            {
+                "label": "رومانسي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=romance&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fRomance.png/",
+                "target": "videos",
+                "guid": "guid-78fecf21"
+            },
+            {
+                "label": "خيال علمي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=science-fiction&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fScience%20Fiction.png/",
+                "target": "videos",
+                "guid": "guid-920532d9"
+            },
+            {
+                "label": "أبطال خارقون",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=superhero&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fSuperhero.png/",
+                "target": "videos",
+                "guid": "guid-f7de6149"
+            },
+            {
+                "label": "إثارة",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=thriller&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fThriller.png/",
+                "target": "videos",
+                "guid": "guid-da829779"
+            },
+            {
+                "label": "حربي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=war&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fWar.png/",
+                "target": "videos",
+                "guid": "guid-93fdd6e8"
+            },
+            {
+                "label": "الغرب الأمريكي",
+                "path": "plugin://plugin.video.themoviedb.helper/?genres=western&info=trakt_trending&tmdb_type=movie",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fWestern.png/",
+                "target": "videos",
+                "guid": "guid-a8874eb8"
+            }
+        ]
+    },
+    {
+        "label": "الاستوديوهات",
+        "path": "Custom_Submenu",
+        "icon": "special://skin/extras/icons/movie-icon.png",
+        "target": "",
+        "guid": "guid-c3f9b916",
+        "submenu": [
+            {
+                "label": "Netflix",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=8",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fnetflix1.png/",
+                "target": "videos",
+                "guid": "guid-a37cb30a"
+            },
+            {
+                "label": "Apple TV",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=350",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fAptv.png/",
+                "target": "videos",
+                "guid": "guid-6bf218a0"
+            },
+            {
+                "label": "Prime",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=119",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fprime.png/",
+                "target": "videos",
+                "guid": "guid-4078561d"
+            },
+            {
+                "label": "OSN",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=629",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fOSN.png/",
+                "target": "videos",
+                "guid": "guid-cd18f6a7"
+            },
+            {
+                "label": "Disney+",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Disney%2B&tmdb_type=movie&with_id=True&watch_region=SA&with_watch_providers=337",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fdisney.png/",
+                "target": "videos",
+                "guid": "guid-3d32079c"
+            },
+            {
+                "label": "Paramount+",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Paramount%2B&tmdb_type=movie&with_id=True&watch_region=US&with_watch_providers=531",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fparamount.png/",
+                "target": "videos",
+                "guid": "guid-13854c26"
+            },
+            {
+                "label": "Hulu",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Hulu&tmdb_type=movie&with_id=True&watch_region=US&with_watch_providers=15",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fhulu.png/",
+                "target": "videos",
+                "guid": "guid-b2ac1a95"
+            },
+            {
+                "label": "Magellan TV",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=551",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fmag.png/",
+                "target": "videos",
+                "guid": "guid-f568cef6"
+            },
+            {
+                "label": "Rakuten Viki",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=344",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fRakuten.png/",
+                "target": "videos",
+                "guid": "guid-1e0a7d9c"
+            },
+            {
+                "label": "STARZPLAY",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=630",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fstarz.png/",
+                "target": "videos",
+                "guid": "guid-cff1a677"
+            },
+            {
+                "label": "Shahid VIP",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1715",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fSHAHID.png/",
+                "target": "videos",
+                "guid": "guid-421700e1"
+            },
+            {
+                "label": "TOD",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1750",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2ftod.png/",
+                "target": "videos",
+                "guid": "guid-b024e29e"
+            },
+            {
+                "label": "AD tv",
+                "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1958",
+                "icon": "image://special%3a%2f%2fskin%2fextras%2ficons%2fADTV.png/",
+                "target": "videos",
+                "guid": "guid-22b9b0a1"
+            }
+        ]
+    }
+]
