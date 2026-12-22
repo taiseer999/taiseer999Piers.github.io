@@ -229,6 +229,7 @@
     <include name="Action_SetupWizard_WidgetPreset">
         <param name="onconfirm">noop</param>
         <definition>
+            <!-- The zero-delay alarm in skinvariables-skinsettings.json lets the settings callback return before this prompt. -->
             <onclick>RunScript(script.skinvariables,run_dialog=yesno,"heading=$PARAM[label]","message=$LOCALIZE[31848]",yeslabel=$LOCALIZE[186],nolabel=$LOCALIZE[222],"executebuiltin=route=run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-setupwizard-preset.json&amp;use_rules=True&amp;preset=$PARAM[preset]||$PARAM[onconfirm]")</onclick>
         </definition>
     </include>
@@ -257,7 +258,8 @@
     <include name="Action_SetupWizard_Finish">
         <include>Action_Shortcuts_Rebuild</include>
         <onclick>Dialog.Close(1130,true)</onclick>
-        <onclick>AlarmClock(setupwizardfinish,ReloadSkin(),00:00,silent)</onclick>
+        <!-- If shortcuts changed, the rebuild on dialog close already reloads the skin. -->
+        <onclick condition="!$EXP[Exp_Shortcuts_EditedSinceOpen]">AlarmClock(setupwizardfinish,ReloadSkin(),00:00,silent)</onclick>
     </include>
 
     <include name="Action_View_Movement_OnDown">
@@ -339,6 +341,16 @@
         <value condition="String.IsEqual(Window(Home).Property(ColorPicker_Type),mid_season_finale)">Skin.SetString(mid_season_finale_color.name,$VAR[Color_PC_to_Hex])</value>
     </variable>
 
+    <!-- ABUKARIM: Action_SelectTrailerSource_OnClick comes from AB Tools (its trailer sources) -->
+    <!-- Plays the trailer in Window(Home).Property(PlayTrailer) with the trailer dialog or fullscreen player -->
+    <include name="Action_OpenTrailer_OnClick">
+        <param name="condition">true</param>
+        <definition>
+            <onclick condition="[$PARAM[condition]] + Skin.HasSetting(Trailer.Fullscreen)">PlayMedia($ESCINFO[Window(Home).Property(PlayTrailer)],noresume)</onclick>
+            <onclick condition="[$PARAM[condition]] + !Skin.HasSetting(Trailer.Fullscreen)">ActivateWindow(1123)</onclick>
+        </definition>
+    </include>
+
     <include name="Action_PlayTrailer_OnClick">
         <param name="enabled">true</param>
         <definition>
@@ -346,7 +358,9 @@
             <onclick condition="$PARAM[enabled] + !String.IsEmpty($PARAM[trailer])">SetProperty(PlayTrailer,$ESCINFO[$PARAM[trailer]],Home)</onclick>
             <onclick condition="$PARAM[enabled] + [!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])]">SetProperty(PlayTrailerTitle,$PARAM[title],Home)</onclick>
             <onclick condition="$PARAM[enabled] + [!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])]">SetProperty(PlayTrailerItems,$PARAM[items],Home)</onclick>
-            <onclick condition="$PARAM[enabled] + [!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])]">ActivateWindow(1123)</onclick>
+            <include content="Action_OpenTrailer_OnClick">  <!-- upstream 3.8.7: trailer dialog or fullscreen player -->
+                <param name="condition">$PARAM[enabled] + [!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])]</param>
+            </include>
         </definition>
     </include>
 

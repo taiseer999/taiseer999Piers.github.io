@@ -6,9 +6,6 @@
     <expression name="Exp_GradientPicker">String.IsEqual(Window(Home).Property(ColorPicker_Type),Gradient)</expression>
     <expression name="Exp_FocusStyle_Outlined">Skin.HasSetting(OutlinedFocusedStyle)</expression>
 
-    <!-- Kodi 22 Piers. Features such as $MAP[] are only used when it is running -->
-    <expression name="Exp_Kodi_IsPiers">String.StartsWith(System.BuildVersion,22)</expression>
-
     <!-- Southern region country codes (two letters, or three on Windows).
          Countries spanning the equator use their predominantly southern location.
          Other or unknown regions use northern seasons. -->
@@ -139,6 +136,8 @@
     <expression name="Exp_MultiSearch_HasResults">Integer.IsGreater(Window.Property(SkinVariables.MultiSearch.Count),0) |!Integer.IsEqual(Container(501).NumItems,0) | !Integer.IsEqual(Container(502).NumItems,0) | !Integer.IsEqual(Container(503).NumItems,0) | !Integer.IsEqual(Container(504).NumItems,0) | !Integer.IsEqual(Container(505).NumItems,0) | !Integer.IsEqual(Container(506).NumItems,0) | !Integer.IsEqual(Container(507).NumItems,0) | !Integer.IsEqual(Container(508).NumItems,0) | !Integer.IsEqual(Container(509).NumItems,0) | !Integer.IsEqual(Container(510).NumItems,0)</expression>
     <expression name="Exp_MultiSearch_IsEmpty">!$EXP[Exp_MultiSearch_IsBusy] + !$EXP[Exp_MultiSearch_HasResults]</expression>
 
+    <expression name="Exp_Settings_JellyConHistory">[Skin.HasSetting(History.JellyCon) + System.AddonIsEnabled(plugin.video.jellycon)]</expression>
+
     <!-- SkinVariables skin settings: the search category (-200) is selected. A search or tag selects it and leaving it clears the search -->
     <expression name="Exp_SkinSettings_IsSearchCategory">String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),SkinVariables.Search)</expression>
 
@@ -174,7 +173,7 @@
     <expression name="Exp_SkinUser_AutoLoginPending">[!Skin.HasSetting(SkinUserLogin.Disabled) + !Skin.HasSetting(SkinUserLogin.StartupLoginScreen) + !String.IsEmpty(Skin.String(SkinUserLogin.AutoLogin)) + !String.IsEqual(Skin.String(SkinUserLogin.AutoLogin),Skin.String(SkinVariables.SkinUser)) + ![String.IsEqual(Skin.String(SkinUserLogin.AutoLogin),default) + [String.IsEmpty(Skin.String(SkinVariables.SkinUser)) | Skin.HasSetting(SkinVariables.SkinUsers.DisableDefaultUser)]]]</expression>
 
     <expression name="Exp_InfoDialogs_WidgetsGroup_HasFocus">[ControlGroup(5000).HasFocus()]</expression>
-    <expression name="Exp_InfoDialogs_ArtworkStacks">[![String.IsEqual(Skin.AspectRatio,16:10) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,4:3)]]</expression>
+    <expression name="Exp_InfoDialogs_ArtworkStrips">[![String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,4:3)]]</expression>
     <expression name="Exp_InfoDialogs_UsePersonArtwork">[String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]]</expression>
     <expression name="Exp_InfoDialogs_CastCrew_IsCast">[String.IsEqual(Container(5029).ListItem.Property(crew_type),Cast)]</expression>
     <expression name="Exp_InfoDialogs_UseOnlineCast">[!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]</expression>

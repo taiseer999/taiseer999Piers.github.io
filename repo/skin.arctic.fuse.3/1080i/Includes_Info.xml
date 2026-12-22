@@ -1361,18 +1361,24 @@
         </definition>
     </include>
 
+    <!-- A label, as textboxes perform poorly on Omega. v22 has the textbox version -->
     <include name="Info_Plot_TextBox">
         <param name="aligny">top</param>
         <param name="plotfont">font_main_plot</param>  <!-- ABUKARIM: plot font (default) -->
         <definition>
-            <control type="textbox">
+            <control type="group">
                 <top>$PARAM[top]</top>
                 <width>$PARAM[width]</width>
-                <textcolor>$PARAM[colordiffuse]_70</textcolor>
-                <label>$PARAM[label]</label>
                 <height>$PARAM[height]</height>
                 <left>40</left>
-                <font>$PARAM[plotfont]</font>  <!-- ABUKARIM: plot font (textbox) -->
+                <control type="label">
+                    <textcolor>$PARAM[colordiffuse]_70</textcolor>
+                    <label>$PARAM[label]</label>
+                    <font>$PARAM[plotfont]</font>  <!-- ABUKARIM: plot font (textbox) -->
+                    <wrapmultiline>true</wrapmultiline>
+                    <top>20</top>
+                    <bottom>20</bottom>
+                </control>
                 <nested />
             </control>
         </definition>

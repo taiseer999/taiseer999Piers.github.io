@@ -3454,19 +3454,7 @@
             <label>$LOCALIZE[35227]</label>
             <onclick>ActivateWindow(GameVideoRotation)</onclick>
         </include>
-        <include content="Settings_ButtonImage">
-            <param name="id">8008</param>
-            <param name="groupid">8108</param>
-            <param name="dialog">true</param>
-            <param name="icon">special://skin/extras/icons/display.png</param>
-            <param name="control">radiobutton</param>
-            <param name="label">$LOCALIZE[35255]</param>
-            <param name="getlabel">false</param>
-            <description>Bezel button</description>
-            <onclick>PlayerControl(Bezel)</onclick>
-            <selected>RetroPlayer.BezelEnabled</selected>
-            <visible>RetroPlayer.HasBezel</visible>
-        </include>
+        <include>DialogCustom_GameOptions_Bezel</include>
         <include content="Settings_ButtonImage">
             <param name="id">8004</param>
             <param name="groupid">8104</param>
@@ -3516,6 +3504,10 @@
         </include>
     </include>
 
+    <include name="DialogCustom_GameOptions_Bezel">
+        <description>Not supported in Omega or Piers. Needs Kodi 23 or higher</description>
+    </include>
+
     <include name="DialogCustom_GameOSD_Items">
         <include content="Settings_ButtonImage">
             <param name="id">8001</param>
@@ -3534,34 +3526,7 @@
             <param name="icon">special://skin/extras/icons/floppy-disk.png</param>
             <onclick>ActivateWindow(InGameSaves)</onclick>
         </include>
-        <include content="Settings_ButtonImage">
-            <param name="id">8008</param>
-            <param name="groupid">8108</param>
-            <param name="dialog">true</param>
-            <param name="icon">special://skin/extras/icons/award.png</param>
-            <label>$LOCALIZE[35287]</label>
-            <param name="label2">$INFO[RetroPlayer.AchievementsProgress]</param>
-            <param name="has_label2">true</param>
-            <onclick>ActivateWindow(GameAchievements)</onclick>
-        </include>
-        <include content="Settings_ButtonImage">
-            <param name="id">8009</param>
-            <param name="groupid">8109</param>
-            <param name="dialog">true</param>
-            <param name="icon">special://skin/extras/icons/trophy.png</param>
-            <label>$LOCALIZE[35331]</label>
-            <onclick>ActivateWindow(gameleaderboards)</onclick>
-            <visible>RetroPlayer.AchievementsLoggedIn</visible>
-        </include>
-        <include content="Settings_ButtonImage">
-            <param name="id">8011</param>
-            <param name="groupid">8111</param>
-            <param name="dialog">true</param>
-            <param name="icon">special://skin/extras/icons/wand-magic-sparkles.png</param>
-            <label>$LOCALIZE[35320]</label>
-            <onclick>ActivateWindow(GameCheats)</onclick>
-            <visible>RetroPlayer.SupportsCheats</visible>
-        </include>
+        <include>DialogCustom_GameOSD_Extras_Items</include>
 
         <include content="Settings_ButtonImage">
             <param name="id">8003</param>
@@ -3590,6 +3555,10 @@
             <onclick>SetProperty(CustomDialogSettingsItems,DialogCustom_GameOptions_Items,Home)</onclick>
             <onclick>ActivateWindow(1118)</onclick>
         </include>
+    </include>
+
+    <include name="DialogCustom_GameOSD_Extras_Items">
+        <description>Not supported in Omega. Needs Kodi 22 or higher</description>
     </include>
 
 </includes>

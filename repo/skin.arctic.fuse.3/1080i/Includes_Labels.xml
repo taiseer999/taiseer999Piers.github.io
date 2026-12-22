@@ -146,6 +146,11 @@
         <value condition="Window.ISVisible(ingamesaves)">$LOCALIZE[31091]</value>
     </variable>
 
+    <!-- Rich Presence is not supported in Omega. v22 has the label -->
+    <variable name="Label_GameOSD_Details">
+        <value />
+    </variable>
+
     <variable name="Label_Setting_FocusStyle">
         <value condition="$EXP[Exp_FocusStyle_Outlined]">$LOCALIZE[31642]</value>
         <value>$LOCALIZE[31643]</value>
@@ -320,6 +325,7 @@
 
     <variable name="Label_SetupWizard_WidgetGroup">
         <value condition="Skin.String(SetupWizard.WidgetGroup,library)">$LOCALIZE[31761]</value>
+        <value condition="Skin.String(SetupWizard.WidgetGroup,jellycon)">$LOCALIZE[31341]</value>
         <value condition="Skin.String(SetupWizard.WidgetGroup,discover)">$LOCALIZE[31762]</value>
         <value condition="Skin.String(SetupWizard.WidgetGroup,tmdbhelper)">$LOCALIZE[31800]</value>
         <value condition="Skin.String(SetupWizard.WidgetGroup,minimal)">$LOCALIZE[31763]</value>
@@ -363,11 +369,6 @@
     <variable name="Label_UpdateLibrary">
         <value condition="library.isscanningmusic | library.isscanningvideo">$LOCALIZE[31485]</value>
         <value>$LOCALIZE[24138]</value>
-    </variable>
-
-    <variable name="Label_Settings_WidgetNoResults">
-        <value condition="Skin.HasSetting(Widgets.DisableNoResultsItem)">$LOCALIZE[19022]</value>
-        <value>$LOCALIZE[19218]</value>
     </variable>
 
     <variable name="Label_Settings_WidgetPlayAction">
@@ -435,8 +436,9 @@
         <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),Categories)">$LOCALIZE[31150]</value>
         <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),Customisation)">$LOCALIZE[31444]</value>
         <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),Statistics)">$LOCALIZE[31253]</value>
+        <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),Watched) + $EXP[Exp_Settings_JellyConHistory]">$LOCALIZE[31219]</value>
         <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),Watched)">$LOCALIZE[31266]</value>
-        <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),System)">$LOCALIZE[857]</value>
+        <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),System)">$LOCALIZE[13000]</value>
         <value condition="Window.IsVisible(Settings.xml) + String.IsEqual(Window(Home).Property(Settings.Main.Category),Addons)">$LOCALIZE[24001]</value>
         <value condition="Window.IsVisible(FileManager.xml)">$INFO[Container(3).ListItem.Label]</value>
         <value condition="Window.IsVisible(AddonBrowser.xml)">$INFO[Container.FolderName]</value>
@@ -491,11 +493,6 @@
     <variable name="Label_Settings_NavigationWallOrientation">
         <value condition="Skin.HasSetting(View.HorizontalWalls)">$LOCALIZE[31989]</value>
         <value>$LOCALIZE[31988]</value>
-    </variable>
-
-    <variable name="Label_Settings_TextViewMode">
-        <value condition="!Skin.HasSetting(View.UseDetailedListLabels)">$LOCALIZE[31438]</value>
-        <value>$LOCALIZE[31137]</value>
     </variable>
 
     <variable name="Label_Plot_Episode_Type_TMDBHelper">
@@ -1022,7 +1019,7 @@
         <value condition="!String.IsEmpty(VideoPlayer.Director)">$INFO[VideoPlayer.Director]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Studio)">$INFO[VideoPlayer.Studio]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Premiered)">$INFO[VideoPlayer.Premiered]</value>
-        <value>$INFO[System.Date(d MMM YYYY)]</value>
+        <value>$INFO[Window(Home).Property(LongDate)]</value>
     </variable>
 
     <variable name="Label_NowPlayingSubLabel">
@@ -1504,10 +1501,9 @@
         <value>$INFO[ListItem.Premiered]</value>
     </variable>
 
-    <!-- Almanac: the MPAA rating and the runtime as separate Object_Tags tags. On Piers the rating goes through MPAA_Region, the map for the region set in Kodi.
+    <!-- Almanac: the MPAA rating and the runtime as separate Object_Tags tags. v22 labels the rating for the region set in Kodi.
          The gap after the rating is in its suffix, so it drops out with the rating -->
     <variable name="Label_Almanac_Tags">
-        <value condition="$EXP[Exp_Kodi_IsPiers]">$MAP[MPAA_Region,ListItem.MPAA,&#x2002;,&#x2000;&#x2005;&#x2005;&#x2005;]$INFO[ListItem.Duration(hh:mm),&#x2002;,&#x2000;]</value>
         <value>$INFO[ListItem.MPAA,&#x2002;,&#x2000;&#x2005;&#x2005;&#x2005;]$INFO[ListItem.Duration(hh:mm),&#x2002;,&#x2000;]</value>
     </variable>
 
@@ -1517,15 +1513,14 @@
         <value>$INFO[ListItem.Duration(m),,m]</value>
     </variable>
 
-    <variable name="Label_MediaList_Year_DetailedLabels">
+    <variable name="Label_MediaList_Year">
         <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[Label_Plot_Episode_Number]</value>
         <value condition="String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Duration]</value>
         <value>$INFO[ListItem.Year]</value>
     </variable>
-    <variable name="Label_MediaList_Year">
-        <value condition="!String.IsEmpty(ListItem.Label2) + !String.IsEqual(ListItem.Label2,ListItem.TrackNumber) + !String.IsEqual(ListItem.Label2,ListItem.Rating)">$INFO[ListItem.Label2]</value>
+
+    <variable name="Label_Shelf_Year">
         <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[Label_Plot_Episode_Number]</value>
-        <value condition="String.IsEqual(ListItem.DBType,song)">$INFO[ListItem.Duration]</value>
         <value>$INFO[ListItem.Year]</value>
     </variable>
 
