@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 
-msgctxt "#31935"
+msgctxt "#31841"
 msgid "Information bar"
 msgstr "شريط المعلومات"
 
@@ -2455,7 +2455,7 @@ msgctxt "#31421"
 msgid "Left"
 msgstr "يسار"
 
-msgctxt "#31923"
+msgctxt "#31838"
 msgid "Media flags style"
 msgstr "نمط شارات الوسائط"
 
@@ -2691,6 +2691,11 @@ msgid ""
 msgstr ""
 "عند التفعيل، تنتهي الودجات ذات العدد المحدود من العناصر بعنصر «عرض المزيد» "
 "الذي يفتح المجلد كاملًا."
+
+#: /1080i/Includes_SkinSettings.xml
+msgctxt "#31683"
+msgid "Show the option to customise the focused widget in the context menu."
+msgstr "إظهار خيار تخصيص الودجت المحدد في قائمة السياق."
 
 
 #: /1080i/Includes_SkinSettings.xml
@@ -3639,6 +3644,11 @@ msgctxt "#31870"
 msgid "Masquerade"
 msgstr "حفلة تنكرية"
 
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31871"
+msgid "Surround"
+msgstr "صوت محيطي"
+
 msgctxt "#31872"
 msgid "Logo position"
 msgstr "موضع الشعار"
@@ -3650,6 +3660,11 @@ msgid ""
 msgstr ""
 "حرّك الشعار والنص ومُحدِّد الملف الشخصي إلى الأعلى في شاشتي البدء وتسجيل "
 "الدخول."
+
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31874"
+msgid "Lossless"
+msgstr "بلا فقدان"
 
 msgctxt "#31875"
 msgid ""
@@ -3682,6 +3697,11 @@ msgctxt "#31880"
 msgid "Adjust"
 msgstr "ضبط"
 
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31881"
+msgid "Passthrough"
+msgstr "تمرير مباشر"
+
 msgctxt "#31882"
 msgid "Pill"
 msgstr "أقراص"
@@ -3699,6 +3719,11 @@ msgstr "أنمي"
 msgctxt "#31885"
 msgid "Change service"
 msgstr "تغيير الخدمة"
+
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31886"
+msgid "Audio decoder"
+msgstr "فاكّ ترميز الصوت"
 
 #: /1080i/Includes_Weather_Trend_UV.xml
 msgctxt "#31887"
@@ -3879,6 +3904,11 @@ msgid ""
 " and a short plot."
 msgstr "قائمة فئات بجانب عناصر الفئة المختارة، مع صورها وقصة مختصرة."
 
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31926"
+msgid "Timeshift"
+msgstr "الإزاحة الزمنية"
+
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31927"
 msgid "Play action"
@@ -3917,6 +3947,16 @@ msgstr "اختر اختصار هذا المركز ومساره وتسميته و
 msgctxt "#31933"
 msgid "Menu"
 msgstr "القائمة"
+
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31934"
+msgid "Scanning"
+msgstr "جارٍ المسح"
+
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31935"
+msgid "Timer"
+msgstr "المؤقّت"
 
 #: /1080i/Includes_DialogInfo.xml
 msgctxt "#31937"
@@ -4394,11 +4434,11 @@ msgctxt "#31936"
 msgid "One large widget with a selector to switch widgets"
 msgstr "ودجة واحدة كبيرة مع محدِّد للتبديل بين الودجات"
 
-msgctxt "#31926"
+msgctxt "#31839"
 msgid "Show the name of the open hub"
 msgstr "إظهار اسم القسم المفتوح"
 
-msgctxt "#31934"
+msgctxt "#31840"
 msgid "With icons, the open hub widens to show its icon and full name."
 msgstr "مع الأيقونات، يتّسع القسم المفتوح ليعرض أيقونته واسمه كاملًا."
 
@@ -4449,3 +4489,8 @@ msgstr "الإعجابات"
 msgctxt "#31922"
 msgid "Upload date"
 msgstr "تاريخ الرفع"
+
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31923"
+msgid "Muted"
+msgstr "مكتوم"

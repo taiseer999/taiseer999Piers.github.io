@@ -397,10 +397,10 @@
             ]
         },
         "home_style_expand": {
-            "label": "$LOCALIZE[31926]",
+            "label": "$LOCALIZE[31839]",
             "control": "radiobutton",
             "group": "home_menu",
-            "description": "$LOCALIZE[31934]",
+            "description": "$LOCALIZE[31840]",
             "selected": "Skin.HasSetting(HomeSwitcher.ExpandHubLabel)",
             "visible": "!Skin.HasSetting(HomeSwitcher.Vertical) + Skin.HasSetting(HomeSwitcher.EnableIcons)",
             "onclick": [
@@ -693,7 +693,7 @@
             ]
         },
         "appearance_media_flags": {
-            "label": "$LOCALIZE[31923]",
+            "label": "$LOCALIZE[31838]",
             "control": "button",
             "group": "appearance_colours",
             "label2": "$VAR[Label_Setting_MediaFlags]",
@@ -872,6 +872,18 @@
             ],
             "tags": [
                 "$LOCALIZE[39123]"
+            ]
+        },
+        "interface_customise_widget": {
+            "label": "$LOCALIZE[31316]",
+            "control": "radiobutton",
+            "group": "interface_context_menu",
+            "description": "$LOCALIZE[31683]",
+            "selected": "!Skin.HasSetting(ContextMenu.DisableCustomiseWidget)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(ContextMenu.DisableCustomiseWidget)"
+                }
             ]
         },
         "interface_scroll_textboxes": {
@@ -1665,7 +1677,7 @@
             ]
         },
         "details_pillbox": {
-            "label": "$LOCALIZE[31935]",
+            "label": "$LOCALIZE[31841]",
             "control": "button",
             "group": "details_infoline",
             "visible": "!Skin.HasSetting(abk.defaultosd)",
