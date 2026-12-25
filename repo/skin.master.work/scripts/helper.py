@@ -19,6 +19,7 @@ also while a job takes long. After a skin update (masterwork.helper.stop) this h
 import threading
 import time
 
+import safeinfo  # noqa: F401 - first: guards the ListItem labels of every part below
 import xbmc
 import xbmcaddon
 import xbmcgui

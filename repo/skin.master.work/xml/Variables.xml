@@ -2111,7 +2111,7 @@
     <variable name="masterwork.flag.hdr">
         <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">DV</value>
         <value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
-        <value condition="String.IsEqual(ListItem.HdrType,hdr10+)">HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">HDR10+</value>
         <value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
         <value>SDR</value>
     </variable>
