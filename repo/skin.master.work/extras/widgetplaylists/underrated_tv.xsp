@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="tvshows">
+    <name>Underrated TV Shows</name>
+    <match>all</match>
+    <rules>
+        <rule field="rating" operator="greaterthan">
+            <value>3.9</value>
+        </rule>
+        <rule field="rating" operator="lessthan">
+            <value>7.1</value>
+        </rule>
+        <rule field="playcount" operator="is">
+            <value>0</value>
+        </rule>
+    </rules>
+    <order direction="random">random</order>
+    <limit>9999</limit>
+</smartplaylist>

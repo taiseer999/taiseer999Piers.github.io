@@ -1,0 +1,41 @@
+{
+  "name": "تصنيفات المسلسلات",
+  "icon": "",
+  "list": [
+    {
+      "name": "شائع اليوم",
+      "icon": "special://skin/extras/icons/trend.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trending_day&tmdb_type=tv"
+    },
+    {
+      "name": "الأكثر مشاهدة",
+      "icon": "special://skin/extras/icons/popular.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=popular&tmdb_type=tv"
+    },
+    {
+      "name": "أحدث المسلسلات",
+      "icon": "special://skin/extras/icons/new2.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Latest%20TV%20Shows&list_slug=latest-tv-shows&plugin_category=Latest%20TV%20Shows&tmdb_type=both&user_slug=hdlists"
+    },
+    {
+      "name": "تصنيفات عشوائية",
+      "icon": "special://skin/extras/icons/random2.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=random_genres&tmdb_type=tv"
+    },
+    {
+      "name": "تستحق المشاهدة",
+      "icon": "special://skin/extras/icons/shutup.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Shut%20Up%2c%20And%20Watch&list_slug=shut-up-and-watch&plugin_category=Shut%20Up%2c%20And%20Watch&tmdb_type=both&user_slug=canconfirm"
+    },
+    {
+      "name": "الأعلى تقييمًا في IMDb",
+      "icon": "special://skin/extras/icons/imdbtv.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=IMDB%3a%20Top%20Rated%20TV%20Shows&list_slug=imdb-top-rated-tv-shows&plugin_category=IMDB%3a%20Top%20Rated%20TV%20Shows&tmdb_type=both&user_slug=justin"
+    },
+    {
+      "name": "الرائج في TMDB",
+      "icon": "special://skin/extras/icons/trend.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=197146&list_name=TMDB%20Trending%20Series&plugin_category=TMDB%20Trending%20Series"
+    }
+  ]
+}

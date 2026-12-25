@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="movies">
+    <name>Golden Globe Award Winners</name>
+    <match>one</match>
+    <rules>
+        <rule field="tag" operator="contains">
+            <value>Golden Globe</value>
+        </rule>
+        <rule field="plot" operator="contains">
+            <value>Golden Globe</value>
+        </rule>
+    </rules>
+    <order direction="random">random</order>
+    <limit>9999</limit>
+</smartplaylist>

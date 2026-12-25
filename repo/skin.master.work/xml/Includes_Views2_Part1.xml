@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Restored from Includes_Views2.xml (git faab0281~1) -->
+<includes>
+    <include name="View_73">
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>70%</width>
+            <height>100%</height>
+            <texture>grad_left.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>Control.IsVisible(73)</visible>
+        </control>
+        <control type="group" id="9273">
+            <control type="fixedlist" id="73">
+                <left>96</left>
+                <top>150</top>
+                <width>900</width>
+                <bottom>40</bottom>
+                <orientation>vertical</orientation>
+                <focusposition>3</focusposition>
+                <movement>3</movement>
+                <preloaditems>2</preloaditems>
+                <onleft>9050</onleft>
+                <onright>60</onright>
+                <pagecontrol>60</pagecontrol>
+                <viewtype label="$LOCALIZE[31846]">list</viewtype>
+                <visible>Container.Content(movies) | Container.Content(tvshows) | Container.Content(sets) | Container.Content(videos)</visible>
+                <include>Anim_SlideUp</include>
+                <scrolltime tween="cubic" easing="out">200</scrolltime>
+                <itemlayout width="900" height="84">
+                    <control type="label">
+                        <width>880</width>
+                        <height>84</height>
+                        <font>font27</font>
+                        <textcolor>66FFFFFF</textcolor>
+                        <aligny>center</aligny>
+                        <label>$VAR[ItemTitle]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="900" height="200">
+                    <control type="label">
+                        <top>10</top>
+                        <width>880</width>
+                        <height>80</height>
+                        <font>font45_title</font>
+                        <textcolor>text</textcolor>
+                        <aligny>center</aligny>
+                        <scroll>true</scroll>
+                        <label>$VAR[ItemTitle]</label>
+                    </control>
+                    <control type="label">
+                        <top>92</top>
+                        <width>880</width>
+                        <height>36</height>
+                        <font>font12</font>
+                        <textcolor>text3</textcolor>
+                        <label>$INFO[ListItem.Year]$INFO[ListItem.Rating,  ·  ★ ]$INFO[ListItem.Duration(hh:mm),  ·  ]$INFO[ListItem.Genre,  ·  ]</label>
+                    </control>
+                    <!-- a textbox: a label in a list scrolls sideways when it is too long -->
+                    <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                        <top>130</top>
+                        <width>760</width>
+                        <height>64</height>
+                        <font>font10</font>
+                        <textcolor>text4</textcolor>
+                        <label>$INFO[ListItem.Plot]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+        <!-- Minimal black-and-white media flags (bottom-right, ignores tint/accent) -->
+        <control type="grouplist">
+            <visible>Control.IsVisible(73)</visible>
+            <right>72</right><bottom>28</bottom><width>1120</width><height>76</height>
+            <orientation>horizontal</orientation><align>right</align><itemgap>6</itemgap>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/aspect/black/$VAR[AspectFormatPrefix]$VAR[masterwork.flag.aspect].png</texture><visible>!String.IsEmpty(ListItem.VideoAspect)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.res].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.hdr].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.codec].png</texture><visible>!String.IsEmpty(ListItem.VideoCodec)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.bitdepth].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution) + !Skin.HasSetting(masterwork.flags.noprobing)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.colorspace].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution) + !Skin.HasSetting(masterwork.flags.noprobing)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.acodec].png</texture><visible>!String.IsEmpty(ListItem.AudioCodec)</visible></control>
+            <control type="image"><width>124</width><height>68</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/black/$VAR[masterwork.flag.channels].png</texture><visible>!String.IsEmpty(ListItem.AudioChannels)</visible></control>
+        </control>
+    </include>
+    <include name="View_74">
+        <control type="group" id="9274">
+            <visible>Control.IsVisible(74)</visible>
+            <control type="list" id="74">
+                <left>96</left><top>170</top><right>96</right><bottom>40</bottom>
+                <orientation>vertical</orientation>
+                <onleft>9050</onleft><onright>60</onright><onup>74</onup><ondown>74</ondown><pagecontrol>60</pagecontrol>
+                <viewtype label="Fanart Horizontal">list</viewtype>
+                <itemlayout height="280" width="1728" condition="!String.IsEqual(Window(Home).Property(masterwork.screen.ratio),21:9) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)">
+                    <control type="group">
+                        <control type="image"><left>0</left><top>8</top><right>0</right><bottom>8</bottom><texture border="20">card_soft.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+                        <control type="image"><left>18</left><top>24</top><width>412</width><height>232</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                        
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>text2</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>text2</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>120</top><width>100</width><height>40</height><font>font13</font><textcolor>text3</textcolor><aligny>center</aligny><label>$INFO[ListItem.Year]</label></control>
+                        <control type="group"><left>560</left><top>122</top><width>96</width><height>36</height><visible>!String.IsEmpty(ListItem.MPAA)</visible><control type="image"><width>96</width><height>36</height><texture border="8">s56_age.png</texture></control><control type="label"><width>96</width><height>36</height><font>font12_bold</font><align>center</align><aligny>center</aligny><textcolor>FFDCE2E7</textcolor><label>$VAR[MasterWorkCleanMPAA]</label></control></control>
+                        <control type="image"><left>996</left><top>28</top><width>2</width><bottom>28</bottom><texture>white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>1022</left><top>28</top><right>28</right><bottom>28</bottom><font>font_body</font><textcolor>text3</textcolor><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="280" width="1728" condition="!String.IsEqual(Window(Home).Property(masterwork.screen.ratio),21:9) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)">
+                    <control type="group">
+                        <control type="image"><left>0</left><top>8</top><right>0</right><bottom>8</bottom><texture border="20">card_soft.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+                        <control type="image"><left>18</left><top>24</top><width>412</width><height>232</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                        <control type="image"><left>440</left><top>28</top><width>538</width><bottom>28</bottom><texture border="20">rr20.png</texture><colordiffuse>focus</colordiffuse></control><control type="group"><left>440</left><top>28</top><width>538</width><bottom>28</bottom><visible>Control.HasFocus(74)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>on_focus</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>on_focus</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>120</top><width>100</width><height>40</height><font>font13</font><textcolor>text3</textcolor><aligny>center</aligny><label>$INFO[ListItem.Year]</label></control>
+                        <control type="group"><left>560</left><top>122</top><width>96</width><height>36</height><visible>!String.IsEmpty(ListItem.MPAA)</visible><control type="image"><width>96</width><height>36</height><texture border="8">s56_age.png</texture></control><control type="label"><width>96</width><height>36</height><font>font12_bold</font><align>center</align><aligny>center</aligny><textcolor>FFDCE2E7</textcolor><label>$VAR[MasterWorkCleanMPAA]</label></control></control>
+                        <control type="image"><left>996</left><top>28</top><width>2</width><bottom>28</bottom><texture>white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>1022</left><top>28</top><right>28</right><bottom>28</bottom><font>font_body</font><textcolor>text2</textcolor><autoscroll delay="4000" time="3300" repeat="10000">!Container(74).Scrolling</autoscroll><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </focusedlayout>
+                <itemlayout height="280" width="2368" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),21:9)">
+                    <control type="group">
+                        <control type="image"><left>0</left><top>8</top><right>0</right><bottom>8</bottom><texture border="20">card_soft.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+                        <control type="image"><left>18</left><top>24</top><width>412</width><height>232</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                        
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>text2</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>text2</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>120</top><width>100</width><height>40</height><font>font13</font><textcolor>text3</textcolor><aligny>center</aligny><label>$INFO[ListItem.Year]</label></control>
+                        <control type="group"><left>560</left><top>122</top><width>96</width><height>36</height><visible>!String.IsEmpty(ListItem.MPAA)</visible><control type="image"><width>96</width><height>36</height><texture border="8">s56_age.png</texture></control><control type="label"><width>96</width><height>36</height><font>font12_bold</font><align>center</align><aligny>center</aligny><textcolor>FFDCE2E7</textcolor><label>$VAR[MasterWorkCleanMPAA]</label></control></control>
+                        <control type="image"><left>996</left><top>28</top><width>2</width><bottom>28</bottom><texture>white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>1022</left><top>28</top><right>28</right><bottom>28</bottom><font>font_body</font><textcolor>text3</textcolor><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="280" width="2368" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),21:9)">
+                    <control type="group">
+                        <control type="image"><left>0</left><top>8</top><right>0</right><bottom>8</bottom><texture border="20">card_soft.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+                        <control type="image"><left>18</left><top>24</top><width>412</width><height>232</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                        <control type="image"><left>440</left><top>28</top><width>538</width><bottom>28</bottom><texture border="20">rr20.png</texture><colordiffuse>focus</colordiffuse></control><control type="group"><left>440</left><top>28</top><width>538</width><bottom>28</bottom><visible>Control.HasFocus(74)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>on_focus</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>54</top><width>510</width><height>46</height><font>font32</font><textcolor>on_focus</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>120</top><width>100</width><height>40</height><font>font13</font><textcolor>text3</textcolor><aligny>center</aligny><label>$INFO[ListItem.Year]</label></control>
+                        <control type="group"><left>560</left><top>122</top><width>96</width><height>36</height><visible>!String.IsEmpty(ListItem.MPAA)</visible><control type="image"><width>96</width><height>36</height><texture border="8">s56_age.png</texture></control><control type="label"><width>96</width><height>36</height><font>font12_bold</font><align>center</align><aligny>center</aligny><textcolor>FFDCE2E7</textcolor><label>$VAR[MasterWorkCleanMPAA]</label></control></control>
+                        <control type="image"><left>996</left><top>28</top><width>2</width><bottom>28</bottom><texture>white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>1022</left><top>28</top><right>28</right><bottom>28</bottom><font>font_body</font><textcolor>text2</textcolor><autoscroll delay="4000" time="3300" repeat="10000">!Container(74).Scrolling</autoscroll><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </focusedlayout>
+                <itemlayout height="280" width="3648" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)">
+                    <control type="group">
+                        <control type="image"><left>0</left><top>8</top><right>0</right><bottom>8</bottom><texture border="20">card_soft.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+                        <control type="image"><left>18</left><top>24</top><width>412</width><height>232</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                        
+                        <control type="label"><left>454</left><top>54</top><width>800</width><height>46</height><font>font32</font><textcolor>text2</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>54</top><width>800</width><height>46</height><font>font32</font><textcolor>text2</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>120</top><width>100</width><height>40</height><font>font13</font><textcolor>text3</textcolor><aligny>center</aligny><label>$INFO[ListItem.Year]</label></control>
+                        <control type="group"><left>560</left><top>122</top><width>96</width><height>36</height><visible>!String.IsEmpty(ListItem.MPAA)</visible><control type="image"><width>96</width><height>36</height><texture border="8">s56_age.png</texture></control><control type="label"><width>96</width><height>36</height><font>font12_bold</font><align>center</align><aligny>center</aligny><textcolor>FFDCE2E7</textcolor><label>$VAR[MasterWorkCleanMPAA]</label></control></control>
+                        <control type="image"><left>1286</left><top>28</top><width>2</width><bottom>28</bottom><texture>white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>1312</left><top>28</top><right>28</right><bottom>28</bottom><font>font_body</font><textcolor>text3</textcolor><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="280" width="3648" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)">
+                    <control type="group">
+                        <control type="image"><left>0</left><top>8</top><right>0</right><bottom>8</bottom><texture border="20">card_soft.png</texture><colordiffuse>55FFFFFF</colordiffuse></control>
+                        <control type="image"><left>18</left><top>24</top><width>412</width><height>232</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                        <control type="image"><left>440</left><top>28</top><width>828</width><bottom>28</bottom><texture border="20">rr20.png</texture><colordiffuse>focus</colordiffuse></control><control type="group"><left>440</left><top>28</top><width>828</width><bottom>28</bottom><visible>Control.HasFocus(74)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="label"><left>454</left><top>54</top><width>800</width><height>46</height><font>font32</font><textcolor>on_focus</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>54</top><width>800</width><height>46</height><font>font32</font><textcolor>on_focus</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Label]</label></control>
+                        <control type="label"><left>454</left><top>120</top><width>100</width><height>40</height><font>font13</font><textcolor>text3</textcolor><aligny>center</aligny><label>$INFO[ListItem.Year]</label></control>
+                        <control type="group"><left>560</left><top>122</top><width>96</width><height>36</height><visible>!String.IsEmpty(ListItem.MPAA)</visible><control type="image"><width>96</width><height>36</height><texture border="8">s56_age.png</texture></control><control type="label"><width>96</width><height>36</height><font>font12_bold</font><align>center</align><aligny>center</aligny><textcolor>FFDCE2E7</textcolor><label>$VAR[MasterWorkCleanMPAA]</label></control></control>
+                        <control type="image"><left>1286</left><top>28</top><width>2</width><bottom>28</bottom><texture>white.png</texture><colordiffuse>33FFFFFF</colordiffuse></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>1312</left><top>28</top><right>28</right><bottom>28</bottom><font>font_body</font><textcolor>text2</textcolor><autoscroll delay="4000" time="3300" repeat="10000">!Container(74).Scrolling</autoscroll><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </include>
+</includes>

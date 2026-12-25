@@ -1,0 +1,249 @@
+# -*- coding: utf-8 -*-
+"""MasterWork 3.1.0: the copies of the sources of the Home rows (used by rows.py).
+
+Every source of a row (an add-on folder, a library list ...) is kept as a copy in addon_data/skin.master.work/direct/: the
+items with their info, art and the add-on's own properties (Files.GetDirectory with customproperties). rows.py builds
+the rows of Home from these copies, and fetches a source again with refresh() when its copy is old or something new
+happened; a fetch that fails keeps the last good copy.
+"""
+import hashlib
+import json
+import os
+import time
+import urllib.parse
+
+import xbmc
+import xbmcgui
+import xbmcvfs
+
+HOME = xbmcgui.Window(10000)
+FOLDER = "special://profile/addon_data/skin.master.work/direct/"
+FRESH_ACCOUNT = 5 * 60          # rows of your account (continue, next up, watchlist ...): fetched again after 5 minutes
+FRESH_OTHER = 3 * 60 * 60       # other rows (popular, new ...): after 3 hours
+ACCOUNT_WORDS = ("continue", "nextup", "next_up", "watching", "watchlist", "progress", "inprogress", "tonight",
+                 "history", "collection", "trakt", "simkl", "lib_", "recent", "resume", "upnext", "up_next")
+FIELDS = ["title", "genre", "year", "rating", "playcount", "director", "trailer", "tagline", "plot", "plotoutline",
+          "originaltitle", "lastplayed", "writer", "studio", "mpaa", "country", "premiered", "runtime", "votes",
+          "firstaired", "season", "episode", "showtitle", "file", "resume", "tvshowid", "art", "uniqueid", "dateadded",
+          "streamdetails", "userrating", "watchedepisodes", "tag", "mimetype"]
+
+
+def log(text):
+    xbmc.log(f"[skin.master.work] direct: {text}", xbmc.LOGINFO)
+
+
+def clean(src):
+    """The add-on's own path without the parameters the skin adds to make Kodi reload a row."""
+    parts = src.split("&")
+    keep = [p for p in parts if not p.startswith(("reload=", "rev="))]
+    return "&".join(keep)
+
+
+def key(src):
+    return hashlib.md5(clean(src).encode("utf-8")).hexdigest()
+
+
+def path_of(src):
+    return xbmcvfs.translatePath(FOLDER + key(src) + ".json")
+
+
+def load(src):
+    try:
+        with open(path_of(src), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def clear():
+    """Remove all cached JSON files from the direct cache folder (stale data)."""
+    try:
+        folder = xbmcvfs.translatePath(FOLDER)
+        if not xbmcvfs.exists(folder):
+            return
+        for entry in xbmcvfs.listdir(folder)[1]:
+            try:
+                xbmcvfs.delete(folder + entry)
+            except OSError:
+                pass
+    except Exception:  # noqa: BLE001 - never crash the skin
+        pass
+
+
+def save(src, data):
+    os.makedirs(xbmcvfs.translatePath(FOLDER), exist_ok=True)
+    tmp = path_of(src) + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh)
+    os.replace(tmp, path_of(src))
+
+
+def fetch(src):
+    """The row as the add-on gives it now (Files.GetDirectory runs the add-on), or None when it failed."""
+    src = clean(src)
+    for media in ("video", "files"):
+        for fields in (FIELDS + ["customproperties"], FIELDS):    # customproperties: Kodi 21 and newer
+            req = {"jsonrpc": "2.0", "id": 1, "method": "Files.GetDirectory",
+                   "params": {"directory": src, "media": media, "properties": fields}}
+            try:
+                res = json.loads(xbmc.executeJSONRPC(json.dumps(req)))
+            except ValueError:
+                return None
+            if "error" in res:
+                if fields[-1] == "customproperties":
+                    continue
+                if media == "video":
+                    break
+                log(f"{src[:80]}: {res['error'].get('message', '')}")
+                return None
+            files = [f for f in ((res.get("result") or {}).get("files") or []) if f.get("label") != ".."]
+            if files or media == "files":
+                return files
+            break
+    return None
+
+
+def kind_of(items):
+    kinds = [i.get("type") for i in items if i.get("type") in ("movie", "tvshow", "episode", "season")]
+    if not kinds:
+        return "videos"
+    top = max(set(kinds), key=kinds.count)
+    return {"movie": "movies", "tvshow": "tvshows", "episode": "episodes", "season": "seasons"}[top]
+
+
+# lists of TMDb Helper that are the same for everybody, or change slowly: not every 5 minutes again
+TMDBH_SLOW = ("info=dir_custom_node", "info=trakt_userlist", "info=mdblist_", "info=discover", "info=trakt_trending", "info=trakt_mostplayed",
+              "info=trakt_mostviewers", "info=trending_", "info=popular", "info=top_rated", "info=revenue_", "info=random_genres")
+
+
+def is_account(src):
+    low = src.lower()
+    if low.startswith("plugin://plugin.video.themoviedb.helper/") and any(w in low for w in TMDBH_SLOW):
+        return False
+    return any(w in low for w in ACCOUNT_WORDS)
+
+
+def refresh(src, reason=""):
+    """Fetch one row again and keep the copy; True when it is different from before."""
+    items = fetch(src)
+    if items is None:
+        return False
+    old = load(src) or {}
+    data = {"src": clean(src), "at": time.time(), "used": old.get("used", time.time()), "content": kind_of(items), "items": items}
+    changed = json.dumps(old.get("items"), sort_keys=True) != json.dumps(items, sort_keys=True)
+    save(src, data)
+    if changed:
+        log(f"row new ({reason or 'old'}): {clean(src)[:90]} ({len(items)})")
+    return changed
+
+
+# ------------------------------------------------------------------ pictures of the folders in a TMDb Helper node
+TILES = ("special://home/addons/resource.images.abk.landscape/resources/", "special://home/addons/skin.arctic.fuse.3/extras/icons/",
+         "special://skin/extras/icons/")
+_TILE = {}
+
+
+def wide_png(path):
+    """True for a PNG that is clearly wider than high (a tile, not a small square icon)."""
+    try:
+        with open(path, "rb") as fh:
+            head = fh.read(24)
+        width, height = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        return head[:4] == b"\x89PNG" and height > 0 and width / height >= 1.5
+    except OSError:
+        return False
+
+
+def tile(name):
+    """The wide picture with this file name from the first place that has one, or ''."""
+    if name not in _TILE:
+        _TILE[name] = next((d + name for d in TILES if wide_png(xbmcvfs.translatePath(d + name))), "")
+    return _TILE[name]
+
+
+def node_art(entry, art):
+    """A folder of a TMDb Helper node (genres, networks, lists) has a small icon and the add-on's own fanart. Show the wide
+    picture of Arctic Fuse 3 when it is on this box; without it no picture at all, so the card shows its name."""
+    if entry.get("filetype") != "directory" or entry.get("type") in ("movie", "tvshow", "season", "episode", "set"):
+        return art
+    icon = urllib.parse.unquote(art.get("icon") or "")
+    if "/extras/icons/" not in icon:
+        return art
+    found = tile(icon.rstrip("/").rsplit("/", 1)[-1])
+    return {"icon": found, "thumb": found, "landscape": found} if found else {}
+
+
+# ------------------------------------------------------------------ the plugin side: list a copy
+def build(entry, force_folder=""):
+    li = xbmcgui.ListItem(entry.get("label", ""), entry.get("label2", "") or "", offscreen=True)
+    art = dict(entry.get("art") or {})
+    if entry.get("thumbnail") and "thumb" not in art:
+        art["thumb"] = entry["thumbnail"]
+    if entry.get("fanart") and "fanart" not in art:
+        art["fanart"] = entry["fanart"]
+    art = node_art(entry, art)
+    li.setArt(art)
+    props = dict(entry.get("customproperties") or {})
+    is_dir_override = (
+        force_folder == "1"
+        or ("?list=person_movies" in (entry.get("file") or ""))
+        or (str(props.get("person_pill", "")) == "1")
+    )
+    tag = li.getVideoInfoTag()
+    kind = None if is_dir_override else entry.get("type")
+    if kind in ("movie", "tvshow", "season", "episode", "musicvideo", "set", "video"):
+        tag.setMediaType(kind)
+    tag.setTitle(entry.get("title") or entry.get("label", ""))
+    calls = (("year", tag.setYear, int), ("plot", tag.setPlot, str), ("plotoutline", tag.setPlotOutline, str),
+             ("tagline", tag.setTagLine, str), ("rating", tag.setRating, float), ("votes", tag.setVotes, int),
+             ("userrating", tag.setUserRating, int), ("playcount", tag.setPlaycount, int), ("mpaa", tag.setMpaa, str),
+             ("premiered", tag.setPremiered, str), ("firstaired", tag.setFirstAired, str), ("runtime", tag.setDuration, int),
+             ("showtitle", tag.setTvShowTitle, str), ("originaltitle", tag.setOriginalTitle, str),
+             ("trailer", tag.setTrailer, str), ("dateadded", tag.setDateAdded, str), ("lastplayed", tag.setLastPlayed, str))
+    for name, setter, cast in calls:
+        value = entry.get(name)
+        if value not in (None, "", 0, 0.0) or (name == "playcount" and value is not None):
+            try:
+                setter(cast(value))
+            except (TypeError, ValueError):
+                pass
+    if entry.get("season", -1) not in (-1, None):
+        tag.setSeason(int(entry["season"]))
+    if entry.get("episode", -1) not in (-1, None):
+        tag.setEpisode(int(entry["episode"]))
+    for name, setter in (("genre", tag.setGenres), ("director", tag.setDirectors), ("writer", tag.setWriters),
+                         ("studio", tag.setStudios), ("country", tag.setCountries), ("tag", tag.setTags)):
+        if entry.get(name):
+            setter(list(entry[name]))
+    ids = {k: str(v) for k, v in (entry.get("uniqueid") or {}).items() if v}
+    if ids:
+        tag.setUniqueIDs(ids, "tmdb" if "tmdb" in ids else next(iter(ids)))
+    resume = entry.get("resume") or {}
+    if resume.get("position"):
+        tag.setResumePoint(float(resume["position"]), float(resume.get("total") or 0))
+    streams = entry.get("streamdetails") or {}
+    for v in streams.get("video") or []:
+        tag.addVideoStream(xbmc.VideoStreamDetail(width=int(v.get("width") or 0), height=int(v.get("height") or 0),
+                                                  codec=v.get("codec", ""), duration=int(v.get("duration") or 0),
+                                                  hdrtype=v.get("hdrtype", "")))
+    for a in streams.get("audio") or []:
+        tag.addAudioStream(xbmc.AudioStreamDetail(channels=int(a.get("channels") or 0), codec=a.get("codec", ""),
+                                                  language=a.get("language", "")))
+    folder = True if is_dir_override else (False if force_folder == "0" else (entry.get("filetype") == "directory"))
+    if is_dir_override or force_folder == "1":
+        props.pop("IsPlayable", None)
+        props.pop("isplayable", None)
+    elif not folder and "IsPlayable" not in props and "isplayable" not in {k.lower() for k in props}:
+        props["IsPlayable"] = "true"
+    props["masterwork.direct"] = "1"
+    if folder and entry.get("file"):
+        props["masterwork.path"] = entry["file"]        # a stacked row under this one shows this folder (rows.py)
+    li.setProperties({k: str(v) for k, v in props.items()})
+    item_path = entry.get("file", "")
+    if kind == "tvshow":
+        show_id = max(int(entry.get("tvshowid") or 0), int(entry.get("id") or 0))
+        if show_id > 0:
+            item_path = f"videodb://tvshows/titles/{show_id}/"
+            folder = True
+    li.setPath(item_path)
+    return item_path, li, folder

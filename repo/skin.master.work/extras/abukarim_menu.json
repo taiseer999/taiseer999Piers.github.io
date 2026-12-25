@@ -1,0 +1,414 @@
+{
+ "start": 2,
+ "tabs": [
+  {
+   "label": "بحث",
+   "icon": "icons/search.png",
+   "action": "RunScript(special://skin/scripts/search.py)",
+   "widgets": []
+  },
+  {
+   "label": "الرئيسية",
+   "icon": "icons/home.png",
+   "action": "SetFocus(9100)",
+   "widgets": [
+    {
+     "label": "متابعة مشاهدة الأفلام",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_inprogress&tmdb_type=movie&list_name=%D9%82%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85&tmdb_id=None&widget=true",
+     "style": "land"
+    },
+    {
+     "label": "أفلامي",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=my_movies.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/home1",
+     "style": "poster"
+    },
+    {
+     "label": "الحلقات",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_ondeck&tmdb_type=tv&widget=true",
+     "style": "land"
+    },
+    {
+     "label": "الحلقات التالية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_nextepisodes&tmdb_type=tv&widget=true",
+     "style": "land"
+    },
+    {
+     "label": "متابعة مشاهدة المسلسلات",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_inprogress&tmdb_type=tv&list_name=%D9%82%D9%8A%D8%AF+%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%85&tmdb_id=None&widget=true",
+     "style": "land"
+    },
+    {
+     "label": "مسلسلاتي",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=my_tv.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/home2",
+     "style": "poster"
+    }
+   ]
+  },
+  {
+   "label": "أفلام",
+   "icon": "icons/movies.png",
+   "action": "SetFocus(9100)",
+   "widgets": [
+    {
+     "label": "الأفلام الأكثر مشاهدة هذا الأسبوع",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trending_week&tmdb_type=movie&widget=true",
+     "style": "poster"
+    },
+    {
+     "label": "الأعلى تقييمًا",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=top_rated&tmdb_type=movie&widget=true",
+     "style": "poster"
+    },
+    {
+     "label": "تصنيفات الأفلام",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=movies_sort.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/m1",
+     "style": "poster"
+    },
+    {
+     "label": "أنواع الأفلام",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=movies_genres.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/m2",
+     "style": "poster"
+    },
+    {
+     "label": "منصات الأفلام",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=movies_networks.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/m3",
+     "style": "poster"
+    },
+    {
+     "label": "قوائم مصنفة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=movies_lists.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/m4",
+     "style": "poster"
+    },
+    {
+     "label": "Rotten Tomatoes",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=rotten_tomatoes.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/m5",
+     "style": "poster"
+    }
+   ]
+  },
+  {
+   "label": "مسلسلات",
+   "icon": "icons/tv.png",
+   "action": "SetFocus(9100)",
+   "widgets": [
+    {
+     "label": "المسلسلات الأكثر مشاهدة هذا الأسبوع",
+     "path": "plugin://plugin.video.themoviedb.helper/?list_id=most-watched-week&list_name=Most+Watched+Shows+%28Past+Week%29&plugin_category=Most+Watched+Shows+%28Past+Week%29&tmdb_type=tv&info=mdblist_officiallist&widget=true",
+     "style": "poster"
+    },
+    {
+     "label": "الأعلى تقييمًا",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=top_rated&tmdb_type=tv&widget=true",
+     "style": "poster"
+    },
+    {
+     "label": "تصنيفات المسلسلات",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=tv_sort.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/t1",
+     "style": "land"
+    },
+    {
+     "label": "أنواع المسلسلات",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=tv_genres.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/t2",
+     "style": "land"
+    },
+    {
+     "label": "منصات المسلسلات",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=tv_networks.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/t3",
+     "style": "poster"
+    }
+   ]
+  },
+  {
+   "label": "كوري",
+   "icon": "icons/star.png",
+   "action": "SetFocus(9100)",
+   "widgets": [
+    {
+     "label": "أفلام كورية · أبو كريم",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Movies%20%20AbuKarim&list_slug=korean-movies-abukarim-26374953&plugin_category=Korean%20Movies%20%20AbuKarim&tmdb_type=both&user_slug=taiseer999",
+     "style": "poster"
+    },
+    {
+     "label": "إثارة كورية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Thriller&list_slug=korean-thriller&plugin_category=Korean%20Thriller&tmdb_type=both&user_slug=tekaarika",
+     "style": "poster"
+    },
+    {
+     "label": "أكشن ومغامرات كورية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Action%20Adventure&list_slug=korean-action-adventure&plugin_category=Korean%20Action%20Adventure&tmdb_type=both&user_slug=vipulxgupta",
+     "style": "poster"
+    },
+    {
+     "label": "أفلام كورية منوعة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=korean&list_slug=korean&plugin_category=korean&tmdb_type=both&user_slug=mrkool741",
+     "style": "poster"
+    },
+    {
+     "label": "أحدث الأفلام الكورية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75496&list_name=Latest%20Korean%20Movies&plugin_category=Latest%20Korean%20Movies",
+     "style": "poster"
+    },
+    {
+     "label": "الأفلام الكورية الرائجة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=57897&list_name=Trending%20Korean%20Movies%20%5bmdblist.com%5d&plugin_category=Trending%20Korean%20Movies%20%5bmdblist.com%5d",
+     "style": "poster"
+    },
+    {
+     "label": "أفلام كورية جديدة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=4528&list_name=New%20Korean%20Movies&plugin_category=New%20Korean%20Movies",
+     "style": "poster"
+    },
+    {
+     "label": "دراما كورية · أبو كريم",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Drama%20AbuKarim&list_slug=korean-drama-abukarim&plugin_category=Korean%20Drama%20AbuKarim&tmdb_type=both&user_slug=taiseer999",
+     "style": "poster"
+    },
+    {
+     "label": "مسلسلات كورية (dandiandi)",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas-972cb8da-2c37-436c-acb4-4de43a79ae73&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=dandiandi",
+     "style": "poster"
+    },
+    {
+     "label": "مسلسلات كورية (xscaredycat)",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=Korean%20Dramas&list_slug=korean-dramas&plugin_category=Korean%20Dramas&tmdb_type=both&user_slug=xscaredycat",
+     "style": "poster"
+    },
+    {
+     "label": "أحدث المسلسلات الكورية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75490&list_name=Latest%20Korean%20Shows%20Aired&plugin_category=Latest%20Korean%20Shows%20Aired",
+     "style": "poster"
+    },
+    {
+     "label": "الأشهر هذا الشهر",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=78213&list_name=Popular%20Korean%20Shows%20This%20Month&plugin_category=Popular%20Korean%20Shows%20This%20Month",
+     "style": "poster"
+    },
+    {
+     "label": "مسلسلات كورية قادمة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75586&list_name=Upcoming%20Korean%20Shows&plugin_category=Upcoming%20Korean%20Shows",
+     "style": "poster"
+    },
+    {
+     "label": "مسلسلات إثارة كورية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=75566&list_name=Korean%20Thriller%20Shows&plugin_category=Korean%20Thriller%20Shows",
+     "style": "poster"
+    },
+    {
+     "label": "قوائم كورية أخرى",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=dir_custom_node&filename=korean_more.json&basedir=special%3A%2F%2Fhome%2Faddons%2Fskin.master.work%2Fextras%2Fnodes%2F&widget=true",
+     "style": "land",
+     "limit": "9999"
+    }
+   ]
+  },
+  {
+   "label": "القسم العربي",
+   "icon": "icons/globe.png",
+   "action": "SetFocus(9100)",
+   "widgets": [
+    {
+     "label": "شاهد VIP",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=200631&list_name=Shahid%20%20vip&plugin_category=Shahid%20%20vip",
+     "style": "poster"
+    },
+    {
+     "label": "أفلام عربية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=153368&list_name=Arabic%20movies&plugin_category=Arabic%20movies",
+     "style": "poster"
+    },
+    {
+     "label": "أفلام عربية (2)",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=145160&list_name=ArabicMovies&plugin_category=ArabicMovies",
+     "style": "poster"
+    },
+    {
+     "label": "أعمال عربية منوعة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=110084&list_name=arabic&plugin_category=arabic",
+     "style": "poster"
+    },
+    {
+     "label": "مسلسلات عربية مميزة",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=174250&list_name=good%20arabic%20series&plugin_category=good%20arabic%20series",
+     "style": "poster"
+    },
+    {
+     "label": "أفضل المسلسلات العربية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=136092&list_name=Arabic%20Top%20Shows1&plugin_category=Arabic%20Top%20Shows1",
+     "style": "poster"
+    },
+    {
+     "label": "مسلسلات عربية",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=150970&list_name=Arabic%20series&plugin_category=Arabic%20series",
+     "style": "poster"
+    },
+    {
+     "label": "أفلام شاهد VIP",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=movie&watch_region=SA&with_id=True&with_watch_providers=1715",
+     "style": "poster"
+    },
+    {
+     "label": "شاهد",
+     "path": "plugin://plugin.video.themoviedb.helper/?info=mdblist_userlist&list_id=90030&list_name=shahid&plugin_category=shahid",
+     "style": "poster"
+    }
+   ]
+  },
+  {
+   "label": "مخصص",
+   "icon": "icons/disc.png",
+   "action": "SetFocus(9100)",
+   "widgets": [
+    {
+     "label": "الأحدث",
+     "path": "plugin://plugin.video.aiostreams/?action=fel_list&mode=newest",
+     "style": "land"
+    },
+    {
+     "label": "الأعلى تقييمًا",
+     "path": "plugin://plugin.video.aiostreams/?action=fel_list&mode=top_rated",
+     "style": "land"
+    },
+    {
+     "label": "حسب العقد",
+     "path": "plugin://plugin.video.aiostreams/?action=fel_decades",
+     "style": "icon"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/f1",
+     "style": "land"
+    },
+    {
+     "label": "حسب النوع",
+     "path": "plugin://plugin.video.aiostreams/?action=fel_genres",
+     "style": "icon"
+    },
+    {
+     "label": "صف متتابع",
+     "path": "masterwork://stacked/f2",
+     "style": "land"
+    }
+   ],
+   "needs": "plugin.video.aiostreams"
+  },
+  {
+   "label": "البث المباشر",
+   "icon": "icons/monitor.png",
+   "action": "RunScript(plugin.video.ablive,tab=guide)",
+   "widgets": [],
+   "needs": "plugin.video.ablive"
+  },
+  {
+   "label": "يوتيوب",
+   "icon": "icons/play.png",
+   "action": "RunScript(plugin.video.youtube)",
+   "widgets": [],
+   "needs": "plugin.video.youtube"
+  },
+  {
+   "label": "الإضافات",
+   "icon": "icons/addons.png",
+   "action": "ActivateWindow(AddonBrowser)",
+   "widgets": [],
+   "addons": true
+  },
+  {
+   "label": "الإعدادات",
+   "icon": "icons/settings.png",
+   "action": "ActivateWindow(Settings)",
+   "widgets": []
+  },
+  {
+   "label": "الطاقة",
+   "icon": "icons/power.png",
+   "action": "ActivateWindow(ShutdownMenu)",
+   "widgets": []
+  }
+ ],
+ "power": [
+  [
+   "إعدادات الواجهة",
+   "ActivateWindow(skinsettings)"
+  ],
+  [
+   "إعادة تحميل الواجهة",
+   "ReloadSkin()"
+  ],
+  [
+   "مدير الملفات",
+   "ActivateWindow(filemanager)"
+  ],
+  [
+   "المفضلة",
+   "ActivateWindow(favouritesbrowser)"
+  ],
+  [
+   "إعدادات TMDb Helper",
+   "RunPlugin(plugin://plugin.video.themoviedb.helper/?info=dir_settings)"
+  ],
+  [
+   "تحديث جميع الإضافات إجباريًا",
+   "RunPlugin(plugin://plugin.program.ABUKARIMwizard/?url=&mode=225&name=%5BB%5D%5BCOLOR+snow%5D%D9%81%D8%B1%D8%B6+%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB+%D8%AC%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%5B%2FCOLOR%5D%5B%2FB%5D&icon=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.ABUKARIMwizard%2Fresources%2Ficon.png&fanart=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.ABUKARIMwizard%2Fresources%2Ffanart.jpg&description=%5BCOLOR+snow%5D%5BB%5D%5BCOLOR+snow%5D%D9%81%D8%B1%D8%B6+%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB+%D8%AC%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%5B%2FCOLOR%5D%5B%2FB%5D%5B%2FCOLOR%5D&name2=&version=&kodi=)"
+  ]
+ ]
+}

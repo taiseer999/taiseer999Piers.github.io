@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="tvshows">
+    <name>Bingeworthy Shows</name>
+    <match>all</match>
+    <rules>
+        <rule field="rating" operator="greaterthan">
+            <value>7.8</value>
+        </rule>
+        <rule field="playcount" operator="is">
+            <value>0</value>
+        </rule>
+    </rules>
+    <order direction="descending">rating</order>
+    <limit>9999</limit>
+</smartplaylist>

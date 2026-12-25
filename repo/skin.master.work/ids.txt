@@ -1,0 +1,5924 @@
+====================================================================================================
+  DEPLOY/SKIN.MASTER.WORK/XML - COMPLETE INDEX OF CONTROLS, VARIABLES, EXPRESSIONS, INCLUDES
+  Generated: 2026-12-15
+  Files scanned: 98
+  Controls: 768, Variables: 772, Expressions: 191, Includes: 110
+====================================================================================================
+
+====================================================================================================
+  AVAILABLE UNUSED ID RANGES (for new features)
+====================================================================================================
+
+  9xxx Range (side/blade menus, dialog extras):
+    9005-9048, 9053-9059, 9062-9067, 9073-9089, 9097-9099, 9110-9120, 9127-9189, 9191-9198, 9200-9249, 9259-9272, 9281-9285, 9287-9339, 9342-9349, 9351-9359, 9361-9399, 9441-9699, 9701-9799, 9801-9802, 9804-9809, 9823-9900, 9961-9987, 9992-9999
+
+  22xxx Range (additional custom controls):
+    22000-22200, 22202, 22204-22205, 22215-22309, 22311-22999
+
+  Standard Range (1-8999 excluding reserved 1-12, 50-59):
+    Used: 572 unique IDs
+    Highest used: 59560
+
+====================================================================================================
+  CONTROL IDS (sorted numerically)
+====================================================================================================
+
+  ID 1  [image       ]  Pointer.xml:4
+
+  ID 2  [button      ]  VideoOSDBookmarks.xml:31
+    Label: $LOCALIZE[294]
+
+  ID 3  [button      ]  VideoOSDBookmarks.xml:48
+    Label: $LOCALIZE[296]
+
+  ID 4  [button      ]  VideoOSDBookmarks.xml:39
+    Label: $LOCALIZE[20406]
+
+  ID 5  [label       ]  SettingsSystemInfo.xml:170
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 6  [label       ]  SettingsSystemInfo.xml:187
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 7  [label       ]  SettingsSystemInfo.xml:204
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 8  [label       ]  SettingsSystemInfo.xml:221
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 9  [label       ]  SettingsSystemInfo.xml:238
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 10  [label       ]  VideoFullScreen.xml:40
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+    Comment: Codec info labels (filled by Kodi)
+
+  ID 11  [fixedlist   ]  VideoOSDBookmarks.xml:57
+    Label: $INFO[ListItem.Label]
+
+  ID 12  [label       ]  VideoFullScreen.xml:54
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 13  [label       ]  SettingsSystemInfo.xml:306
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 14  [label       ]  Includes_Settings.xml:398
+    Comment: group heading: bold, with room above it so every group (for example each debrid service) stands apart
+
+  ID 15  [colorbutton ]  Includes_Settings.xml:407
+
+  ID 16  [button      ]  DialogNumeric.xml:116
+    Label: $NUMBER[6]
+
+  ID 17  [button      ]  DialogNumeric.xml:132
+    Label: $NUMBER[7]
+
+  ID 18  [button      ]  DialogNumeric.xml:148
+    Label: $NUMBER[8]
+
+  ID 19  [edit        ]  Includes_Views_SideMenu.xml:167
+    Label: $LOCALIZE[31180]
+
+  ID 20  [button      ]  SettingsCategory.xml:65
+    Label: [UPPERCASE]$LOCALIZE[5][/UPPERCASE]
+
+  ID 21  [list        ]  FileManager.xml:193
+    Label: $INFO[ListItem.Label]
+
+  ID 22  [radiobutton ]  EventLog.xml:142
+    Label: $LOCALIZE[14113]
+
+  ID 23  [button      ]  DialogVideoManager.xml:156
+    Label: $LOCALIZE[40015]
+
+  ID 24  [button      ]  DialogVideoManager.xml:164
+    Label: $LOCALIZE[40004]
+
+  ID 25  [button      ]  DialogVideoManager.xml:180
+    Label: $LOCALIZE[40023]
+
+  ID 26  [button      ]  DialogVideoManager.xml:172
+    Label: $LOCALIZE[15015]
+
+  ID 27  [button      ]  DialogVideoManager.xml:160
+    Label: $LOCALIZE[13511]
+
+  ID 28  [button      ]  DialogVideoManager.xml:168
+    Label: $LOCALIZE[118]
+
+  ID 29  [button      ]  DialogVideoManager.xml:176
+    Label: $LOCALIZE[40046]
+
+  ID 30  [textbox     ]  SettingsSystemInfo.xml:314
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 31  [label       ]  DialogExtendedProgressBar.xml:24
+
+  ID 32  [button      ]  DialogKeyboard.xml:1005
+    Label: $LOCALIZE[31041]
+
+  ID 50  [list        ]  Viewtype_50_PosterWall.xml:133
+    Label: $INFO[ListItem.Label]$VAR[MasterWorkRowArtist]
+
+  ID 51  [fixedlist   ]  Viewtype_51_PictureWall.xml:75
+    Label: $INFO[ListItem.Label]
+
+  ID 52  [panel       ]  Viewtype_52_PosterGrid.xml:292
+
+  ID 53  [fixedlist   ]  Viewtype_53_UpList.xml:51
+    Label: $INFO[ListItem.Label]
+
+  ID 54  [panel       ]  Includes_Views_MediaViews.xml:29
+    Label: $INFO[ListItem.Label]
+
+  ID 55  [list        ]  Viewtype_55_LogoWall.xml:36
+    Label: $INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]
+
+  ID 56  [list        ]  Viewtype_56_SeriesPage.xml:213
+    Label: $INFO[ListItem.Label]
+    Comment: season tabs: the real container of this window
+
+  ID 57  [fixedlist   ]  Viewtype_57_EpisodeList.xml:121
+    Label: $INFO[ListItem.Label]
+
+  ID 58  [list        ]  Viewtype_58_SeasonPage.xml:56
+    Label: E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]
+
+  ID 60  [scrollbar   ]  SkinSettings.xml:819
+    Comment: Menu bar corner toggle
+
+  ID 61  [scrollbar   ]  SettingsCategory.xml:46
+    Label: $LOCALIZE[31876]
+
+  ID 73  [fixedlist   ]  Includes_Views2_Part1.xml:15
+    Label: $VAR[ItemTitle]
+
+  ID 74  [list        ]  Includes_Views2_Part1.xml:90
+    Label: $INFO[ListItem.Label]
+
+  ID 75  [panel       ]  Includes_Views2_Part2.xml:6
+    Label: $INFO[ListItem.Label]
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  ID 76  [fixedlist   ]  Includes_Views2_Part2.xml:769
+    Label: $VAR[ItemSE]
+
+  ID 77  [panel       ]  Includes_Views2_Part2.xml:939
+    Label: $INFO[ListItem.Title]
+
+  ID 78  [panel       ]  Includes_Views2_Part2.xml:1162
+    Label: $INFO[ListItem.TVShowTitle,,  ·  ]$VAR[ItemSE]
+
+  ID 79  [fixedlist   ]  Includes_Views2_Part2.xml:1426
+    Label: $INFO[ListItem.TVShowTitle,,  ·  ]$VAR[ItemSE]
+
+  ID 80  [list        ]  Includes_Views2_Part2.xml:1600
+    Label: $VAR[ItemSE]$INFO[ListItem.Title,  ·  ]
+
+  ID 86  [panel       ]  Includes_Views2_Part3.xml:6
+    Label: $INFO[ListItem.Label]
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  ID 87  [button      ]  VideoOSD.xml:182
+    Label: $LOCALIZE[31936]
+
+  ID 94  [button      ]  SettingsSystemInfo.xml:33
+    Label: $LOCALIZE[13277]
+
+  ID 95  [button      ]  SettingsSystemInfo.xml:22
+    Label: $LOCALIZE[20037]
+
+  ID 96  [button      ]  SettingsSystemInfo.xml:44
+    Label: $LOCALIZE[13279]
+
+  ID 97  [button      ]  SettingsSystemInfo.xml:55
+    Label: $LOCALIZE[13280]
+
+  ID 98  [button      ]  SettingsSystemInfo.xml:66
+    Label: $LOCALIZE[13281]
+
+  ID 99  [button      ]  SettingsSystemInfo.xml:77
+    Label: PVR
+
+  ID 100  [grouplist   ]  VideoOSD.xml:274
+
+  ID 101  [button      ]  VideoOSD.xml:286
+
+  ID 102  [button      ]  VideoOSD.xml:295
+
+  ID 103  [button      ]  VideoOSD.xml:319
+
+  ID 104  [group       ]  SettingsSystemInfo.xml:335
+    Label: CPU $INFO[System.CpuUsage]
+
+  ID 105  [button      ]  VideoOSD.xml:336
+
+  ID 106  [button      ]  VideoOSD.xml:345
+
+  ID 107  [button      ]  DialogKeyboard.xml:197
+
+  ID 108  [button      ]  DialogKeyboard.xml:213
+
+  ID 109  [button      ]  DialogKeyboard.xml:229
+
+  ID 110  [image       ]  DialogSubtitles.xml:17
+    Label: $LOCALIZE[31048] ✓
+
+  ID 111  [button      ]  DialogKeyboard.xml:261
+
+  ID 112  [button      ]  DialogKeyboard.xml:277
+
+  ID 116  [button      ]  VideoOSD.xml:304
+
+  ID 120  [list        ]  DialogSubtitles.xml:140
+    Label: $INFO[ListItem.Label]$INFO[ListItem.Property(sync),  ·  ,]
+
+  ID 121  [button      ]  DialogKeyboard.xml:309
+
+  ID 122  [button      ]  DialogKeyboard.xml:325
+
+  ID 123  [button      ]  DialogKeyboard.xml:341
+
+  ID 124  [button      ]  DialogKeyboard.xml:357
+
+  ID 125  [button      ]  DialogKeyboard.xml:373
+
+  ID 126  [button      ]  DialogKeyboard.xml:389
+
+  ID 127  [button      ]  DialogKeyboard.xml:405
+
+  ID 128  [button      ]  DialogKeyboard.xml:421
+
+  ID 129  [button      ]  DialogKeyboard.xml:437
+
+  ID 130  [group       ]  DialogSubtitles.xml:39
+    Label: $LOCALIZE[31048] ✓
+
+  ID 131  [button      ]  DialogKeyboard.xml:469
+
+  ID 132  [button      ]  DialogKeyboard.xml:485
+
+  ID 140  [label       ]  DialogSubtitles.xml:31
+    Label: $LOCALIZE[31048] ✓
+
+  ID 141  [button      ]  DialogKeyboard.xml:517
+
+  ID 142  [button      ]  DialogKeyboard.xml:533
+    Label: $LOCALIZE[31043]
+
+  ID 143  [button      ]  DialogKeyboard.xml:549
+    Label: $LOCALIZE[31043]
+
+  ID 144  [button      ]  DialogKeyboard.xml:565
+    Label: $LOCALIZE[31043]
+
+  ID 145  [button      ]  DialogKeyboard.xml:581
+    Label: $LOCALIZE[31043]
+
+  ID 146  [button      ]  DialogKeyboard.xml:597
+    Label: $LOCALIZE[31043]
+
+  ID 147  [button      ]  DialogKeyboard.xml:613
+    Label: $LOCALIZE[31043]
+
+  ID 148  [button      ]  DialogKeyboard.xml:629
+    Label: $LOCALIZE[31043]
+
+  ID 149  [button      ]  DialogKeyboard.xml:645
+    Label: $LOCALIZE[31043]
+
+  ID 150  [list        ]  DialogSubtitles.xml:60
+    Label: $INFO[ListItem.Label]$INFO[ListItem.Property(sync),  ·  ,]
+
+  ID 151  [button      ]  DialogKeyboard.xml:677
+    Label: $LOCALIZE[31043]
+
+  ID 152  [button      ]  DialogKeyboard.xml:693
+    Label: $LOCALIZE[31043]
+
+  ID 160  [button      ]  DialogSubtitles.xml:51
+    Label: $LOCALIZE[31095]
+
+  ID 161  [button      ]  DialogKeyboard.xml:725
+    Label: $LOCALIZE[31043]
+
+  ID 162  [button      ]  DialogKeyboard.xml:741
+    Label: $LOCALIZE[31043]
+
+  ID 163  [button      ]  DialogKeyboard.xml:757
+    Label: $LOCALIZE[31043]
+
+  ID 164  [button      ]  DialogKeyboard.xml:773
+    Label: $LOCALIZE[31043]
+
+  ID 165  [button      ]  DialogKeyboard.xml:789
+    Label: $LOCALIZE[31043]
+
+  ID 166  [button      ]  DialogKeyboard.xml:805
+    Label: $LOCALIZE[31043]
+
+  ID 167  [button      ]  DialogKeyboard.xml:821
+    Label: $LOCALIZE[31043]
+
+  ID 168  [button      ]  DialogKeyboard.xml:837
+    Label: $LOCALIZE[31043]
+
+  ID 169  [button      ]  DialogKeyboard.xml:853
+    Label: $LOCALIZE[31043]
+
+  ID 170  [button      ]  DialogKeyboard.xml:869
+    Label: $LOCALIZE[31043]
+
+  ID 171  [button      ]  DialogKeyboard.xml:885
+    Label: $LOCALIZE[31043]
+
+  ID 172  [button      ]  DialogKeyboard.xml:901
+    Label: $LOCALIZE[31043]
+
+  ID 190  [label       ]  VideoOSD.xml:355
+    Comment: 3.0.32: no space between the two groups of buttons, as in the example
+
+  ID 200  [list        ]  MasterWork_Search.xml:66
+    Label: $INFO[ListItem.Label]
+
+  ID 201  [textbox     ]  MasterWork_Setup.xml:89
+    Label: $INFO[Window.Property(body)]
+    Comment: Scrollable welcome description + scrollbar
+
+  ID 202  [scrollbar   ]  MasterWork_Setup.xml:100
+    Label: $INFO[Window.Property(act1)]
+
+  ID 204  [textbox     ]  MasterWork_Setup.xml:410
+    Label: $INFO[Window.Property(body)]
+    Comment: Full-height explanation textbox on Artwork step so text fits without scrolling
+
+  ID 205  [textbox     ]  MasterWork_Setup.xml:422
+    Label: $INFO[Window.Property(body)]
+    Comment: Scrollable step explanation textbox + scrollbar for other steps
+
+  ID 206  [scrollbar   ]  MasterWork_Setup.xml:434
+    Label: $INFO[Window.Property(act1)]
+
+  ID 207  [textbox     ]  MasterWork_Setup.xml:364
+    Label: $INFO[Window.Property(art_found)]
+
+  ID 290  [grouplist   ]  MasterWork_Setup.xml:123
+    Label: $INFO[Window.Property(act1)]
+    Comment: Two centered bottom buttons: Minimal Setup & Start Full Setup
+
+  ID 300  [button      ]  MasterWork_OsdOrder.xml:84
+    Label: $INFO[Window.Property(reset)]
+
+  ID 301  [button      ]  MasterWork_Setup.xml:473
+    Label: $INFO[Window.Property(act1)]
+
+  ID 302  [button      ]  MasterWork_Setup.xml:487
+    Label: $INFO[Window.Property(act2)]
+
+  ID 303  [button      ]  MasterWork_Setup.xml:501
+    Label: $INFO[Window.Property(act3)]
+
+  ID 304  [button      ]  MasterWork_Setup.xml:515
+    Label: $INFO[Window.Property(act4)]
+
+  ID 305  [button      ]  MasterWork_Setup.xml:529
+    Label: $INFO[Window.Property(act5)]
+
+  ID 306  [button      ]  MasterWork_Setup.xml:543
+    Label: $INFO[Window.Property(act6)]
+
+  ID 307  [button      ]  MasterWork_Setup.xml:557
+    Label: $INFO[Window.Property(act7)]
+
+  ID 308  [button      ]  MasterWork_Setup.xml:571
+    Label: $INFO[Window.Property(act8)]
+
+  ID 309  [button      ]  MasterWork_Setup.xml:585
+    Label: $INFO[Window.Property(act9)]
+
+  ID 310  [button      ]  MasterWork_Setup.xml:599
+    Label: $INFO[Window.Property(act10)]
+
+  ID 311  [button      ]  MasterWork_Setup.xml:613
+    Label: $INFO[Window.Property(act11)]
+
+  ID 312  [button      ]  MasterWork_Setup.xml:627
+    Label: $INFO[Window.Property(act12)]
+
+  ID 313  [label       ]  DialogKeyboard.xml:66
+
+  ID 314  [label       ]  DialogKeyboard.xml:74
+
+  ID 350  [grouplist   ]  MasterWork_Setup.xml:459
+    Label: $INFO[Window.Property(act1)]
+    Comment: Action list: bottom-aligned on Artwork (top=614) so full text fits above it; standard on other steps (top=356)
+
+  ID 399  [scrollbar   ]  MasterWork_Setup.xml:643
+    Label: $INFO[Window.Property(prev)]
+
+  ID 400  [grouplist   ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 401  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 402  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 403  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 406  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 407  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 411  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 412  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 413  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 414  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 415  [button      ]  VideoOSD.xml:980
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 416  [button      ]  VideoOSD.xml:981
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 417  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 418  [button      ]  VideoOSD.xml:979
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 419  [button      ]  VideoOSD.xml:980
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+
+  ID 450  [list        ]  FileBrowser.xml:32
+    Label: $INFO[ListItem.Label]
+
+  ID 451  [panel       ]  FileBrowser.xml:156
+    Label: $INFO[ListItem.Label]
+    Comment: thumbnails: Kodi switches to this view when an add-on asks for pictures (fanart, icons ...)
+
+  ID 460  [list        ]  VideoOSD.xml:979
+    Label: $INFO[ListItem.Property(start)]$INFO[ListItem.Property(end), – ]
+
+  ID 470  [grouplist   ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31703]
+
+  ID 471  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31703]
+
+  ID 472  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[264]
+
+  ID 473  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31704]
+
+  ID 474  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31705]
+
+  ID 475  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31686]
+
+  ID 476  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31706]
+
+  ID 477  [button      ]  VideoOSD.xml:979
+    Label: $LOCALIZE[31707]
+
+  ID 480  [grouplist   ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31709]
+
+  ID 481  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31709]
+
+  ID 482  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31709]
+
+  ID 483  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31715]
+
+  ID 484  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31717]
+
+  ID 485  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31712]
+
+  ID 486  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31711]
+
+  ID 487  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31716]
+
+  ID 488  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31713]
+
+  ID 489  [button      ]  VideoOSD.xml:985
+    Label: &#9679; $LOCALIZE[264]
+
+  ID 490  [button      ]  VideoOSD.xml:985
+    Label: $LOCALIZE[31714]
+
+  ID 500  [grouplist   ]  MasterWork_Rows.xml:117
+    Label: $INFO[Window.Property(p.hint)]
+
+  ID 510  [grouplist   ]  MasterWork_Rows.xml:125
+    Label: $INFO[Window.Property(p.hint)]
+
+  ID 520  [grouplist   ]  MasterWork_Rows.xml:132
+    Label: $INFO[Window.Property(p.hint)]
+
+  ID 591  [list        ]  Viewtype_591_UltrawideShowcase.xml:117
+    Label: [B]UP NEXT IN LIST[/B]
+    Comment: 3. RESPONSIVE CAROUSEL WITH BREAKPOINTS
+
+  ID 592  [fixedlist   ]  Viewtype_592_TwoPanePosters.xml:110
+    Label: [B]$INFO[ListItem.Title][/B]
+
+  ID 593  [list        ]  Viewtype_593_TwoPaneList.xml:111
+    Label: $INFO[ListItem.Label]
+
+  ID 594  [fixedlist   ]  Viewtype_594_PortraitShowcase.xml:18
+    Label: [B]UP NEXT IN LIST[/B]
+
+  ID 595  [fixedlist   ]  Viewtype_595_PosterShowcaseNoBlurredFanart.xml:20
+    Label: [B]UP NEXT IN LIST[/B]
+
+  ID 700  [grouplist   ]  MasterWork_Service.xml:20
+    Label: $INFO[Window.Property(svc.t.movies)]
+    Comment: Films / Series and New / Popular / Top: two grouplists (a spacer inside one broke Right after Series)
+
+  ID 701  [button      ]  MasterWork_Service.xml:22
+    Label: $INFO[Window.Property(svc.t.movies)]
+
+  ID 702  [button      ]  MasterWork_Service.xml:28
+    Label: $INFO[Window.Property(svc.t.series)]
+
+  ID 710  [grouplist   ]  MasterWork_Service.xml:35
+    Label: $INFO[Window.Property(svc.t.new)]
+
+  ID 711  [button      ]  MasterWork_Service.xml:37
+    Label: $INFO[Window.Property(svc.t.new)]
+
+  ID 712  [button      ]  MasterWork_Service.xml:43
+    Label: $INFO[Window.Property(svc.t.pop)]
+
+  ID 713  [button      ]  MasterWork_Service.xml:49
+    Label: $INFO[Window.Property(svc.t.top)]
+
+  ID 801  [list        ]  MasterWork_Service.xml:114
+    Label: $INFO[Window.Property(svc.hint)]
+    Comment: 3.0.11: the list starts 12 px further left and the posters 12 px further in, so the focused poster (it grows 6%) is no longer cut off on the left (Wilfried)
+
+  ID 900  [grouplist   ]  MasterWork_Service.xml:88
+    Label: ▶  $INFO[Window.Property(svc.t.watch)]
+
+  ID 901  [button      ]  MasterWork_Service.xml:90
+    Label: ▶  $INFO[Window.Property(svc.t.watch)]
+
+  ID 902  [button      ]  MasterWork_Service.xml:96
+    Label: $INFO[Window.Property(svc.t.trailer)]
+
+  ID 903  [button      ]  MasterWork_Service.xml:102
+    Label: +  $INFO[Window.Property(svc.t.list)]
+
+  ID 996  [grouplist   ]  DialogContextMenu.xml:54
+
+  ID 999  [image       ]  DialogContextMenu.xml:47
+
+  ID 1000  [button      ]  DialogContextMenu.xml:75
+
+  ID 1031  [group       ]  VideoOSD.xml:315
+
+  ID 1101  [button      ]  SkinSettings.xml:231
+    Label: $LOCALIZE[31141]
+
+  ID 1102  [radiobutton ]  SkinSettings.xml:238
+    Label: $LOCALIZE[31413]
+
+  ID 1103  [button      ]  SkinSettings.xml:246
+    Label: $LOCALIZE[31143]
+
+  ID 1104  [button      ]  SkinSettings.xml:708
+    Label: $LOCALIZE[31144]
+
+  ID 1105  [radiobutton ]  SkinSettings.xml:253
+    Label: $LOCALIZE[31060]
+
+  ID 1106  [radiobutton ]  SkinSettings.xml:282
+    Label: $LOCALIZE[31146]
+
+  ID 1107  [button      ]  SkinSettings.xml:287
+    Label: $LOCALIZE[31147]
+
+  ID 1108  [button      ]  SkinSettings.xml:294
+    Label: $LOCALIZE[31148]
+
+  ID 1109  [radiobutton ]  SkinSettings.xml:258
+    Label: $LOCALIZE[31533]
+
+  ID 1110  [radiobutton ]  SkinSettings.xml:271
+    Label: $LOCALIZE[31543]
+
+  ID 1111  [radiobutton ]  SkinSettings.xml:273
+    Label: $LOCALIZE[31549]
+
+  ID 1112  [radiobutton ]  SkinSettings.xml:259
+    Label: $LOCALIZE[31804]
+
+  ID 1198  [button      ]  SkinSettings.xml:341
+    Label: Menu Bar Style
+
+  ID 1202  [radiobutton ]  SkinSettings.xml:352
+    Label: $LOCALIZE[31150]
+
+  ID 1203  [button      ]  SkinSettings.xml:358
+    Label: $LOCALIZE[31151]
+
+  ID 1204  [button      ]  SkinSettings.xml:365
+    Label: $LOCALIZE[31152]
+
+  ID 1205  [radiobutton ]  SkinSettings.xml:372
+    Label: $LOCALIZE[31153]
+
+  ID 1206  [radiobutton ]  SkinSettings.xml:377
+    Label: $LOCALIZE[31154]
+
+  ID 1207  [radiobutton ]  SkinSettings.xml:382
+    Label: $LOCALIZE[31155]
+
+  ID 1209  [radiobutton ]  SkinSettings.xml:452
+    Label: $LOCALIZE[31159]
+
+  ID 1210  [button      ]  SkinSettings.xml:457
+    Label: $LOCALIZE[31434]
+
+  ID 1211  [radiobutton ]  SkinSettings.xml:464
+    Label: $LOCALIZE[31161]
+
+  ID 1212  [button      ]  SkinSettings.xml:469
+    Label: $LOCALIZE[31441]
+
+  ID 1216  [radiobutton ]  SkinSettings.xml:475
+    Label: $LOCALIZE[31937]
+
+  ID 1217  [radiobutton ]  SkinSettings.xml:534
+    Label: $LOCALIZE[31436]
+
+  ID 1218  [radiobutton ]  SkinSettings.xml:540
+    Label: $LOCALIZE[31438]
+
+  ID 1219  [radiobutton ]  SkinSettings.xml:387
+    Label: $LOCALIZE[31539]
+
+  ID 1220  [radiobutton ]  SkinSettings.xml:388
+    Label: $LOCALIZE[31545]
+
+  ID 1222  [radiobutton ]  SkinSettings.xml:389
+    Label: $LOCALIZE[31555]
+
+  ID 1223  [radiobutton ]  SkinSettings.xml:463
+    Label: $LOCALIZE[31569]
+
+  ID 1225  [radiobutton ]  SkinSettings.xml:272
+    Label: $LOCALIZE[31886]
+
+  ID 1230  [radiobutton ]  SkinSettings.xml:420
+    Label: $LOCALIZE[31822]
+
+  ID 1231  [radiobutton ]  SkinSettings.xml:431
+    Label: $LOCALIZE[31813]
+
+  ID 1232  [radiobutton ]  SkinSettings.xml:435
+    Label: $LOCALIZE[31810]
+
+  ID 1234  [radiobutton ]  SkinSettings.xml:439
+    Label: $LOCALIZE[31793]
+
+  ID 1235  [radiobutton ]  SkinSettings.xml:443
+    Label: $LOCALIZE[31900]
+
+  ID 1236  [radiobutton ]  SkinSettings.xml:447
+    Label: $LOCALIZE[31902]
+
+  ID 1238  [radiobutton ]  SkinSettings.xml:480
+    Label: $LOCALIZE[31954]
+
+  ID 1239  [radiobutton ]  SkinSettings.xml:485
+    Label: $LOCALIZE[31959]
+
+  ID 1240  [radiobutton ]  SkinSettings.xml:490
+    Label: $LOCALIZE[31961]
+
+  ID 1241  [radiobutton ]  SkinSettings.xml:495
+    Label: $LOCALIZE[31963]
+
+  ID 1242  [radiobutton ]  SkinSettings.xml:390
+    Label: $LOCALIZE[31965]
+
+  ID 1243  [radiobutton ]  SkinSettings.xml:395
+    Label: $LOCALIZE[31967]
+
+  ID 1244  [radiobutton ]  SkinSettings.xml:400
+    Label: $LOCALIZE[31969]
+
+  ID 1290  [radiobutton ]  SkinSettings.xml:357
+    Label: $LOCALIZE[31660]
+
+  ID 1301  [button      ]  SkinSettings.xml:323
+    Label: $LOCALIZE[31105]
+
+  ID 1302  [button      ]  SkinSettings.xml:345
+    Label: $LOCALIZE[31106]
+
+  ID 1305  [button      ]  SkinSettings.xml:329
+    Label: $LOCALIZE[31654]
+
+  ID 1401  [button      ]  SkinSettings.xml:522
+    Label: $LOCALIZE[31164]
+
+  ID 1402  [button      ]  SkinSettings.xml:528
+    Label: $LOCALIZE[31165]
+
+  ID 1403  [button      ]  SkinSettings.xml:580
+    Label: $LOCALIZE[31166]
+
+  ID 1404  [button      ]  SkinSettings.xml:554
+    Label: $LOCALIZE[31183]
+
+  ID 1405  [radiobutton ]  SkinSettings.xml:561
+    Label: $LOCALIZE[31450]
+
+  ID 1406  [button      ]  SkinSettings.xml:566
+    Label: $LOCALIZE[31185]
+
+  ID 1501  [button      ]  SkinSettings.xml:640
+    Label: $LOCALIZE[31411]
+
+  ID 1502  [button      ]  SkinSettings.xml:714
+    Label: $LOCALIZE[31167]
+
+  ID 1503  [button      ]  SkinSettings.xml:720
+    Label: $LOCALIZE[31455]
+
+  ID 1509  [button      ]  SkinSettings.xml:623
+    Label: $LOCALIZE[31457]
+
+  ID 1525  [button      ]  SkinSettings.xml:635
+    Label: $LOCALIZE[31796]
+
+  ID 1526  [button      ]  SkinSettings.xml:629
+    Label: $LOCALIZE[31930]
+
+  ID 1601  [button      ]  SkinSettings.xml:617
+    Label: $LOCALIZE[31840]
+
+  ID 1701  [button      ]  SkinSettings.xml:660
+    Label: $LOCALIZE[31136]
+
+  ID 1801  [button      ]  SkinSettings.xml:688
+    Label: $LOCALIZE[31469]
+
+  ID 1802  [button      ]  SkinSettings.xml:694
+    Label: $LOCALIZE[31471]
+
+  ID 1803  [button      ]  SkinSettings.xml:734
+    Label: $LOCALIZE[31170]
+
+  ID 1804  [button      ]  SkinSettings.xml:740
+    Label: $LOCALIZE[31171]
+
+  ID 1805  [button      ]  SkinSettings.xml:752
+    Label: $LOCALIZE[31172]
+
+  ID 1806  [button      ]  SkinSettings.xml:758
+    Label: $LOCALIZE[31173]
+
+  ID 1807  [button      ]  SkinSettings.xml:764
+    Label: $LOCALIZE[31477]
+
+  ID 1809  [button      ]  SkinSettings.xml:746
+    Label: $LOCALIZE[31669]
+
+  ID 1903  [radiobutton ]  SkinSettings.xml:800
+    Label: $LOCALIZE[31917]
+
+  ID 1904  [radiobutton ]  SkinSettings.xml:804
+    Label: $LOCALIZE[31918]
+
+  ID 1905  [radiobutton ]  SkinSettings.xml:808
+    Label: $LOCALIZE[31919]
+
+  ID 1906  [radiobutton ]  SkinSettings.xml:812
+    Label: $LOCALIZE[31920]
+
+  ID 2011  [button      ]  VideoOSD.xml:365
+    Comment: slot 1
+
+  ID 2012  [button      ]  VideoOSD.xml:375
+
+  ID 2013  [button      ]  VideoOSD.xml:384
+
+  ID 2014  [button      ]  VideoOSD.xml:393
+
+  ID 2015  [button      ]  VideoOSD.xml:402
+
+  ID 2016  [button      ]  VideoOSD.xml:411
+
+  ID 2017  [button      ]  VideoOSD.xml:420
+
+  ID 2018  [button      ]  VideoOSD.xml:429
+
+  ID 2021  [button      ]  VideoOSD.xml:440
+    Comment: slot 2
+
+  ID 2022  [button      ]  VideoOSD.xml:450
+
+  ID 2023  [button      ]  VideoOSD.xml:459
+
+  ID 2024  [button      ]  VideoOSD.xml:468
+
+  ID 2025  [button      ]  VideoOSD.xml:477
+
+  ID 2026  [button      ]  VideoOSD.xml:486
+
+  ID 2027  [button      ]  VideoOSD.xml:495
+
+  ID 2028  [button      ]  VideoOSD.xml:504
+
+  ID 2031  [button      ]  VideoOSD.xml:515
+    Comment: slot 3
+
+  ID 2032  [button      ]  VideoOSD.xml:525
+
+  ID 2033  [button      ]  VideoOSD.xml:534
+
+  ID 2034  [button      ]  VideoOSD.xml:543
+
+  ID 2035  [button      ]  VideoOSD.xml:552
+
+  ID 2036  [button      ]  VideoOSD.xml:561
+
+  ID 2037  [button      ]  VideoOSD.xml:570
+
+  ID 2038  [button      ]  VideoOSD.xml:579
+
+  ID 2041  [button      ]  VideoOSD.xml:590
+    Comment: slot 4
+
+  ID 2042  [button      ]  VideoOSD.xml:600
+
+  ID 2043  [button      ]  VideoOSD.xml:609
+
+  ID 2044  [button      ]  VideoOSD.xml:618
+
+  ID 2045  [button      ]  VideoOSD.xml:627
+
+  ID 2046  [button      ]  VideoOSD.xml:636
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2047  [button      ]  VideoOSD.xml:645
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2048  [button      ]  VideoOSD.xml:654
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2051  [button      ]  VideoOSD.xml:665
+    Label: $VAR[OSDButtonLabel]
+    Comment: slot 5
+
+  ID 2052  [button      ]  VideoOSD.xml:675
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2053  [button      ]  VideoOSD.xml:684
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2054  [button      ]  VideoOSD.xml:693
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2055  [button      ]  VideoOSD.xml:702
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2056  [button      ]  VideoOSD.xml:711
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2057  [button      ]  VideoOSD.xml:720
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2058  [button      ]  VideoOSD.xml:729
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2061  [button      ]  VideoOSD.xml:740
+    Label: $VAR[OSDButtonLabel]
+    Comment: slot 6
+
+  ID 2062  [button      ]  VideoOSD.xml:750
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2063  [button      ]  VideoOSD.xml:759
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2064  [button      ]  VideoOSD.xml:768
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2065  [button      ]  VideoOSD.xml:777
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2066  [button      ]  VideoOSD.xml:786
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2067  [button      ]  VideoOSD.xml:795
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2068  [button      ]  VideoOSD.xml:804
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2071  [button      ]  VideoOSD.xml:815
+    Label: $VAR[OSDButtonLabel]
+    Comment: slot 7
+
+  ID 2072  [button      ]  VideoOSD.xml:825
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2073  [button      ]  VideoOSD.xml:834
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2074  [button      ]  VideoOSD.xml:843
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2075  [button      ]  VideoOSD.xml:852
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2076  [button      ]  VideoOSD.xml:861
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2077  [button      ]  VideoOSD.xml:870
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2078  [button      ]  VideoOSD.xml:879
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2081  [button      ]  VideoOSD.xml:890
+    Label: $VAR[OSDButtonLabel]
+    Comment: slot 8
+
+  ID 2082  [button      ]  VideoOSD.xml:900
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2083  [button      ]  VideoOSD.xml:909
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2084  [button      ]  VideoOSD.xml:918
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2085  [button      ]  VideoOSD.xml:927
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2086  [button      ]  VideoOSD.xml:936
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2087  [button      ]  VideoOSD.xml:945
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2088  [button      ]  VideoOSD.xml:954
+    Label: $VAR[OSDButtonLabel]
+
+  ID 2101  [label       ]  SkinSettings.xml:223
+    Label: $LOCALIZE[31140]
+
+  ID 2102  [label       ]  SkinSettings.xml:274
+    Label: $LOCALIZE[31145]
+
+  ID 2103  [label       ]  SkinSettings.xml:263
+    Label: $LOCALIZE[31939]
+
+  ID 2201  [button      ]  SkinSettings.xml:351
+    Label: $LOCALIZE[31149]
+
+  ID 2203  [button      ]  SkinSettings.xml:451
+    Label: $LOCALIZE[31158]
+
+  ID 2206  [button      ]  SkinSettings.xml:419
+    Label: $LOCALIZE[31826]
+
+  ID 2207  [button      ]  SkinSettings.xml:243
+    Label: Skin Font
+
+  ID 2208  [button      ]  SkinSettings.xml:424
+    Label: Media Flag Style
+
+  ID 2209  [button      ]  SkinSettings.xml:426
+    Label: Aspect Flag Format
+
+  ID 2210  [button      ]  SkinSettings.xml:425
+    Label: Media Flag Fill
+
+  ID 2211  [radiobutton ]  SkinSettings.xml:427
+    Label: Bit Depth &amp; Color Space Flags
+
+  ID 2212  [button      ]  SkinSettings.xml:428
+    Label: Focus Ring Style
+
+  ID 2213  [radiobutton ]  SkinSettings.xml:429
+    Label: Thick Focus Rings
+
+  ID 2214  [button      ]  SkinSettings.xml:430
+    Label: Clear Focus Ring Cache
+
+  ID 2301  [label       ]  SkinSettings.xml:315
+    Label: $LOCALIZE[31162]
+
+  ID 2401  [label       ]  SkinSettings.xml:514
+    Label: $LOCALIZE[31133]
+
+  ID 2402  [label       ]  SkinSettings.xml:546
+    Label: $LOCALIZE[31182]
+
+  ID 2403  [label       ]  SkinSettings.xml:572
+    Label: $LOCALIZE[31936]
+
+  ID 2504  [textbox     ]  SkinSettings.xml:586
+    Label: $LOCALIZE[31235]
+
+  ID 2602  [textbox     ]  SkinSettings.xml:609
+    Label: $LOCALIZE[31169]
+
+  ID 2801  [label       ]  SkinSettings.xml:680
+    Label: $LOCALIZE[31107]
+
+  ID 2802  [label       ]  SkinSettings.xml:726
+    Label: $LOCALIZE[31137]
+
+  ID 2803  [label       ]  SkinSettings.xml:700
+    Label: $LOCALIZE[31940]
+
+  ID 2899  [group       ]  VideoOSD.xml:202
+    Label: $LOCALIZE[31936]
+
+  ID 2900  [grouplist   ]  VideoOSD.xml:219
+    Label: $LOCALIZE[31933]
+
+  ID 2901  [button      ]  VideoOSD.xml:230
+    Label: $LOCALIZE[31933]
+    Comment: hidden until you go up to it; allowhiddenfocus lets the focus come here while it is still hidden
+
+  ID 2902  [button      ]  VideoOSD.xml:244
+    Label: $LOCALIZE[31934]
+
+  ID 2903  [button      ]  VideoOSD.xml:258
+    Label: $LOCALIZE[31935]
+
+  ID 3001  [button      ]  overlay.xml:33
+    Label: $LOCALIZE[31671]
+
+  ID 3012  [button      ]  script-upnext-upnext.xml:114
+    Label: $ADDON[service.upnext 30006]
+
+  ID 3013  [button      ]  script-upnext-upnext.xml:127
+    Label: $INFO[Window.Property(stop_close_label)]
+
+  ID 3014  [progress    ]  script-upnext-upnext.xml:49
+    Label: $VAR[MasterWorkUpNextTitle]
+
+  ID 3015  [togglebutton]  script-upnext-upnext.xml:140
+    Label: $LOCALIZE[191]
+
+  ID 3100  [label       ]  DialogButtonMenu.xml:19
+    Label: $LOCALIZE[31009]
+
+  ID 5050  [fixedlist   ]  DialogVideoInfo.xml:850
+    Label: $INFO[ListItem.Label]
+
+  ID 5100  [fixedlist   ]  DialogVideoInfo.xml:1060
+    Label: $INFO[ListItem.Label]
+
+  ID 5150  [grouplist   ]  Viewtype_51_PictureWall.xml:247
+    Label: #
+
+  ID 5151  [button      ]  Viewtype_51_PictureWall.xml:258
+    Label: #
+
+  ID 5152  [button      ]  Viewtype_51_PictureWall.xml:273
+    Label: A
+
+  ID 5153  [button      ]  Viewtype_51_PictureWall.xml:288
+    Label: B
+
+  ID 5154  [button      ]  Viewtype_51_PictureWall.xml:303
+    Label: C
+
+  ID 5155  [button      ]  Viewtype_51_PictureWall.xml:318
+    Label: D
+
+  ID 5156  [button      ]  Viewtype_51_PictureWall.xml:333
+    Label: E
+
+  ID 5157  [button      ]  Viewtype_51_PictureWall.xml:348
+    Label: F
+
+  ID 5158  [button      ]  Viewtype_51_PictureWall.xml:363
+    Label: G
+
+  ID 5159  [button      ]  Viewtype_51_PictureWall.xml:378
+    Label: H
+
+  ID 5160  [button      ]  Viewtype_51_PictureWall.xml:393
+    Label: I
+
+  ID 5161  [button      ]  Viewtype_51_PictureWall.xml:408
+    Label: J
+
+  ID 5162  [button      ]  Viewtype_51_PictureWall.xml:423
+    Label: K
+
+  ID 5163  [button      ]  Viewtype_51_PictureWall.xml:438
+    Label: L
+
+  ID 5164  [button      ]  Viewtype_51_PictureWall.xml:453
+    Label: M
+
+  ID 5165  [button      ]  Viewtype_51_PictureWall.xml:468
+    Label: N
+
+  ID 5166  [button      ]  Viewtype_51_PictureWall.xml:483
+    Label: O
+
+  ID 5167  [button      ]  Viewtype_51_PictureWall.xml:498
+    Label: P
+
+  ID 5168  [button      ]  Viewtype_51_PictureWall.xml:513
+    Label: Q
+
+  ID 5169  [button      ]  Viewtype_51_PictureWall.xml:528
+    Label: R
+
+  ID 5170  [button      ]  Viewtype_51_PictureWall.xml:543
+    Label: S
+
+  ID 5171  [button      ]  Viewtype_51_PictureWall.xml:558
+    Label: T
+
+  ID 5172  [button      ]  Viewtype_51_PictureWall.xml:573
+    Label: U
+
+  ID 5173  [button      ]  Viewtype_51_PictureWall.xml:588
+    Label: V
+
+  ID 5174  [button      ]  Viewtype_51_PictureWall.xml:603
+    Label: W
+
+  ID 5175  [button      ]  Viewtype_51_PictureWall.xml:618
+    Label: X
+
+  ID 5176  [button      ]  Viewtype_51_PictureWall.xml:633
+    Label: Y
+
+  ID 5177  [button      ]  Viewtype_51_PictureWall.xml:648
+    Label: Z
+
+  ID 5200  [grouplist   ]  Viewtype_52_PosterGrid.xml:100
+    Label: $LOCALIZE[31981]
+
+  ID 5201  [button      ]  Viewtype_52_PosterGrid.xml:110
+    Label: $LOCALIZE[31981]
+
+  ID 5202  [button      ]  Viewtype_52_PosterGrid.xml:140
+    Label: $LOCALIZE[31982]
+
+  ID 5203  [button      ]  Viewtype_52_PosterGrid.xml:170
+    Label: $LOCALIZE[31983]
+
+  ID 5204  [button      ]  Viewtype_52_PosterGrid.xml:200
+    Label: 4K
+
+  ID 5205  [button      ]  Viewtype_52_PosterGrid.xml:230
+    Label: $LOCALIZE[31984]
+
+  ID 5206  [button      ]  Viewtype_52_PosterGrid.xml:260
+    Label: $LOCALIZE[31985]
+
+  ID 5210  [fixedlist   ]  DialogVideoInfo.xml:1961
+    Label: $INFO[ListItem.Label]
+
+  ID 5211  [button      ]  Viewtype_52_PosterGrid.xml:125
+    Label: $LOCALIZE[31981]
+
+  ID 5212  [button      ]  Viewtype_52_PosterGrid.xml:155
+    Label: $LOCALIZE[31982]
+
+  ID 5213  [button      ]  Viewtype_52_PosterGrid.xml:185
+    Label: $LOCALIZE[31983]
+
+  ID 5214  [button      ]  Viewtype_52_PosterGrid.xml:215
+    Label: 4K
+
+  ID 5215  [button      ]  Viewtype_52_PosterGrid.xml:245
+    Label: $LOCALIZE[31984]
+
+  ID 5216  [button      ]  Viewtype_52_PosterGrid.xml:275
+    Label: $LOCALIZE[31985]
+
+  ID 5250  [fixedlist   ]  DialogVideoInfo.xml:1384
+    Label: $INFO[ListItem.Label]
+
+  ID 5300  [list        ]  DialogVideoInfo.xml:2214
+    Label: $INFO[ListItem.Label]
+
+  ID 5400  [fixedlist   ]  Custom_1180_Person.xml:142
+    Label: $INFO[ListItem.Label2]
+
+  ID 5601  [list        ]  Viewtype_56_SeriesPage.xml:267
+    Label: E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]
+    Comment: the episodes of the chosen season
+
+  ID 5610  [grouplist   ]  Viewtype_56_SeriesPage.xml:138
+    Label: ▶  $VAR[MasterWorkS56Play]
+    Comment: buttons
+
+  ID 5611  [button      ]  Viewtype_56_SeriesPage.xml:148
+    Label: ▶  $VAR[MasterWorkS56Play]
+
+  ID 5612  [button      ]  Viewtype_56_SeriesPage.xml:163
+    Label: +  $LOCALIZE[31114]
+
+  ID 5613  [button      ]  Viewtype_56_SeriesPage.xml:181
+    Label: $LOCALIZE[31566]
+    Comment: agenda bell button (id 5614) removed — agenda.py deleted
+
+  ID 5615  [button      ]  Viewtype_56_SeriesPage.xml:197
+    Label: $LOCALIZE[31619]
+
+  ID 5698  [list        ]  Viewtype_56_SeriesPage.xml:248
+    Label: E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]
+    Comment: the series itself (MasterWork Bibliotheek): its status decides whether the calendar bell shows
+
+  ID 5699  [list        ]  Viewtype_56_SeriesPage.xml:257
+    Label: E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]
+
+  ID 5810  [grouplist   ]  Viewtype_58_SeasonPage.xml:30
+    Label: ▶  $VAR[S58Play]
+
+  ID 5811  [button      ]  Viewtype_58_SeasonPage.xml:34
+    Label: ▶  $VAR[S58Play]
+
+  ID 5812  [button      ]  Viewtype_58_SeasonPage.xml:45
+    Label: $LOCALIZE[31619]
+
+  ID 6000  [grouplist   ]  DialogVideoInfo.xml:727
+    Label: $VAR[MasterWorkTabLabel1]
+
+  ID 6001  [button      ]  DialogVideoInfo.xml:734
+    Label: $VAR[MasterWorkTabLabel1]
+
+  ID 6002  [button      ]  DialogVideoInfo.xml:752
+    Label: $VAR[MasterWorkTabLabel2]
+
+  ID 6003  [button      ]  DialogVideoInfo.xml:770
+    Label: $VAR[MasterWorkTabLabel3]
+
+  ID 6004  [button      ]  DialogVideoInfo.xml:789
+    Label: $VAR[MasterWorkTabLabel4]
+
+  ID 6005  [button      ]  DialogVideoInfo.xml:799
+    Label: $LOCALIZE[31994]
+
+  ID 6012  [label       ]  DialogVideoInfo.xml:744
+    Label: |
+
+  ID 6013  [label       ]  DialogVideoInfo.xml:762
+    Label: |
+
+  ID 6014  [label       ]  DialogVideoInfo.xml:781
+    Label: |
+    Comment: 2.1.30: Reviews (TMDB and Trakt, scripts/info.py load_reviews); OK on a card opens the reviews screen
+
+  ID 6051  [scrollbar   ]  Viewtype_51_PictureWall.xml:693
+    Comment: 2.1.34 (#27): slider for fast scrolling under the row: Down from the row, Left/Right jump a page, Up back
+
+  ID 6052  [scrollbar   ]  Viewtype_52_PosterGrid.xml:84
+    Label: $LOCALIZE[31981]
+
+  ID 6053  [scrollbar   ]  Viewtype_53_UpList.xml:584
+
+  ID 7500  [grouplist   ]  DialogSeekBar.xml:120
+    Label: $LOCALIZE[31186]
+
+  ID 7501  [label       ]  DialogSeekBar.xml:129
+    Label: $LOCALIZE[31186]
+
+  ID 7502  [image       ]  DialogSeekBar.xml:136
+    Label: $VAR[PlayerTitle]
+
+  ID 7503  [label       ]  DialogSeekBar.xml:143
+    Label: $VAR[PlayerTitle]
+
+  ID 7504  [label       ]  DialogSeekBar.xml:150
+    Label: $INFO[VideoPlayer.Plot]
+
+  ID 7505  [label       ]  DialogSeekBar.xml:157
+    Label: $INFO[VideoPlayer.Plot]
+
+  ID 7506  [textbox     ]  DialogSeekBar.xml:164
+    Label: $INFO[VideoPlayer.Plot]
+
+  ID 7507  [label       ]  DialogSeekBar.xml:173
+
+  ID 7508  [label       ]  DialogFullScreenInfo.xml:145
+    Label: $INFO[VideoPlayer.Director,$LOCALIZE[20339]: ,]
+
+  ID 7509  [label       ]  DialogFullScreenInfo.xml:150
+    Label: $INFO[VideoPlayer.Director,$LOCALIZE[20339]: ,]
+
+  ID 7510  [label       ]  DialogFullScreenInfo.xml:158
+    Label: $INFO[VideoPlayer.Studio,$LOCALIZE[572]: ,]$INFO[VideoPlayer.mpaa,   ·   ,]
+
+  ID 7600  [grouplist   ]  DialogSeekBar.xml:178
+
+  ID 7601  [image       ]  DialogSeekBar.xml:184
+
+  ID 7602  [image       ]  DialogSeekBar.xml:191
+
+  ID 7603  [image       ]  DialogSeekBar.xml:198
+
+  ID 7604  [image       ]  DialogSeekBar.xml:205
+
+  ID 7605  [image       ]  DialogSeekBar.xml:212
+
+  ID 7606  [image       ]  DialogSeekBar.xml:219
+
+  ID 8091  [list        ]  Includes_Home_Rows_Main.xml:18
+    Label: $INFO[Window(home).Property(masterwork.fy.1.title)]
+
+  ID 8101  [list        ]  Includes_Home_Rows_Main.xml:330
+    Label: $INFO[ListItem.Label]
+
+  ID 8102  [list        ]  Includes_Home_Rows_Main.xml:1620
+    Label: $INFO[ListItem.Label]
+
+  ID 8103  [list        ]  Includes_Home_Rows_Main.xml:2910
+    Label: $INFO[ListItem.Label]
+
+  ID 8104  [list        ]  Includes_Home_Rows_Main.xml:4200
+    Label: $INFO[ListItem.Label]
+
+  ID 8105  [list        ]  Includes_Home_Rows_Main.xml:5490
+    Label: $INFO[ListItem.Label]
+
+  ID 8106  [list        ]  Includes_Home_Rows_Main.xml:6780
+    Label: $INFO[ListItem.Label]
+
+  ID 8107  [list        ]  Includes_Home_Rows_Main.xml:8074
+    Label: $INFO[ListItem.Label]
+
+  ID 8108  [list        ]  Includes_Home_Rows_Main.xml:9364
+    Label: $INFO[ListItem.Label]
+
+  ID 8109  [list        ]  Includes_Home_Rows_Main.xml:10654
+    Label: $INFO[ListItem.Label]
+
+  ID 8110  [list        ]  Includes_Home_Rows_Main.xml:11944
+    Label: $INFO[ListItem.Label]
+
+  ID 8111  [list        ]  Includes_Home_Rows_Main.xml:13235
+    Label: $INFO[ListItem.Label]
+
+  ID 8112  [list        ]  Includes_Home_Rows_Main.xml:14528
+    Label: $INFO[ListItem.Label]
+
+  ID 8113  [list        ]  Includes_Home_Rows_Main.xml:15821
+    Label: $INFO[ListItem.Label]
+
+  ID 8114  [list        ]  Includes_Home_Rows_Main.xml:17114
+    Label: $INFO[ListItem.Label]
+
+  ID 8115  [list        ]  Includes_Home_Rows_Main.xml:18407
+    Label: $INFO[ListItem.Label]
+
+  ID 8201  [list        ]  Includes_Home_Rows_Main.xml:1061
+    Label: $INFO[ListItem.Label]
+
+  ID 8202  [list        ]  Includes_Home_Rows_Main.xml:2351
+    Label: $INFO[ListItem.Label]
+
+  ID 8203  [list        ]  Includes_Home_Rows_Main.xml:3641
+    Label: $INFO[ListItem.Label]
+
+  ID 8204  [list        ]  Includes_Home_Rows_Main.xml:4931
+    Label: $INFO[ListItem.Label]
+
+  ID 8205  [list        ]  Includes_Home_Rows_Main.xml:6221
+    Label: $INFO[ListItem.Label]
+
+  ID 8206  [list        ]  Includes_Home_Rows_Main.xml:7511
+    Label: $INFO[ListItem.Label]
+
+  ID 8207  [list        ]  Includes_Home_Rows_Main.xml:8805
+    Label: $INFO[ListItem.Label]
+
+  ID 8208  [list        ]  Includes_Home_Rows_Main.xml:10095
+    Label: $INFO[ListItem.Label]
+
+  ID 8209  [list        ]  Includes_Home_Rows_Main.xml:11385
+    Label: $INFO[ListItem.Label]
+
+  ID 8210  [list        ]  Includes_Home_Rows_Main.xml:12675
+    Label: $INFO[ListItem.Label]
+
+  ID 8211  [list        ]  Includes_Home_Rows_Main.xml:13967
+    Label: $INFO[ListItem.Label]
+
+  ID 8212  [list        ]  Includes_Home_Rows_Main.xml:15260
+    Label: $INFO[ListItem.Label]
+
+  ID 8213  [list        ]  Includes_Home_Rows_Main.xml:16553
+    Label: $INFO[ListItem.Label]
+
+  ID 8214  [list        ]  Includes_Home_Rows_Main.xml:17846
+    Label: $INFO[ListItem.Label]
+
+  ID 8215  [list        ]  Includes_Home_Rows_Main.xml:19139
+    Label: $INFO[ListItem.Label]
+
+  ID 9000  [grouplist   ]  script-upnext-upnext.xml:107
+    Label: $ADDON[service.upnext 30006]
+
+  ID 9001  [grouplist   ]  VideoOSDBookmarks.xml:22
+    Label: $LOCALIZE[294]
+
+  ID 9002  [list        ]  Home.xml:714
+    Label: $VAR[MasterWorkShortMenuLabel]
+
+  ID 9003  [list        ]  Home.xml:770
+    Label: $VAR[MasterWorkShortMenuLabel]
+
+  ID 9004  [grouplist   ]  MasterWork_Resume.xml:121
+    Label: $INFO[Window.Property(resume_label)]
+
+  ID 9049  [button      ]  Includes_Views_SideMenu.xml:6
+    Label: $LOCALIZE[31899]
+
+  ID 9050  [grouplist   ]  Includes_Views_SideMenu.xml:77
+    Label: [B]$LOCALIZE[31177][/B]
+
+  ID 9051  [label       ]  Includes_Views_SideMenu.xml:100
+    Label: [B]$LOCALIZE[31177][/B]
+
+  ID 9052  [label       ]  Includes_Views_SideMenu.xml:194
+    Label: [B]$LOCALIZE[31178][/B]
+
+  ID 9060  [button      ]  Includes_Views_SideMenu.xml:346
+    Label: $LOCALIZE[31588]
+
+  ID 9061  [button      ]  Includes_Views_SideMenu.xml:256
+    Label: $LOCALIZE[31002]
+
+  ID 9068  [button      ]  Includes_Views_SideMenu.xml:332
+    Label: ▶  $LOCALIZE[31595]
+
+  ID 9069  [button      ]  Includes_Views_SideMenu.xml:318
+    Label: $LOCALIZE[31833]
+    Comment: in an add-on: open the settings of that add-on
+
+  ID 9070  [button      ]  Includes_Views_SideMenu.xml:271
+    Label: $LOCALIZE[31839]
+    Comment: Go to playlist (as in Estuary): only when something is queued
+
+  ID 9071  [button      ]  Includes_Views_SideMenu.xml:288
+    Label: $LOCALIZE[31839]
+    Comment: Go to playlist (as in Estuary): only when something is queued
+
+  ID 9072  [button      ]  Includes_Views_SideMenu.xml:125
+    Label: $LOCALIZE[31867]: $VAR[MasterWorkS56EpsLabel]
+
+  ID 9090  [button      ]  Home.xml:430
+    Comment: Focus proxy id=9090: Left widget edge exit -> focuses 9000 ONLY when Left dock is active, else wraps active row to end
+
+  ID 9091  [button      ]  Home.xml:458
+    Comment: Wrap-around proxy id=9091: second press on dock wraps cleanly to active page/widgets (never traps focus!)
+
+  ID 9092  [button      ]  Home.xml:444
+    Comment: Focus proxy id=9092: Right edge exit -> focuses 9001 when Right dock is active, else wraps active panel/row to item #1
+
+  ID 9093  [button      ]  Home.xml:503
+    Comment: Top-of-content proxy id=9093: pressing Up on top row/tiles focuses Top dock 9003, else returns to active content
+
+  ID 9094  [button      ]  Home.xml:516
+    Comment: Bottom-of-content proxy id=9094: pressing Down on bottom row/tiles focuses Bottom dock 9002, else returns to active content
+
+  ID 9095  [button      ]  Home.xml:529
+    Comment: Dock-to-content proxy id=9095: enters Add-ons (9340), Settings (9350), Power (9360), or Widgets (9100/9101)
+
+  ID 9096  [button      ]  Home.xml:544
+    Comment: Active-dock proxy id=9096: pressing Back anywhere on Home focuses whichever edge dock (9000..9003) is active
+
+  ID 9100  [list        ]  Settings.xml:260
+    Label: $INFO[ListItem.Label]
+
+  ID 9101  [grouplist   ]  SkinSettings.xml:210
+    Label: $LOCALIZE[31140]
+
+  ID 9102  [grouplist   ]  SkinSettings.xml:302
+    Label: $LOCALIZE[31162]
+
+  ID 9103  [grouplist   ]  SkinSettings.xml:406
+    Label: $LOCALIZE[31826]
+
+  ID 9104  [grouplist   ]  SkinSettings.xml:501
+    Label: $LOCALIZE[31133]
+
+  ID 9105  [grouplist   ]  SkinSettings.xml:596
+    Label: $LOCALIZE[31169]
+
+  ID 9106  [button      ]  DialogButtonMenu.xml:180
+    Label: $LOCALIZE[13017]
+
+  ID 9107  [grouplist   ]  SkinSettings.xml:647
+    Label: $LOCALIZE[31136]
+
+  ID 9108  [grouplist   ]  SkinSettings.xml:667
+    Label: $LOCALIZE[31107]
+
+  ID 9109  [grouplist   ]  SkinSettings.xml:771
+    Label: $LOCALIZE[31910]
+
+  ID 9121  [button      ]  DialogButtonMenu.xml:37
+    Label: $INFO[Skin.String(masterwork.pm.c1.label)]
+    Comment: your own buttons first (Settings > Skin settings > Power menu), then Kodi's own (each can be hidden)
+
+  ID 9122  [button      ]  DialogButtonMenu.xml:50
+    Label: $INFO[Skin.String(masterwork.pm.c2.label)]
+
+  ID 9123  [button      ]  DialogButtonMenu.xml:63
+    Label: $INFO[Skin.String(masterwork.pm.c3.label)]
+
+  ID 9124  [button      ]  DialogButtonMenu.xml:76
+    Label: $INFO[Skin.String(masterwork.pm.c4.label)]
+
+  ID 9125  [button      ]  DialogButtonMenu.xml:89
+    Label: $INFO[Skin.String(masterwork.pm.c5.label)]
+
+  ID 9126  [button      ]  DialogButtonMenu.xml:102
+    Label: $INFO[Skin.String(masterwork.pm.c6.label)]
+
+  ID 9190  [button      ]  SkinSettings.xml:204
+    Label: $LOCALIZE[31869]
+    Comment: 2.1.3: Right from the menu lands on this button, so you can see where you are (it was an image)
+
+  ID 9199  [label       ]  Home.xml:326
+    Label: $VAR[MasterWorkNextWidgetLabel]
+
+  ID 9250  [group       ]  Viewtype_50_PosterWall.xml:132
+    Label: $INFO[ListItem.Label]$VAR[MasterWorkRowArtist]
+
+  ID 9251  [group       ]  Viewtype_51_PictureWall.xml:74
+    Label: $INFO[ListItem.Label]
+
+  ID 9252  [group       ]  Viewtype_52_PosterGrid.xml:291
+
+  ID 9253  [group       ]  Viewtype_53_UpList.xml:50
+    Label: $INFO[ListItem.Label]
+
+  ID 9254  [group       ]  Includes_Views_MediaViews.xml:28
+    Label: $INFO[ListItem.Label]
+
+  ID 9255  [group       ]  Viewtype_55_LogoWall.xml:35
+    Label: $INFO[ListItem.Episode,,.  ]$INFO[ListItem.Title]
+
+  ID 9256  [group       ]  Viewtype_56_SeriesPage.xml:135
+    Label: ▶  $VAR[MasterWorkS56Play]
+
+  ID 9257  [group       ]  Viewtype_57_EpisodeList.xml:120
+    Label: $INFO[ListItem.Label]
+
+  ID 9258  [group       ]  Viewtype_58_SeasonPage.xml:28
+    Label: ▶  $VAR[S58Play]
+
+  ID 9273  [group       ]  Includes_Views2_Part1.xml:14
+    Label: $VAR[ItemTitle]
+
+  ID 9274  [group       ]  Includes_Views2_Part1.xml:88
+    Label: $INFO[ListItem.Label]
+
+  ID 9275  [group       ]  Includes_Views2_Part2.xml:5
+    Label: $INFO[ListItem.Label]
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  ID 9276  [group       ]  Includes_Views2_Part2.xml:768
+    Label: $VAR[ItemSE]
+
+  ID 9277  [group       ]  Includes_Views2_Part2.xml:938
+    Label: $INFO[ListItem.Title]
+
+  ID 9278  [group       ]  Includes_Views2_Part2.xml:1161
+    Label: $INFO[ListItem.TVShowTitle,,  ·  ]$VAR[ItemSE]
+
+  ID 9279  [group       ]  Includes_Views2_Part2.xml:1425
+    Label: $INFO[ListItem.TVShowTitle,,  ·  ]$VAR[ItemSE]
+
+  ID 9280  [group       ]  Includes_Views2_Part2.xml:1599
+    Label: $VAR[ItemSE]$INFO[ListItem.Title,  ·  ]
+
+  ID 9286  [group       ]  Includes_Views2_Part3.xml:5
+    Label: $INFO[ListItem.Label]
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  ID 9340  [list        ]  Includes_Home_Nav_Panels.xml:974
+    Label: $INFO[ListItem.Label]
+
+  ID 9341  [list        ]  Includes_Home_Nav_Panels.xml:987
+    Label: $INFO[ListItem.Label]
+
+  ID 9350  [panel       ]  Includes_Home_Nav_Panels.xml:1008
+    Label: $INFO[ListItem.Label]
+
+  ID 9360  [list        ]  Includes_Home_Nav_Panels.xml:1034
+    Label: $INFO[ListItem.Label]
+
+  ID 9400  [button      ]  Includes_Home_Chrome.xml:378
+    Label: $VAR[MasterWorkNowBarTitle]
+
+  ID 9401  [button      ]  Includes_Home_Nav_Panels.xml:104
+    Label: $INFO[Window(home).Property(masterwork.pl.1.label)]
+
+  ID 9402  [button      ]  Includes_Home_Nav_Panels.xml:125
+    Label: $INFO[Window(home).Property(masterwork.pl.2.label)]
+
+  ID 9403  [button      ]  Includes_Home_Nav_Panels.xml:146
+    Label: $INFO[Window(home).Property(masterwork.pl.3.label)]
+
+  ID 9404  [button      ]  Includes_Home_Nav_Panels.xml:167
+    Label: $INFO[Window(home).Property(masterwork.pl.4.label)]
+
+  ID 9405  [button      ]  Includes_Home_Nav_Panels.xml:188
+    Label: $INFO[Window(home).Property(masterwork.pl.5.label)]
+
+  ID 9406  [button      ]  Includes_Home_Nav_Panels.xml:209
+    Label: $INFO[Window(home).Property(masterwork.pl.6.label)]
+
+  ID 9407  [button      ]  Includes_Home_Nav_Panels.xml:230
+    Label: $INFO[Window(home).Property(masterwork.pl.7.label)]
+
+  ID 9408  [button      ]  Includes_Home_Nav_Panels.xml:251
+    Label: $INFO[Window(home).Property(masterwork.pl.8.label)]
+
+  ID 9409  [button      ]  Includes_Home_Nav_Panels.xml:272
+    Label: $INFO[Window(home).Property(masterwork.pl.9.label)]
+
+  ID 9410  [button      ]  Includes_Home_Nav_Panels.xml:293
+    Label: $INFO[Window(home).Property(masterwork.pl.10.label)]
+
+  ID 9411  [button      ]  Includes_Home_Nav_Panels.xml:314
+    Label: $INFO[Window(home).Property(masterwork.pl.11.label)]
+
+  ID 9412  [button      ]  Includes_Home_Nav_Panels.xml:335
+    Label: $INFO[Window(home).Property(masterwork.pl.12.label)]
+
+  ID 9413  [button      ]  Includes_Home_Nav_Panels.xml:356
+    Label: $INFO[Window(home).Property(masterwork.pl.13.label)]
+
+  ID 9414  [button      ]  Includes_Home_Nav_Panels.xml:377
+    Label: $INFO[Window(home).Property(masterwork.pl.14.label)]
+
+  ID 9415  [button      ]  Includes_Home_Nav_Panels.xml:398
+    Label: $INFO[Window(home).Property(masterwork.pl.15.label)]
+
+  ID 9416  [button      ]  Includes_Home_Nav_Panels.xml:419
+    Label: $INFO[Window(home).Property(masterwork.pl.16.label)]
+
+  ID 9417  [button      ]  Includes_Home_Nav_Panels.xml:440
+    Label: $INFO[Window(home).Property(masterwork.pl.17.label)]
+
+  ID 9418  [button      ]  Includes_Home_Nav_Panels.xml:461
+    Label: $INFO[Window(home).Property(masterwork.pl.18.label)]
+
+  ID 9419  [button      ]  Includes_Home_Nav_Panels.xml:482
+    Label: $INFO[Window(home).Property(masterwork.pl.19.label)]
+
+  ID 9420  [button      ]  Includes_Home_Nav_Panels.xml:503
+    Label: $INFO[Window(home).Property(masterwork.pl.20.label)]
+
+  ID 9421  [button      ]  Includes_Home_Nav_Panels.xml:530
+    Label: $INFO[Window(home).Property(masterwork.pl.1.label)]
+
+  ID 9422  [button      ]  Includes_Home_Nav_Panels.xml:551
+    Label: $INFO[Window(home).Property(masterwork.pl.2.label)]
+
+  ID 9423  [button      ]  Includes_Home_Nav_Panels.xml:572
+    Label: $INFO[Window(home).Property(masterwork.pl.3.label)]
+
+  ID 9424  [button      ]  Includes_Home_Nav_Panels.xml:593
+    Label: $INFO[Window(home).Property(masterwork.pl.4.label)]
+
+  ID 9425  [button      ]  Includes_Home_Nav_Panels.xml:614
+    Label: $INFO[Window(home).Property(masterwork.pl.5.label)]
+
+  ID 9426  [button      ]  Includes_Home_Nav_Panels.xml:635
+    Label: $INFO[Window(home).Property(masterwork.pl.6.label)]
+
+  ID 9427  [button      ]  Includes_Home_Nav_Panels.xml:656
+    Label: $INFO[Window(home).Property(masterwork.pl.7.label)]
+
+  ID 9428  [button      ]  Includes_Home_Nav_Panels.xml:677
+    Label: $INFO[Window(home).Property(masterwork.pl.8.label)]
+
+  ID 9429  [button      ]  Includes_Home_Nav_Panels.xml:698
+    Label: $INFO[Window(home).Property(masterwork.pl.9.label)]
+
+  ID 9430  [button      ]  Includes_Home_Nav_Panels.xml:719
+    Label: $INFO[Window(home).Property(masterwork.pl.10.label)]
+
+  ID 9431  [button      ]  Includes_Home_Nav_Panels.xml:740
+    Label: $INFO[Window(home).Property(masterwork.pl.11.label)]
+
+  ID 9432  [button      ]  Includes_Home_Nav_Panels.xml:761
+    Label: $INFO[Window(home).Property(masterwork.pl.12.label)]
+
+  ID 9433  [button      ]  Includes_Home_Nav_Panels.xml:782
+    Label: $INFO[Window(home).Property(masterwork.pl.13.label)]
+
+  ID 9434  [button      ]  Includes_Home_Nav_Panels.xml:803
+    Label: $INFO[Window(home).Property(masterwork.pl.14.label)]
+
+  ID 9435  [button      ]  Includes_Home_Nav_Panels.xml:824
+    Label: $INFO[Window(home).Property(masterwork.pl.15.label)]
+
+  ID 9436  [button      ]  Includes_Home_Nav_Panels.xml:845
+    Label: $INFO[Window(home).Property(masterwork.pl.16.label)]
+
+  ID 9437  [button      ]  Includes_Home_Nav_Panels.xml:866
+    Label: $INFO[Window(home).Property(masterwork.pl.17.label)]
+
+  ID 9438  [button      ]  Includes_Home_Nav_Panels.xml:887
+    Label: $INFO[Window(home).Property(masterwork.pl.18.label)]
+
+  ID 9439  [button      ]  Includes_Home_Nav_Panels.xml:908
+    Label: $INFO[Window(home).Property(masterwork.pl.19.label)]
+
+  ID 9440  [button      ]  Includes_Home_Nav_Panels.xml:929
+    Label: $INFO[Window(home).Property(masterwork.pl.20.label)]
+
+  ID 9700  [group       ]  VideoFullScreen.xml:65
+    Label: $INFO[Window(Home).Property(live.sc.h)]
+    Comment: sport: the scoreboard top left (P1)
+
+  ID 9800  [group       ]  Includes_Views_SideMenu.xml:380
+    Label: [B]$LOCALIZE[31588][/B]
+    Comment: Quick Filters: modal panel
+
+  ID 9803  [grouplist   ]  Includes_Views_SideMenu.xml:380
+    Label: $LOCALIZE[31590]
+
+  ID 9810  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: $LOCALIZE[31590]
+
+  ID 9811  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: $LOCALIZE[31591]
+
+  ID 9812  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: $LOCALIZE[31927]
+
+  ID 9813  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: $LOCALIZE[31593]
+
+  ID 9814  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Studio
+
+  ID 9815  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Director
+
+  ID 9816  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Writer
+
+  ID 9817  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Collections
+
+  ID 9818  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: $LOCALIZE[31581]
+
+  ID 9819  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Oldest added
+
+  ID 9820  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Highly rated
+
+  ID 9821  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Tags
+
+  ID 9822  [button      ]  Includes_Views_SideMenu.xml:380
+    Label: Composer
+
+  ID 9901  [group       ]  Includes_Home_Chrome.xml:30
+
+  ID 9902  [group       ]  Includes_Home_Chrome.xml:31
+
+  ID 9903  [group       ]  Includes_Home_Chrome.xml:32
+
+  ID 9904  [group       ]  Includes_Home_Chrome.xml:33
+
+  ID 9905  [group       ]  Includes_Home_Chrome.xml:34
+
+  ID 9906  [group       ]  Includes_Home_Chrome.xml:35
+
+  ID 9907  [group       ]  Includes_Home_Chrome.xml:36
+
+  ID 9908  [group       ]  Includes_Home_Chrome.xml:37
+
+  ID 9909  [group       ]  Includes_Home_Chrome.xml:38
+
+  ID 9910  [group       ]  Includes_Home_Chrome.xml:39
+
+  ID 9911  [group       ]  Includes_Home_Chrome.xml:40
+
+  ID 9912  [group       ]  Includes_Home_Chrome.xml:41
+
+  ID 9913  [group       ]  Includes_Home_Chrome.xml:42
+
+  ID 9914  [group       ]  Includes_Home_Chrome.xml:43
+
+  ID 9915  [group       ]  Includes_Home_Chrome.xml:44
+
+  ID 9916  [group       ]  Includes_Home_Chrome.xml:45
+
+  ID 9917  [group       ]  Includes_Home_Chrome.xml:46
+
+  ID 9918  [group       ]  Includes_Home_Chrome.xml:47
+
+  ID 9919  [group       ]  Includes_Home_Chrome.xml:48
+
+  ID 9920  [group       ]  Includes_Home_Chrome.xml:49
+
+  ID 9921  [group       ]  Includes_Home_Chrome.xml:50
+
+  ID 9922  [group       ]  Includes_Home_Chrome.xml:51
+
+  ID 9923  [group       ]  Includes_Home_Chrome.xml:52
+
+  ID 9924  [group       ]  Includes_Home_Chrome.xml:53
+
+  ID 9925  [group       ]  Includes_Home_Chrome.xml:54
+
+  ID 9926  [group       ]  Includes_Home_Chrome.xml:55
+
+  ID 9927  [group       ]  Includes_Home_Chrome.xml:56
+
+  ID 9928  [group       ]  Includes_Home_Chrome.xml:57
+
+  ID 9929  [group       ]  Includes_Home_Chrome.xml:58
+
+  ID 9930  [group       ]  Includes_Home_Chrome.xml:59
+
+  ID 9931  [group       ]  Includes_Home_Chrome.xml:60
+
+  ID 9932  [group       ]  Includes_Home_Chrome.xml:61
+
+  ID 9933  [group       ]  Includes_Home_Chrome.xml:62
+
+  ID 9934  [group       ]  Includes_Home_Chrome.xml:63
+
+  ID 9935  [group       ]  Includes_Home_Chrome.xml:64
+
+  ID 9936  [group       ]  Includes_Home_Chrome.xml:65
+
+  ID 9937  [group       ]  Includes_Home_Chrome.xml:66
+
+  ID 9938  [group       ]  Includes_Home_Chrome.xml:67
+
+  ID 9939  [group       ]  Includes_Home_Chrome.xml:68
+
+  ID 9940  [group       ]  Includes_Home_Chrome.xml:69
+
+  ID 9941  [group       ]  Includes_Home_Chrome.xml:70
+
+  ID 9942  [group       ]  Includes_Home_Chrome.xml:71
+
+  ID 9943  [group       ]  Includes_Home_Chrome.xml:72
+
+  ID 9944  [group       ]  Includes_Home_Chrome.xml:73
+
+  ID 9945  [group       ]  Includes_Home_Chrome.xml:74
+
+  ID 9946  [group       ]  Includes_Home_Chrome.xml:75
+
+  ID 9947  [group       ]  Includes_Home_Chrome.xml:76
+
+  ID 9948  [group       ]  Includes_Home_Chrome.xml:77
+
+  ID 9949  [group       ]  Includes_Home_Chrome.xml:78
+
+  ID 9950  [group       ]  Includes_Home_Chrome.xml:79
+
+  ID 9951  [group       ]  Includes_Home_Chrome.xml:80
+
+  ID 9952  [group       ]  Includes_Home_Chrome.xml:81
+
+  ID 9953  [group       ]  Includes_Home_Chrome.xml:82
+
+  ID 9954  [group       ]  Includes_Home_Chrome.xml:83
+
+  ID 9955  [group       ]  Includes_Home_Chrome.xml:84
+
+  ID 9956  [group       ]  Includes_Home_Chrome.xml:85
+
+  ID 9957  [group       ]  Includes_Home_Chrome.xml:86
+
+  ID 9958  [group       ]  Includes_Home_Chrome.xml:87
+
+  ID 9959  [group       ]  Includes_Home_Chrome.xml:88
+
+  ID 9960  [group       ]  Includes_Home_Chrome.xml:89
+
+  ID 9988  [group       ]  Includes_Home_Chrome.xml:90
+
+  ID 9989  [group       ]  Includes_Home_Chrome.xml:91
+
+  ID 9990  [group       ]  Includes_Home_Chrome.xml:92
+
+  ID 9991  [group       ]  Includes_Home_Chrome.xml:93
+
+  ID 21101  [group       ]  SkinSettings.xml:231
+    Label: $LOCALIZE[31141]
+
+  ID 21102  [group       ]  SkinSettings.xml:238
+    Label: $LOCALIZE[31413]
+
+  ID 21103  [group       ]  SkinSettings.xml:246
+    Label: $LOCALIZE[31143]
+
+  ID 21104  [group       ]  SkinSettings.xml:708
+    Label: $LOCALIZE[31144]
+
+  ID 21105  [group       ]  SkinSettings.xml:253
+    Label: $LOCALIZE[31060]
+
+  ID 21106  [group       ]  SkinSettings.xml:282
+    Label: $LOCALIZE[31146]
+
+  ID 21107  [group       ]  SkinSettings.xml:287
+    Label: $LOCALIZE[31147]
+
+  ID 21108  [group       ]  SkinSettings.xml:294
+    Label: $LOCALIZE[31148]
+
+  ID 21109  [group       ]  SkinSettings.xml:258
+    Label: $LOCALIZE[31533]
+
+  ID 21110  [group       ]  SkinSettings.xml:271
+    Label: $LOCALIZE[31543]
+
+  ID 21111  [group       ]  SkinSettings.xml:273
+    Label: $LOCALIZE[31549]
+
+  ID 21112  [group       ]  SkinSettings.xml:259
+    Label: $LOCALIZE[31804]
+
+  ID 21198  [group       ]  SkinSettings.xml:341
+    Label: Menu Bar Style
+
+  ID 21202  [group       ]  SkinSettings.xml:352
+    Label: $LOCALIZE[31150]
+
+  ID 21203  [group       ]  SkinSettings.xml:358
+    Label: $LOCALIZE[31151]
+
+  ID 21204  [group       ]  SkinSettings.xml:365
+    Label: $LOCALIZE[31152]
+
+  ID 21205  [group       ]  SkinSettings.xml:372
+    Label: $LOCALIZE[31153]
+
+  ID 21206  [group       ]  SkinSettings.xml:377
+    Label: $LOCALIZE[31154]
+
+  ID 21207  [group       ]  SkinSettings.xml:382
+    Label: $LOCALIZE[31155]
+
+  ID 21209  [group       ]  SkinSettings.xml:452
+    Label: $LOCALIZE[31159]
+
+  ID 21210  [group       ]  SkinSettings.xml:457
+    Label: $LOCALIZE[31434]
+
+  ID 21211  [group       ]  SkinSettings.xml:464
+    Label: $LOCALIZE[31161]
+
+  ID 21212  [group       ]  SkinSettings.xml:469
+    Label: $LOCALIZE[31441]
+
+  ID 21216  [group       ]  SkinSettings.xml:475
+    Label: $LOCALIZE[31937]
+
+  ID 21217  [group       ]  SkinSettings.xml:534
+    Label: $LOCALIZE[31436]
+
+  ID 21218  [group       ]  SkinSettings.xml:540
+    Label: $LOCALIZE[31438]
+
+  ID 21219  [group       ]  SkinSettings.xml:387
+    Label: $LOCALIZE[31539]
+
+  ID 21220  [group       ]  SkinSettings.xml:388
+    Label: $LOCALIZE[31545]
+
+  ID 21222  [group       ]  SkinSettings.xml:389
+    Label: $LOCALIZE[31555]
+
+  ID 21223  [group       ]  SkinSettings.xml:463
+    Label: $LOCALIZE[31569]
+
+  ID 21225  [group       ]  SkinSettings.xml:272
+    Label: $LOCALIZE[31886]
+
+  ID 21230  [group       ]  SkinSettings.xml:420
+    Label: $LOCALIZE[31822]
+
+  ID 21231  [group       ]  SkinSettings.xml:431
+    Label: $LOCALIZE[31813]
+
+  ID 21232  [group       ]  SkinSettings.xml:435
+    Label: $LOCALIZE[31810]
+
+  ID 21234  [group       ]  SkinSettings.xml:439
+    Label: $LOCALIZE[31793]
+
+  ID 21235  [group       ]  SkinSettings.xml:443
+    Label: $LOCALIZE[31900]
+
+  ID 21236  [group       ]  SkinSettings.xml:447
+    Label: $LOCALIZE[31902]
+
+  ID 21238  [group       ]  SkinSettings.xml:480
+    Label: $LOCALIZE[31954]
+
+  ID 21239  [group       ]  SkinSettings.xml:485
+    Label: $LOCALIZE[31959]
+
+  ID 21240  [group       ]  SkinSettings.xml:490
+    Label: $LOCALIZE[31961]
+
+  ID 21241  [group       ]  SkinSettings.xml:495
+    Label: $LOCALIZE[31963]
+
+  ID 21242  [group       ]  SkinSettings.xml:390
+    Label: $LOCALIZE[31965]
+
+  ID 21243  [group       ]  SkinSettings.xml:395
+    Label: $LOCALIZE[31967]
+
+  ID 21244  [group       ]  SkinSettings.xml:400
+    Label: $LOCALIZE[31969]
+
+  ID 21290  [group       ]  SkinSettings.xml:357
+    Label: $LOCALIZE[31660]
+
+  ID 21301  [group       ]  SkinSettings.xml:323
+    Label: $LOCALIZE[31105]
+
+  ID 21302  [group       ]  SkinSettings.xml:345
+    Label: $LOCALIZE[31106]
+    Comment: chained from 21198
+
+  ID 21305  [group       ]  SkinSettings.xml:329
+    Label: $LOCALIZE[31654]
+
+  ID 21310  [button      ]  SkinSettings.xml:335
+    Label: Menu Bar Position
+
+  ID 21401  [group       ]  SkinSettings.xml:522
+    Label: $LOCALIZE[31164]
+
+  ID 21402  [group       ]  SkinSettings.xml:528
+    Label: $LOCALIZE[31165]
+
+  ID 21403  [group       ]  SkinSettings.xml:580
+    Label: $LOCALIZE[31166]
+
+  ID 21404  [group       ]  SkinSettings.xml:554
+    Label: $LOCALIZE[31183]
+
+  ID 21405  [group       ]  SkinSettings.xml:561
+    Label: $LOCALIZE[31450]
+
+  ID 21406  [group       ]  SkinSettings.xml:566
+    Label: $LOCALIZE[31185]
+
+  ID 21501  [group       ]  SkinSettings.xml:640
+    Label: $LOCALIZE[31411]
+
+  ID 21502  [group       ]  SkinSettings.xml:714
+    Label: $LOCALIZE[31167]
+
+  ID 21503  [group       ]  SkinSettings.xml:720
+    Label: $LOCALIZE[31455]
+
+  ID 21509  [group       ]  SkinSettings.xml:623
+    Label: $LOCALIZE[31457]
+
+  ID 21525  [group       ]  SkinSettings.xml:635
+    Label: $LOCALIZE[31796]
+
+  ID 21526  [group       ]  SkinSettings.xml:629
+    Label: $LOCALIZE[31930]
+
+  ID 21601  [group       ]  SkinSettings.xml:617
+    Label: $LOCALIZE[31840]
+
+  ID 21701  [group       ]  SkinSettings.xml:660
+    Label: $LOCALIZE[31136]
+
+  ID 21801  [group       ]  SkinSettings.xml:688
+    Label: $LOCALIZE[31469]
+
+  ID 21802  [group       ]  SkinSettings.xml:694
+    Label: $LOCALIZE[31471]
+
+  ID 21803  [group       ]  SkinSettings.xml:734
+    Label: $LOCALIZE[31170]
+
+  ID 21804  [group       ]  SkinSettings.xml:740
+    Label: $LOCALIZE[31171]
+
+  ID 21805  [group       ]  SkinSettings.xml:752
+    Label: $LOCALIZE[31172]
+
+  ID 21806  [group       ]  SkinSettings.xml:758
+    Label: $LOCALIZE[31173]
+
+  ID 21807  [group       ]  SkinSettings.xml:764
+    Label: $LOCALIZE[31477]
+
+  ID 21809  [group       ]  SkinSettings.xml:746
+    Label: $LOCALIZE[31669]
+
+  ID 21903  [group       ]  SkinSettings.xml:800
+    Label: $LOCALIZE[31917]
+
+  ID 21904  [group       ]  SkinSettings.xml:804
+    Label: $LOCALIZE[31918]
+
+  ID 21905  [group       ]  SkinSettings.xml:808
+    Label: $LOCALIZE[31919]
+
+  ID 21906  [group       ]  SkinSettings.xml:812
+    Label: $LOCALIZE[31920]
+
+  ID 22201  [group       ]  SkinSettings.xml:351
+    Label: $LOCALIZE[31149]
+
+  ID 22203  [group       ]  SkinSettings.xml:451
+    Label: $LOCALIZE[31158]
+
+  ID 22206  [group       ]  SkinSettings.xml:419
+    Label: $LOCALIZE[31826]
+
+  ID 22207  [group       ]  SkinSettings.xml:243
+    Label: Skin Font
+
+  ID 22208  [group       ]  SkinSettings.xml:424
+    Label: Media Flag Style
+
+  ID 22209  [group       ]  SkinSettings.xml:426
+    Label: Aspect Flag Format
+
+  ID 22210  [group       ]  SkinSettings.xml:425
+    Label: Media Flag Fill
+
+  ID 22211  [group       ]  SkinSettings.xml:427
+    Label: Bit Depth &amp; Color Space Flags
+
+  ID 22212  [group       ]  SkinSettings.xml:428
+    Label: Focus Ring Style
+
+  ID 22213  [group       ]  SkinSettings.xml:429
+    Label: Thick Focus Rings
+
+  ID 22214  [group       ]  SkinSettings.xml:430
+    Label: Clear Focus Ring Cache
+
+  ID 22310  [group       ]  SkinSettings.xml:335
+    Label: Menu Bar Position
+
+  ID 59160  [scrollbar   ]  Viewtype_591_UltrawideShowcase.xml:232
+    Label: [B]UP NEXT IN LIST[/B]
+
+  ID 59260  [scrollbar   ]  Viewtype_592_TwoPanePosters.xml:173
+    Label: [B]$INFO[ListItem.Title][/B]
+
+  ID 59299  [button      ]  Viewtype_592_TwoPanePosters.xml:73
+    Label: Switch to List
+    Comment: 3. CAROUSEL & PORTRAIT / SQUARE MODE
+
+  ID 59360  [scrollbar   ]  Viewtype_593_TwoPaneList.xml:126
+    Label: [B]$INFO[ListItem.Title][/B]
+
+  ID 59399  [button      ]  Viewtype_593_TwoPaneList.xml:73
+    Label: Switch to Posters
+    Comment: 3. LIST VIEW & PORTRAIT / SQUARE MODE
+
+  ID 59460  [scrollbar   ]  Viewtype_594_PortraitShowcase.xml:20
+    Label: [B]UP NEXT IN LIST[/B]
+
+  ID 59560  [scrollbar   ]  Viewtype_595_PosterShowcaseNoBlurredFanart.xml:22
+    Label: [B]UP NEXT IN LIST[/B]
+
+====================================================================================================
+  VARIABLES (sorted alphabetically)
+====================================================================================================
+
+  Variable: AspectFormatLabel
+    Variables.xml:1661
+
+  Variable: AspectFormatPrefix
+    Variables.xml:2417
+    Comment: Aspect flag path prefix — used by controls that build aspect texture paths
+
+  Variable: AspectOverlayDir
+    Variables.xml:2424
+
+  Variable: CircuitDiffuse
+    Variables.xml:3
+
+  Variable: Dlg32Fg3
+    Variables.xml:401
+
+  Variable: Dlg32Fg6
+    Variables.xml:405
+
+  Variable: FileIcon
+    Variables.xml:590
+
+  Variable: FileThumbFocusBg
+    Variables.xml:486
+
+  Variable: FileThumbFocusText
+    Variables.xml:490
+
+  Variable: FlagAspectFill
+    Variables.xml:2428
+    Comment: Aspect fill subdirectory — fill or solid
+
+  Variable: FlagBitDepth
+    Variables.xml:2430
+    Comment: Bit Depth flag filename (maps window property to media/flags font/black or tintable)
+
+  Variable: FlagColorSpace
+    Variables.xml:2438
+    Comment: Colour Space flag filename (maps window property to media/flags font/black or tintable)
+
+  Variable: FlagFgColAll
+    Variables.xml:2422
+    Comment: Aspect overlay directory — black for all/hdr (tinted by fill bg), tintable for OLED
+
+  Variable: FlagFgColHdr
+    Variables.xml:2423
+    Comment: Aspect overlay directory — black for all/hdr (tinted by fill bg), tintable for OLED
+
+  Variable: FlagFillBg
+    Variables.xml:2426
+    Comment: Media Flag Fill background — gradient (diagonal) or solid
+
+  Variable: FlagFillLabel
+    Variables.xml:1650
+
+  Variable: FlagStyleDirAll
+    Variables.xml:2084
+    Comment: Flag style for general badges: empty → black (Pure Black), hdr/all → tintable
+
+  Variable: FlagStyleDirHdr
+    Variables.xml:2086
+    Comment: Flag style for HDR badges: always tintable
+
+  Variable: FontsetFlagPath
+    Variables.xml:2075
+    Comment: Fontset prefix: Default/iMWriting/iMWritingPropo → serif, iMWritingMono → mono, Inter → inter
+
+  Variable: Guide32Episode
+    Variables.xml:424
+
+  Variable: Guide32Kicker
+    Variables.xml:417
+
+  Variable: Guide32Left
+    Variables.xml:421
+
+  Variable: GuideFavLabel
+    Variables.xml:7
+
+  Variable: InfoAge
+    Variables.xml:2041
+
+  Variable: InfoKicker
+    Variables.xml:2025
+    Comment: 3.0.35: the info page as the series page
+
+  Variable: InfoStatus
+    Variables.xml:2035
+
+  Variable: InfoTabLine1
+    Includes_Info.xml:27
+
+  Variable: InfoTabLine2
+    Includes_Info.xml:35
+
+  Variable: InfoTabLine3
+    Includes_Info.xml:43
+
+  Variable: InfoTabLine4
+    Includes_Info.xml:51
+
+  Variable: InfoTabLine5
+    Includes_Info.xml:59
+
+  Variable: InfoTabText1
+    Includes_Info.xml:23
+
+  Variable: InfoTabText2
+    Includes_Info.xml:31
+
+  Variable: InfoTabText3
+    Includes_Info.xml:39
+
+  Variable: InfoTabText4
+    Includes_Info.xml:47
+
+  Variable: InfoTabText5
+    Includes_Info.xml:55
+
+  Variable: ItemClearlogo
+    Variables.xml:38
+
+  Variable: ItemDuration
+    Variables.xml:287
+
+  Variable: ItemFanart
+    Variables.xml:70
+
+  Variable: ItemLandscape
+    Variables.xml:47
+
+  Variable: ItemLogo
+    Variables.xml:254
+
+  Variable: ItemPoster
+    Variables.xml:19
+
+  Variable: ItemRating
+    Variables.xml:262
+
+  Variable: ItemSE
+    Variables.xml:258
+
+  Variable: ItemTitle
+    Variables.xml:14
+    Comment: Title shown big: the show for episodes, otherwise the title
+
+  Variable: LiveAudio
+    Variables.xml:464
+
+  Variable: LiveChName
+    Variables.xml:586
+
+  Variable: LiveFps
+    Variables.xml:456
+
+  Variable: LiveRes
+    Variables.xml:452
+
+  Variable: LiveSportPauseCol
+    Variables.xml:494
+
+  Variable: LiveTabrace
+    Variables.xml:510
+
+  Variable: LiveTabstats
+    Variables.xml:498
+
+  Variable: LiveTabtable
+    Variables.xml:506
+
+  Variable: LiveTabtimeline
+    Variables.xml:502
+
+  Variable: LiveTlCol1
+    Variables.xml:514
+
+  Variable: LiveTlCol10
+    Variables.xml:568
+
+  Variable: LiveTlCol11
+    Variables.xml:574
+
+  Variable: LiveTlCol12
+    Variables.xml:580
+
+  Variable: LiveTlCol2
+    Variables.xml:520
+
+  Variable: LiveTlCol3
+    Variables.xml:526
+
+  Variable: LiveTlCol4
+    Variables.xml:532
+
+  Variable: LiveTlCol5
+    Variables.xml:538
+
+  Variable: LiveTlCol6
+    Variables.xml:544
+
+  Variable: LiveTlCol7
+    Variables.xml:550
+
+  Variable: LiveTlCol8
+    Variables.xml:556
+
+  Variable: LiveTlCol9
+    Variables.xml:562
+
+  Variable: MasterWorkAddonKick
+    Includes_Home_Nav_Panels.xml:67
+
+  Variable: MasterWorkAddonName
+    Includes_Home_Nav_Panels.xml:63
+
+  Variable: MasterWorkAddonSummary
+    Includes_Home_Nav_Panels.xml:71
+
+  Variable: MasterWorkAddonText
+    Includes_Home_Nav_Panels.xml:75
+
+  Variable: MasterWorkArtPreview
+    Variables.xml:85
+    Comment: MasterWork Options > Choose art: the full picture of the focused choice (the list itself shows a small one)
+
+  Variable: MasterWorkBarId
+    Includes_Home_Nav_Panels.xml:28
+
+  Variable: MasterWorkBestTag
+    Variables.xml:266
+    Comment: 3.0.10: the Dutch plot from TMDB when the library only has an English one (scripts/info.py load_extras)
+
+  Variable: MasterWorkCleanMPAA
+    Variables.xml:2483
+
+  Variable: MasterWorkCroppedClearlogo
+    Variables.xml:42
+
+  Variable: MasterWorkEndTime
+    Variables.xml:275
+    Comment: 3.0.28: "ends at" on the info page (Skin settings > Lists and info page > Details page)
+
+  Variable: MasterWorkEpAtmos
+    Variables.xml:444
+
+  Variable: MasterWorkEpAudio
+    Variables.xml:436
+
+  Variable: MasterWorkEpBadgeUrl
+    Variables.xml:245
+
+  Variable: MasterWorkEpCh
+    Variables.xml:447
+
+  Variable: MasterWorkEpHdr
+    Variables.xml:430
+
+  Variable: MasterWorkEpSlot1
+    Variables.xml:173
+
+  Variable: MasterWorkEpSlot2
+    Variables.xml:182
+
+  Variable: MasterWorkEpSlot3
+    Variables.xml:191
+
+  Variable: MasterWorkEpSlot4
+    Variables.xml:200
+
+  Variable: MasterWorkEpSlot5
+    Variables.xml:209
+
+  Variable: MasterWorkEpSlot6
+    Variables.xml:218
+
+  Variable: MasterWorkEpSlot7
+    Variables.xml:227
+
+  Variable: MasterWorkEpSlot8
+    Variables.xml:236
+
+  Variable: MasterWorkEpTech
+    Variables.xml:427
+
+  Variable: MasterWorkEpThumb
+    Variables.xml:248
+
+  Variable: MasterWorkFilterNode
+    Variables.xml:125
+
+  Variable: MasterWorkFilterOldest
+    Variables.xml:137
+
+  Variable: MasterWorkFilterPick
+    Variables.xml:145
+
+  Variable: MasterWorkFilterRecent
+    Variables.xml:133
+
+  Variable: MasterWorkFilterRuntime
+    Variables.xml:149
+
+  Variable: MasterWorkFilterTopRated
+    Variables.xml:141
+
+  Variable: MasterWorkFilterUnwatched
+    Variables.xml:129
+
+  Variable: MasterWorkFilterWriter
+    Variables.xml:153
+
+  Variable: MasterWorkFlagImg_acodec
+    Includes_Player.xml:53
+
+  Variable: MasterWorkFlagImg_atmos
+    Includes_Player.xml:49
+
+  Variable: MasterWorkFlagImg_ch
+    Includes_Player.xml:79
+
+  Variable: MasterWorkFlagImg_hdr
+    Includes_Player.xml:28
+
+  Variable: MasterWorkFlagImg_res
+    Includes_Player.xml:16
+
+  Variable: MasterWorkFlagImg_vcodec
+    Includes_Player.xml:39
+
+  Variable: MasterWorkFoldState_2201
+    Includes_Settings.xml:4
+    Comment: Fold state of the skin settings sections
+
+  Variable: MasterWorkFoldState_2203
+    Includes_Settings.xml:16
+
+  Variable: MasterWorkFoldState_2204
+    Includes_Settings.xml:8
+    Comment: Fold state of the skin settings sections
+
+  Variable: MasterWorkFoldState_2206
+    Includes_Settings.xml:12
+
+  Variable: MasterWorkForYouPath
+    Includes_Home_Vars.xml:933
+
+  Variable: MasterWorkForYouPlot
+    Includes_Home_Vars.xml:928
+
+  Variable: MasterWorkForYouPoster
+    Includes_Home_Vars.xml:929
+
+  Variable: MasterWorkForYouRating
+    Includes_Home_Vars.xml:927
+
+  Variable: MasterWorkForYouYear
+    Includes_Home_Vars.xml:926
+
+  Variable: MasterWorkGlowColour
+    Includes_Home_Vars.xml:583
+
+  Variable: MasterWorkHeroText3
+    Variables.xml:159
+    Comment: the grey lines over a big picture (genres, plot) a shade lighter when "Readable text" is on
+
+  Variable: MasterWorkHeroW11
+    Includes_Home_Chrome.xml:467
+    Comment: 3.1.0: hero/featured images for slots 11–15
+
+  Variable: MasterWorkHeroW12
+    Includes_Home_Chrome.xml:472
+
+  Variable: MasterWorkHeroW13
+    Includes_Home_Chrome.xml:477
+
+  Variable: MasterWorkHeroW14
+    Includes_Home_Chrome.xml:482
+
+  Variable: MasterWorkHeroW15
+    Includes_Home_Chrome.xml:487
+
+  Variable: MasterWorkHomeFanart
+    Includes_Home_Chrome.xml:95
+
+  Variable: MasterWorkImdbRating
+    Variables.xml:1578
+
+  Variable: MasterWorkImdbVotes
+    Variables.xml:1582
+
+  Variable: MasterWorkInfoHdr
+    Variables.xml:63
+
+  Variable: MasterWorkInfoHdrPart
+    Variables.xml:284
+
+  Variable: MasterWorkInfoPlot
+    Variables.xml:270
+    Comment: 3.0.10: the Dutch plot from TMDB when the library only has an English one (scripts/info.py load_extras)
+
+  Variable: MasterWorkInfoRelated
+    Includes_Info.xml:69
+    Comment: Similar titles on the info page: from the video add-on (TMDB recommendations)
+
+  Variable: MasterWorkInfoTech
+    Variables.xml:281
+    Comment: 3.0.29: picture and sound line of the info page: 4K | HEVC | DOLBY VISION P7 FEL | TRUEHD 7.1 | EN · NL
+
+  Variable: MasterWorkInfoWatched
+    Includes_Info.xml:64
+    Comment: MasterWorkAgendaBell variable removed — agenda.py deleted
+
+  Variable: MasterWorkListImdb
+    Variables.xml:1612
+    Comment: 2.1.44 (#31): IMDb in the lists: the add-on's own IMDb score, else the one MasterWork fetched (MDBList / OMDb)
+
+  Variable: MasterWorkListRatingText
+    Variables.xml:1616
+
+  Variable: MasterWorkListScores
+    Variables.xml:1620
+
+  Variable: MasterWorkLogoRtList
+    Variables.xml:1595
+    Comment: Rotten Tomatoes: fresh / rotten tomato, full / spilt popcorn (own rating logos)
+
+  Variable: MasterWorkLogoRtPage
+    Variables.xml:1603
+
+  Variable: MasterWorkLogoRtaList
+    Variables.xml:1599
+
+  Variable: MasterWorkLogoRtaPage
+    Variables.xml:1607
+
+  Variable: MasterWorkMenubarPosLabel
+    Includes_Home_Nav_Panels.xml:37
+
+  Variable: MasterWorkNextReason
+    Includes_Views2_Media.xml:32
+
+  Variable: MasterWorkNextWidgetLabel
+    Includes_Home_Vars.xml:4
+
+  Variable: MasterWorkNowBarIcon
+    Includes_Home_Chrome.xml:452
+
+  Variable: MasterWorkNowBarInk
+    Includes_Home_Chrome.xml:458
+
+  Variable: MasterWorkNowBarInk2
+    Includes_Home_Chrome.xml:462
+
+  Variable: MasterWorkNowBarTitle
+    Includes_Home_Chrome.xml:371
+
+  Variable: MasterWorkPanelGlow
+    Includes_Home_Nav_Panels.xml:55
+
+  Variable: MasterWorkPct
+    Variables.xml:1799
+    Comment: percentage watched: Kodi's own, else WatchedProgress of Fen Light / Red Light (issue #7)
+
+  Variable: MasterWorkPct_8101
+    Variables.xml:1803
+
+  Variable: MasterWorkPct_8102
+    Variables.xml:1807
+
+  Variable: MasterWorkPct_8103
+    Variables.xml:1811
+
+  Variable: MasterWorkPct_8104
+    Variables.xml:1815
+
+  Variable: MasterWorkPct_8105
+    Variables.xml:1819
+
+  Variable: MasterWorkPct_8106
+    Variables.xml:1823
+
+  Variable: MasterWorkPct_8107
+    Variables.xml:1827
+
+  Variable: MasterWorkPct_8108
+    Variables.xml:1831
+
+  Variable: MasterWorkPct_8109
+    Variables.xml:1835
+
+  Variable: MasterWorkPct_8110
+    Variables.xml:1839
+
+  Variable: MasterWorkPct_8201
+    Variables.xml:1843
+
+  Variable: MasterWorkPct_8202
+    Variables.xml:1847
+
+  Variable: MasterWorkPct_8203
+    Variables.xml:1851
+
+  Variable: MasterWorkPct_8204
+    Variables.xml:1855
+
+  Variable: MasterWorkPct_8205
+    Variables.xml:1859
+
+  Variable: MasterWorkPct_8206
+    Variables.xml:1863
+
+  Variable: MasterWorkPct_8207
+    Variables.xml:1867
+
+  Variable: MasterWorkPct_8208
+    Variables.xml:1871
+
+  Variable: MasterWorkPct_8209
+    Variables.xml:1875
+
+  Variable: MasterWorkPct_8210
+    Variables.xml:1879
+
+  Variable: MasterWorkPowBg
+    Includes_Home_Nav_Panels.xml:47
+
+  Variable: MasterWorkPowIcon
+    Includes_Home_Nav_Panels.xml:43
+
+  Variable: MasterWorkPowText
+    Includes_Home_Nav_Panels.xml:51
+
+  Variable: MasterWorkPvrInfoArt
+    Variables.xml:89
+
+  Variable: MasterWorkPvrNowTitle
+    Variables.xml:95
+
+  Variable: MasterWorkReviewTabTMDB
+    Includes_Info.xml:76
+    Comment: 2.1.30: the reviews screen (MasterWork_Reviews.xml)
+
+  Variable: MasterWorkReviewTabTrakt
+    Includes_Info.xml:80
+    Comment: 2.1.30: the reviews screen (MasterWork_Reviews.xml)
+
+  Variable: MasterWorkRowArtist
+    Variables.xml:1585
+
+  Variable: MasterWorkS56EpsLabel
+    Variables.xml:1884
+    Comment: season page: how the episodes are shown (side menu > Episodes as)
+
+  Variable: MasterWorkS56Imdb
+    Variables.xml:115
+    Comment: season page: what the chosen episode is about (bold title first); on the season tabs the season text, else the first episode
+
+  Variable: MasterWorkS56Play
+    Variables.xml:411
+
+  Variable: MasterWorkS56Tmdb
+    Variables.xml:119
+
+  Variable: MasterWorkScrollDelayLabel
+    Variables.xml:2476
+
+  Variable: MasterWorkSearchProviderLabel
+    Includes.xml:742
+    Comment: 3.0.1: Skin settings > Search
+
+  Variable: MasterWorkSearchTabLabel
+    Includes.xml:739
+    Comment: 3.0.1: Skin settings > Search
+
+  Variable: MasterWorkSettingsSub
+    Includes_Settings.xml:22
+    Comment: Explanation under the title of a Kodi settings page
+
+  Variable: MasterWorkShortMenuLabel
+    Includes_Home_Nav_Panels.xml:34
+
+  Variable: MasterWorkShowInfoPath
+    Variables.xml:107
+
+  Variable: MasterWorkShowProgress
+    Includes_Views2_Media.xml:29
+
+  Variable: MasterWorkShowScoresPath
+    Variables.xml:112
+    Comment: season page: what the chosen episode is about (bold title first); on the season tabs the season text, else the first episode
+
+  Variable: MasterWorkShowStatusColour
+    Includes_Views2_Media.xml:23
+
+  Variable: MasterWorkShowStatusText
+    Includes_Views2_Media.xml:17
+
+  Variable: MasterWorkSideMenuHeight
+    Variables.xml:2064
+    Comment: 3.1.1: dynamic side menu background height per content page (item count × 68 + gaps + spacers)
+
+  Variable: MasterWorkSortSuffix
+    Variables.xml:1590
+    Comment: an add-on that keeps its own order (SORT_METHOD_NONE): Kodi still calls it "Date", so show no sort method
+
+  Variable: MasterWorkStudioPack
+    Variables.xml:980
+    Comment: 3.0.19 (#42): which of Kodi's studio logo packs the info page uses (white, or coloured when chosen and installed)
+
+  Variable: MasterWorkStudioTint
+    Variables.xml:984
+
+  Variable: MasterWorkStudioTintFocus
+    Variables.xml:988
+
+  Variable: MasterWorkSvcLogo
+    Includes_Home_Chrome.xml:9
+
+  Variable: MasterWorkTabLabel1
+    Includes_Info.xml:11
+
+  Variable: MasterWorkTabLabel2
+    Includes_Info.xml:14
+
+  Variable: MasterWorkTabLabel3
+    Includes_Info.xml:17
+
+  Variable: MasterWorkTabLabel4
+    Includes_Info.xml:20
+
+  Variable: MasterWorkTallDown1
+    Includes_Home_Vars.xml:1458
+
+  Variable: MasterWorkTallDown10
+    Includes_Home_Vars.xml:1692
+
+  Variable: MasterWorkTallDown11
+    Includes_Home_Vars.xml:1705
+
+  Variable: MasterWorkTallDown12
+    Includes_Home_Vars.xml:1716
+
+  Variable: MasterWorkTallDown13
+    Includes_Home_Vars.xml:1725
+
+  Variable: MasterWorkTallDown14
+    Includes_Home_Vars.xml:1732
+
+  Variable: MasterWorkTallDown15
+    Includes_Home_Vars.xml:1737
+
+  Variable: MasterWorkTallDown2
+    Includes_Home_Vars.xml:1484
+
+  Variable: MasterWorkTallDown3
+    Includes_Home_Vars.xml:1510
+
+  Variable: MasterWorkTallDown4
+    Includes_Home_Vars.xml:1536
+
+  Variable: MasterWorkTallDown5
+    Includes_Home_Vars.xml:1562
+
+  Variable: MasterWorkTallDown6
+    Includes_Home_Vars.xml:1588
+
+  Variable: MasterWorkTallDown7
+    Includes_Home_Vars.xml:1614
+
+  Variable: MasterWorkTallDown8
+    Includes_Home_Vars.xml:1640
+
+  Variable: MasterWorkTallDown9
+    Includes_Home_Vars.xml:1666
+
+  Variable: MasterWorkTallUp1
+    Includes_Home_Vars.xml:1455
+
+  Variable: MasterWorkTallUp10
+    Includes_Home_Vars.xml:1671
+
+  Variable: MasterWorkTallUp11
+    Includes_Home_Vars.xml:1740
+
+  Variable: MasterWorkTallUp12
+    Includes_Home_Vars.xml:1763
+
+  Variable: MasterWorkTallUp13
+    Includes_Home_Vars.xml:1788
+
+  Variable: MasterWorkTallUp14
+    Includes_Home_Vars.xml:1815
+
+  Variable: MasterWorkTallUp15
+    Includes_Home_Vars.xml:1844
+
+  Variable: MasterWorkTallUp2
+    Includes_Home_Vars.xml:1479
+
+  Variable: MasterWorkTallUp3
+    Includes_Home_Vars.xml:1503
+
+  Variable: MasterWorkTallUp4
+    Includes_Home_Vars.xml:1527
+
+  Variable: MasterWorkTallUp5
+    Includes_Home_Vars.xml:1551
+
+  Variable: MasterWorkTallUp6
+    Includes_Home_Vars.xml:1575
+
+  Variable: MasterWorkTallUp7
+    Includes_Home_Vars.xml:1599
+
+  Variable: MasterWorkTallUp8
+    Includes_Home_Vars.xml:1623
+
+  Variable: MasterWorkTallUp9
+    Includes_Home_Vars.xml:1647
+
+  Variable: MasterWorkTextShadow
+    Variables.xml:163
+    Comment: the grey lines over a big picture (genres, plot) a shade lighter when "Readable text" is on
+
+  Variable: MasterWorkTmdbSub
+    Variables.xml:1293
+    Comment: 3.0.10: TMDb account (scripts/tmdbaccount.py)
+
+  Variable: MasterWorkTrailerAddonName
+    Includes.xml:4
+    Comment: 3.0.24: trailers play through MasterWork Trailers when it is installed, else through the YouTube add-on
+
+  Variable: MasterWorkTrailerAddonNote
+    Includes.xml:12
+
+  Variable: MasterWorkTrailerAddonSub
+    Includes.xml:8
+
+  Variable: MasterWorkTraktSub
+    Variables.xml:1890
+
+  Variable: MasterWorkUpNextArt
+    Includes_Home_Vars.xml:936
+    Comment: 2.1.13: the Up Next add-on's pop-up (xml/script-upnext-*.xml)
+
+  Variable: MasterWorkUpNextTitle
+    Includes_Home_Chrome.xml:3
+
+  Variable: MasterWorkVolFill
+    Variables.xml:99
+
+  Variable: MasterWorkVolIcon
+    Variables.xml:103
+
+  Variable: MasterWorkW10Bg
+    Includes_Home_Vars.xml:394
+
+  Variable: MasterWorkW10Label
+    Includes_Home_Vars.xml:470
+
+  Variable: MasterWorkW10Limit
+    Includes_Home_Vars.xml:152
+
+  Variable: MasterWorkW10Order
+    Includes_Home_Vars.xml:282
+
+  Variable: MasterWorkW10Path
+    Includes_Home_Vars.xml:474
+
+  Variable: MasterWorkW10PathLand
+    Includes_Home_Vars.xml:580
+
+  Variable: MasterWorkW10PathPoster
+    Includes_Home_Vars.xml:577
+
+  Variable: MasterWorkW10Sort
+    Includes_Home_Vars.xml:275
+    Comment: widget 10: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW10Src
+    Includes_Home_Vars.xml:573
+
+  Variable: MasterWorkW10TitleImg
+    Includes_Home_Vars.xml:390
+
+  Variable: MasterWorkW11Bg
+    Includes_Home_Vars.xml:784
+
+  Variable: MasterWorkW11Label
+    Includes_Home_Vars.xml:820
+
+  Variable: MasterWorkW11Limit
+    Includes_Home_Vars.xml:684
+
+  Variable: MasterWorkW11Order
+    Includes_Home_Vars.xml:739
+
+  Variable: MasterWorkW11Path
+    Includes_Home_Vars.xml:840
+
+  Variable: MasterWorkW11PathLand
+    Includes_Home_Vars.xml:900
+
+  Variable: MasterWorkW11PathPoster
+    Includes_Home_Vars.xml:885
+
+  Variable: MasterWorkW11Sort
+    Includes_Home_Vars.xml:704
+
+  Variable: MasterWorkW11Src
+    Includes_Home_Vars.xml:865
+
+  Variable: MasterWorkW11TitleImg
+    Includes_Home_Vars.xml:780
+
+  Variable: MasterWorkW12Bg
+    Includes_Home_Vars.xml:792
+
+  Variable: MasterWorkW12Label
+    Includes_Home_Vars.xml:824
+
+  Variable: MasterWorkW12Limit
+    Includes_Home_Vars.xml:688
+
+  Variable: MasterWorkW12Order
+    Includes_Home_Vars.xml:744
+
+  Variable: MasterWorkW12Path
+    Includes_Home_Vars.xml:845
+
+  Variable: MasterWorkW12PathLand
+    Includes_Home_Vars.xml:903
+
+  Variable: MasterWorkW12PathPoster
+    Includes_Home_Vars.xml:888
+
+  Variable: MasterWorkW12Sort
+    Includes_Home_Vars.xml:711
+
+  Variable: MasterWorkW12Src
+    Includes_Home_Vars.xml:869
+
+  Variable: MasterWorkW12TitleImg
+    Includes_Home_Vars.xml:788
+
+  Variable: MasterWorkW13Bg
+    Includes_Home_Vars.xml:800
+
+  Variable: MasterWorkW13Label
+    Includes_Home_Vars.xml:828
+
+  Variable: MasterWorkW13Limit
+    Includes_Home_Vars.xml:692
+
+  Variable: MasterWorkW13Order
+    Includes_Home_Vars.xml:749
+
+  Variable: MasterWorkW13Path
+    Includes_Home_Vars.xml:850
+
+  Variable: MasterWorkW13PathLand
+    Includes_Home_Vars.xml:906
+
+  Variable: MasterWorkW13PathPoster
+    Includes_Home_Vars.xml:891
+
+  Variable: MasterWorkW13Sort
+    Includes_Home_Vars.xml:718
+
+  Variable: MasterWorkW13Src
+    Includes_Home_Vars.xml:873
+
+  Variable: MasterWorkW13TitleImg
+    Includes_Home_Vars.xml:796
+
+  Variable: MasterWorkW14Bg
+    Includes_Home_Vars.xml:808
+
+  Variable: MasterWorkW14Label
+    Includes_Home_Vars.xml:832
+
+  Variable: MasterWorkW14Limit
+    Includes_Home_Vars.xml:696
+
+  Variable: MasterWorkW14Order
+    Includes_Home_Vars.xml:754
+
+  Variable: MasterWorkW14Path
+    Includes_Home_Vars.xml:855
+
+  Variable: MasterWorkW14PathLand
+    Includes_Home_Vars.xml:909
+
+  Variable: MasterWorkW14PathPoster
+    Includes_Home_Vars.xml:894
+
+  Variable: MasterWorkW14Sort
+    Includes_Home_Vars.xml:725
+
+  Variable: MasterWorkW14Src
+    Includes_Home_Vars.xml:877
+
+  Variable: MasterWorkW14TitleImg
+    Includes_Home_Vars.xml:804
+
+  Variable: MasterWorkW15Bg
+    Includes_Home_Vars.xml:816
+
+  Variable: MasterWorkW15Label
+    Includes_Home_Vars.xml:836
+
+  Variable: MasterWorkW15Limit
+    Includes_Home_Vars.xml:700
+
+  Variable: MasterWorkW15Order
+    Includes_Home_Vars.xml:759
+
+  Variable: MasterWorkW15Path
+    Includes_Home_Vars.xml:860
+
+  Variable: MasterWorkW15PathLand
+    Includes_Home_Vars.xml:912
+
+  Variable: MasterWorkW15PathPoster
+    Includes_Home_Vars.xml:897
+
+  Variable: MasterWorkW15Sort
+    Includes_Home_Vars.xml:732
+
+  Variable: MasterWorkW15Src
+    Includes_Home_Vars.xml:881
+
+  Variable: MasterWorkW15TitleImg
+    Includes_Home_Vars.xml:812
+
+  Variable: MasterWorkW1Bg
+    Includes_Home_Vars.xml:322
+
+  Variable: MasterWorkW1Label
+    Includes_Home_Vars.xml:111
+
+  Variable: MasterWorkW1Limit
+    Includes_Home_Vars.xml:116
+    Comment: widget 1: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW1Order
+    Includes_Home_Vars.xml:165
+
+  Variable: MasterWorkW1Path
+    Includes_Home_Vars.xml:398
+
+  Variable: MasterWorkW1PathLand
+    Includes_Home_Vars.xml:485
+
+  Variable: MasterWorkW1PathPoster
+    Includes_Home_Vars.xml:482
+
+  Variable: MasterWorkW1Sort
+    Includes_Home_Vars.xml:156
+
+  Variable: MasterWorkW1Src
+    Includes_Home_Vars.xml:479
+
+  Variable: MasterWorkW1TitleImg
+    Includes_Home_Vars.xml:318
+
+  Variable: MasterWorkW2Bg
+    Includes_Home_Vars.xml:330
+
+  Variable: MasterWorkW2Label
+    Includes_Home_Vars.xml:403
+    Comment: 2.1.15: a row of the video add-on loads again by itself when the add-on says it has new content
+
+  Variable: MasterWorkW2Limit
+    Includes_Home_Vars.xml:120
+
+  Variable: MasterWorkW2Order
+    Includes_Home_Vars.xml:178
+
+  Variable: MasterWorkW2Path
+    Includes_Home_Vars.xml:407
+
+  Variable: MasterWorkW2PathLand
+    Includes_Home_Vars.xml:494
+
+  Variable: MasterWorkW2PathPoster
+    Includes_Home_Vars.xml:491
+
+  Variable: MasterWorkW2Sort
+    Includes_Home_Vars.xml:171
+    Comment: widget 2: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW2Src
+    Includes_Home_Vars.xml:488
+
+  Variable: MasterWorkW2TitleImg
+    Includes_Home_Vars.xml:326
+
+  Variable: MasterWorkW3Bg
+    Includes_Home_Vars.xml:338
+
+  Variable: MasterWorkW3Label
+    Includes_Home_Vars.xml:411
+
+  Variable: MasterWorkW3Limit
+    Includes_Home_Vars.xml:124
+
+  Variable: MasterWorkW3Order
+    Includes_Home_Vars.xml:191
+
+  Variable: MasterWorkW3Path
+    Includes_Home_Vars.xml:415
+
+  Variable: MasterWorkW3PathLand
+    Includes_Home_Vars.xml:503
+
+  Variable: MasterWorkW3PathPoster
+    Includes_Home_Vars.xml:500
+
+  Variable: MasterWorkW3Sort
+    Includes_Home_Vars.xml:184
+    Comment: widget 3: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW3Src
+    Includes_Home_Vars.xml:497
+
+  Variable: MasterWorkW3TitleImg
+    Includes_Home_Vars.xml:334
+
+  Variable: MasterWorkW4Bg
+    Includes_Home_Vars.xml:346
+
+  Variable: MasterWorkW4Label
+    Includes_Home_Vars.xml:419
+
+  Variable: MasterWorkW4Limit
+    Includes_Home_Vars.xml:128
+
+  Variable: MasterWorkW4Order
+    Includes_Home_Vars.xml:204
+
+  Variable: MasterWorkW4Path
+    Includes_Home_Vars.xml:423
+
+  Variable: MasterWorkW4PathLand
+    Includes_Home_Vars.xml:514
+
+  Variable: MasterWorkW4PathPoster
+    Includes_Home_Vars.xml:511
+
+  Variable: MasterWorkW4Sort
+    Includes_Home_Vars.xml:197
+    Comment: widget 4: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW4Src
+    Includes_Home_Vars.xml:507
+
+  Variable: MasterWorkW4TitleImg
+    Includes_Home_Vars.xml:342
+
+  Variable: MasterWorkW5Bg
+    Includes_Home_Vars.xml:354
+
+  Variable: MasterWorkW5Label
+    Includes_Home_Vars.xml:427
+
+  Variable: MasterWorkW5Limit
+    Includes_Home_Vars.xml:132
+
+  Variable: MasterWorkW5Order
+    Includes_Home_Vars.xml:217
+
+  Variable: MasterWorkW5Path
+    Includes_Home_Vars.xml:431
+
+  Variable: MasterWorkW5PathLand
+    Includes_Home_Vars.xml:525
+
+  Variable: MasterWorkW5PathPoster
+    Includes_Home_Vars.xml:522
+
+  Variable: MasterWorkW5Sort
+    Includes_Home_Vars.xml:210
+    Comment: widget 5: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW5Src
+    Includes_Home_Vars.xml:518
+
+  Variable: MasterWorkW5TitleImg
+    Includes_Home_Vars.xml:350
+
+  Variable: MasterWorkW6Bg
+    Includes_Home_Vars.xml:362
+
+  Variable: MasterWorkW6Label
+    Includes_Home_Vars.xml:435
+
+  Variable: MasterWorkW6Limit
+    Includes_Home_Vars.xml:136
+
+  Variable: MasterWorkW6Order
+    Includes_Home_Vars.xml:230
+
+  Variable: MasterWorkW6Path
+    Includes_Home_Vars.xml:439
+
+  Variable: MasterWorkW6PathLand
+    Includes_Home_Vars.xml:536
+
+  Variable: MasterWorkW6PathPoster
+    Includes_Home_Vars.xml:533
+
+  Variable: MasterWorkW6Sort
+    Includes_Home_Vars.xml:223
+    Comment: widget 6: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW6Src
+    Includes_Home_Vars.xml:529
+
+  Variable: MasterWorkW6TitleImg
+    Includes_Home_Vars.xml:358
+
+  Variable: MasterWorkW7Bg
+    Includes_Home_Vars.xml:370
+
+  Variable: MasterWorkW7Label
+    Includes_Home_Vars.xml:443
+
+  Variable: MasterWorkW7Limit
+    Includes_Home_Vars.xml:140
+
+  Variable: MasterWorkW7Order
+    Includes_Home_Vars.xml:243
+
+  Variable: MasterWorkW7Path
+    Includes_Home_Vars.xml:447
+
+  Variable: MasterWorkW7PathLand
+    Includes_Home_Vars.xml:547
+
+  Variable: MasterWorkW7PathPoster
+    Includes_Home_Vars.xml:544
+
+  Variable: MasterWorkW7Sort
+    Includes_Home_Vars.xml:236
+    Comment: widget 7: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW7Src
+    Includes_Home_Vars.xml:540
+
+  Variable: MasterWorkW7TitleImg
+    Includes_Home_Vars.xml:366
+
+  Variable: MasterWorkW8Bg
+    Includes_Home_Vars.xml:378
+
+  Variable: MasterWorkW8Label
+    Includes_Home_Vars.xml:452
+
+  Variable: MasterWorkW8Limit
+    Includes_Home_Vars.xml:144
+
+  Variable: MasterWorkW8Order
+    Includes_Home_Vars.xml:256
+
+  Variable: MasterWorkW8Path
+    Includes_Home_Vars.xml:456
+
+  Variable: MasterWorkW8PathLand
+    Includes_Home_Vars.xml:558
+
+  Variable: MasterWorkW8PathPoster
+    Includes_Home_Vars.xml:555
+
+  Variable: MasterWorkW8Sort
+    Includes_Home_Vars.xml:249
+    Comment: widget 8: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW8Src
+    Includes_Home_Vars.xml:551
+
+  Variable: MasterWorkW8TitleImg
+    Includes_Home_Vars.xml:374
+
+  Variable: MasterWorkW9Bg
+    Includes_Home_Vars.xml:386
+
+  Variable: MasterWorkW9Label
+    Includes_Home_Vars.xml:461
+
+  Variable: MasterWorkW9Limit
+    Includes_Home_Vars.xml:148
+
+  Variable: MasterWorkW9Order
+    Includes_Home_Vars.xml:269
+
+  Variable: MasterWorkW9Path
+    Includes_Home_Vars.xml:465
+
+  Variable: MasterWorkW9PathLand
+    Includes_Home_Vars.xml:569
+
+  Variable: MasterWorkW9PathPoster
+    Includes_Home_Vars.xml:566
+
+  Variable: MasterWorkW9Sort
+    Includes_Home_Vars.xml:262
+    Comment: widget 9: sort chosen in Menu and widgets (empty = as the source gives it)
+
+  Variable: MasterWorkW9Src
+    Includes_Home_Vars.xml:562
+
+  Variable: MasterWorkW9TitleImg
+    Includes_Home_Vars.xml:382
+
+  Variable: MasterWorkWallAudio
+    Variables.xml:367
+
+  Variable: MasterWorkWallHdr
+    Variables.xml:361
+
+  Variable: MasterWorkWallKind
+    Variables.xml:371
+
+  Variable: MasterWorkWallTech
+    Variables.xml:358
+    Comment: 3.0.32: picture and sound of the chosen poster on the poster wall (4K | DOLBY VISION | TRUEHD 7.1)
+
+  Variable: MasterWorkWallTime
+    Variables.xml:376
+
+  Variable: MasterWorkWatchedColour
+    Variables.xml:1790
+
+  Variable: MasterWorkWatchedTick
+    Variables.xml:1785
+    Comment: colour of the watched check on posters (Skin settings > Watched titles; issue #10)
+
+  Variable: MasterWorkWideDown1
+    Includes_Home_Vars.xml:948
+    Comment: Single-target Up/Down row transition variables matching exact row visibility expressions
+
+  Variable: MasterWorkWideDown10
+    Includes_Home_Vars.xml:1272
+
+  Variable: MasterWorkWideDown11
+    Includes_Home_Vars.xml:1308
+
+  Variable: MasterWorkWideDown12
+    Includes_Home_Vars.xml:1344
+
+  Variable: MasterWorkWideDown13
+    Includes_Home_Vars.xml:1380
+
+  Variable: MasterWorkWideDown14
+    Includes_Home_Vars.xml:1416
+
+  Variable: MasterWorkWideDown15
+    Includes_Home_Vars.xml:1452
+
+  Variable: MasterWorkWideDown2
+    Includes_Home_Vars.xml:984
+
+  Variable: MasterWorkWideDown3
+    Includes_Home_Vars.xml:1020
+
+  Variable: MasterWorkWideDown4
+    Includes_Home_Vars.xml:1056
+
+  Variable: MasterWorkWideDown5
+    Includes_Home_Vars.xml:1092
+
+  Variable: MasterWorkWideDown6
+    Includes_Home_Vars.xml:1128
+
+  Variable: MasterWorkWideDown7
+    Includes_Home_Vars.xml:1164
+
+  Variable: MasterWorkWideDown8
+    Includes_Home_Vars.xml:1200
+
+  Variable: MasterWorkWideDown9
+    Includes_Home_Vars.xml:1236
+
+  Variable: MasterWorkWideUp1
+    Includes_Home_Vars.xml:945
+    Comment: Single-target Up/Down row transition variables matching exact row visibility expressions
+
+  Variable: MasterWorkWideUp10
+    Includes_Home_Vars.xml:1251
+
+  Variable: MasterWorkWideUp11
+    Includes_Home_Vars.xml:1285
+
+  Variable: MasterWorkWideUp12
+    Includes_Home_Vars.xml:1319
+
+  Variable: MasterWorkWideUp13
+    Includes_Home_Vars.xml:1353
+
+  Variable: MasterWorkWideUp14
+    Includes_Home_Vars.xml:1387
+
+  Variable: MasterWorkWideUp15
+    Includes_Home_Vars.xml:1421
+
+  Variable: MasterWorkWideUp2
+    Includes_Home_Vars.xml:979
+
+  Variable: MasterWorkWideUp3
+    Includes_Home_Vars.xml:1013
+
+  Variable: MasterWorkWideUp4
+    Includes_Home_Vars.xml:1047
+
+  Variable: MasterWorkWideUp5
+    Includes_Home_Vars.xml:1081
+
+  Variable: MasterWorkWideUp6
+    Includes_Home_Vars.xml:1115
+
+  Variable: MasterWorkWideUp7
+    Includes_Home_Vars.xml:1149
+
+  Variable: MasterWorkWideUp8
+    Includes_Home_Vars.xml:1183
+
+  Variable: MasterWorkWideUp9
+    Includes_Home_Vars.xml:1217
+
+  Variable: MenuIconOnFocus
+    Variables.xml:1522
+    Comment: side menu: MasterWork's own icons take the text colour, a picture of your own keeps its colours
+
+  Variable: MenuIconText
+    Variables.xml:1526
+
+  Variable: MenuIconText3
+    Variables.xml:1518
+    Comment: side menu: MasterWork's own icons take the text colour, a picture of your own keeps its colours
+
+  Variable: OSDButtonLabel
+    Variables.xml:596
+
+  Variable: PlayerChapter
+    Variables.xml:300
+
+  Variable: PlayerKicker
+    Variables.xml:293
+
+  Variable: PlayerLogo
+    Variables.xml:482
+
+  Variable: PlayerSubtitle
+    Variables.xml:477
+
+  Variable: PlayerTechAudio
+    Variables.xml:338
+
+  Variable: PlayerTechCh
+    Variables.xml:343
+
+  Variable: PlayerTechCodec
+    Variables.xml:329
+
+  Variable: PlayerTechHdr
+    Variables.xml:322
+
+  Variable: PlayerTechSubs
+    Variables.xml:349
+
+  Variable: PlayerTitle
+    Variables.xml:471
+
+  Variable: PosterRingColor1
+    Variables.xml:2468
+
+  Variable: PosterRingColor2
+    Variables.xml:2472
+
+  Variable: PosterRingLabel
+    Variables.xml:1660
+
+  Variable: Pst51Genre
+    Variables.xml:1978
+
+  Variable: Pst51Kicker
+    Variables.xml:1967
+    Comment: 3.0.35: posters view (51) as the examples
+
+  Variable: Pst51RtLogo
+    Variables.xml:1986
+    Comment: the third score: Rotten Tomatoes (tomato) for films, the audience score (popcorn) for series
+
+  Variable: Pst51RtValue
+    Variables.xml:1991
+
+  Variable: Pst51Tmdb
+    Variables.xml:1981
+
+  Variable: RowsBadgeBgF
+    Variables.xml:389
+
+  Variable: RowsMgrFg
+    Variables.xml:381
+    Comment: 3.1.0: rows manager (MasterWork_Rows.xml)
+
+  Variable: RowsMgrFg2
+    Variables.xml:385
+    Comment: 3.1.0: rows manager (MasterWork_Rows.xml)
+
+  Variable: RowsMgrHide
+    Variables.xml:397
+
+  Variable: RowsMgrUnseen
+    Variables.xml:393
+
+  Variable: S58Play
+    Variables.xml:2058
+    Comment: 3.0.35: a season folder (view 58)
+
+  Variable: SSF1101_text
+    Variables.xml:631
+    Comment: Skin settings rows: one control per icon / line, its colour follows the focus (was two controls each)
+
+  Variable: SSF1101_text3
+    Variables.xml:635
+    Comment: Skin settings rows: one control per icon / line, its colour follows the focus (was two controls each)
+
+  Variable: SSF1101_text4
+    Variables.xml:639
+
+  Variable: SSF1102_text
+    Variables.xml:643
+
+  Variable: SSF1102_text3
+    Variables.xml:647
+
+  Variable: SSF1102_text4
+    Variables.xml:651
+
+  Variable: SSF1103_text
+    Variables.xml:655
+
+  Variable: SSF1103_text3
+    Variables.xml:659
+
+  Variable: SSF1103_text4
+    Variables.xml:663
+
+  Variable: SSF1104_text
+    Variables.xml:667
+
+  Variable: SSF1104_text3
+    Variables.xml:671
+
+  Variable: SSF1104_text4
+    Variables.xml:675
+
+  Variable: SSF1105_text
+    Variables.xml:679
+
+  Variable: SSF1105_text3
+    Variables.xml:683
+
+  Variable: SSF1105_text4
+    Variables.xml:687
+
+  Variable: SSF1106_text
+    Variables.xml:691
+
+  Variable: SSF1106_text3
+    Variables.xml:695
+
+  Variable: SSF1106_text4
+    Variables.xml:699
+
+  Variable: SSF1107_text
+    Variables.xml:703
+
+  Variable: SSF1107_text3
+    Variables.xml:707
+
+  Variable: SSF1107_text4
+    Variables.xml:711
+
+  Variable: SSF1108_text
+    Variables.xml:715
+
+  Variable: SSF1108_text3
+    Variables.xml:719
+
+  Variable: SSF1108_text4
+    Variables.xml:723
+
+  Variable: SSF1109_text
+    Variables.xml:727
+
+  Variable: SSF1109_text3
+    Variables.xml:731
+
+  Variable: SSF1109_text4
+    Variables.xml:735
+
+  Variable: SSF1110_text
+    Variables.xml:739
+
+  Variable: SSF1110_text3
+    Variables.xml:743
+
+  Variable: SSF1110_text4
+    Variables.xml:747
+
+  Variable: SSF1111_text
+    Variables.xml:751
+
+  Variable: SSF1111_text3
+    Variables.xml:755
+
+  Variable: SSF1111_text4
+    Variables.xml:759
+
+  Variable: SSF1112_text
+    Variables.xml:1758
+
+  Variable: SSF1112_text3
+    Variables.xml:1762
+
+  Variable: SSF1112_text4
+    Variables.xml:1766
+
+  Variable: SSF1202_text
+    Variables.xml:763
+
+  Variable: SSF1202_text3
+    Variables.xml:767
+
+  Variable: SSF1202_text4
+    Variables.xml:771
+
+  Variable: SSF1203_text
+    Variables.xml:775
+
+  Variable: SSF1203_text3
+    Variables.xml:779
+
+  Variable: SSF1203_text4
+    Variables.xml:783
+
+  Variable: SSF1204_text
+    Variables.xml:787
+
+  Variable: SSF1204_text3
+    Variables.xml:791
+
+  Variable: SSF1204_text4
+    Variables.xml:795
+
+  Variable: SSF1205_text
+    Variables.xml:799
+
+  Variable: SSF1205_text3
+    Variables.xml:803
+
+  Variable: SSF1205_text4
+    Variables.xml:807
+
+  Variable: SSF1206_text
+    Variables.xml:811
+
+  Variable: SSF1206_text3
+    Variables.xml:815
+
+  Variable: SSF1206_text4
+    Variables.xml:819
+
+  Variable: SSF1207_text
+    Variables.xml:823
+
+  Variable: SSF1207_text3
+    Variables.xml:827
+
+  Variable: SSF1207_text4
+    Variables.xml:831
+
+  Variable: SSF1208_text
+    Variables.xml:835
+
+  Variable: SSF1208_text3
+    Variables.xml:839
+
+  Variable: SSF1208_text4
+    Variables.xml:843
+
+  Variable: SSF1209_text
+    Variables.xml:847
+
+  Variable: SSF1209_text3
+    Variables.xml:851
+
+  Variable: SSF1209_text4
+    Variables.xml:855
+
+  Variable: SSF1210_text
+    Variables.xml:859
+
+  Variable: SSF1210_text3
+    Variables.xml:863
+
+  Variable: SSF1210_text4
+    Variables.xml:867
+
+  Variable: SSF1211_text
+    Variables.xml:871
+
+  Variable: SSF1211_text3
+    Variables.xml:875
+
+  Variable: SSF1211_text4
+    Variables.xml:879
+
+  Variable: SSF1212_text
+    Variables.xml:992
+
+  Variable: SSF1212_text3
+    Variables.xml:996
+
+  Variable: SSF1212_text4
+    Variables.xml:1000
+
+  Variable: SSF1213_text
+    Variables.xml:1004
+
+  Variable: SSF1213_text3
+    Variables.xml:1008
+
+  Variable: SSF1213_text4
+    Variables.xml:1012
+
+  Variable: SSF1214_text
+    Variables.xml:1016
+
+  Variable: SSF1214_text3
+    Variables.xml:1020
+
+  Variable: SSF1214_text4
+    Variables.xml:1024
+
+  Variable: SSF1215_text
+    Variables.xml:1028
+
+  Variable: SSF1215_text3
+    Variables.xml:1032
+
+  Variable: SSF1215_text4
+    Variables.xml:1036
+
+  Variable: SSF1216_text
+    Variables.xml:967
+
+  Variable: SSF1216_text3
+    Variables.xml:971
+
+  Variable: SSF1216_text4
+    Variables.xml:975
+
+  Variable: SSF1217_text
+    Variables.xml:1040
+
+  Variable: SSF1217_text3
+    Variables.xml:1044
+
+  Variable: SSF1217_text4
+    Variables.xml:1048
+
+  Variable: SSF1218_text
+    Variables.xml:1052
+
+  Variable: SSF1218_text3
+    Variables.xml:1056
+
+  Variable: SSF1218_text4
+    Variables.xml:1060
+
+  Variable: SSF1219_text
+    Variables.xml:1064
+
+  Variable: SSF1219_text3
+    Variables.xml:1068
+
+  Variable: SSF1219_text4
+    Variables.xml:1072
+
+  Variable: SSF1220_text
+    Variables.xml:1076
+
+  Variable: SSF1220_text3
+    Variables.xml:1080
+
+  Variable: SSF1220_text4
+    Variables.xml:1084
+
+  Variable: SSF1222_text
+    Variables.xml:1100
+
+  Variable: SSF1222_text3
+    Variables.xml:1104
+
+  Variable: SSF1222_text4
+    Variables.xml:1108
+
+  Variable: SSF1223_text
+    Variables.xml:1112
+
+  Variable: SSF1223_text3
+    Variables.xml:1116
+
+  Variable: SSF1223_text4
+    Variables.xml:1120
+
+  Variable: SSF1225_text
+    Variables.xml:1088
+
+  Variable: SSF1225_text3
+    Variables.xml:1092
+
+  Variable: SSF1225_text4
+    Variables.xml:1096
+
+  Variable: SSF1230_text
+    Variables.xml:1674
+
+  Variable: SSF1230_text3
+    Variables.xml:1678
+
+  Variable: SSF1230_text4
+    Variables.xml:1682
+
+  Variable: SSF1231_text
+    Variables.xml:1686
+
+  Variable: SSF1231_text3
+    Variables.xml:1690
+
+  Variable: SSF1231_text4
+    Variables.xml:1694
+
+  Variable: SSF1232_text
+    Variables.xml:1698
+
+  Variable: SSF1232_text3
+    Variables.xml:1702
+
+  Variable: SSF1232_text4
+    Variables.xml:1706
+
+  Variable: SSF1233_text
+    Variables.xml:1710
+
+  Variable: SSF1233_text3
+    Variables.xml:1714
+
+  Variable: SSF1233_text4
+    Variables.xml:1718
+
+  Variable: SSF1234_text
+    Variables.xml:1722
+
+  Variable: SSF1234_text3
+    Variables.xml:1726
+
+  Variable: SSF1234_text4
+    Variables.xml:1730
+
+  Variable: SSF1235_text
+    Variables.xml:1734
+
+  Variable: SSF1235_text3
+    Variables.xml:1738
+
+  Variable: SSF1235_text4
+    Variables.xml:1742
+
+  Variable: SSF1236_text
+    Variables.xml:1746
+
+  Variable: SSF1236_text3
+    Variables.xml:1750
+
+  Variable: SSF1236_text4
+    Variables.xml:1754
+
+  Variable: SSF1238_text
+    Variables.xml:883
+
+  Variable: SSF1238_text3
+    Variables.xml:887
+
+  Variable: SSF1238_text4
+    Variables.xml:891
+
+  Variable: SSF1239_text
+    Variables.xml:895
+
+  Variable: SSF1239_text3
+    Variables.xml:899
+
+  Variable: SSF1239_text4
+    Variables.xml:903
+
+  Variable: SSF1240_text
+    Variables.xml:907
+
+  Variable: SSF1240_text3
+    Variables.xml:911
+
+  Variable: SSF1240_text4
+    Variables.xml:915
+
+  Variable: SSF1241_text
+    Variables.xml:919
+
+  Variable: SSF1241_text3
+    Variables.xml:923
+
+  Variable: SSF1241_text4
+    Variables.xml:927
+
+  Variable: SSF1242_text
+    Variables.xml:931
+
+  Variable: SSF1242_text3
+    Variables.xml:935
+
+  Variable: SSF1242_text4
+    Variables.xml:939
+
+  Variable: SSF1243_text
+    Variables.xml:943
+
+  Variable: SSF1243_text3
+    Variables.xml:947
+
+  Variable: SSF1243_text4
+    Variables.xml:951
+
+  Variable: SSF1244_text
+    Variables.xml:955
+
+  Variable: SSF1244_text3
+    Variables.xml:959
+
+  Variable: SSF1244_text4
+    Variables.xml:963
+
+  Variable: SSF1290_text
+    Variables.xml:1530
+
+  Variable: SSF1290_text3
+    Variables.xml:1534
+
+  Variable: SSF1290_text4
+    Variables.xml:1538
+
+  Variable: SSF1301_text
+    Variables.xml:1124
+
+  Variable: SSF1301_text3
+    Variables.xml:1128
+
+  Variable: SSF1301_text4
+    Variables.xml:1132
+
+  Variable: SSF1302_text
+    Variables.xml:1136
+
+  Variable: SSF1302_text3
+    Variables.xml:1140
+
+  Variable: SSF1302_text4
+    Variables.xml:1144
+
+  Variable: SSF1304_text
+    Variables.xml:1554
+
+  Variable: SSF1304_text3
+    Variables.xml:1558
+
+  Variable: SSF1304_text4
+    Variables.xml:1562
+
+  Variable: SSF1305_text
+    Variables.xml:1566
+
+  Variable: SSF1305_text3
+    Variables.xml:1570
+
+  Variable: SSF1305_text4
+    Variables.xml:1574
+
+  Variable: SSF1401_text
+    Variables.xml:1148
+
+  Variable: SSF1401_text3
+    Variables.xml:1152
+
+  Variable: SSF1401_text4
+    Variables.xml:1156
+
+  Variable: SSF1402_text
+    Variables.xml:1160
+
+  Variable: SSF1402_text3
+    Variables.xml:1164
+
+  Variable: SSF1402_text4
+    Variables.xml:1168
+
+  Variable: SSF1403_text
+    Variables.xml:1172
+
+  Variable: SSF1403_text3
+    Variables.xml:1176
+
+  Variable: SSF1403_text4
+    Variables.xml:1180
+
+  Variable: SSF1404_text
+    Variables.xml:1184
+
+  Variable: SSF1404_text3
+    Variables.xml:1188
+
+  Variable: SSF1404_text4
+    Variables.xml:1192
+
+  Variable: SSF1405_text
+    Variables.xml:1196
+
+  Variable: SSF1405_text3
+    Variables.xml:1200
+
+  Variable: SSF1405_text4
+    Variables.xml:1204
+
+  Variable: SSF1406_text
+    Variables.xml:1208
+
+  Variable: SSF1406_text3
+    Variables.xml:1212
+
+  Variable: SSF1406_text4
+    Variables.xml:1216
+
+  Variable: SSF1501_text
+    Variables.xml:1220
+
+  Variable: SSF1501_text3
+    Variables.xml:1224
+
+  Variable: SSF1501_text4
+    Variables.xml:1228
+
+  Variable: SSF1502_text
+    Variables.xml:1232
+
+  Variable: SSF1502_text3
+    Variables.xml:1236
+
+  Variable: SSF1502_text4
+    Variables.xml:1240
+
+  Variable: SSF1503_text
+    Variables.xml:1244
+
+  Variable: SSF1503_text3
+    Variables.xml:1248
+
+  Variable: SSF1503_text4
+    Variables.xml:1252
+
+  Variable: SSF1506_text
+    Variables.xml:1256
+
+  Variable: SSF1506_text3
+    Variables.xml:1260
+
+  Variable: SSF1506_text4
+    Variables.xml:1264
+
+  Variable: SSF1507_text
+    Variables.xml:1268
+
+  Variable: SSF1507_text3
+    Variables.xml:1272
+
+  Variable: SSF1507_text4
+    Variables.xml:1276
+
+  Variable: SSF1509_text
+    Variables.xml:1297
+    Comment: 3.0.10: TMDb account (scripts/tmdbaccount.py)
+
+  Variable: SSF1509_text3
+    Variables.xml:1301
+
+  Variable: SSF1509_text4
+    Variables.xml:1305
+
+  Variable: SSF1525_text
+    Variables.xml:1770
+
+  Variable: SSF1525_text3
+    Variables.xml:1774
+
+  Variable: SSF1525_text4
+    Variables.xml:1778
+
+  Variable: SSF1526_text
+    Variables.xml:1280
+
+  Variable: SSF1526_text3
+    Variables.xml:1284
+
+  Variable: SSF1526_text4
+    Variables.xml:1288
+
+  Variable: SSF1601_text
+    Variables.xml:1309
+
+  Variable: SSF1601_text3
+    Variables.xml:1313
+
+  Variable: SSF1601_text4
+    Variables.xml:1317
+
+  Variable: SSF1602_text
+    Variables.xml:1321
+
+  Variable: SSF1602_text3
+    Variables.xml:1325
+
+  Variable: SSF1602_text4
+    Variables.xml:1329
+
+  Variable: SSF1603_text
+    Variables.xml:1333
+
+  Variable: SSF1603_text3
+    Variables.xml:1337
+
+  Variable: SSF1603_text4
+    Variables.xml:1341
+
+  Variable: SSF1604_text
+    Variables.xml:1345
+
+  Variable: SSF1604_text3
+    Variables.xml:1349
+
+  Variable: SSF1604_text4
+    Variables.xml:1353
+
+  Variable: SSF1701_text
+    Variables.xml:1357
+
+  Variable: SSF1701_text3
+    Variables.xml:1361
+
+  Variable: SSF1701_text4
+    Variables.xml:1365
+
+  Variable: SSF1801_text
+    Variables.xml:1369
+
+  Variable: SSF1801_text3
+    Variables.xml:1373
+
+  Variable: SSF1801_text4
+    Variables.xml:1377
+
+  Variable: SSF1802_text
+    Variables.xml:1381
+
+  Variable: SSF1802_text3
+    Variables.xml:1385
+
+  Variable: SSF1802_text4
+    Variables.xml:1389
+
+  Variable: SSF1803_text
+    Variables.xml:1393
+
+  Variable: SSF1803_text3
+    Variables.xml:1397
+
+  Variable: SSF1803_text4
+    Variables.xml:1401
+
+  Variable: SSF1804_text
+    Variables.xml:1405
+
+  Variable: SSF1804_text3
+    Variables.xml:1409
+
+  Variable: SSF1804_text4
+    Variables.xml:1413
+
+  Variable: SSF1805_text
+    Variables.xml:1417
+
+  Variable: SSF1805_text3
+    Variables.xml:1421
+
+  Variable: SSF1805_text4
+    Variables.xml:1425
+
+  Variable: SSF1806_text
+    Variables.xml:1429
+
+  Variable: SSF1806_text3
+    Variables.xml:1433
+
+  Variable: SSF1806_text4
+    Variables.xml:1437
+
+  Variable: SSF1807_text
+    Variables.xml:1441
+
+  Variable: SSF1807_text3
+    Variables.xml:1445
+
+  Variable: SSF1807_text4
+    Variables.xml:1449
+
+  Variable: SSF1808_text
+    Variables.xml:1453
+
+  Variable: SSF1808_text3
+    Variables.xml:1457
+
+  Variable: SSF1808_text4
+    Variables.xml:1461
+
+  Variable: SSF1809_text
+    Variables.xml:1542
+
+  Variable: SSF1809_text3
+    Variables.xml:1546
+
+  Variable: SSF1809_text4
+    Variables.xml:1550
+
+  Variable: SSF1901_text
+    Variables.xml:1894
+
+  Variable: SSF1901_text3
+    Variables.xml:1898
+
+  Variable: SSF1901_text4
+    Variables.xml:1902
+
+  Variable: SSF1902_text
+    Variables.xml:1906
+
+  Variable: SSF1902_text3
+    Variables.xml:1910
+
+  Variable: SSF1902_text4
+    Variables.xml:1914
+
+  Variable: SSF1903_text
+    Variables.xml:1918
+
+  Variable: SSF1903_text3
+    Variables.xml:1922
+
+  Variable: SSF1903_text4
+    Variables.xml:1926
+
+  Variable: SSF1904_text
+    Variables.xml:1930
+
+  Variable: SSF1904_text3
+    Variables.xml:1934
+
+  Variable: SSF1904_text4
+    Variables.xml:1938
+
+  Variable: SSF1905_text
+    Variables.xml:1942
+
+  Variable: SSF1905_text3
+    Variables.xml:1946
+
+  Variable: SSF1905_text4
+    Variables.xml:1950
+
+  Variable: SSF1906_text
+    Variables.xml:1954
+
+  Variable: SSF1906_text3
+    Variables.xml:1958
+
+  Variable: SSF1906_text4
+    Variables.xml:1962
+
+  Variable: SSF2201_text
+    Variables.xml:1465
+
+  Variable: SSF2201_text3
+    Variables.xml:1469
+
+  Variable: SSF2201_text4
+    Variables.xml:1473
+
+  Variable: SSF2203_text
+    Variables.xml:1477
+
+  Variable: SSF2203_text3
+    Variables.xml:1481
+
+  Variable: SSF2203_text4
+    Variables.xml:1485
+
+  Variable: SSF2204_text
+    Variables.xml:1489
+
+  Variable: SSF2204_text3
+    Variables.xml:1493
+
+  Variable: SSF2204_text4
+    Variables.xml:1497
+
+  Variable: SSF2206_text
+    Variables.xml:1623
+
+  Variable: SSF2206_text3
+    Variables.xml:1627
+
+  Variable: SSF2206_text4
+    Variables.xml:1631
+
+  Variable: SSF2207_text
+    Variables.xml:1635
+
+  Variable: SSF2207_text3
+    Variables.xml:1639
+
+  Variable: SSF2207_text4
+    Variables.xml:1643
+
+  Variable: SSF2208_text
+    Variables.xml:1662
+
+  Variable: SSF2208_text3
+    Variables.xml:1666
+
+  Variable: SSF2208_text4
+    Variables.xml:1670
+
+  Variable: SSF2209_text
+    Variables.xml:1651
+
+  Variable: SSF2209_text3
+    Variables.xml:1652
+
+  Variable: SSF2209_text4
+    Variables.xml:1653
+
+  Variable: SSF2210_text
+    Variables.xml:1647
+
+  Variable: SSF2210_text3
+    Variables.xml:1648
+
+  Variable: SSF2210_text4
+    Variables.xml:1649
+
+  Variable: SSF2211_text
+    Variables.xml:1654
+
+  Variable: SSF2211_text3
+    Variables.xml:1655
+
+  Variable: SSF2211_text4
+    Variables.xml:1656
+
+  Variable: SSF2212_text
+    Variables.xml:1657
+
+  Variable: SSF2212_text3
+    Variables.xml:1658
+
+  Variable: SSF2212_text4
+    Variables.xml:1659
+
+  Variable: SrchCursor
+    Variables.xml:1997
+    Comment: 3.0.35: the search screen as the example
+
+  Variable: SrchDim301
+    Variables.xml:2008
+
+  Variable: SrchDim302
+    Variables.xml:2012
+
+  Variable: SrchDim304
+    Variables.xml:2016
+
+  Variable: SrchDim305
+    Variables.xml:2020
+
+  Variable: SrchKeyText
+    Variables.xml:2000
+    Comment: 3.0.35: the search screen as the example
+
+  Variable: SrchRecentText
+    Variables.xml:2004
+
+  Variable: SvcHeroArt
+    Variables.xml:1502
+    Comment: the streaming service pop-up (MasterWork_Service.xml, generated by svc_xml.py)
+
+  Variable: SvcPillBg701
+    Variables.xml:1503
+
+  Variable: SvcPillBg702
+    Variables.xml:1505
+
+  Variable: SvcPillBg711
+    Variables.xml:1507
+
+  Variable: SvcPillBg712
+    Variables.xml:1509
+
+  Variable: SvcPillBg713
+    Variables.xml:1511
+
+  Variable: SvcPillText701
+    Variables.xml:1504
+
+  Variable: SvcPillText702
+    Variables.xml:1506
+
+  Variable: SvcPillText711
+    Variables.xml:1508
+
+  Variable: SvcPillText712
+    Variables.xml:1510
+
+  Variable: SvcPillText713
+    Variables.xml:1512
+
+  Variable: masterwork.flag.acodec
+    Variables.xml:2181
+
+  Variable: masterwork.flag.aspect
+    Variables.xml:2342
+
+  Variable: masterwork.flag.aspect.dec
+    Variables.xml:2266
+    Comment: VideoAspect → badge filename (all 24 aspect ratios) — direct match
+
+  Variable: masterwork.flag.aspect.rat
+    Variables.xml:2304
+
+  Variable: masterwork.flag.bitdepth
+    Variables.xml:2450
+    Comment: 4.3: bit depth and color space stem filenames for texture path building
+
+  Variable: masterwork.flag.channels
+    Variables.xml:2257
+    Comment: AudioChannels → badge filename (1→1.0, 2→2.0, 5.1→5.1, 7.1→7.1)
+
+  Variable: masterwork.flag.codec
+    Variables.xml:2115
+
+  Variable: masterwork.flag.colorspace
+    Variables.xml:2457
+
+  Variable: masterwork.flag.hdr
+    Variables.xml:2107
+    Comment: HdrType → badge filename (dolbyvision→DV, hdr10→HDR10, hdr10+→HDR10+, hlg→HLG)
+
+  Variable: masterwork.flag.res
+    Variables.xml:2088
+    Comment: VideoResolution → badge filename (8K, 4K, 1080p, 720p, SD)
+
+====================================================================================================
+  EXPRESSIONS (sorted alphabetically)
+====================================================================================================
+
+  Expression: MasterWorkAnyRow
+    Includes_Home_Chrome.xml:25
+
+  Expression: MasterWorkBadgePoster
+    Includes_Home_Vars.xml:923
+    Comment: 2.1.31: a poster with badges of MasterWork Video's poster maker has its own text at the bottom: no percentage label over it
+
+  Expression: MasterWorkBarBottom
+    Includes_Home_Nav_Panels.xml:25
+
+  Expression: MasterWorkBarLeft
+    Includes_Home_Nav_Panels.xml:24
+
+  Expression: MasterWorkBarRight
+    Includes_Home_Nav_Panels.xml:26
+
+  Expression: MasterWorkBarTop
+    Includes_Home_Nav_Panels.xml:27
+
+  Expression: MasterWorkBestEp
+    Includes_Expressions.xml:5
+
+  Expression: MasterWorkDV2Named
+    Includes_Player.xml:15
+
+  Expression: MasterWorkEpBadge
+    Variables.xml:172
+
+  Expression: MasterWorkFinale
+    Includes_Home_Vars.xml:921
+    Comment: 2.1.6: a finale - from your video add-on (masterwork.season.finale) or from TMDb Helper and add-ons built on it (episode_type, #19)
+
+  Expression: MasterWorkForYouRow
+    Includes_Home_Chrome.xml:21
+
+  Expression: MasterWorkGlyphIcon
+    Includes.xml:689
+    Comment: The skin's own white line icons (they turn dark on the white focus bar)
+
+  Expression: MasterWorkHasNextWidget
+    Includes_Home_Vars.xml:3
+
+  Expression: MasterWorkHasRelated
+    Includes_Info.xml:4
+    Comment: Generated by gen_info.py
+
+  Expression: MasterWorkKenBurns
+    Variables.xml:1515
+    Comment: player menu: the play / pause button shows play while paused
+
+  Expression: MasterWorkLandTile
+    Includes_Home_Chrome.xml:20
+
+  Expression: MasterWorkLazyWait10
+    Includes_Home_Vars.xml:572
+
+  Expression: MasterWorkLazyWait11
+    Includes_Home_Vars.xml:915
+
+  Expression: MasterWorkLazyWait12
+    Includes_Home_Vars.xml:916
+
+  Expression: MasterWorkLazyWait13
+    Includes_Home_Vars.xml:917
+
+  Expression: MasterWorkLazyWait14
+    Includes_Home_Vars.xml:918
+
+  Expression: MasterWorkLazyWait15
+    Includes_Home_Vars.xml:919
+
+  Expression: MasterWorkLazyWait4
+    Includes_Home_Vars.xml:506
+
+  Expression: MasterWorkLazyWait5
+    Includes_Home_Vars.xml:517
+
+  Expression: MasterWorkLazyWait6
+    Includes_Home_Vars.xml:528
+
+  Expression: MasterWorkLazyWait7
+    Includes_Home_Vars.xml:539
+
+  Expression: MasterWorkLazyWait8
+    Includes_Home_Vars.xml:550
+
+  Expression: MasterWorkLazyWait9
+    Includes_Home_Vars.xml:561
+
+  Expression: MasterWorkLibOwnResume
+    Includes_Player.xml:9
+
+  Expression: MasterWorkListImdbOwn
+    Includes_Expressions.xml:4
+
+  Expression: MasterWorkMFRow
+    Includes_Expressions.xml:6
+
+  Expression: MasterWorkNowBar
+    Includes_Home_Chrome.xml:370
+
+  Expression: MasterWorkOwnResume
+    Includes_Player.xml:6
+    Comment: a title of the video add-on that asks itself where to continue: no second question from Kodi
+
+  Expression: MasterWorkPAdd
+    Includes_Home_Nav_Panels.xml:19
+    Comment: ==== Home: own screens for tabs without rows (tabpanels.py) ====
+
+  Expression: MasterWorkPPlay
+    Includes_Home_Nav_Panels.xml:22
+
+  Expression: MasterWorkPPow
+    Includes_Home_Nav_Panels.xml:21
+
+  Expression: MasterWorkPSet
+    Includes_Home_Nav_Panels.xml:20
+
+  Expression: MasterWorkPanel
+    Includes_Home_Nav_Panels.xml:23
+
+  Expression: MasterWorkPauseClean
+    Includes_Player.xml:13
+
+  Expression: MasterWorkPauseInfo
+    Includes_Player.xml:14
+
+  Expression: MasterWorkPctShown
+    Includes_Home_Vars.xml:924
+
+  Expression: MasterWorkPctShownPoster
+    Includes_Home_Vars.xml:925
+
+  Expression: MasterWorkPosterTile
+    Includes_Home_Chrome.xml:16
+
+  Expression: MasterWorkRow8101
+    Includes_Home_Vars.xml:591
+
+  Expression: MasterWorkRow8102
+    Includes_Home_Vars.xml:595
+
+  Expression: MasterWorkRow8103
+    Includes_Home_Vars.xml:599
+
+  Expression: MasterWorkRow8104
+    Includes_Home_Vars.xml:603
+
+  Expression: MasterWorkRow8105
+    Includes_Home_Vars.xml:607
+
+  Expression: MasterWorkRow8106
+    Includes_Home_Vars.xml:611
+
+  Expression: MasterWorkRow8107
+    Includes_Home_Vars.xml:615
+
+  Expression: MasterWorkRow8108
+    Includes_Home_Vars.xml:619
+
+  Expression: MasterWorkRow8109
+    Includes_Home_Vars.xml:623
+
+  Expression: MasterWorkRow8110
+    Includes_Home_Vars.xml:627
+
+  Expression: MasterWorkRow8111
+    Includes_Home_Vars.xml:632
+
+  Expression: MasterWorkRow8112
+    Includes_Home_Vars.xml:636
+
+  Expression: MasterWorkRow8113
+    Includes_Home_Vars.xml:640
+
+  Expression: MasterWorkRow8114
+    Includes_Home_Vars.xml:644
+
+  Expression: MasterWorkRow8115
+    Includes_Home_Vars.xml:648
+
+  Expression: MasterWorkRow8201
+    Includes_Home_Vars.xml:592
+
+  Expression: MasterWorkRow8202
+    Includes_Home_Vars.xml:596
+
+  Expression: MasterWorkRow8203
+    Includes_Home_Vars.xml:600
+
+  Expression: MasterWorkRow8204
+    Includes_Home_Vars.xml:604
+
+  Expression: MasterWorkRow8205
+    Includes_Home_Vars.xml:608
+
+  Expression: MasterWorkRow8206
+    Includes_Home_Vars.xml:612
+
+  Expression: MasterWorkRow8207
+    Includes_Home_Vars.xml:616
+
+  Expression: MasterWorkRow8208
+    Includes_Home_Vars.xml:620
+
+  Expression: MasterWorkRow8209
+    Includes_Home_Vars.xml:624
+
+  Expression: MasterWorkRow8210
+    Includes_Home_Vars.xml:628
+
+  Expression: MasterWorkRow8211
+    Includes_Home_Vars.xml:633
+
+  Expression: MasterWorkRow8212
+    Includes_Home_Vars.xml:637
+
+  Expression: MasterWorkRow8213
+    Includes_Home_Vars.xml:641
+
+  Expression: MasterWorkRow8214
+    Includes_Home_Vars.xml:645
+
+  Expression: MasterWorkRow8215
+    Includes_Home_Vars.xml:649
+
+  Expression: MasterWorkRow8301
+    Includes_Home_Vars.xml:651
+    Comment: Tall poster portrait rows 1-10
+
+  Expression: MasterWorkRow8302
+    Includes_Home_Vars.xml:652
+    Comment: Tall poster portrait rows 1-10
+
+  Expression: MasterWorkRow8303
+    Includes_Home_Vars.xml:653
+
+  Expression: MasterWorkRow8304
+    Includes_Home_Vars.xml:654
+
+  Expression: MasterWorkRow8305
+    Includes_Home_Vars.xml:655
+
+  Expression: MasterWorkRow8306
+    Includes_Home_Vars.xml:656
+
+  Expression: MasterWorkRow8307
+    Includes_Home_Vars.xml:657
+
+  Expression: MasterWorkRow8308
+    Includes_Home_Vars.xml:658
+
+  Expression: MasterWorkRow8309
+    Includes_Home_Vars.xml:659
+
+  Expression: MasterWorkRow8310
+    Includes_Home_Vars.xml:660
+
+  Expression: MasterWorkRow8311
+    Includes_Home_Vars.xml:662
+    Comment: Landscape tall rows 1-10
+
+  Expression: MasterWorkRow8312
+    Includes_Home_Vars.xml:663
+    Comment: Landscape tall rows 1-10
+
+  Expression: MasterWorkRow8313
+    Includes_Home_Vars.xml:664
+
+  Expression: MasterWorkRow8314
+    Includes_Home_Vars.xml:665
+
+  Expression: MasterWorkRow8315
+    Includes_Home_Vars.xml:666
+
+  Expression: MasterWorkRow8316
+    Includes_Home_Vars.xml:667
+
+  Expression: MasterWorkRow8317
+    Includes_Home_Vars.xml:668
+
+  Expression: MasterWorkRow8318
+    Includes_Home_Vars.xml:669
+
+  Expression: MasterWorkRow8319
+    Includes_Home_Vars.xml:670
+
+  Expression: MasterWorkRow8320
+    Includes_Home_Vars.xml:671
+
+  Expression: MasterWorkRow8321
+    Includes_Home_Vars.xml:673
+    Comment: Tall poster portrait rows 11-15
+
+  Expression: MasterWorkRow8322
+    Includes_Home_Vars.xml:674
+
+  Expression: MasterWorkRow8323
+    Includes_Home_Vars.xml:675
+
+  Expression: MasterWorkRow8324
+    Includes_Home_Vars.xml:676
+
+  Expression: MasterWorkRow8325
+    Includes_Home_Vars.xml:677
+
+  Expression: MasterWorkRow8326
+    Includes_Home_Vars.xml:679
+    Comment: Tall poster landscape rows 11-15
+
+  Expression: MasterWorkRow8327
+    Includes_Home_Vars.xml:680
+
+  Expression: MasterWorkRow8328
+    Includes_Home_Vars.xml:681
+
+  Expression: MasterWorkRow8329
+    Includes_Home_Vars.xml:682
+
+  Expression: MasterWorkRow8330
+    Includes_Home_Vars.xml:683
+
+  Expression: MasterWorkScoreRow
+    Includes_Expressions.xml:3
+
+  Expression: MasterWorkShowEndTime
+    Variables.xml:1514
+    Comment: player menu: the play / pause button shows play while paused
+
+  Expression: MasterWorkSkinResume
+    Includes_Player.xml:12
+
+  Expression: MasterWorkSportRow
+    Includes_Home_Chrome.xml:22
+
+  Expression: MasterWorkSvcCard
+    Includes_Home_Chrome.xml:19
+
+  Expression: MasterWorkTab1
+    Includes_Info.xml:5
+
+  Expression: MasterWorkTab2
+    Includes_Info.xml:6
+
+  Expression: MasterWorkTab3
+    Includes_Info.xml:7
+
+  Expression: MasterWorkTab4
+    Includes_Info.xml:8
+
+  Expression: MasterWorkTab5
+    Includes_Info.xml:10
+    Comment: 3.0.35: Details
+
+  Expression: MasterWorkTrailerBg
+    Includes_Home_Chrome.xml:24
+
+  Expression: MasterWorkTrailerOn
+    Includes_Home_Chrome.xml:23
+
+  Expression: MasterWorkW10Has
+    Includes_Home_Vars.xml:625
+
+  Expression: MasterWorkW10HasBg
+    Includes_Home_Vars.xml:316
+
+  Expression: MasterWorkW10HasNoTitle
+    Includes_Home_Vars.xml:317
+
+  Expression: MasterWorkW10HasTitleImg
+    Includes_Home_Vars.xml:315
+
+  Expression: MasterWorkW10Land
+    Includes_Home_Vars.xml:626
+
+  Expression: MasterWorkW11Has
+    Includes_Home_Vars.xml:630
+    Comment: 3.0.30: slots 11-15 (extended from 10 to 15 slots)
+
+  Expression: MasterWorkW11HasBg
+    Includes_Home_Vars.xml:766
+    Comment: own title picture / background / hidden title per widget (Menu and widgets > a widget)
+
+  Expression: MasterWorkW11HasNoTitle
+    Includes_Home_Vars.xml:767
+
+  Expression: MasterWorkW11HasTitleImg
+    Includes_Home_Vars.xml:765
+    Comment: own title picture / background / hidden title per widget (Menu and widgets > a widget)
+
+  Expression: MasterWorkW11Land
+    Includes_Home_Vars.xml:631
+    Comment: 3.0.30: slots 11-15 (extended from 10 to 15 slots)
+
+  Expression: MasterWorkW12Has
+    Includes_Home_Vars.xml:634
+
+  Expression: MasterWorkW12HasBg
+    Includes_Home_Vars.xml:769
+
+  Expression: MasterWorkW12HasNoTitle
+    Includes_Home_Vars.xml:770
+
+  Expression: MasterWorkW12HasTitleImg
+    Includes_Home_Vars.xml:768
+
+  Expression: MasterWorkW12Land
+    Includes_Home_Vars.xml:635
+
+  Expression: MasterWorkW13Has
+    Includes_Home_Vars.xml:638
+
+  Expression: MasterWorkW13HasBg
+    Includes_Home_Vars.xml:772
+
+  Expression: MasterWorkW13HasNoTitle
+    Includes_Home_Vars.xml:773
+
+  Expression: MasterWorkW13HasTitleImg
+    Includes_Home_Vars.xml:771
+
+  Expression: MasterWorkW13Land
+    Includes_Home_Vars.xml:639
+
+  Expression: MasterWorkW14Has
+    Includes_Home_Vars.xml:642
+
+  Expression: MasterWorkW14HasBg
+    Includes_Home_Vars.xml:775
+
+  Expression: MasterWorkW14HasNoTitle
+    Includes_Home_Vars.xml:776
+
+  Expression: MasterWorkW14HasTitleImg
+    Includes_Home_Vars.xml:774
+
+  Expression: MasterWorkW14Land
+    Includes_Home_Vars.xml:643
+
+  Expression: MasterWorkW15Has
+    Includes_Home_Vars.xml:646
+
+  Expression: MasterWorkW15HasBg
+    Includes_Home_Vars.xml:778
+
+  Expression: MasterWorkW15HasNoTitle
+    Includes_Home_Vars.xml:779
+
+  Expression: MasterWorkW15HasTitleImg
+    Includes_Home_Vars.xml:777
+
+  Expression: MasterWorkW15Land
+    Includes_Home_Vars.xml:647
+
+  Expression: MasterWorkW1Has
+    Includes_Home_Vars.xml:589
+
+  Expression: MasterWorkW1HasBg
+    Includes_Home_Vars.xml:289
+    Comment: own title picture / background / hidden title per widget (Menu and widgets > a widget)
+
+  Expression: MasterWorkW1HasNoTitle
+    Includes_Home_Vars.xml:290
+
+  Expression: MasterWorkW1HasTitleImg
+    Includes_Home_Vars.xml:288
+    Comment: own title picture / background / hidden title per widget (Menu and widgets > a widget)
+
+  Expression: MasterWorkW1Land
+    Includes_Home_Vars.xml:590
+
+  Expression: MasterWorkW2Has
+    Includes_Home_Vars.xml:593
+
+  Expression: MasterWorkW2HasBg
+    Includes_Home_Vars.xml:292
+
+  Expression: MasterWorkW2HasNoTitle
+    Includes_Home_Vars.xml:293
+
+  Expression: MasterWorkW2HasTitleImg
+    Includes_Home_Vars.xml:291
+
+  Expression: MasterWorkW2Land
+    Includes_Home_Vars.xml:594
+
+  Expression: MasterWorkW3Has
+    Includes_Home_Vars.xml:597
+
+  Expression: MasterWorkW3HasBg
+    Includes_Home_Vars.xml:295
+
+  Expression: MasterWorkW3HasNoTitle
+    Includes_Home_Vars.xml:296
+
+  Expression: MasterWorkW3HasTitleImg
+    Includes_Home_Vars.xml:294
+
+  Expression: MasterWorkW3Land
+    Includes_Home_Vars.xml:598
+
+  Expression: MasterWorkW4Has
+    Includes_Home_Vars.xml:601
+
+  Expression: MasterWorkW4HasBg
+    Includes_Home_Vars.xml:298
+
+  Expression: MasterWorkW4HasNoTitle
+    Includes_Home_Vars.xml:299
+
+  Expression: MasterWorkW4HasTitleImg
+    Includes_Home_Vars.xml:297
+
+  Expression: MasterWorkW4Land
+    Includes_Home_Vars.xml:602
+
+  Expression: MasterWorkW5Has
+    Includes_Home_Vars.xml:605
+
+  Expression: MasterWorkW5HasBg
+    Includes_Home_Vars.xml:301
+
+  Expression: MasterWorkW5HasNoTitle
+    Includes_Home_Vars.xml:302
+
+  Expression: MasterWorkW5HasTitleImg
+    Includes_Home_Vars.xml:300
+
+  Expression: MasterWorkW5Land
+    Includes_Home_Vars.xml:606
+
+  Expression: MasterWorkW6Has
+    Includes_Home_Vars.xml:609
+
+  Expression: MasterWorkW6HasBg
+    Includes_Home_Vars.xml:304
+
+  Expression: MasterWorkW6HasNoTitle
+    Includes_Home_Vars.xml:305
+
+  Expression: MasterWorkW6HasTitleImg
+    Includes_Home_Vars.xml:303
+
+  Expression: MasterWorkW6Land
+    Includes_Home_Vars.xml:610
+
+  Expression: MasterWorkW7Has
+    Includes_Home_Vars.xml:613
+
+  Expression: MasterWorkW7HasBg
+    Includes_Home_Vars.xml:307
+
+  Expression: MasterWorkW7HasNoTitle
+    Includes_Home_Vars.xml:308
+
+  Expression: MasterWorkW7HasTitleImg
+    Includes_Home_Vars.xml:306
+
+  Expression: MasterWorkW7Land
+    Includes_Home_Vars.xml:614
+
+  Expression: MasterWorkW8Has
+    Includes_Home_Vars.xml:617
+
+  Expression: MasterWorkW8HasBg
+    Includes_Home_Vars.xml:310
+
+  Expression: MasterWorkW8HasNoTitle
+    Includes_Home_Vars.xml:311
+
+  Expression: MasterWorkW8HasTitleImg
+    Includes_Home_Vars.xml:309
+
+  Expression: MasterWorkW8Land
+    Includes_Home_Vars.xml:618
+
+  Expression: MasterWorkW9Has
+    Includes_Home_Vars.xml:621
+
+  Expression: MasterWorkW9HasBg
+    Includes_Home_Vars.xml:313
+
+  Expression: MasterWorkW9HasNoTitle
+    Includes_Home_Vars.xml:314
+
+  Expression: MasterWorkW9HasTitleImg
+    Includes_Home_Vars.xml:312
+
+  Expression: MasterWorkW9Land
+    Includes_Home_Vars.xml:622
+
+  Expression: OSDShowPlay
+    Variables.xml:1516
+
+====================================================================================================
+  INCLUDE DEFINITIONS (sorted alphabetically)
+====================================================================================================
+
+  Include: AddonCategoryTemplate
+    Includes_Settings.xml:344
+
+  Include: AddonSettingTemplates
+    Includes_Settings.xml:361
+
+  Include: Anim_Dialog
+    Includes.xml:88
+
+  Include: Anim_SlideLeft
+    Includes.xml:72
+
+  Include: Anim_SlideRight
+    Includes.xml:77
+
+  Include: Anim_SlideUp
+    Includes.xml:82
+
+  Include: Anim_Window
+    Includes.xml:68
+    Comment: ================= Animations =================
+
+  Include: Backdrop
+    Includes.xml:97
+    Comment: Cinematic backdrop: solid base, artwork, left + bottom fades, vignette
+
+  Include: BackdropFades
+    Includes.xml:146
+
+  Include: CategoryTemplate
+    Includes_Settings.xml:81
+    Comment: Category button template (id 10)
+
+  Include: Clock
+    Includes.xml:601
+    Comment: Clock in the top-right corner
+
+  Include: ClockWeather
+    Includes.xml:616
+    Comment: Clock with the weather in front of it (Home): only when a weather add-on is set up in Kodi
+
+  Include: DialogDim
+    Includes.xml:502
+    Comment: Dims everything behind a modal dialog
+
+  Include: Flags_All8_Items
+    Viewtype_591_UltrawideShowcase.xml:1291
+
+  Include: Flags_Row1_Video4
+    Viewtype_591_UltrawideShowcase.xml:1245
+
+  Include: Flags_Row2_TechAudio4
+    Viewtype_591_UltrawideShowcase.xml:1267
+
+  Include: FocusedLandGradientOverlay
+    Includes.xml:979
+    Comment: Landscape card 2-color dominant gradient ring
+
+  Include: FocusedLandRing
+    Includes.xml:949
+    Comment: Landscape card focus ring (White / Accent modes)
+
+  Include: FocusedPosterGradientOverlay
+    Includes.xml:903
+    Comment: Window-level 2-color dominant poster ring (blank until ring1/ring2 are ready)
+
+  Include: FocusedPosterRing
+    Includes.xml:873
+    Comment: 7.x: Universal Focused Poster Highlight Ring (rr14_edge border=14, -2px matches pst51_mask.png radius 1:1)
+
+  Include: GlassPanel
+    Includes.xml:516
+    Comment: ================= Glass surfaces =================
+
+  Include: HomeBackdrops
+    Includes_Home_Chrome.xml:600
+
+  Include: HomeHero
+    Includes_Home_Heroes.xml:7623
+
+  Include: HomeHeroes
+    Includes_Home_Heroes.xml:124
+
+  Include: HomeMenuItems
+    Includes_Home_Rows_Main.xml:19630
+
+  Include: HomeRows
+    Includes_Home_Rows_Main.xml:3
+
+  Include: HomeRowsExtra
+    Includes_Home_Rows_Main.xml:8001
+    Comment: Widgets 7-10: not built at all in light mode (Skin setting masterwork.lite; the skin reloads when it changes)
+
+  Include: HomeRowsTall
+    Includes_Home_Tall.xml:1531
+
+  Include: HomeRowsWide
+    Includes_Home_Wide.xml:1526
+
+  Include: IconButton
+    Includes.xml:581
+    Comment: Round icon button (textures are baked: white disc when focused)
+
+  Include: InfoPill
+    Includes.xml:557
+    Comment: Pill used as a non-focusable info chip
+
+  Include: ListHero
+    Includes_Views_HeroPanel.xml:3
+
+  Include: MasterWorkHomeExtraScores
+    Includes_Home_Heroes.xml:5
+
+  Include: MasterWorkHomeMarkers
+    Includes_Home_Chrome.xml:29
+
+  Include: MasterWorkInfo9100_Tall
+    Includes.xml:1030
+
+  Include: MasterWorkInfo9100_Wide
+    Includes.xml:1024
+
+  Include: MasterWorkLandRow
+    Includes_Home_Heroes.xml:7609
+
+  Include: MasterWorkLandZoom
+    Includes_Home_Heroes.xml:7613
+
+  Include: MasterWorkNowBar
+    Includes_Home_Chrome.xml:377
+
+  Include: MasterWorkPanelBg
+    Includes_Home_Nav_Panels.xml:79
+
+  Include: MasterWorkPosterRowBig
+    Includes_Home_Heroes.xml:7605
+
+  Include: MasterWorkPosterRowSmall
+    Includes_Home_Heroes.xml:7606
+
+  Include: MasterWorkReadyBadge
+    Includes_Views_Helpers.xml:3
+
+  Include: MasterWorkReviewCard
+    Includes_Info.xml:84
+
+  Include: MasterWorkRowSlider
+    Includes_Views_Helpers.xml:30
+
+  Include: MasterWorkScoreRing
+    Includes_Info.xml:119
+    Comment: 3.0.28: one score ring of the info page (scripts/mediaflags.py rings fills masterwork.ring.N.*)
+
+  Include: MasterWorkSliderFade
+    Includes_Views_Helpers.xml:26
+
+  Include: MasterWorkTabPanels
+    Includes_Home_Nav_Panels.xml:957
+
+  Include: MasterWorkTallLandRow
+    Includes_Home_Tall.xml:478
+
+  Include: MasterWorkTallPosterRow
+    Includes_Home_Tall.xml:3
+
+  Include: MasterWorkWideLandRow
+    Includes_Home_Wide.xml:475
+
+  Include: MasterWorkWidePosterRow
+    Includes_Home_Wide.xml:3
+
+  Include: MediaSideMenu
+    Includes_Views_SideMenu.xml:3
+
+  Include: MediaTopBar
+    Includes_Views_TopBar.xml:3
+
+  Include: MediaViews
+    Includes_Views_MediaViews.xml:3
+
+  Include: MediaViews2
+    Includes_Views2_Media.xml:4
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  Include: PageHeading
+    Includes.xml:662
+    Comment: Page heading (top-left)
+
+  Include: PlainBackground
+    Includes.xml:490
+    Comment: Plain dark background for settings-type windows
+
+  Include: Portrait_RightPanel_594
+    Viewtype_594_PortraitShowcase.xml:94
+
+  Include: Portrait_RightPanel_594_4x5
+    Viewtype_594_PortraitShowcase.xml:675
+
+  Include: Portrait_RightPanel_595_4x5
+    Viewtype_595_PosterShowcaseNoBlurredFanart.xml:95
+
+  Include: Portrait_RightPanel_595_Wide
+    Viewtype_595_PosterShowcaseNoBlurredFanart.xml:591
+
+  Include: PosterSlot_Focused
+    Viewtype_591_UltrawideShowcase.xml:492
+
+  Include: PosterSlot_Unfocused
+    Viewtype_591_UltrawideShowcase.xml:481
+    Comment: POSTER SLOT TEMPLATES
+
+  Include: PosterTint
+    Includes.xml:211
+    Comment: Soft glow in the colour of the poster you are on (scripts/tint.py); two slots so it fades over
+
+  Include: PosterTintSlot
+    Includes.xml:218
+
+  Include: RowsBadge
+    Includes.xml:748
+
+  Include: RowsPill
+    Includes.xml:858
+
+  Include: SeasonBadge
+    Includes.xml:443
+
+  Include: SeasonDecor
+    Includes.xml:246
+    Comment: Seasons: Halloween, Sinterklaas, Christmas (with snow), New Year, King's Day. Skin settings > Appearance
+
+  Include: SettingDescription
+    Includes_Settings.xml:101
+    Comment: Description of the focused setting
+
+  Include: SettingTemplates
+    Includes_Settings.xml:31
+    Comment: Templates Kodi clones for every setting row (ids 7-15 are fixed by Kodi)
+
+  Include: SettingsCategoryTiles
+    Includes_Settings.xml:140
+
+  Include: SettingsPanel
+    Includes_Settings.xml:118
+    Comment: ===== Add-on settings in three columns (DialogAddonSettings.xml) =====
+
+  Include: Spinner
+    Includes.xml:690
+
+  Include: TextAutoScroll
+    Includes.xml:17
+    Comment: one way of scrolling long text everywhere: wait 6 s, scroll slowly, start over 8 s after the end
+
+  Include: TwoPane_FlagsBlock_Content
+    Viewtype_592_TwoPanePosters.xml:468
+
+  Include: TwoPane_FlagsBlock_Narrow
+    Viewtype_592_TwoPanePosters.xml:477
+
+  Include: TwoPane_RightPortrait_592
+    Viewtype_592_TwoPanePosters.xml:485
+
+  Include: TwoPane_RightTop_592
+    Viewtype_592_TwoPanePosters.xml:186
+
+  Include: TwoPane_RightTop_593
+    Viewtype_593_TwoPaneList.xml:139
+
+  Include: Ultrawide_RightPanel
+    Viewtype_591_UltrawideShowcase.xml:649
+    Comment: SHARED RESPONSIVE RIGHT PANEL (LOGO, TAGLINE, RATINGS, PLOT & FLAGS)
+
+  Include: UpNext_10Block
+    Viewtype_591_UltrawideShowcase.xml:520
+
+  Include: UpNext_Row
+    Viewtype_591_UltrawideShowcase.xml:591
+
+  Include: UpNext_Row_594
+    Viewtype_594_PortraitShowcase.xml:37
+
+  Include: UpNext_Row_595
+    Viewtype_595_PosterShowcaseNoBlurredFanart.xml:38
+
+  Include: View_50
+    Viewtype_50_PosterWall.xml:3
+
+  Include: View_51
+    Viewtype_51_PictureWall.xml:3
+
+  Include: View_52
+    Viewtype_52_PosterGrid.xml:3
+
+  Include: View_53
+    Viewtype_53_UpList.xml:3
+
+  Include: View_54
+    Includes_Views_MediaViews.xml:27
+
+  Include: View_55
+    Viewtype_55_LogoWall.xml:3
+
+  Include: View_56
+    Viewtype_56_SeriesPage.xml:3
+
+  Include: View_57
+    Viewtype_57_EpisodeList.xml:3
+
+  Include: View_58
+    Viewtype_58_SeasonPage.xml:3
+
+  Include: View_73
+    Includes_Views2_Part1.xml:4
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  Include: View_74
+    Includes_Views2_Part1.xml:87
+
+  Include: View_75
+    Includes_Views2_Part2.xml:4
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  Include: View_76
+    Includes_Views2_Part2.xml:739
+
+  Include: View_77
+    Includes_Views2_Part2.xml:937
+
+  Include: View_78
+    Includes_Views2_Part2.xml:1106
+
+  Include: View_79
+    Includes_Views2_Part2.xml:1424
+
+  Include: View_80
+    Includes_Views2_Part2.xml:1598
+
+  Include: View_86
+    Includes_Views2_Part3.xml:4
+    Comment: Restored from Includes_Views2.xml (git faab0281~1)
+
+  Include: Viewtype_591_UltrawideShowcase
+    Viewtype_591_UltrawideShowcase.xml:3
+
+  Include: Viewtype_592_TwoPanePosters
+    Viewtype_592_TwoPanePosters.xml:3
+
+  Include: Viewtype_593_TwoPaneList
+    Viewtype_593_TwoPaneList.xml:3
+
+  Include: Viewtype_594_PortraitShowcase
+    Viewtype_594_PortraitShowcase.xml:3
+
+  Include: Viewtype_595_PosterShowcaseNoBlurredFanart
+    Viewtype_595_PosterShowcaseNoBlurredFanart.xml:3
+
+  Include: WhatsNewStep
+    Includes.xml:703
+    Comment: What's new, one change: a numbered step (MasterWork_WhatsNewItem.xml)
+
+====================================================================================================
+  INCLUDE REFERENCES (all <include name="..." /> across files)
+====================================================================================================
+
+  Included in 1 places: AddonCategoryTemplate
+    - Includes_Settings.xml:344
+
+  Included in 1 places: AddonSettingTemplates
+    - Includes_Settings.xml:361
+
+  Included in 1 places: Anim_Dialog
+    - Includes.xml:88
+
+  Included in 1 places: Anim_SlideLeft
+    - Includes.xml:72
+
+  Included in 1 places: Anim_SlideRight
+    - Includes.xml:77
+
+  Included in 1 places: Anim_SlideUp
+    - Includes.xml:82
+
+  Included in 1 places: Anim_Window
+    - Includes.xml:68
+
+  Included in 1 places: Backdrop
+    - Includes.xml:97
+
+  Included in 1 places: BackdropFades
+    - Includes.xml:146
+
+  Included in 1 places: CategoryTemplate
+    - Includes_Settings.xml:81
+
+  Included in 1 places: Clock
+    - Includes.xml:601
+
+  Included in 1 places: ClockWeather
+    - Includes.xml:616
+
+  Included in 1 places: DialogDim
+    - Includes.xml:502
+
+  Included in 1 places: Flags_All8_Items
+    - Viewtype_591_UltrawideShowcase.xml:1291
+
+  Included in 1 places: Flags_Row1_Video4
+    - Viewtype_591_UltrawideShowcase.xml:1245
+
+  Included in 1 places: Flags_Row2_TechAudio4
+    - Viewtype_591_UltrawideShowcase.xml:1267
+
+  Included in 1 places: FocusedLandGradientOverlay
+    - Includes.xml:979
+
+  Included in 1 places: FocusedLandRing
+    - Includes.xml:949
+
+  Included in 1 places: FocusedPosterGradientOverlay
+    - Includes.xml:903
+
+  Included in 1 places: FocusedPosterRing
+    - Includes.xml:873
+
+  Included in 1 places: GlassPanel
+    - Includes.xml:516
+
+  Included in 1 places: HomeBackdrops
+    - Includes_Home_Chrome.xml:600
+
+  Included in 1 places: HomeHero
+    - Includes_Home_Heroes.xml:7623
+
+  Included in 1 places: HomeHeroes
+    - Includes_Home_Heroes.xml:124
+
+  Included in 1 places: HomeMenuItems
+    - Includes_Home_Rows_Main.xml:19630
+
+  Included in 1 places: HomeRows
+    - Includes_Home_Rows_Main.xml:3
+
+  Included in 1 places: HomeRowsExtra
+    - Includes_Home_Rows_Main.xml:8001
+
+  Included in 1 places: HomeRowsTall
+    - Includes_Home_Tall.xml:1531
+
+  Included in 1 places: HomeRowsWide
+    - Includes_Home_Wide.xml:1526
+
+  Included in 1 places: IconButton
+    - Includes.xml:581
+
+  Included in 1 places: InfoPill
+    - Includes.xml:557
+
+  Included in 1 places: ListHero
+    - Includes_Views_HeroPanel.xml:3
+
+  Included in 1 places: MasterWorkHomeExtraScores
+    - Includes_Home_Heroes.xml:5
+
+  Included in 1 places: MasterWorkHomeMarkers
+    - Includes_Home_Chrome.xml:29
+
+  Included in 1 places: MasterWorkInfo9100_Tall
+    - Includes.xml:1030
+
+  Included in 1 places: MasterWorkInfo9100_Wide
+    - Includes.xml:1024
+
+  Included in 1 places: MasterWorkLandRow
+    - Includes_Home_Heroes.xml:7609
+
+  Included in 1 places: MasterWorkLandZoom
+    - Includes_Home_Heroes.xml:7613
+
+  Included in 1 places: MasterWorkNowBar
+    - Includes_Home_Chrome.xml:377
+
+  Included in 1 places: MasterWorkPanelBg
+    - Includes_Home_Nav_Panels.xml:79
+
+  Included in 1 places: MasterWorkPosterRowBig
+    - Includes_Home_Heroes.xml:7605
+
+  Included in 1 places: MasterWorkPosterRowSmall
+    - Includes_Home_Heroes.xml:7606
+
+  Included in 1 places: MasterWorkReadyBadge
+    - Includes_Views_Helpers.xml:3
+
+  Included in 1 places: MasterWorkReviewCard
+    - Includes_Info.xml:84
+
+  Included in 1 places: MasterWorkRowSlider
+    - Includes_Views_Helpers.xml:30
+
+  Included in 1 places: MasterWorkScoreRing
+    - Includes_Info.xml:119
+
+  Included in 1 places: MasterWorkSliderFade
+    - Includes_Views_Helpers.xml:26
+
+  Included in 1 places: MasterWorkTabPanels
+    - Includes_Home_Nav_Panels.xml:957
+
+  Included in 1 places: MasterWorkTallLandRow
+    - Includes_Home_Tall.xml:478
+
+  Included in 1 places: MasterWorkTallPosterRow
+    - Includes_Home_Tall.xml:3
+
+  Included in 1 places: MasterWorkWideLandRow
+    - Includes_Home_Wide.xml:475
+
+  Included in 1 places: MasterWorkWidePosterRow
+    - Includes_Home_Wide.xml:3
+
+  Included in 1 places: MediaSideMenu
+    - Includes_Views_SideMenu.xml:3
+
+  Included in 1 places: MediaTopBar
+    - Includes_Views_TopBar.xml:3
+
+  Included in 1 places: MediaViews
+    - Includes_Views_MediaViews.xml:3
+
+  Included in 1 places: MediaViews2
+    - Includes_Views2_Media.xml:4
+
+  Included in 1 places: PageHeading
+    - Includes.xml:662
+
+  Included in 1 places: PlainBackground
+    - Includes.xml:490
+
+  Included in 1 places: Portrait_RightPanel_594
+    - Viewtype_594_PortraitShowcase.xml:94
+
+  Included in 1 places: Portrait_RightPanel_594_4x5
+    - Viewtype_594_PortraitShowcase.xml:675
+
+  Included in 1 places: Portrait_RightPanel_595_4x5
+    - Viewtype_595_PosterShowcaseNoBlurredFanart.xml:95
+
+  Included in 1 places: Portrait_RightPanel_595_Wide
+    - Viewtype_595_PosterShowcaseNoBlurredFanart.xml:591
+
+  Included in 1 places: PosterSlot_Focused
+    - Viewtype_591_UltrawideShowcase.xml:492
+
+  Included in 1 places: PosterSlot_Unfocused
+    - Viewtype_591_UltrawideShowcase.xml:481
+
+  Included in 1 places: PosterTint
+    - Includes.xml:211
+
+  Included in 1 places: PosterTintSlot
+    - Includes.xml:218
+
+  Included in 1 places: RowsBadge
+    - Includes.xml:748
+
+  Included in 1 places: RowsPill
+    - Includes.xml:858
+
+  Included in 1 places: SeasonBadge
+    - Includes.xml:443
+
+  Included in 1 places: SeasonDecor
+    - Includes.xml:246
+
+  Included in 1 places: SettingDescription
+    - Includes_Settings.xml:101
+
+  Included in 1 places: SettingTemplates
+    - Includes_Settings.xml:31
+
+  Included in 1 places: SettingsCategoryTiles
+    - Includes_Settings.xml:140
+
+  Included in 1 places: SettingsPanel
+    - Includes_Settings.xml:118
+
+  Included in 1 places: Spinner
+    - Includes.xml:690
+
+  Included in 1 places: TextAutoScroll
+    - Includes.xml:17
+
+  Included in 1 places: TwoPane_FlagsBlock_Content
+    - Viewtype_592_TwoPanePosters.xml:468
+
+  Included in 1 places: TwoPane_FlagsBlock_Narrow
+    - Viewtype_592_TwoPanePosters.xml:477
+
+  Included in 1 places: TwoPane_RightPortrait_592
+    - Viewtype_592_TwoPanePosters.xml:485
+
+  Included in 1 places: TwoPane_RightTop_592
+    - Viewtype_592_TwoPanePosters.xml:186
+
+  Included in 1 places: TwoPane_RightTop_593
+    - Viewtype_593_TwoPaneList.xml:139
+
+  Included in 1 places: Ultrawide_RightPanel
+    - Viewtype_591_UltrawideShowcase.xml:649
+
+  Included in 1 places: UpNext_10Block
+    - Viewtype_591_UltrawideShowcase.xml:520
+
+  Included in 1 places: UpNext_Row
+    - Viewtype_591_UltrawideShowcase.xml:591
+
+  Included in 1 places: UpNext_Row_594
+    - Viewtype_594_PortraitShowcase.xml:37
+
+  Included in 1 places: UpNext_Row_595
+    - Viewtype_595_PosterShowcaseNoBlurredFanart.xml:38
+
+  Included in 1 places: View_50
+    - Viewtype_50_PosterWall.xml:3
+
+  Included in 1 places: View_51
+    - Viewtype_51_PictureWall.xml:3
+
+  Included in 1 places: View_52
+    - Viewtype_52_PosterGrid.xml:3
+
+  Included in 1 places: View_53
+    - Viewtype_53_UpList.xml:3
+
+  Included in 1 places: View_54
+    - Includes_Views_MediaViews.xml:27
+
+  Included in 1 places: View_55
+    - Viewtype_55_LogoWall.xml:3
+
+  Included in 1 places: View_56
+    - Viewtype_56_SeriesPage.xml:3
+
+  Included in 1 places: View_57
+    - Viewtype_57_EpisodeList.xml:3
+
+  Included in 1 places: View_58
+    - Viewtype_58_SeasonPage.xml:3
+
+  Included in 1 places: View_73
+    - Includes_Views2_Part1.xml:4
+
+  Included in 1 places: View_74
+    - Includes_Views2_Part1.xml:87
+
+  Included in 1 places: View_75
+    - Includes_Views2_Part2.xml:4
+
+  Included in 1 places: View_76
+    - Includes_Views2_Part2.xml:739
+
+  Included in 1 places: View_77
+    - Includes_Views2_Part2.xml:937
+
+  Included in 1 places: View_78
+    - Includes_Views2_Part2.xml:1106
+
+  Included in 1 places: View_79
+    - Includes_Views2_Part2.xml:1424
+
+  Included in 1 places: View_80
+    - Includes_Views2_Part2.xml:1598
+
+  Included in 1 places: View_86
+    - Includes_Views2_Part3.xml:4
+
+  Included in 1 places: Viewtype_591_UltrawideShowcase
+    - Viewtype_591_UltrawideShowcase.xml:3
+
+  Included in 1 places: Viewtype_592_TwoPanePosters
+    - Viewtype_592_TwoPanePosters.xml:3
+
+  Included in 1 places: Viewtype_593_TwoPaneList
+    - Viewtype_593_TwoPaneList.xml:3
+
+  Included in 1 places: Viewtype_594_PortraitShowcase
+    - Viewtype_594_PortraitShowcase.xml:3
+
+  Included in 1 places: Viewtype_595_PosterShowcaseNoBlurredFanart
+    - Viewtype_595_PosterShowcaseNoBlurredFanart.xml:3
+
+  Included in 1 places: WhatsNewStep
+    - Includes.xml:703
+
+====================================================================================================
+  END OF INDEX
+====================================================================================================

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="MediaTopBar">
+        <control type="label">
+            <visible>!Control.IsVisible(56) + !Control.IsVisible(58) + !Control.IsVisible(52) + !Control.IsVisible(51) + !Skin.HasSetting(masterwork.hidetopbar)</visible>
+            <left>96</left>
+            <top>40</top>
+            <width>1100</width>
+            <height>52</height>
+            <font>font27_title</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[Container.FolderName]</label>
+            <include>Anim_Window</include>
+        </control>
+        <control type="label">
+            <left>96</left>
+            <top>86</top>
+            <width>1100</width>
+            <height>34</height>
+            <font>font10</font>
+            <textcolor>text4</textcolor>
+            <label>$INFO[Container.NumItems,, $LOCALIZE[31036]]$VAR[MasterWorkSortSuffix]</label>
+            <visible>!Control.IsVisible(56) + !Control.IsVisible(58) + !Control.IsVisible(52) + !Control.IsVisible(51) + !Skin.HasSetting(masterwork.hidetopbar) + ![String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)]</visible>
+            <include>Anim_Window</include>
+        </control>
+        <!-- a film collection: how far you are; Kijk de volgende sits in the side menu -->
+        <control type="grouplist">
+            <left>96</left>
+            <top>86</top>
+            <width>1100</width>
+            <height>36</height>
+            <orientation>horizontal</orientation>
+            <itemgap>14</itemgap>
+            <visible>String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)</visible>
+            <include>Anim_Window</include>
+            <control type="label">
+                <width>auto</width>
+                <height>36</height>
+                <font>font10_bold</font>
+                <textcolor>text3</textcolor>
+                <label>$LOCALIZE[31596]  ·  $INFO[Container.TotalWatched] $LOCALIZE[31594] $INFO[Container.NumItems] $LOCALIZE[31564]</label>
+            </control>
+            <control type="label">
+                <width>auto</width>
+                <height>36</height>
+                <font>font10_bold</font>
+                <textcolor>green</textcolor>
+                <label>✓</label>
+                <visible>Integer.IsEqual(Container.TotalUnWatched,0) + Integer.IsGreater(Container.NumItems,0)</visible>
+            </control>
+        </control>
+        <include>Clock</include>
+        <control type="scrollbar" id="60">
+            <right>40</right>
+            <top>200</top>
+            <bottom>60</bottom>
+            <width>6</width>
+            <!-- 3.0.21 (#43): Right on the list goes to the slider; Up/Down there scroll a page at a time -->
+            <animation effect="zoom" start="100,100" end="300,100" center="auto" time="150" tween="cubic" easing="out">Focus</animation>
+            <animation effect="zoom" start="300,100" end="100,100" center="auto" time="150" tween="cubic" easing="out">Unfocus</animation>
+            <onleft>SetFocus(50)</onleft>
+            <onleft>SetFocus(52)</onleft>
+            <onleft>SetFocus(55)</onleft>
+            <visible>Control.IsVisible(50) | Control.IsVisible(55) | Control.IsVisible(73)</visible>
+        </control>
+    </include>
+</includes>

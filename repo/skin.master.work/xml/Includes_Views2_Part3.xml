@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Restored from Includes_Views2.xml (git faab0281~1) -->
+<includes>
+    <include name="View_86">
+        <control type="group" id="9286">
+            <control type="panel" id="86">
+                <left>86</left>
+                <top>150</top>
+                <width>1760</width>
+                <height>910</height>
+                <orientation>vertical</orientation>
+                <preloaditems>2</preloaditems>
+                <onup>9050</onup>
+                <onleft>9050</onleft>
+                <onright>60</onright>
+                <pagecontrol>60</pagecontrol>
+                <viewtype label="$LOCALIZE[31865]">list</viewtype>
+                <visible>Container.Content(sets)</visible>
+                <include>Anim_SlideUp</include>
+                <scrolltime tween="cubic" easing="out">220</scrolltime>
+                <itemlayout width="290" height="420">
+                <control type="group">
+                    <left>20</left>
+                    <top>10</top>
+                        <control type="group">
+                            <left>34</left>
+                            <top>0</top>
+                            <control type="image">
+                                <width>200</width>
+                                <height>300</height>
+                                <texture diffuse="mask_poster.png">white.png</texture>
+                                <colordiffuse>33FFFFFF</colordiffuse>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>17</left>
+                            <top>12</top>
+                            <control type="image">
+                                <width>200</width>
+                                <height>300</height>
+                                <texture diffuse="mask_poster.png">white.png</texture>
+                                <colordiffuse>55FFFFFF</colordiffuse>
+                            </control>
+                        </control>
+                <control type="group">
+                    <left>0</left>
+                    <top>24</top>
+                    <control type="group">
+                        <width>200</width>
+                        <height>300</height>
+                        <control type="image">
+                            <width>200</width>
+                            <height>300</height>
+                            <texture diffuse="mask_poster.png">default_poster.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>200</width>
+                            <height>300</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><width>200</width><height>300</height><texture diffuse="mask_poster.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="label">
+                            <left>10</left>
+                            <top>110</top>
+                            <width>180</width>
+                            <height>80</height>
+                            <font>font12_bold</font>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <wrapmultiline>true</wrapmultiline>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+                        </control>
+                        <control type="progress">
+                            <left>12</left>
+                            <top>282</top>
+                            <width>176</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>156</left>
+                            <top>8</top>
+                            <width>36</width>
+                            <height>36</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="image">
+                            <width>200</width>
+                            <height>300</height>
+                            <texture diffuse="mask_poster.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
+                        </control>
+                    </control>
+                </control>
+                        <control type="label">
+                            <left>0</left>
+                            <top>336</top>
+                            <width>240</width>
+                            <height>36</height>
+                            <font>font12</font>
+                            <textcolor>text3</textcolor>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <left>0</left>
+                            <top>372</top>
+                            <width>240</width>
+                            <height>30</height>
+                            <font>font10</font>
+                            <textcolor>text4</textcolor>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Property(TotalCount),, ]$INFO[ListItem.Property(WatchedCount),  ·  ,  $LOCALIZE[31116]]</label>
+                        </control>
+                </control>
+                </itemlayout>
+                <focusedlayout width="290" height="420">
+                <control type="group">
+                    <left>20</left>
+                    <top>10</top>
+                        <control type="group">
+                            <left>34</left>
+                            <top>0</top>
+                            <control type="image">
+                                <width>200</width>
+                                <height>300</height>
+                                <texture diffuse="mask_poster.png">white.png</texture>
+                                <colordiffuse>33FFFFFF</colordiffuse>
+                            </control>
+                        </control>
+                        <control type="group">
+                            <left>17</left>
+                            <top>12</top>
+                            <control type="image">
+                                <width>200</width>
+                                <height>300</height>
+                                <texture diffuse="mask_poster.png">white.png</texture>
+                                <colordiffuse>55FFFFFF</colordiffuse>
+                            </control>
+                        </control>
+                <control type="group">
+                    <left>0</left>
+                    <top>24</top>
+                    <control type="group">
+                        <width>200</width>
+                        <height>300</height>
+                        <control type="image">
+                            <width>200</width>
+                            <height>300</height>
+                            <texture diffuse="mask_poster.png">default_poster.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>200</width>
+                            <height>300</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><width>200</width><height>300</height><texture diffuse="mask_poster.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="label">
+                            <left>10</left>
+                            <top>110</top>
+                            <width>180</width>
+                            <height>80</height>
+                            <font>font12_bold</font>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <wrapmultiline>true</wrapmultiline>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(thumb))</visible>
+                        </control>
+                        <control type="progress">
+                            <left>12</left>
+                            <top>282</top>
+                            <width>176</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>156</left>
+                            <top>8</top>
+                            <width>36</width>
+                            <height>36</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>-6</left>
+                            <top>-6</top>
+                            <width>212</width>
+                            <height>312</height>
+                            <texture border="20" colordiffuse="focus">rr20_ring.png</texture>
+                        </control>
+                    </control>
+                </control>
+                        <control type="label">
+                            <left>0</left>
+                            <top>336</top>
+                            <width>240</width>
+                            <height>36</height>
+                            <font>font12_bold</font>
+                            <textcolor>text</textcolor>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <control type="label">
+                            <left>0</left>
+                            <top>372</top>
+                            <width>240</width>
+                            <height>30</height>
+                            <font>font10</font>
+                            <textcolor>text4</textcolor>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Property(TotalCount),, ]$INFO[ListItem.Property(WatchedCount),  ·  ,  $LOCALIZE[31116]]</label>
+                        </control>
+                </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </include>
+</includes>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="movies">
+    <name>Kids Movies</name>
+    <match>one</match>
+    <rules>
+        <rule field="genre" operator="contains">
+            <value>Family</value>
+        </rule>
+        <rule field="genre" operator="contains">
+            <value>Animation</value>
+        </rule>
+    </rules>
+    <order direction="random">random</order>
+    <limit>9999</limit>
+</smartplaylist>

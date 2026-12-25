@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1180">
+    <defaultcontrol always="true">5400</defaultcontrol>
+    <include>Anim_Dialog</include>
+    <controls>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg_95</colordiffuse>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>vignette.png</texture>
+        </control>
+        <!-- photo -->
+        <control type="image">
+            <left>150</left>
+            <top>100</top>
+            <width>320</width>
+            <height>480</height>
+            <texture diffuse="mask_poster.png">default_poster.png</texture>
+            <visible>String.IsEmpty(Window(home).Property(masterwork.person.studio))</visible>
+        </control>
+        <control type="image">
+            <left>150</left>
+            <top>100</top>
+            <width>320</width>
+            <height>480</height>
+            <aspectratio scalediffuse="false" aligny="top">scale</aspectratio>
+            <texture diffuse="mask_poster.png" background="true">$INFO[Window(home).Property(masterwork.person.photo)]</texture>
+            <visible>String.IsEmpty(Window(home).Property(masterwork.person.studio))</visible>
+        </control>
+        <control type="image">
+            <left>150</left>
+            <top>100</top>
+            <width>320</width>
+            <height>480</height>
+            <texture border="14">rr14_edge.png</texture>
+            <colordiffuse>33FFFFFF</colordiffuse>
+            <visible>String.IsEmpty(Window(home).Property(masterwork.person.studio))</visible>
+        </control>
+        <!-- studio logo: on a light plate, whole logo visible -->
+        <control type="group">
+            <left>150</left>
+            <top>100</top>
+            <visible>!String.IsEmpty(Window(home).Property(masterwork.person.studio))</visible>
+            <control type="image">
+                <width>320</width>
+                <height>240</height>
+                <texture border="20" colordiffuse="FFF2F2F2">rr20.png</texture>
+            </control>
+            <control type="image">
+                <left>24</left>
+                <top>24</top>
+                <width>272</width>
+                <height>192</height>
+                <aspectratio>keep</aspectratio>
+                <texture background="true">$INFO[Window(home).Property(masterwork.person.photo)]</texture>
+            </control>
+        </control>
+        <!-- name, born, place, biography -->
+        <control type="label">
+            <left>530</left>
+            <top>100</top>
+            <right>96</right>
+            <height>80</height>
+            <font>font52</font>
+            <textcolor>text</textcolor>
+            <label>$INFO[Window(home).Property(masterwork.person.name)]</label>
+        </control>
+        <control type="label">
+            <left>530</left>
+            <top>196</top>
+            <right>96</right>
+            <height>40</height>
+            <font>font_label_bold</font>
+            <textcolor>text2</textcolor>
+            <label>$INFO[Window(home).Property(masterwork.person.born)]</label>
+        </control>
+        <control type="label">
+            <left>530</left>
+            <top>238</top>
+            <right>96</right>
+            <height>40</height>
+            <font>font_label</font>
+            <textcolor>text3</textcolor>
+            <label>$INFO[Window(home).Property(masterwork.person.place)]</label>
+        </control>
+        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+            <left>530</left>
+            <top>300</top>
+            <right>96</right>
+            <height>280</height>
+            <font>font_body</font>
+            <textcolor>text2</textcolor>
+            <label>$INFO[Window(home).Property(masterwork.person.bio)]</label>
+            <include>TextAutoScroll</include>
+        </control>
+        <control type="group">
+            <left>150</left>
+            <top>200</top>
+            <visible>String.IsEmpty(Window(home).Property(masterwork.person.name))</visible>
+            <include content="Spinner"><param name="size">48</param></include>
+        </control>
+        <!-- filmography -->
+        <control type="grouplist">
+            <left>150</left>
+            <top>616</top>
+            <right>96</right>
+            <height>52</height>
+            <orientation>horizontal</orientation>
+            <itemgap>16</itemgap>
+            <control type="label">
+                <width>auto</width>
+                <height>52</height>
+                <font>font_mainmenu_small</font>
+                <textcolor>text</textcolor>
+                <label>$LOCALIZE[31120]</label>
+                <visible>String.IsEmpty(Window(home).Property(masterwork.person.studio))</visible>
+            </control>
+            <control type="label">
+                <width>auto</width>
+                <height>52</height>
+                <font>font_mainmenu_small</font>
+                <textcolor>text</textcolor>
+                <label>$LOCALIZE[31254]</label>
+                <visible>!String.IsEmpty(Window(home).Property(masterwork.person.studio))</visible>
+            </control>
+            <include content="InfoPill">
+                <param name="label">$INFO[Window(home).Property(masterwork.person.count)]</param>
+                <param name="bg">glass_strong</param>
+                <param name="color">text</param>
+                <param name="visible">!String.IsEmpty(Window(home).Property(masterwork.person.count))</param>
+            </include>
+        </control>
+        <control type="fixedlist" id="5400">
+            <left>126</left>
+            <top>676</top>
+            <right>0</right>
+            <height>404</height>
+            <orientation>horizontal</orientation>
+            <focusposition>0</focusposition>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
+            <itemlayout width="228" height="400">
+                <control type="group">
+                    <left>24</left>
+                    <top>16</top>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>200</width>
+                        <height>300</height>
+                        <texture diffuse="mask_poster.png">default_poster.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>200</width>
+                        <height>300</height>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <texture diffuse="mask_poster.png" background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="image">
+                        <left>150</left><top>10</top><width>40</width><height>40</height>
+                        <texture>buttons/check_fo.png</texture>
+                        <visible>!String.IsEmpty(ListItem.Property(seen))</visible>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>210</top>
+                        <width>200</width>
+                        <height>90</height>
+                        <texture diffuse="mask_poster.png">grad_bottom.png</texture>
+                        <colordiffuse>E6000000</colordiffuse>
+                    </control>
+                    <control type="label">
+                        <left>8</left>
+                        <top>256</top>
+                        <width>184</width>
+                        <height>34</height>
+                        <align>center</align>
+                        <font>font10</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </control>
+                <control type="label">
+                    <left>28</left>
+                    <top>326</top>
+                    <width>192</width>
+                    <height>34</height>
+                    <font>font12</font>
+                    <textcolor>text2</textcolor>
+                    <selectedcolor>text2</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </itemlayout>
+            <focusedlayout width="228" height="400">
+                <control type="group">
+                    <left>24</left>
+                    <top>16</top>
+                    <animation effect="zoom" start="100" end="105" center="auto" time="200" tween="cubic" easing="out">Focus</animation>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>200</width>
+                        <height>300</height>
+                        <texture diffuse="mask_poster.png">default_poster.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>0</top>
+                        <width>200</width>
+                        <height>300</height>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <texture diffuse="mask_poster.png" background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="image">
+                        <left>150</left><top>10</top><width>40</width><height>40</height>
+                        <texture>buttons/check_fo.png</texture>
+                        <visible>!String.IsEmpty(ListItem.Property(seen))</visible>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>210</top>
+                        <width>200</width>
+                        <height>90</height>
+                        <texture diffuse="mask_poster.png">grad_bottom.png</texture>
+                        <colordiffuse>E6000000</colordiffuse>
+                    </control>
+                    <control type="label">
+                        <left>8</left>
+                        <top>256</top>
+                        <width>184</width>
+                        <height>34</height>
+                        <align>center</align>
+                        <font>font10</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <include content="FocusedPosterRing"><param name="id" value="5400"/></include>
+                    <include content="FocusedPosterGradientOverlay"><param name="id" value="5400"/></include>
+                </control>
+                <control type="label">
+                    <left>28</left>
+                    <top>326</top>
+                    <width>192</width>
+                    <height>34</height>
+                    <font>font12_bold</font>
+                    <textcolor>text</textcolor>
+                    <selectedcolor>text</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                </control>
+            </focusedlayout>
+            <content>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.1.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.1.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.1.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.1.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.1.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.1.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.1.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.2.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.2.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.2.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.2.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.2.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.2.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.2.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.3.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.3.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.3.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.3.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.3.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.3.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.3.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.4.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.4.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.4.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.4.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.4.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.4.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.4.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.5.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.5.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.5.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.5.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.5.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.5.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.5.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.6.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.6.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.6.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.6.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.6.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.6.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.6.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.7.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.7.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.7.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.7.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.7.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.7.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.7.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.8.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.8.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.8.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.8.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.8.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.8.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.8.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.9.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.9.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.9.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.9.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.9.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.9.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.9.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.10.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.10.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.10.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.10.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.10.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.10.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.10.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.11.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.11.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.11.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.11.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.11.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.11.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.11.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.12.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.12.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.12.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.12.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.12.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.12.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.12.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.13.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.13.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.13.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.13.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.13.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.13.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.13.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.14.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.14.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.14.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.14.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.14.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.14.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.14.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.15.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.15.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.15.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.15.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.15.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.15.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.15.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.16.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.16.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.16.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.16.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.16.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.16.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.16.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.17.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.17.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.17.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.17.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.17.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.17.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.17.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.18.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.18.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.18.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.18.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.18.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.18.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.18.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.19.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.19.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.19.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.19.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.19.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.19.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.19.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.20.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.20.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.20.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.20.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.20.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.20.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.20.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.21.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.21.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.21.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.21.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.21.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.21.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.21.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.22.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.22.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.22.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.22.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.22.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.22.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.22.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.23.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.23.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.23.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.23.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.23.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.23.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.23.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.24.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.24.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.24.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.24.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.24.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.24.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.24.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.25.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.25.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.25.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.25.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.25.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.25.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.25.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.26.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.26.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.26.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.26.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.26.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.26.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.26.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.27.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.27.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.27.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.27.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.27.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.27.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.27.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.28.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.28.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.28.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.28.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.28.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.28.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.28.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.29.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.29.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.29.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.29.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.29.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.29.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.29.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.30.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.30.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.30.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.30.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.30.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.30.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.30.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.31.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.31.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.31.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.31.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.31.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.31.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.31.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.32.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.32.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.32.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.32.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.32.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.32.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.32.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.33.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.33.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.33.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.33.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.33.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.33.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.33.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.34.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.34.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.34.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.34.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.34.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.34.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.34.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.35.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.35.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.35.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.35.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.35.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.35.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.35.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.36.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.36.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.36.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.36.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.36.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.36.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.36.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.37.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.37.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.37.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.37.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.37.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.37.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.37.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.38.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.38.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.38.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.38.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.38.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.38.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.38.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.39.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.39.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.39.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.39.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.39.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.39.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.39.title))</visible>
+                </item>
+                <item>
+                    <label>$INFO[Window(home).Property(masterwork.person.film.40.title)]</label>
+                    <label2>$INFO[Window(home).Property(masterwork.person.film.40.sub)]</label2>
+                    <icon>$INFO[Window(home).Property(masterwork.person.film.40.poster)]</icon><property name="seen">$INFO[Window(home).Property(masterwork.person.film.40.seen)]</property>
+                    <onclick>SetProperty(masterwork.open.tmdb,$INFO[Window(home).Property(masterwork.person.film.40.id)],home)</onclick>
+                    <onclick>SetProperty(masterwork.open.type,$INFO[Window(home).Property(masterwork.person.film.40.type)],home)</onclick>
+                    <onclick>ClearProperty(masterwork.open.trakt,home)</onclick>
+                    <onclick>RunScript(special://skin/scripts/info.py,open,path)</onclick>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.person.film.40.title))</visible>
+                </item>
+            </content>
+        </control>
+    </controls>
+</window>

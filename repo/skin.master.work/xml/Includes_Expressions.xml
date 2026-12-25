@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <expression name="MasterWorkScoreRow">!String.IsEmpty(Window(home).Property(masterwork.omdbl.on)) + ![Skin.HasSetting(masterwork.rate.hide.rt) + Skin.HasSetting(masterwork.rate.hide.rta) + Skin.HasSetting(masterwork.rate.hide.mc) + Skin.HasSetting(masterwork.rate.hide.lb)]</expression>
+    <expression name="MasterWorkListImdbOwn">String.IsEmpty(ListItem.Rating(imdb)) + !String.IsEmpty(Window(home).Property(masterwork.omdbl.imdb)) + !Skin.HasSetting(masterwork.rate.hide.imdb)</expression>
+    <expression name="MasterWorkBestEp">String.IsEqual(Container.FolderPath,Window(home).Property(masterwork.best.path)) + Integer.IsEqual(ListItem.Season,Window(home).Property(masterwork.best.s)) + Integer.IsEqual(ListItem.Episode,Window(home).Property(masterwork.best.e))</expression>
+    <expression name="MasterWorkMFRow">[!String.IsEmpty(Window(home).Property(masterwork.mf.for))] | [!Skin.HasSetting(masterwork.mf.off) + Window.IsActive(videos) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(seasons) | Container.Content(episodes)] + [String.StartsWith(Container.FolderPath,videodb://) | String.StartsWith(Container.FolderPath,library://)]]</expression>
+</includes>

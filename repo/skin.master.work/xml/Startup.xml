@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <onload condition="Skin.HasSetting(masterwork.intro.off)">ReplaceWindow($INFO[System.StartupWindow])</onload>
+    <onload condition="!Skin.HasSetting(masterwork.intro.off)">ClearProperty(masterwork.intro.go,home)</onload>
+    <onload condition="!Skin.HasSetting(masterwork.intro.off)">ClearProperty(masterwork.intro.step,home)</onload>
+    <onload condition="!Skin.HasSetting(masterwork.intro.off)">RunScript(special://skin/scripts/introsound.py)</onload>
+    <onload condition="!Skin.HasSetting(masterwork.intro.off)">AlarmClock(masterworkintrosafe,ReplaceWindow($INFO[System.StartupWindow]),00:20,silent)</onload>
+    <controls>
+        <!-- Pure black canvas -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>FF000000</colordiffuse>
+        </control>
+
+        <!-- BEAT 1 (0.00s - 1.00s): Master.Work combined on one centered line -->
+        <control type="label">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>760</width>
+            <height>96</height>
+            <font>font_intro</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>Master.Work</label>
+            <visible>!Skin.HasSetting(masterwork.intro.off) + String.IsEqual(Window(home).Property(masterwork.intro.step),1)</visible>
+        </control>
+
+        <!-- BEAT 2 (1.00s - 1.85s): Master / .Work stacked on two centered lines -->
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>340</width>
+            <height>180</height>
+            <visible>!Skin.HasSetting(masterwork.intro.off) + String.IsEqual(Window(home).Property(masterwork.intro.step),2)</visible>
+
+            <control type="label">
+                <left>44</left>
+                <top>8</top>
+                <width>296</width>
+                <height>76</height>
+                <font>font_intro</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>Master</label>
+            </control>
+            <control type="label">
+                <left>44</left>
+                <top>92</top>
+                <width>340</width>
+                <height>76</height>
+                <font>font_intro</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>.Work</label>
+            </control>
+        </control>
+
+        <!-- BEAT 3 (1.600s - 2.600s): Master / Work starts 100% visible (260..500) and slides +200px right into center (460..500) behind black mask at x=500 -->
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>960</width>
+            <height>220</height>
+
+            <control type="group">
+                <left>0</left>
+                <top>20</top>
+                <width>960</width>
+                <height>180</height>
+                <visible>!Skin.HasSetting(masterwork.intro.off) + String.IsEqual(Window(home).Property(masterwork.intro.step),3)</visible>
+                <animation effect="slide" start="0,0" end="200,0" time="1000" delay="0" reversible="false" tween="cubic" easing="inout">Visible</animation>
+
+                <control type="label">
+                    <left>260</left>
+                    <top>8</top>
+                    <width>320</width>
+                    <height>76</height>
+                    <font>font_intro</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <align>left</align>
+                    <aligny>center</aligny>
+                    <label>Master</label>
+                </control>
+                <control type="label">
+                    <left>260</left>
+                    <top>92</top>
+                    <width>320</width>
+                    <height>76</height>
+                    <font>font_intro</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <align>left</align>
+                    <aligny>center</aligny>
+                    <label>Work</label>
+                </control>
+            </control>
+
+            <!-- Black wipe mask immediately right of center M/W (x >= 500) -->
+            <control type="image">
+                <left>500</left>
+                <top>0</top>
+                <width>460</width>
+                <height>220</height>
+                <texture>white.png</texture>
+                <colordiffuse>FF000000</colordiffuse>
+                <visible>!Skin.HasSetting(masterwork.intro.off) + String.IsEqual(Window(home).Property(masterwork.intro.step),3)</visible>
+            </control>
+        </control>
+
+        <!-- BEAT 4 (2.600s - 3.520s): Solo M / W dead-center at left=460 (460..500), exact match to Beat 3 end frame -->
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>960</width>
+            <height>220</height>
+            <visible>!Skin.HasSetting(masterwork.intro.off) + String.IsEqual(Window(home).Property(masterwork.intro.step),4)</visible>
+
+            <control type="label">
+                <left>460</left>
+                <top>28</top>
+                <width>80</width>
+                <height>76</height>
+                <font>font_intro</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>M</label>
+            </control>
+            <control type="label">
+                <left>460</left>
+                <top>112</top>
+                <width>80</width>
+                <height>76</height>
+                <font>font_intro</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>W</label>
+            </control>
+        </control>
+
+        <!-- BEAT 5 (3.85s - 6.00s): Dead-center MW logo with Master.Work immediately to its right -->
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>50%</centertop>
+            <width>1200</width>
+            <height>180</height>
+            <visible>!Skin.HasSetting(masterwork.intro.off) + String.IsEqual(Window(home).Property(masterwork.intro.step),5)</visible>
+
+            <control type="image">
+                <left>520</left>
+                <top>10</top>
+                <width>160</width>
+                <height>160</height>
+                <aspectratio>keep</aspectratio>
+                <texture>masterwork_mark.png</texture>
+            </control>
+            <control type="label">
+                <left>692</left>
+                <top>46</top>
+                <width>508</width>
+                <height>88</height>
+                <scroll>false</scroll>
+                <font>font_intro</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <align>left</align>
+                <aligny>center</aligny>
+                <label>Master.Work</label>
+            </control>
+        </control>
+
+        <!-- Smooth fade to black at 5.2 - 6.0s -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>FF000000</colordiffuse>
+            <visible>!Skin.HasSetting(masterwork.intro.off) + !String.IsEmpty(Window(home).Property(masterwork.intro.go))</visible>
+            <animation effect="fade" start="0" end="100" time="800" delay="5200" tween="sine" easing="in">Visible</animation>
+        </control>
+    </controls>
+</window>

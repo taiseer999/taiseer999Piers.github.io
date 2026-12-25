@@ -1,0 +1,2530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <variable name="CircuitDiffuse">
+        <value condition="String.IsEmpty(Window.Property(g.circpng))">FFC2BEB6</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="GuideFavLabel">
+        <value condition="!String.IsEmpty(Skin.String(masterwork.guide.group)) + String.StartsWith(System.Language,Dutch)">★  $INFO[Skin.String(masterwork.guide.group)]</value>
+        <value condition="!String.IsEmpty(Skin.String(masterwork.guide.group))">★  $INFO[Skin.String(masterwork.guide.group)]</value>
+        <value condition="String.StartsWith(System.Language,Dutch)">★  Favoriete groep kiezen</value>
+        <value>★  Choose favourite group</value>
+    </variable>
+    <!-- Title shown big: the show for episodes, otherwise the title -->
+    <variable name="ItemTitle">
+        <value condition="!String.IsEmpty(ListItem.TVShowTitle) + [String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,season)]">$INFO[ListItem.TVShowTitle]</value>
+        <value condition="!String.IsEmpty(ListItem.Title)">$INFO[ListItem.Title]</value>
+        <value>$INFO[ListItem.Label]</value>
+    </variable>
+    <variable name="ItemPoster">
+        <!-- 2.1.30: posters with badges of MasterWork Video's poster maker (MasterWork Video 64+: Settings > General > Posters),
+             also for the Kodi library and other add-ons: the film's or series' own IMDb or TMDB number in MasterWork Video's pattern -->
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + String.IsEqual(ListItem.DBType,movie) + String.IsEqual(Window(home).Property(masterwork.video.poster.id),imdb) + String.StartsWith(ListItem.UniqueID(imdb),tt) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.movie.prefix))">$INFO[Window(home).Property(masterwork.video.poster.movie.prefix)]$INFO[ListItem.UniqueID(imdb)]$INFO[Window(home).Property(masterwork.video.poster.movie.suffix)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + String.IsEqual(ListItem.DBType,movie) + String.IsEqual(Window(home).Property(masterwork.video.poster.id),imdb) + String.IsEmpty(ListItem.UniqueID(imdb)) + String.StartsWith(ListItem.IMDBNumber,tt) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.movie.prefix))">$INFO[Window(home).Property(masterwork.video.poster.movie.prefix)]$INFO[ListItem.IMDBNumber]$INFO[Window(home).Property(masterwork.video.poster.movie.suffix)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + String.IsEqual(ListItem.DBType,movie) + String.IsEqual(Window(home).Property(masterwork.video.poster.id),tmdb) + Integer.IsGreater(ListItem.UniqueID(tmdb),0) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.movie.prefix))">$INFO[Window(home).Property(masterwork.video.poster.movie.prefix)]$INFO[ListItem.UniqueID(tmdb)]$INFO[Window(home).Property(masterwork.video.poster.movie.suffix)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.shows)) + String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Window(home).Property(masterwork.video.poster.id),imdb) + String.StartsWith(ListItem.UniqueID(imdb),tt) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.tv.prefix))">$INFO[Window(home).Property(masterwork.video.poster.tv.prefix)]$INFO[ListItem.UniqueID(imdb)]$INFO[Window(home).Property(masterwork.video.poster.tv.suffix)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.shows)) + String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Window(home).Property(masterwork.video.poster.id),imdb) + String.IsEmpty(ListItem.UniqueID(imdb)) + String.StartsWith(ListItem.IMDBNumber,tt) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.tv.prefix))">$INFO[Window(home).Property(masterwork.video.poster.tv.prefix)]$INFO[ListItem.IMDBNumber]$INFO[Window(home).Property(masterwork.video.poster.tv.suffix)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.shows)) + String.IsEqual(ListItem.DBType,tvshow) + String.IsEqual(Window(home).Property(masterwork.video.poster.id),tmdb) + Integer.IsGreater(ListItem.UniqueID(tmdb),0) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.tv.prefix))">$INFO[Window(home).Property(masterwork.video.poster.tv.prefix)]$INFO[ListItem.UniqueID(tmdb)]$INFO[Window(home).Property(masterwork.video.poster.tv.suffix)]</value>
+        <!-- 2.1.45 (#33): Kodi's "All seasons" item (path .../-1/) gets the poster of the series, not a separate "all seasons" poster -->
+        <value condition="String.IsEqual(ListItem.DBType,season) + String.Contains(ListItem.FolderPath,/-1/) + !String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+                <value condition="!String.IsEmpty(ListItem.Art(season.poster))">$INFO[ListItem.Art(season.poster)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb)) + !String.Contains(ListItem.Art(thumb),DefaultFolder)">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Icon) + !String.Contains(ListItem.Icon,DefaultFolder)">$INFO[ListItem.Icon]</value>
+        <value>$INFO[ListItem.Icon]</value>
+    </variable>
+    <variable name="ItemClearlogo">
+        <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+        <value>$INFO[ListItem.Art(tvshow.clearlogo)]</value>
+    </variable>
+    <variable name="MasterWorkCroppedClearlogo">
+        <value condition="!String.IsEmpty(Window(Home).Property(masterwork.clearlogo.cropped)) + [String.IsEqual(Window(Home).Property(masterwork.clearlogo.for),ListItem.Art(clearlogo)) | String.IsEqual(Window(Home).Property(masterwork.clearlogo.for),ListItem.Art(tvshow.clearlogo))]">$INFO[Window(Home).Property(masterwork.clearlogo.cropped)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+        <value>$INFO[ListItem.Art(tvshow.clearlogo)]</value>
+    </variable>
+    <variable name="ItemLandscape">
+        <!-- "Episodes in landscape rows: picture of the series" (Settings > MasterWork): the series' landscape art (with its logo) instead of a still -->
+        <value condition="Skin.HasSetting(masterwork.land.series) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
+        <value condition="Skin.HasSetting(masterwork.land.series) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+        <value condition="Skin.HasSetting(masterwork.land.series) + String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="$EXP[MasterWorkEpBadge]">$VAR[MasterWorkEpBadgeUrl]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.landscape))">$INFO[ListItem.Art(tvshow.landscape)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value>$INFO[ListItem.Icon]</value>
+    </variable>
+    <!-- 3.0.26: info page HDR pill; on Kodi 22 the Dolby Vision profile follows ('P7 FEL', from ListItem.HdrDetail via
+         scripts/mediaflags.py info_tick, so Kodi 21 never reads that infolabel in the skin) -->
+    <variable name="MasterWorkInfoHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">Dolby Vision$INFO[Window(home).Property(masterwork.mf.info.dv), ,]</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
+        <value>$INFO[ListItem.HdrType]</value>
+    </variable>
+    <variable name="ItemFanart">
+        <!-- 3.0.26: on the info page the extra backgrounds of the video add-on (fanart1-5) take turns (scripts/fanartcycle.py) -->
+        <value condition="String.IsEqual(Window(home).Property(masterwork.fanart.idx),1) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart1))">$INFO[ListItem.Art(fanart1)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.fanart.idx),2) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart2))">$INFO[ListItem.Art(fanart2)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.fanart.idx),3) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart3))">$INFO[ListItem.Art(fanart3)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.fanart.idx),4) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart4))">$INFO[ListItem.Art(fanart4)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.fanart.idx),5) + Window.IsVisible(movieinformation) + !String.IsEmpty(ListItem.Art(fanart5))">$INFO[ListItem.Art(fanart5)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!String.IsEmpty(ListItem.Property(Fanart_Image))">$INFO[ListItem.Property(Fanart_Image)]</value>
+        <value>$INFO[Container.Art(fanart)]</value>
+    </variable>
+    <!-- season page: scores of the season (from the add-on), else of its series in the Kodi library (list 5699) -->
+    <!-- TV windows (gen_pvr.py): the picture and the "now" title of the focused channel / programme / recording -->
+    <!-- MasterWork Options > Choose art: the full picture of the focused choice (the list itself shows a small one) -->
+    <variable name="MasterWorkArtPreview">
+        <value condition="!String.IsEmpty(Container(6).ListItem.Property(full))">$INFO[Container(6).ListItem.Property(full)]</value>
+        <value>$INFO[Container(6).ListItem.Art(thumb)]</value>
+    </variable>
+    <variable name="MasterWorkPvrInfoArt">
+        <value condition="!String.IsEmpty(ListItem.EpgEventIcon)">$INFO[ListItem.EpgEventIcon]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.ChannelLogo)">$INFO[ListItem.ChannelLogo]</value>
+        <value>$INFO[ListItem.Icon]</value>
+    </variable>
+    <variable name="MasterWorkPvrNowTitle">
+        <value condition="!String.IsEmpty(ListItem.EpgEventTitle)">$INFO[ListItem.EpgEventTitle]</value>
+        <value>$INFO[ListItem.Title]</value>
+    </variable>
+    <variable name="MasterWorkVolFill">
+        <value condition="Player.Muted">CCE5484D</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="MasterWorkVolIcon">
+        <value condition="Player.Muted">80FFFFFF</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="MasterWorkShowInfoPath">
+        <value></value>
+    </variable>
+    <!-- MasterWorkS56Bell variable removed — agenda.py deleted -->
+    <!-- season page: what the chosen episode is about (bold title first); on the season tabs the season text, else the first episode -->
+    <variable name="MasterWorkShowScoresPath">
+        <value></value>
+    </variable>
+    <variable name="MasterWorkS56Imdb">
+        <value condition="!String.IsEmpty(Container(56).ListItem.Rating(imdb))">$INFO[Container(56).ListItem.Rating(imdb)]</value>
+        <value>$INFO[Container(5699).ListItem.Rating(imdb)]</value>
+    </variable>
+    <variable name="MasterWorkS56Tmdb">
+        <value condition="!String.IsEmpty(Container(56).ListItem.Rating(tmdb))">$INFO[Container(56).ListItem.Rating(tmdb)]</value>
+        <value condition="!String.IsEmpty(Container(56).ListItem.Rating(themoviedb))">$INFO[Container(56).ListItem.Rating(themoviedb)]</value>
+        <value condition="!String.IsEmpty(Container(5699).ListItem.Rating(tmdb))">$INFO[Container(5699).ListItem.Rating(tmdb)]</value>
+        <value>$INFO[Container(5699).ListItem.Rating(themoviedb)]</value>
+    </variable>
+    <variable name="MasterWorkFilterNode">
+        <value condition="Container.Content(tvshows)">tvshows</value>
+        <value>movies</value>
+    </variable>
+    <variable name="MasterWorkFilterUnwatched">
+        <value condition="Container.Content(tvshows)">videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%220%22%5D%7D%5D%7D%7D</value>
+        <value>videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22playcount%22%2C%22operator%22%3A%22is%22%2C%22value%22%3A%5B%220%22%5D%7D%5D%7D%7D</value>
+    </variable>
+    <variable name="MasterWorkFilterRecent">
+        <value condition="Container.Content(tvshows)">videodb://recentlyaddedepisodes/</value>
+        <value>videodb://recentlyaddedmovies/</value>
+    </variable>
+    <variable name="MasterWorkFilterOldest">
+        <value condition="Container.Content(tvshows)">videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%221800%22%5D%7D%5D%7D%2C%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22method%22%3A%22dateadded%22%7D%7D</value>
+        <value>videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22year%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%221800%22%5D%7D%5D%7D%2C%22order%22%3A%7B%22direction%22%3A%22ascending%22%2C%22method%22%3A%22dateadded%22%7D%7D</value>
+    </variable>
+    <variable name="MasterWorkFilterTopRated">
+        <value condition="Container.Content(tvshows)">videodb://tvshows/titles/?xsp=%7B%22type%22%3A%22tvshows%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22rating%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%227.4%22%5D%7D%5D%7D%2C%22order%22%3A%7B%22direction%22%3A%22descending%22%2C%22method%22%3A%22rating%22%7D%7D</value>
+        <value>videodb://movies/titles/?xsp=%7B%22type%22%3A%22movies%22%2C%22rules%22%3A%7B%22and%22%3A%5B%7B%22field%22%3A%22rating%22%2C%22operator%22%3A%22greaterthan%22%2C%22value%22%3A%5B%227.4%22%5D%7D%5D%7D%2C%22order%22%3A%7B%22direction%22%3A%22descending%22%2C%22method%22%3A%22rating%22%7D%7D</value>
+    </variable>
+    <variable name="MasterWorkFilterPick">
+        <value condition="Container.Content(tvshows)">1</value>
+        <value>0</value>
+    </variable>
+    <variable name="MasterWorkFilterRuntime">
+        <value condition="Container.Content(tvshows)">tvshows</value>
+        <value>movies</value>
+    </variable>
+    <variable name="MasterWorkFilterWriter">
+        <value condition="Container.Content(tvshows)">tvshows</value>
+        <value>movies</value>
+    </variable>
+    <!-- "Readable text on light pictures" (Settings > MasterWork): a thin dark edge around hero texts, like subtitles -->
+    <!-- the grey lines over a big picture (genres, plot) a shade lighter when "Readable text" is on -->
+    <variable name="MasterWorkHeroText3">
+        <value condition="!Skin.HasSetting(masterwork.readable.off)">text2</value>
+        <value>text3</value>
+    </variable>
+    <variable name="MasterWorkTextShadow">
+        <value condition="!Skin.HasSetting(masterwork.readable.off)">E6000000</value>
+        <value>00000000</value>
+    </variable>
+    <!-- 2.1.33: episode pictures with badges of MasterWork Video's poster maker (MasterWork Video 67+: Settings > General > Posters >
+         Episode picture pattern) for episodes of the Kodi library. MasterWork Video gives the pattern in pieces (episode.text0..N
+         and the kind of each gap in episode.slot1..N). The series' TMDB / IMDb / TVDB number is only on the tiles of the
+         skin's own library rows (scripts/plugin.py: lshowtmdb, lshowimdb, lshowtvdb); Kodi's own library lists give an
+         episode no number of its series (and only its default id), so those keep the usual picture -->
+    <expression name="MasterWorkEpBadge">!String.IsEmpty(Window(home).Property(masterwork.video.episodes)) + String.IsEmpty(Window(home).Property(masterwork.video.posters.down)) + String.IsEqual(ListItem.DBType,episode) + Integer.IsGreater(ListItem.DBID,0) + !String.IsEmpty(ListItem.Season) + Integer.IsGreater(ListItem.Episode,0) + [!String.IsEmpty(ListItem.UniqueID(lshowtmdb)) | !String.IsEmpty(ListItem.UniqueID(lshowimdb)) | !String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),tmdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtmdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),imdb_id) + String.IsEmpty(ListItem.UniqueID(lshowimdb))] + ![String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),tvdb_id) + String.IsEmpty(ListItem.UniqueID(lshowtvdb))]</expression>
+    <variable name="MasterWorkEpSlot1">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot1),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot2">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot2),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot3">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot3),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot4">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot4),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot5">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot5),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot6">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot6),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot7">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot7),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpSlot8">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),tmdb_id)">$INFO[ListItem.UniqueID(lshowtmdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),imdb_id)">$INFO[ListItem.UniqueID(lshowimdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),tvdb_id)">$INFO[ListItem.UniqueID(lshowtvdb)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),season)">$INFO[ListItem.Season]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),episode)">$INFO[ListItem.Episode]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),blur) + !String.IsEmpty(Window(home).Property(masterwork.video.episode.blur)) + !Integer.IsGreater(ListItem.PlayCount,0)">true</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.video.episode.slot8),blur)">false</value>
+    </variable>
+    <variable name="MasterWorkEpBadgeUrl">
+        <value>$INFO[Window(home).Property(masterwork.video.episode.text0)]$VAR[MasterWorkEpSlot1]$INFO[Window(home).Property(masterwork.video.episode.text1)]$VAR[MasterWorkEpSlot2]$INFO[Window(home).Property(masterwork.video.episode.text2)]$VAR[MasterWorkEpSlot3]$INFO[Window(home).Property(masterwork.video.episode.text3)]$VAR[MasterWorkEpSlot4]$INFO[Window(home).Property(masterwork.video.episode.text4)]$VAR[MasterWorkEpSlot5]$INFO[Window(home).Property(masterwork.video.episode.text5)]$VAR[MasterWorkEpSlot6]$INFO[Window(home).Property(masterwork.video.episode.text6)]$VAR[MasterWorkEpSlot7]$INFO[Window(home).Property(masterwork.video.episode.text7)]$VAR[MasterWorkEpSlot8]$INFO[Window(home).Property(masterwork.video.episode.text8)]</value>
+    </variable>
+    <variable name="MasterWorkEpThumb">
+        <value condition="$EXP[MasterWorkEpBadge]">$VAR[MasterWorkEpBadgeUrl]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(thumb))">$INFO[ListItem.Art(thumb)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+        <value>$INFO[ListItem.Art(fanart)]</value>
+    </variable>
+    <variable name="ItemLogo">
+        <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(tvshow.clearlogo))">$INFO[ListItem.Art(tvshow.clearlogo)]</value>
+    </variable>
+    <variable name="ItemSE">
+        <value condition="!String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)">S$INFO[ListItem.Season] · E$INFO[ListItem.Episode]</value>
+        <value condition="!String.IsEmpty(ListItem.Season) + String.IsEqual(ListItem.DBType,season)">$LOCALIZE[31061] $INFO[ListItem.Season]</value>
+    </variable>
+    <variable name="ItemRating">
+        <value condition="!String.IsEmpty(ListItem.Rating)">★ $INFO[ListItem.Rating]</value>
+    </variable>
+    <!-- 3.0.10: the Dutch plot from TMDB when the library only has an English one (scripts/info.py load_extras) -->
+    <variable name="MasterWorkBestTag">
+        <value condition="$EXP[MasterWorkBestEp]">  ·  $LOCALIZE[31932]</value>
+        <value></value>
+    </variable>
+    <variable name="MasterWorkInfoPlot">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.info.plot))">$INFO[Window(home).Property(masterwork.info.plot)]</value>
+        <value>$INFO[ListItem.Plot]</value>
+    </variable>
+    <!-- 3.0.28: "ends at" on the info page (Skin settings > Lists and info page > Details page) -->
+    <variable name="MasterWorkEndTime">
+        <value condition="ListItem.IsResumable">$INFO[ListItem.EndTimeResume]</value>
+        <value>$INFO[ListItem.EndTime]</value>
+    </variable>
+    <!-- 3.0.29: the year on the info page; the full date with Skin settings > Home and menu > Show full release date -->
+    <!-- 3.0.29: picture and sound line of the info page: 4K | HEVC | DOLBY VISION P7 FEL | TRUEHD 7.1 | EN · NL -->
+    <variable name="MasterWorkInfoTech">
+        <value>$INFO[ListItem.VideoResolution]$INFO[ListItem.VideoCodec,   |   ,]$VAR[MasterWorkInfoHdrPart]$INFO[Window(home).Property(masterwork.mf.info.audio),   |   ,]$INFO[Window(home).Property(masterwork.mf.info.alang),   |   ,]</value>
+    </variable>
+    <variable name="MasterWorkInfoHdrPart">
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   |   $VAR[MasterWorkInfoHdr]</value>
+    </variable>
+    <variable name="ItemDuration">
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)]u $INFO[ListItem.Duration(mm)]m</value>
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),0)">$INFO[ListItem.Duration(mins)] $LOCALIZE[31001]</value>
+    </variable>
+    <!-- 3.0.32: player bar in the new style: a small line above the title (FILM · GEPAUZEERD) and one quiet line with
+         picture and sound above the progress bar (4K | DOLBY VISION | TRUEHD ATMOS 7.1 | NL ONDERTITELS) -->
+    <variable name="PlayerKicker">
+        <value condition="VideoPlayer.Content(episodes) + Player.Paused">$LOCALIZE[31972] · $LOCALIZE[31973]</value>
+        <value condition="VideoPlayer.Content(episodes)">$LOCALIZE[31972]</value>
+        <value condition="VideoPlayer.Content(movies) + Player.Paused">$LOCALIZE[31971] · $LOCALIZE[31973]</value>
+        <value condition="VideoPlayer.Content(movies)">$LOCALIZE[31971]</value>
+        <value condition="Player.Paused">$LOCALIZE[31973]</value>
+    </variable>
+    <variable name="PlayerChapter">
+        <value condition="String.IsEqual(Player.Chapter,01) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 1 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,02) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 2 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,03) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 3 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,04) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 4 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,05) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 5 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,06) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 6 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,07) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 7 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,08) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 8 · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,09) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 9 · $INFO[Player.ChapterName]</value>
+        <value condition="!String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] $INFO[Player.Chapter] · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,01)">$LOCALIZE[31975] 1</value>
+        <value condition="String.IsEqual(Player.Chapter,02)">$LOCALIZE[31975] 2</value>
+        <value condition="String.IsEqual(Player.Chapter,03)">$LOCALIZE[31975] 3</value>
+        <value condition="String.IsEqual(Player.Chapter,04)">$LOCALIZE[31975] 4</value>
+        <value condition="String.IsEqual(Player.Chapter,05)">$LOCALIZE[31975] 5</value>
+        <value condition="String.IsEqual(Player.Chapter,06)">$LOCALIZE[31975] 6</value>
+        <value condition="String.IsEqual(Player.Chapter,07)">$LOCALIZE[31975] 7</value>
+        <value condition="String.IsEqual(Player.Chapter,08)">$LOCALIZE[31975] 8</value>
+        <value condition="String.IsEqual(Player.Chapter,09)">$LOCALIZE[31975] 9</value>
+        <value>$LOCALIZE[31975] $INFO[Player.Chapter]</value>
+    </variable>
+    <variable name="PlayerTechHdr">
+        <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   Dolby Vision$INFO[Window(home).Property(masterwork.player.dv), ,]</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">   [COLOR FF4D5763]|[/COLOR]   HLG</value>
+        <value condition="!String.IsEmpty(VideoPlayer.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[VideoPlayer.HdrType]</value>
+    </variable>
+    <variable name="PlayerTechCodec">
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,truehd)">TrueHD</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3)">DD+</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,ac3)">DD</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma)">DTS-HD MA</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_hra)">DTS-HD HRA</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dts)">DTS</value>
+        <value>$INFO[VideoPlayer.AudioCodec]</value>
+    </variable>
+    <variable name="PlayerTechAudio">
+        <value condition="String.IsEmpty(VideoPlayer.AudioCodec)"></value>
+        <value condition="String.Contains(VideoPlayer.AudioCodec,atmos)">   [COLOR FF4D5763]|[/COLOR]   $VAR[PlayerTechCodec] Atmos$VAR[PlayerTechCh]</value>
+        <value>   [COLOR FF4D5763]|[/COLOR]   $VAR[PlayerTechCodec]$VAR[PlayerTechCh]</value>
+    </variable>
+    <variable name="PlayerTechCh">
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)"> 7.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)"> 5.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)"> 2.0</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)"> 1.0</value>
+    </variable>
+    <variable name="PlayerTechSubs">
+        <value condition="!VideoPlayer.SubtitlesEnabled | String.IsEmpty(VideoPlayer.SubtitlesLanguage)"></value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,Dutch) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Nederlands) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Flemish)">   [COLOR FF4D5763]|[/COLOR]   NL $LOCALIZE[31974]</value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,English) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Engels)">   [COLOR FF4D5763]|[/COLOR]   EN $LOCALIZE[31974]</value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,German) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Duits)">   [COLOR FF4D5763]|[/COLOR]   DE $LOCALIZE[31974]</value>
+        <value condition="String.IsEqual(VideoPlayer.SubtitlesLanguage,French) | String.IsEqual(VideoPlayer.SubtitlesLanguage,Frans)">   [COLOR FF4D5763]|[/COLOR]   FR $LOCALIZE[31974]</value>
+        <value>   [COLOR FF4D5763]|[/COLOR]   $INFO[VideoPlayer.SubtitlesLanguage] $LOCALIZE[31974]</value>
+    </variable>
+    <!-- 3.0.32: picture and sound of the chosen poster on the poster wall (4K | DOLBY VISION | TRUEHD 7.1) -->
+    <variable name="MasterWorkWallTech">
+        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[MasterWorkWallHdr]$VAR[MasterWorkWallAudio]</value>
+    </variable>
+    <variable name="MasterWorkWallHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   DV</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.HdrType]</value>
+    </variable>
+    <variable name="MasterWorkWallAudio">
+        <value condition="String.Contains(ListItem.AudioCodec,atmos)">   [COLOR FF4D5763]|[/COLOR]   Atmos</value>
+        <value condition="!String.IsEmpty(ListItem.AudioCodec)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.AudioCodec]</value>
+    </variable>
+    <variable name="MasterWorkWallKind">
+        <value condition="Container.Content(movies)">$LOCALIZE[31986]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31987]</value>
+        <value condition="Container.Content(sets)">$LOCALIZE[31988]</value>
+    </variable>
+    <variable name="MasterWorkWallTime">
+        <value condition="Integer.IsGreater(ListItem.Duration(mins),59)">$INFO[ListItem.Duration(h)] $LOCALIZE[31005] $INFO[ListItem.Duration(mm)] $LOCALIZE[31001]</value>
+        <value>$INFO[ListItem.Duration(mins)] $LOCALIZE[31001]</value>
+    </variable>
+    <!-- 3.1.0: rows manager (MasterWork_Rows.xml) -->
+    <variable name="RowsMgrFg">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="RowsMgrFg2">
+        <value condition="Control.HasFocus(200)">FF4D5763</value>
+        <value>FF8A96A3</value>
+    </variable>
+    <variable name="RowsBadgeBgF">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FF2A3440</value>
+    </variable>
+    <variable name="RowsMgrUnseen">
+        <value condition="!String.IsEmpty(Window.Property(p.unseen))">✓  $LOCALIZE[31004]</value>
+        <value>$LOCALIZE[31004]</value>
+    </variable>
+    <variable name="RowsMgrHide">
+        <value condition="!String.IsEmpty(Window.Property(p.hidden))">$LOCALIZE[31028]</value>
+        <value>$LOCALIZE[31027]</value>
+    </variable>
+    <variable name="Dlg32Fg3">
+        <value condition="Control.HasFocus(3)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="Dlg32Fg6">
+        <value condition="Control.HasFocus(6)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <!-- 3.0.33: the first button of the series page says what it does: Verder kijken only when an episode is half
+         seen or some episodes are seen and some not; Afspelen when nothing is seen yet; Opnieuw kijken when all are seen -->
+    <variable name="MasterWorkS56Play">
+        <value condition="Integer.IsGreater(Window(home).Property(masterwork.s56.eps.inprogress),0)">$LOCALIZE[31565]</value>
+        <value condition="Integer.IsGreater(Window(home).Property(masterwork.s56.eps.watched),0) + Integer.IsGreater(Window(home).Property(masterwork.s56.eps.unwatched),0)">$LOCALIZE[31565]</value>
+        <value condition="Integer.IsGreater(Window(home).Property(masterwork.s56.eps.watched),0)">$LOCALIZE[31989]</value>
+        <value>$LOCALIZE[31990]</value>
+    </variable>
+    <variable name="Guide32Kicker">
+        <value condition="Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)">$LOCALIZE[31991] $INFO[ListItem.ChannelName]$VAR[Guide32Left]</value>
+        <value>$INFO[ListItem.ChannelName]$INFO[ListItem.StartTime, · ,]</value>
+    </variable>
+    <variable name="Guide32Left">
+        <value condition="!String.IsEmpty(ListItem.EndTime)"> · $LOCALIZE[31993] $INFO[ListItem.EndTime]</value>
+    </variable>
+    <variable name="Guide32Episode">
+        <value condition="!String.IsEmpty(ListItem.Season) + !String.IsEmpty(ListItem.Episode)">[COLOR FF6F7B87]  ·  [/COLOR]S$INFO[ListItem.Season] $LOCALIZE[31992]$INFO[ListItem.Episode]</value>
+    </variable>
+    <variable name="MasterWorkEpTech">
+        <value condition="!String.IsEmpty(ListItem.VideoResolution)">$INFO[ListItem.VideoResolution]$VAR[MasterWorkEpHdr]$VAR[MasterWorkEpAudio]</value>
+    </variable>
+    <variable name="MasterWorkEpHdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">   [COLOR FF4D5763]|[/COLOR]   Dolby Vision</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10plus)">   [COLOR FF4D5763]|[/COLOR]   HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">   [COLOR FF4D5763]|[/COLOR]   HDR10</value>
+        <value condition="!String.IsEmpty(ListItem.HdrType)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.HdrType]</value>
+    </variable>
+    <variable name="MasterWorkEpAudio">
+        <value condition="String.StartsWith(ListItem.AudioCodec,truehd)">   [COLOR FF4D5763]|[/COLOR]   TrueHD$VAR[MasterWorkEpAtmos]$VAR[MasterWorkEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,eac3)">   [COLOR FF4D5763]|[/COLOR]   DD+$VAR[MasterWorkEpAtmos]$VAR[MasterWorkEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,ac3)">   [COLOR FF4D5763]|[/COLOR]   DD$VAR[MasterWorkEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,dtshd_ma)">   [COLOR FF4D5763]|[/COLOR]   DTS-HD MA$VAR[MasterWorkEpCh]</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,dts)">   [COLOR FF4D5763]|[/COLOR]   DTS$VAR[MasterWorkEpCh]</value>
+        <value condition="!String.IsEmpty(ListItem.AudioCodec)">   [COLOR FF4D5763]|[/COLOR]   $INFO[ListItem.AudioCodec]$VAR[MasterWorkEpCh]</value>
+    </variable>
+    <variable name="MasterWorkEpAtmos">
+        <value condition="String.Contains(ListItem.AudioCodec,atmos)"> Atmos</value>
+    </variable>
+    <variable name="MasterWorkEpCh">
+        <value condition="String.IsEqual(ListItem.AudioChannels,8)"> 7.1</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,6)"> 5.1</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,2)"> 2.0</value>
+    </variable>
+    <variable name="LiveRes">
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,8K)">$INFO[VideoPlayer.VideoResolution]</value>
+        <value>$INFO[VideoPlayer.VideoResolution]P</value>
+    </variable>
+    <variable name="LiveFps">
+        <value condition="String.StartsWith(Player.Process(videofps),23.9) | String.StartsWith(Player.Process(videofps),24)">24</value>
+        <value condition="String.StartsWith(Player.Process(videofps),25)">25</value>
+        <value condition="String.StartsWith(Player.Process(videofps),29.9) | String.StartsWith(Player.Process(videofps),30)">30</value>
+        <value condition="String.StartsWith(Player.Process(videofps),50)">50</value>
+        <value condition="String.StartsWith(Player.Process(videofps),59.9) | String.StartsWith(Player.Process(videofps),60)">60</value>
+        <value>$INFO[Player.Process(videofps)]</value>
+    </variable>
+    <variable name="LiveAudio">
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)">STEREO</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)">MONO</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)">5.1</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)">7.1</value>
+        <value>$INFO[VideoPlayer.AudioChannels] CH</value>
+    </variable>
+    <variable name="PlayerTitle">
+        <value condition="Pvr.IsPlayingTV + !String.IsEmpty(VideoPlayer.ChannelName)">$INFO[VideoPlayer.ChannelNumberLabel,,   ]$INFO[VideoPlayer.ChannelName]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle)">$INFO[VideoPlayer.TVShowTitle]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.Title)">$INFO[VideoPlayer.Title]</value>
+        <value>$INFO[Player.Title]</value>
+    </variable>
+    <variable name="PlayerSubtitle">
+        <value condition="Pvr.IsPlayingTV">$INFO[VideoPlayer.Genre]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Season)">S$INFO[VideoPlayer.Season] · E$INFO[VideoPlayer.Episode]   $INFO[VideoPlayer.Title]</value>
+        <value>$INFO[VideoPlayer.Year]$INFO[VideoPlayer.Genre,   ,]</value>
+    </variable>
+    <variable name="PlayerLogo">
+        <value condition="!String.IsEmpty(Player.Art(clearlogo))">$INFO[Player.Art(clearlogo)]</value>
+        <value condition="!String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+    </variable>
+    <variable name="FileThumbFocusBg">
+        <value condition="Control.HasFocus(451)">focus</value>
+        <value>glass_strong</value>
+    </variable>
+    <variable name="FileThumbFocusText">
+        <value condition="Control.HasFocus(451)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="LiveSportPauseCol">
+        <value condition="Control.HasFocus(481)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="LiveTabstats">
+        <value condition="String.IsEqual(Window(Home).Property(live.p.tab),stats)">66FFFFFF</value>
+        <value>1FFFFFFF</value>
+    </variable>
+    <variable name="LiveTabtimeline">
+        <value condition="String.IsEqual(Window(Home).Property(live.p.tab),timeline)">66FFFFFF</value>
+        <value>1FFFFFFF</value>
+    </variable>
+    <variable name="LiveTabtable">
+        <value condition="String.IsEqual(Window(Home).Property(live.p.tab),table)">66FFFFFF</value>
+        <value>1FFFFFFF</value>
+    </variable>
+    <variable name="LiveTabrace">
+        <value condition="String.IsEqual(Window(Home).Property(live.p.tab),race)">66FFFFFF</value>
+        <value>1FFFFFFF</value>
+    </variable>
+    <variable name="LiveTlCol1">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl1k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl1k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl1k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol2">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl2k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl2k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl2k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol3">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl3k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl3k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl3k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol4">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl4k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl4k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl4k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol5">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl5k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl5k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl5k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol6">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl6k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl6k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl6k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol7">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl7k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl7k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl7k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol8">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl8k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl8k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl8k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol9">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl9k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl9k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl9k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol10">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl10k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl10k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl10k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol11">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl11k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl11k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl11k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveTlCol12">
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl12k),goal)">FF3FB37F</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl12k),yellow)">FFF5C518</value>
+        <value condition="String.IsEqual(Window(Home).Property(live.d.tl12k),red)">FFE5534B</value>
+        <value>FF8A94A6</value>
+    </variable>
+    <variable name="LiveChName">
+        <value condition="!String.IsEmpty(Window(Home).Property(live.g.chname))">$INFO[Window(Home).Property(live.g.chname)]</value>
+        <value>$INFO[VideoPlayer.ChannelName]</value>
+    </variable>
+    <variable name="FileIcon">
+        <value condition="ListItem.IsParentFolder">DefaultFolderBack.png</value>
+        <value condition="!String.IsEmpty(ListItem.Icon)">$INFO[ListItem.Icon]</value>
+        <value condition="ListItem.IsFolder">DefaultFolder.png</value>
+        <value>DefaultFile.png</value>
+    </variable>
+    <!-- statistics (DialogPlayerProcessInfo.xml); the amlogic values are there on CoreELEC only -->
+    <variable name="StatsVideoCodec">
+        <value condition="!String.IsEmpty(Player.Process(videoscantype))">[UPPERCASE]$INFO[VideoPlayer.VideoCodec][/UPPERCASE]  ·  $INFO[Player.Process(videoscantype)]</value>
+        <value>[UPPERCASE]$INFO[VideoPlayer.VideoCodec][/UPPERCASE]</value>
+    </variable>
+    <variable name="StatsAudioCodec">
+        <value condition="String.Contains(VideoPlayer.AudioCodec,truehd) + String.Contains(VideoPlayer.AudioCodec,atmos)">TrueHD Atmos</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3) + String.Contains(VideoPlayer.AudioCodec,atmos)">Dolby Digital+ Atmos</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,truehd)">Dolby TrueHD</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3)">Dolby Digital+</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3)">Dolby Digital</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x)">DTS:X</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)">DTS-HD MA</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra)">DTS-HD HRA</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dca)">DTS</value>
+        <value>[UPPERCASE]$INFO[VideoPlayer.AudioCodec][/UPPERCASE]</value>
+    </variable>
+    <variable name="StatsVideoBitrate"><value condition="!String.IsEmpty(VideoPlayer.VideoBitrate)">$INFO[VideoPlayer.VideoBitrate] kb/s</value><value>—</value></variable>
+    <variable name="StatsAudioBitrate"><value condition="!String.IsEmpty(VideoPlayer.AudioBitrate)">$INFO[VideoPlayer.AudioBitrate] kb/s</value><value>—</value></variable>
+    <variable name="StatsSampleRate"><value condition="!String.IsEmpty(Player.Process(audiosamplerate))">$INFO[Player.Process(audiosamplerate)] Hz</value><value>—</value></variable>
+    <variable name="StatsPixFormat"><value condition="!String.IsEmpty(Player.Process(amlogic.pixformat))">$INFO[Player.Process(amlogic.pixformat)]</value><value>$INFO[Player.Process(pixformat)]</value></variable>
+    <variable name="StatsHDR"><value condition="!String.IsEmpty(Player.Process(amlogic.eoft_gamut))">$INFO[Player.Process(amlogic.eoft_gamut)]</value><value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value><value condition="!String.IsEmpty(VideoPlayer.HdrType)">[UPPERCASE]$INFO[VideoPlayer.HdrType][/UPPERCASE]</value><value>SDR</value></variable>
+    <variable name="StatsTemp"><value condition="!String.IsEmpty(System.CPUTemperature)">$INFO[System.CPUTemperature]</value><value>—</value></variable>
+    <variable name="OSDButtonLabel">
+        <value condition="Control.HasFocus(101)">$LOCALIZE[31055]</value>
+        <value condition="Control.HasFocus(102)">$LOCALIZE[31097]</value>
+        <value condition="Control.HasFocus(103) + !Player.Paused">$LOCALIZE[31076]</value>
+        <value condition="Control.HasFocus(103) + Player.Paused">$LOCALIZE[208]</value>
+        <value condition="Control.HasFocus(105)">$LOCALIZE[31098]</value>
+        <value condition="Control.HasFocus(106)">$LOCALIZE[31054]</value>
+        <value condition="Control.HasFocus(2011) | Control.HasFocus(2021) | Control.HasFocus(2031) | Control.HasFocus(2041) | Control.HasFocus(2051) | Control.HasFocus(2061) | Control.HasFocus(2071) | Control.HasFocus(2081)">$LOCALIZE[31048]</value>
+        <value condition="Control.HasFocus(2012) | Control.HasFocus(2022) | Control.HasFocus(2032) | Control.HasFocus(2042) | Control.HasFocus(2052) | Control.HasFocus(2062) | Control.HasFocus(2072) | Control.HasFocus(2082)">$LOCALIZE[31631]</value>
+        <value condition="Control.HasFocus(120)">$LOCALIZE[31847]</value>
+        <value condition="Control.HasFocus(121)">$LOCALIZE[31872]</value>
+        <value condition="Control.HasFocus(122)">$LOCALIZE[31956]</value>
+        <value condition="Control.HasFocus(2013) | Control.HasFocus(2023) | Control.HasFocus(2033) | Control.HasFocus(2043) | Control.HasFocus(2053) | Control.HasFocus(2063) | Control.HasFocus(2073) | Control.HasFocus(2083)">$LOCALIZE[31049]</value>
+        <value condition="Control.HasFocus(2014) | Control.HasFocus(2024) | Control.HasFocus(2034) | Control.HasFocus(2044) | Control.HasFocus(2054) | Control.HasFocus(2064) | Control.HasFocus(2074) | Control.HasFocus(2084)">$LOCALIZE[31050]</value>
+        <value condition="Control.HasFocus(2015) | Control.HasFocus(2025) | Control.HasFocus(2035) | Control.HasFocus(2045) | Control.HasFocus(2055) | Control.HasFocus(2065) | Control.HasFocus(2075) | Control.HasFocus(2085)">$LOCALIZE[31052]</value>
+        <value condition="Control.HasFocus(2016) | Control.HasFocus(2026) | Control.HasFocus(2036) | Control.HasFocus(2046) | Control.HasFocus(2056) | Control.HasFocus(2066) | Control.HasFocus(2076) | Control.HasFocus(2086)">$LOCALIZE[31187]</value>
+        <value condition="Control.HasFocus(2017) | Control.HasFocus(2027) | Control.HasFocus(2037) | Control.HasFocus(2047) | Control.HasFocus(2057) | Control.HasFocus(2067) | Control.HasFocus(2077) | Control.HasFocus(2087)">$LOCALIZE[31627]$INFO[Window(Home).Property(masterwork.sleep.label), · ,]</value>
+        <value condition="Control.HasFocus(2018) | Control.HasFocus(2028) | Control.HasFocus(2038) | Control.HasFocus(2048) | Control.HasFocus(2058) | Control.HasFocus(2068) | Control.HasFocus(2078) | Control.HasFocus(2088)">$LOCALIZE[31056]</value>
+        <value condition="Control.HasFocus(116)">$LOCALIZE[31053]</value>
+        <value condition="Control.HasFocus(220)">$LOCALIZE[5]</value>
+        <value condition="Control.HasFocus(402)">$LOCALIZE[31243]</value>
+        <value condition="Control.HasFocus(403)">$LOCALIZE[31244]</value>
+        <value condition="Control.HasFocus(406)">$LOCALIZE[31098]</value>
+        <value condition="Control.HasFocus(407)">$LOCALIZE[31054]</value>
+        <value condition="Control.HasFocus(411)">$LOCALIZE[31048]</value>
+        <value condition="Control.HasFocus(412)">$LOCALIZE[31049]</value>
+        <value condition="Control.HasFocus(413)">$LOCALIZE[31050]</value>
+        <value condition="Control.HasFocus(414)">$LOCALIZE[31245]</value>
+        <value condition="Control.HasFocus(417)">$LOCALIZE[31187]</value>
+        <value condition="Control.HasFocus(418)">$LOCALIZE[31627]$INFO[Window(Home).Property(masterwork.sleep.label), · ,]</value>
+        <value condition="Control.HasFocus(419)">$LOCALIZE[31641]</value>
+        <value condition="Control.HasFocus(415)">$LOCALIZE[31056]</value>
+        <value condition="Control.HasFocus(416)">$LOCALIZE[31053]</value>
+    </variable>
+    <!-- Skin settings rows: one control per icon / line, its colour follows the focus (was two controls each) -->
+    <variable name="SSF1101_text">
+        <value condition="Control.HasFocus(1101)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1101_text3">
+        <value condition="Control.HasFocus(1101)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1101_text4">
+        <value condition="Control.HasFocus(1101)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1102_text">
+        <value condition="Control.HasFocus(1102)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1102_text3">
+        <value condition="Control.HasFocus(1102)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1102_text4">
+        <value condition="Control.HasFocus(1102)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1103_text">
+        <value condition="Control.HasFocus(1103)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1103_text3">
+        <value condition="Control.HasFocus(1103)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1103_text4">
+        <value condition="Control.HasFocus(1103)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1104_text">
+        <value condition="Control.HasFocus(1104)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1104_text3">
+        <value condition="Control.HasFocus(1104)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1104_text4">
+        <value condition="Control.HasFocus(1104)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1105_text">
+        <value condition="Control.HasFocus(1105)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1105_text3">
+        <value condition="Control.HasFocus(1105)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1105_text4">
+        <value condition="Control.HasFocus(1105)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1106_text">
+        <value condition="Control.HasFocus(1106)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1106_text3">
+        <value condition="Control.HasFocus(1106)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1106_text4">
+        <value condition="Control.HasFocus(1106)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1107_text">
+        <value condition="Control.HasFocus(1107)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1107_text3">
+        <value condition="Control.HasFocus(1107)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1107_text4">
+        <value condition="Control.HasFocus(1107)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1108_text">
+        <value condition="Control.HasFocus(1108)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1108_text3">
+        <value condition="Control.HasFocus(1108)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1108_text4">
+        <value condition="Control.HasFocus(1108)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1109_text">
+        <value condition="Control.HasFocus(1109)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1109_text3">
+        <value condition="Control.HasFocus(1109)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1109_text4">
+        <value condition="Control.HasFocus(1109)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1110_text">
+        <value condition="Control.HasFocus(1110)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1110_text3">
+        <value condition="Control.HasFocus(1110)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1110_text4">
+        <value condition="Control.HasFocus(1110)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1111_text">
+        <value condition="Control.HasFocus(1111)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1111_text3">
+        <value condition="Control.HasFocus(1111)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1111_text4">
+        <value condition="Control.HasFocus(1111)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1202_text">
+        <value condition="Control.HasFocus(1202)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1202_text3">
+        <value condition="Control.HasFocus(1202)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1202_text4">
+        <value condition="Control.HasFocus(1202)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1203_text">
+        <value condition="Control.HasFocus(1203)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1203_text3">
+        <value condition="Control.HasFocus(1203)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1203_text4">
+        <value condition="Control.HasFocus(1203)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1204_text">
+        <value condition="Control.HasFocus(1204)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1204_text3">
+        <value condition="Control.HasFocus(1204)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1204_text4">
+        <value condition="Control.HasFocus(1204)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1205_text">
+        <value condition="Control.HasFocus(1205)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1205_text3">
+        <value condition="Control.HasFocus(1205)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1205_text4">
+        <value condition="Control.HasFocus(1205)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1206_text">
+        <value condition="Control.HasFocus(1206)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1206_text3">
+        <value condition="Control.HasFocus(1206)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1206_text4">
+        <value condition="Control.HasFocus(1206)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1207_text">
+        <value condition="Control.HasFocus(1207)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1207_text3">
+        <value condition="Control.HasFocus(1207)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1207_text4">
+        <value condition="Control.HasFocus(1207)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1208_text">
+        <value condition="Control.HasFocus(1208)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1208_text3">
+        <value condition="Control.HasFocus(1208)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1208_text4">
+        <value condition="Control.HasFocus(1208)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1209_text">
+        <value condition="Control.HasFocus(1209)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1209_text3">
+        <value condition="Control.HasFocus(1209)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1209_text4">
+        <value condition="Control.HasFocus(1209)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1210_text">
+        <value condition="Control.HasFocus(1210)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1210_text3">
+        <value condition="Control.HasFocus(1210)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1210_text4">
+        <value condition="Control.HasFocus(1210)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1211_text">
+        <value condition="Control.HasFocus(1211)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1211_text3">
+        <value condition="Control.HasFocus(1211)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1211_text4">
+        <value condition="Control.HasFocus(1211)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1238_text">
+        <value condition="Control.HasFocus(1238)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1238_text3">
+        <value condition="Control.HasFocus(1238)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1238_text4">
+        <value condition="Control.HasFocus(1238)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1239_text">
+        <value condition="Control.HasFocus(1239)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1239_text3">
+        <value condition="Control.HasFocus(1239)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1239_text4">
+        <value condition="Control.HasFocus(1239)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1240_text">
+        <value condition="Control.HasFocus(1240)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1240_text3">
+        <value condition="Control.HasFocus(1240)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1240_text4">
+        <value condition="Control.HasFocus(1240)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1241_text">
+        <value condition="Control.HasFocus(1241)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1241_text3">
+        <value condition="Control.HasFocus(1241)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1241_text4">
+        <value condition="Control.HasFocus(1241)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1242_text">
+        <value condition="Control.HasFocus(1242)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1242_text3">
+        <value condition="Control.HasFocus(1242)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1242_text4">
+        <value condition="Control.HasFocus(1242)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1243_text">
+        <value condition="Control.HasFocus(1243)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1243_text3">
+        <value condition="Control.HasFocus(1243)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1243_text4">
+        <value condition="Control.HasFocus(1243)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1244_text">
+        <value condition="Control.HasFocus(1244)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1244_text3">
+        <value condition="Control.HasFocus(1244)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1244_text4">
+        <value condition="Control.HasFocus(1244)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1216_text">
+        <value condition="Control.HasFocus(1216)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1216_text3">
+        <value condition="Control.HasFocus(1216)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1216_text4">
+        <value condition="Control.HasFocus(1216)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <!-- 3.0.19 (#42): which of Kodi's studio logo packs the info page uses (white, or coloured when chosen and installed) -->
+    <variable name="MasterWorkStudioPack">
+        <value condition="Skin.HasSetting(masterwork.studio.coloured) + System.HasAddon(resource.images.studios.coloured)">resource://resource.images.studios.coloured/</value>
+        <value>resource://resource.images.studios.white/</value>
+    </variable>
+    <variable name="MasterWorkStudioTint">
+        <value condition="Skin.HasSetting(masterwork.studio.coloured) + System.HasAddon(resource.images.studios.coloured)">FFFFFFFF</value>
+        <value>text</value>
+    </variable>
+    <variable name="MasterWorkStudioTintFocus">
+        <value condition="Skin.HasSetting(masterwork.studio.coloured) + System.HasAddon(resource.images.studios.coloured)">FFFFFFFF</value>
+        <value>on_focus</value>
+    </variable>
+    <variable name="SSF1212_text">
+        <value condition="Control.HasFocus(1212)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1212_text3">
+        <value condition="Control.HasFocus(1212)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1212_text4">
+        <value condition="Control.HasFocus(1212)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1213_text">
+        <value condition="Control.HasFocus(1213)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1213_text3">
+        <value condition="Control.HasFocus(1213)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1213_text4">
+        <value condition="Control.HasFocus(1213)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1214_text">
+        <value condition="Control.HasFocus(1214)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1214_text3">
+        <value condition="Control.HasFocus(1214)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1214_text4">
+        <value condition="Control.HasFocus(1214)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1215_text">
+        <value condition="Control.HasFocus(1215)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1215_text3">
+        <value condition="Control.HasFocus(1215)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1215_text4">
+        <value condition="Control.HasFocus(1215)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1217_text">
+        <value condition="Control.HasFocus(1217)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1217_text3">
+        <value condition="Control.HasFocus(1217)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1217_text4">
+        <value condition="Control.HasFocus(1217)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1218_text">
+        <value condition="Control.HasFocus(1218)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1218_text3">
+        <value condition="Control.HasFocus(1218)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1218_text4">
+        <value condition="Control.HasFocus(1218)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1219_text">
+        <value condition="Control.HasFocus(1219)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1219_text3">
+        <value condition="Control.HasFocus(1219)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1219_text4">
+        <value condition="Control.HasFocus(1219)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1220_text">
+        <value condition="Control.HasFocus(1220)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1220_text3">
+        <value condition="Control.HasFocus(1220)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1220_text4">
+        <value condition="Control.HasFocus(1220)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1225_text">
+        <value condition="Control.HasFocus(1225)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1225_text3">
+        <value condition="Control.HasFocus(1225)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1225_text4">
+        <value condition="Control.HasFocus(1225)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1222_text">
+        <value condition="Control.HasFocus(1222)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1222_text3">
+        <value condition="Control.HasFocus(1222)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1222_text4">
+        <value condition="Control.HasFocus(1222)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1223_text">
+        <value condition="Control.HasFocus(1223)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1223_text3">
+        <value condition="Control.HasFocus(1223)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1223_text4">
+        <value condition="Control.HasFocus(1223)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1301_text">
+        <value condition="Control.HasFocus(1301)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1301_text3">
+        <value condition="Control.HasFocus(1301)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1301_text4">
+        <value condition="Control.HasFocus(1301)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1302_text">
+        <value condition="Control.HasFocus(1302)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1302_text3">
+        <value condition="Control.HasFocus(1302)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1302_text4">
+        <value condition="Control.HasFocus(1302)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1401_text">
+        <value condition="Control.HasFocus(1401)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1401_text3">
+        <value condition="Control.HasFocus(1401)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1401_text4">
+        <value condition="Control.HasFocus(1401)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1402_text">
+        <value condition="Control.HasFocus(1402)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1402_text3">
+        <value condition="Control.HasFocus(1402)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1402_text4">
+        <value condition="Control.HasFocus(1402)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1403_text">
+        <value condition="Control.HasFocus(1403)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1403_text3">
+        <value condition="Control.HasFocus(1403)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1403_text4">
+        <value condition="Control.HasFocus(1403)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1404_text">
+        <value condition="Control.HasFocus(1404)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1404_text3">
+        <value condition="Control.HasFocus(1404)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1404_text4">
+        <value condition="Control.HasFocus(1404)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1405_text">
+        <value condition="Control.HasFocus(1405)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1405_text3">
+        <value condition="Control.HasFocus(1405)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1405_text4">
+        <value condition="Control.HasFocus(1405)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1406_text">
+        <value condition="Control.HasFocus(1406)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1406_text3">
+        <value condition="Control.HasFocus(1406)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1406_text4">
+        <value condition="Control.HasFocus(1406)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1501_text">
+        <value condition="Control.HasFocus(1501)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1501_text3">
+        <value condition="Control.HasFocus(1501)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1501_text4">
+        <value condition="Control.HasFocus(1501)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1502_text">
+        <value condition="Control.HasFocus(1502)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1502_text3">
+        <value condition="Control.HasFocus(1502)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1502_text4">
+        <value condition="Control.HasFocus(1502)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1503_text">
+        <value condition="Control.HasFocus(1503)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1503_text3">
+        <value condition="Control.HasFocus(1503)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1503_text4">
+        <value condition="Control.HasFocus(1503)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1506_text">
+        <value condition="Control.HasFocus(1506)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1506_text3">
+        <value condition="Control.HasFocus(1506)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1506_text4">
+        <value condition="Control.HasFocus(1506)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1507_text">
+        <value condition="Control.HasFocus(1507)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1507_text3">
+        <value condition="Control.HasFocus(1507)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1507_text4">
+        <value condition="Control.HasFocus(1507)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1526_text">
+        <value condition="Control.HasFocus(1526)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1526_text3">
+        <value condition="Control.HasFocus(1526)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1526_text4">
+        <value condition="Control.HasFocus(1526)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <!-- 3.0.10: TMDb account (scripts/tmdbaccount.py) -->
+    <variable name="MasterWorkTmdbSub">
+        <value condition="!String.IsEmpty(Skin.String(masterwork.tmdb.user))">$LOCALIZE[31871] $INFO[Skin.String(masterwork.tmdb.user)]</value>
+        <value>$LOCALIZE[31931]</value>
+    </variable>
+    <variable name="SSF1509_text">
+        <value condition="Control.HasFocus(1509)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1509_text3">
+        <value condition="Control.HasFocus(1509)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1509_text4">
+        <value condition="Control.HasFocus(1509)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1601_text">
+        <value condition="Control.HasFocus(1601)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1601_text3">
+        <value condition="Control.HasFocus(1601)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1601_text4">
+        <value condition="Control.HasFocus(1601)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1602_text">
+        <value condition="Control.HasFocus(1602)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1602_text3">
+        <value condition="Control.HasFocus(1602)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1602_text4">
+        <value condition="Control.HasFocus(1602)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1603_text">
+        <value condition="Control.HasFocus(1603)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1603_text3">
+        <value condition="Control.HasFocus(1603)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1603_text4">
+        <value condition="Control.HasFocus(1603)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1604_text">
+        <value condition="Control.HasFocus(1604)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1604_text3">
+        <value condition="Control.HasFocus(1604)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1604_text4">
+        <value condition="Control.HasFocus(1604)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1701_text">
+        <value condition="Control.HasFocus(1701)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1701_text3">
+        <value condition="Control.HasFocus(1701)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1701_text4">
+        <value condition="Control.HasFocus(1701)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1801_text">
+        <value condition="Control.HasFocus(1801)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1801_text3">
+        <value condition="Control.HasFocus(1801)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1801_text4">
+        <value condition="Control.HasFocus(1801)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1802_text">
+        <value condition="Control.HasFocus(1802)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1802_text3">
+        <value condition="Control.HasFocus(1802)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1802_text4">
+        <value condition="Control.HasFocus(1802)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1803_text">
+        <value condition="Control.HasFocus(1803)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1803_text3">
+        <value condition="Control.HasFocus(1803)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1803_text4">
+        <value condition="Control.HasFocus(1803)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1804_text">
+        <value condition="Control.HasFocus(1804)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1804_text3">
+        <value condition="Control.HasFocus(1804)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1804_text4">
+        <value condition="Control.HasFocus(1804)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1805_text">
+        <value condition="Control.HasFocus(1805)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1805_text3">
+        <value condition="Control.HasFocus(1805)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1805_text4">
+        <value condition="Control.HasFocus(1805)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1806_text">
+        <value condition="Control.HasFocus(1806)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1806_text3">
+        <value condition="Control.HasFocus(1806)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1806_text4">
+        <value condition="Control.HasFocus(1806)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1807_text">
+        <value condition="Control.HasFocus(1807)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1807_text3">
+        <value condition="Control.HasFocus(1807)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1807_text4">
+        <value condition="Control.HasFocus(1807)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1808_text">
+        <value condition="Control.HasFocus(1808)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1808_text3">
+        <value condition="Control.HasFocus(1808)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1808_text4">
+        <value condition="Control.HasFocus(1808)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF2201_text">
+        <value condition="Control.HasFocus(2201)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF2201_text3">
+        <value condition="Control.HasFocus(2201)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF2201_text4">
+        <value condition="Control.HasFocus(2201)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF2203_text">
+        <value condition="Control.HasFocus(2203)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF2203_text3">
+        <value condition="Control.HasFocus(2203)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF2203_text4">
+        <value condition="Control.HasFocus(2203)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF2204_text">
+        <value condition="Control.HasFocus(2204)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF2204_text3">
+        <value condition="Control.HasFocus(2204)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF2204_text4">
+        <value condition="Control.HasFocus(2204)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <!-- the streaming service pop-up (MasterWork_Service.xml, generated by svc_xml.py) -->
+    <variable name="SvcHeroArt"><value condition="!String.IsEmpty(Container(801).ListItem.Art(landscape))">$INFO[Container(801).ListItem.Art(landscape)]</value><value>$INFO[Container(801).ListItem.Art(fanart)]</value></variable>
+    <variable name="SvcPillBg701"><value condition="String.IsEqual(Window.Property(svc.kind),movie)">FFFFFFFF</value><value>1FFFFFFF</value></variable>
+    <variable name="SvcPillText701"><value condition="String.IsEqual(Window.Property(svc.kind),movie)">FF111111</value><value>FFFFFFFF</value></variable>
+    <variable name="SvcPillBg702"><value condition="String.IsEqual(Window.Property(svc.kind),tv)">FFFFFFFF</value><value>1FFFFFFF</value></variable>
+    <variable name="SvcPillText702"><value condition="String.IsEqual(Window.Property(svc.kind),tv)">FF111111</value><value>FFFFFFFF</value></variable>
+    <variable name="SvcPillBg711"><value condition="String.IsEqual(Window.Property(svc.cat),new)">FFFFFFFF</value><value>1FFFFFFF</value></variable>
+    <variable name="SvcPillText711"><value condition="String.IsEqual(Window.Property(svc.cat),new)">FF111111</value><value>FFFFFFFF</value></variable>
+    <variable name="SvcPillBg712"><value condition="String.IsEqual(Window.Property(svc.cat),pop)">FFFFFFFF</value><value>1FFFFFFF</value></variable>
+    <variable name="SvcPillText712"><value condition="String.IsEqual(Window.Property(svc.cat),pop)">FF111111</value><value>FFFFFFFF</value></variable>
+    <variable name="SvcPillBg713"><value condition="String.IsEqual(Window.Property(svc.cat),top)">FFFFFFFF</value><value>1FFFFFFF</value></variable>
+    <variable name="SvcPillText713"><value condition="String.IsEqual(Window.Property(svc.cat),top)">FF111111</value><value>FFFFFFFF</value></variable>
+    <!-- player menu: the play / pause button shows play while paused -->
+    <expression name="MasterWorkShowEndTime">Integer.IsGreater(ListItem.Duration(mins),0) + !Skin.HasSetting(masterwork.endtime.off) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]</expression>
+    <expression name="MasterWorkKenBurns">!Skin.HasSetting(masterwork.kenburns.off) + !Skin.HasSetting(masterwork.lite)</expression>
+    <expression name="OSDShowPlay">Player.Paused | Player.Forwarding | Player.Rewinding</expression>
+    <!-- side menu: MasterWork's own icons take the text colour, a picture of your own keeps its colours -->
+    <variable name="MenuIconText3">
+        <value condition="String.StartsWith(ListItem.Icon,icons/)">text3</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="MenuIconOnFocus">
+        <value condition="String.StartsWith(ListItem.Icon,icons/)">on_focus</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="MenuIconText">
+        <value condition="String.StartsWith(ListItem.Icon,icons/)">text</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="SSF1290_text">
+        <value condition="Control.HasFocus(1290)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1290_text3">
+        <value condition="Control.HasFocus(1290)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1290_text4">
+        <value condition="Control.HasFocus(1290)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1809_text">
+        <value condition="Control.HasFocus(1809)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1809_text3">
+        <value condition="Control.HasFocus(1809)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1809_text4">
+        <value condition="Control.HasFocus(1809)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1304_text">
+        <value condition="Control.HasFocus(1304)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1304_text3">
+        <value condition="Control.HasFocus(1304)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1304_text4">
+        <value condition="Control.HasFocus(1304)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1305_text">
+        <value condition="Control.HasFocus(1305)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1305_text3">
+        <value condition="Control.HasFocus(1305)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1305_text4">
+        <value condition="Control.HasFocus(1305)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="MasterWorkImdbRating">
+        <value condition="!String.IsEmpty(ListItem.Rating(imdb))">$INFO[ListItem.Rating(imdb)]</value>
+        <value>$INFO[Window(home).Property(masterwork.omdb.imdb)]</value>
+    </variable>
+    <variable name="MasterWorkImdbVotes">
+        <value condition="Skin.HasSetting(masterwork.rate.votes) + !String.IsEmpty(Window(home).Property(masterwork.omdb.votes))">$INFO[Window(home).Property(masterwork.omdb.votes),  [COLOR 80FFFFFF],[/COLOR]]</value>
+    </variable>
+    <variable name="MasterWorkRowArtist">
+        <value condition="Container.Content(albums) + !String.IsEmpty(ListItem.Artist) + !String.IsEqual(ListItem.Label2,ListItem.Artist)">$INFO[ListItem.Artist,  ·  ,]</value>
+    </variable>
+    <!-- scores in the list / poster views: the line omdb.py makes (only the scores you chose) -->
+    <!-- an add-on that keeps its own order (SORT_METHOD_NONE): Kodi still calls it "Date", so show no sort method -->
+    <variable name="MasterWorkSortSuffix">
+        <value condition="Container.SortMethod(0)"></value>
+        <value>$INFO[Container.SortMethod,   ·   ,]</value>
+    </variable>
+    <!-- Rotten Tomatoes: fresh / rotten tomato, full / spilt popcorn (own rating logos) -->
+    <variable name="MasterWorkLogoRtList">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.omdbl.rtc),FFE5484D) + !String.IsEmpty(Window(home).Property(masterwork.logo.rt_rotten))">$INFO[Window(home).Property(masterwork.logo.rt_rotten)]</value>
+        <value>$INFO[Window(home).Property(masterwork.logo.rt)]</value>
+    </variable>
+    <variable name="MasterWorkLogoRtaList">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.omdbl.rtac),FFE5484D) + !String.IsEmpty(Window(home).Property(masterwork.logo.rta_spilt))">$INFO[Window(home).Property(masterwork.logo.rta_spilt)]</value>
+        <value>$INFO[Window(home).Property(masterwork.logo.rta)]</value>
+    </variable>
+    <variable name="MasterWorkLogoRtPage">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.omdb.rtc),FFE5484D) + !String.IsEmpty(Window(home).Property(masterwork.logo.rt_rotten))">$INFO[Window(home).Property(masterwork.logo.rt_rotten)]</value>
+        <value>$INFO[Window(home).Property(masterwork.logo.rt)]</value>
+    </variable>
+    <variable name="MasterWorkLogoRtaPage">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.omdb.rtac),FFE5484D) + !String.IsEmpty(Window(home).Property(masterwork.logo.rta_spilt))">$INFO[Window(home).Property(masterwork.logo.rta_spilt)]</value>
+        <value>$INFO[Window(home).Property(masterwork.logo.rta)]</value>
+    </variable>
+    <!-- 2.1.44 (#31): IMDb in the lists: the add-on's own IMDb score, else the one MasterWork fetched (MDBList / OMDb) -->
+    <variable name="MasterWorkListImdb">
+        <value condition="!String.IsEmpty(ListItem.Rating(imdb))">$INFO[ListItem.Rating(imdb)]</value>
+        <value>$INFO[Window(home).Property(masterwork.omdbl.imdb)]</value>
+    </variable>
+    <variable name="MasterWorkListRatingText">
+        <value condition="!String.IsEmpty(ListItem.Rating(imdb))">IMDb  $INFO[ListItem.Rating(imdb)]</value>
+        <value>★  $INFO[ListItem.Rating]</value>
+    </variable>
+    <variable name="MasterWorkListScores">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.omdbl.for)) + !String.IsEmpty(Window(home).Property(masterwork.omdbl.text))">   $INFO[Window(home).Property(masterwork.omdbl.text)]</value>
+    </variable>
+    <variable name="SSF2206_text">
+        <value condition="Control.HasFocus(2206)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF2206_text3">
+        <value condition="Control.HasFocus(2206)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF2206_text4">
+        <value condition="Control.HasFocus(2206)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF2207_text">
+        <value condition="Control.HasFocus(2207)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF2207_text3">
+        <value condition="Control.HasFocus(2207)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF2207_text4">
+        <value condition="Control.HasFocus(2207)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF2210_text"><value condition="Control.HasFocus(2210)">on_focus</value><value>text</value></variable>
+    <variable name="SSF2210_text3"><value condition="Control.HasFocus(2210)">on_focus</value><value>text3</value></variable>
+    <variable name="SSF2210_text4"><value condition="Control.HasFocus(2210)">on_focus</value><value>text4</value></variable>
+    <variable name="FlagFillLabel"><value condition="String.IsEqual(Skin.String(masterwork.flagfill),solid)">$LOCALIZE[31206]</value><value>$LOCALIZE[31199]</value></variable>
+    <variable name="SSF2209_text"><value condition="Control.HasFocus(2209)">on_focus</value><value>text</value></variable>
+    <variable name="SSF2209_text3"><value condition="Control.HasFocus(2209)">on_focus</value><value>text3</value></variable>
+    <variable name="SSF2209_text4"><value condition="Control.HasFocus(2209)">on_focus</value><value>text4</value></variable>
+    <variable name="SSF2211_text"><value condition="Control.HasFocus(2211)">on_focus</value><value>text</value></variable>
+    <variable name="SSF2211_text3"><value condition="Control.HasFocus(2211)">on_focus</value><value>text3</value></variable>
+    <variable name="SSF2211_text4"><value condition="Control.HasFocus(2211)">on_focus</value><value>text4</value></variable>
+    <variable name="SSF2212_text"><value condition="Control.HasFocus(2212)">on_focus</value><value>text</value></variable>
+    <variable name="SSF2212_text3"><value condition="Control.HasFocus(2212)">on_focus</value><value>text3</value></variable>
+    <variable name="SSF2212_text4"><value condition="Control.HasFocus(2212)">on_focus</value><value>text4</value></variable>
+    <variable name="PosterRingLabel"><value condition="String.IsEqual(Skin.String(PosterRingMode),gradient)">$LOCALIZE[31209]</value><value condition="String.IsEqual(Skin.String(PosterRingMode),accent)">$LOCALIZE[31189]</value><value condition="String.IsEqual(Skin.String(PosterRingMode),off)">$LOCALIZE[31207]</value><value condition="String.IsEqual(Skin.String(PosterRingMode),white)">$LOCALIZE[31210]</value><value>$LOCALIZE[31209]</value></variable>
+    <variable name="AspectFormatLabel"><value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec)">$LOCALIZE[31216]</value><value>$LOCALIZE[31217]</value></variable>
+    <variable name="SSF2208_text">
+        <value condition="Control.HasFocus(2208)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF2208_text3">
+        <value condition="Control.HasFocus(2208)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF2208_text4">
+        <value condition="Control.HasFocus(2208)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1230_text">
+        <value condition="Control.HasFocus(1230)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1230_text3">
+        <value condition="Control.HasFocus(1230)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1230_text4">
+        <value condition="Control.HasFocus(1230)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1231_text">
+        <value condition="Control.HasFocus(1231)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1231_text3">
+        <value condition="Control.HasFocus(1231)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1231_text4">
+        <value condition="Control.HasFocus(1231)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1232_text">
+        <value condition="Control.HasFocus(1232)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1232_text3">
+        <value condition="Control.HasFocus(1232)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1232_text4">
+        <value condition="Control.HasFocus(1232)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1233_text">
+        <value condition="Control.HasFocus(1233)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1233_text3">
+        <value condition="Control.HasFocus(1233)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1233_text4">
+        <value condition="Control.HasFocus(1233)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1234_text">
+        <value condition="Control.HasFocus(1234)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1234_text3">
+        <value condition="Control.HasFocus(1234)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1234_text4">
+        <value condition="Control.HasFocus(1234)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1235_text">
+        <value condition="Control.HasFocus(1235)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1235_text3">
+        <value condition="Control.HasFocus(1235)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1235_text4">
+        <value condition="Control.HasFocus(1235)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1236_text">
+        <value condition="Control.HasFocus(1236)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1236_text3">
+        <value condition="Control.HasFocus(1236)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1236_text4">
+        <value condition="Control.HasFocus(1236)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1112_text">
+        <value condition="Control.HasFocus(1112)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1112_text3">
+        <value condition="Control.HasFocus(1112)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1112_text4">
+        <value condition="Control.HasFocus(1112)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1525_text">
+        <value condition="Control.HasFocus(1525)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1525_text3">
+        <value condition="Control.HasFocus(1525)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1525_text4">
+        <value condition="Control.HasFocus(1525)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <!-- colour of the watched check on posters (Skin settings > Watched titles; issue #10) -->
+    <!-- 2.1.31: size of the watched check on posters and in lists (Settings > Watched titles):
+         small in the corner (default, keeps badges on the poster free), large (as before) or off -->
+    <variable name="MasterWorkWatchedTick">
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.size),off)"></value>
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.size),large)">buttons/check_fo.png</value>
+        <value>buttons/check_small.png</value>
+    </variable>
+    <variable name="MasterWorkWatchedColour">
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.colour),graphite)">FF5F656D</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.colour),white)">FFFFFFFF</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.colour),green)">FF3FB950</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.colour),blue)">FF4EA1F5</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.watched.colour),gold)">FFE5B53A</value>
+        <value>FFE5534B</value>
+    </variable>
+    <!-- percentage watched: Kodi's own, else WatchedProgress of Fen Light / Red Light (issue #7) -->
+    <variable name="MasterWorkPct">
+        <value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">$INFO[ListItem.PercentPlayed]</value>
+        <value>$INFO[ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8101">
+        <value condition="Integer.IsGreater(Container(8101).ListItem.PercentPlayed,0)">$INFO[Container(8101).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8101).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8102">
+        <value condition="Integer.IsGreater(Container(8102).ListItem.PercentPlayed,0)">$INFO[Container(8102).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8102).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8103">
+        <value condition="Integer.IsGreater(Container(8103).ListItem.PercentPlayed,0)">$INFO[Container(8103).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8103).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8104">
+        <value condition="Integer.IsGreater(Container(8104).ListItem.PercentPlayed,0)">$INFO[Container(8104).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8104).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8105">
+        <value condition="Integer.IsGreater(Container(8105).ListItem.PercentPlayed,0)">$INFO[Container(8105).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8105).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8106">
+        <value condition="Integer.IsGreater(Container(8106).ListItem.PercentPlayed,0)">$INFO[Container(8106).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8106).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8107">
+        <value condition="Integer.IsGreater(Container(8107).ListItem.PercentPlayed,0)">$INFO[Container(8107).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8107).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8108">
+        <value condition="Integer.IsGreater(Container(8108).ListItem.PercentPlayed,0)">$INFO[Container(8108).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8108).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8109">
+        <value condition="Integer.IsGreater(Container(8109).ListItem.PercentPlayed,0)">$INFO[Container(8109).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8109).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8110">
+        <value condition="Integer.IsGreater(Container(8110).ListItem.PercentPlayed,0)">$INFO[Container(8110).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8110).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8201">
+        <value condition="Integer.IsGreater(Container(8201).ListItem.PercentPlayed,0)">$INFO[Container(8201).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8201).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8202">
+        <value condition="Integer.IsGreater(Container(8202).ListItem.PercentPlayed,0)">$INFO[Container(8202).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8202).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8203">
+        <value condition="Integer.IsGreater(Container(8203).ListItem.PercentPlayed,0)">$INFO[Container(8203).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8203).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8204">
+        <value condition="Integer.IsGreater(Container(8204).ListItem.PercentPlayed,0)">$INFO[Container(8204).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8204).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8205">
+        <value condition="Integer.IsGreater(Container(8205).ListItem.PercentPlayed,0)">$INFO[Container(8205).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8205).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8206">
+        <value condition="Integer.IsGreater(Container(8206).ListItem.PercentPlayed,0)">$INFO[Container(8206).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8206).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8207">
+        <value condition="Integer.IsGreater(Container(8207).ListItem.PercentPlayed,0)">$INFO[Container(8207).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8207).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8208">
+        <value condition="Integer.IsGreater(Container(8208).ListItem.PercentPlayed,0)">$INFO[Container(8208).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8208).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8209">
+        <value condition="Integer.IsGreater(Container(8209).ListItem.PercentPlayed,0)">$INFO[Container(8209).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8209).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <variable name="MasterWorkPct_8210">
+        <value condition="Integer.IsGreater(Container(8210).ListItem.PercentPlayed,0)">$INFO[Container(8210).ListItem.PercentPlayed]</value>
+        <value>$INFO[Container(8210).ListItem.Property(WatchedProgress)]</value>
+    </variable>
+    <!-- season page: how the episodes are shown (side menu > Episodes as) -->
+    <variable name="MasterWorkS56EpsLabel">
+        <value condition="String.IsEqual(Skin.String(masterwork.s56.eps),timeline)">$LOCALIZE[31850]</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.s56.eps),cards)">$LOCALIZE[31851]</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.s56.eps),flags)">$LOCALIZE[31854]</value>
+        <value>$LOCALIZE[31868]</value>
+    </variable>
+    <variable name="MasterWorkTraktSub">
+        <value condition="!String.IsEmpty(Skin.String(masterwork.trakt.user))">$LOCALIZE[31871] $INFO[Skin.String(masterwork.trakt.user)]</value>
+        <value>$LOCALIZE[31841]</value>
+    </variable>
+    <variable name="SSF1901_text">
+        <value condition="Control.HasFocus(1901)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1901_text3">
+        <value condition="Control.HasFocus(1901)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1901_text4">
+        <value condition="Control.HasFocus(1901)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1902_text">
+        <value condition="Control.HasFocus(1902)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1902_text3">
+        <value condition="Control.HasFocus(1902)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1902_text4">
+        <value condition="Control.HasFocus(1902)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1903_text">
+        <value condition="Control.HasFocus(1903)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1903_text3">
+        <value condition="Control.HasFocus(1903)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1903_text4">
+        <value condition="Control.HasFocus(1903)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1904_text">
+        <value condition="Control.HasFocus(1904)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1904_text3">
+        <value condition="Control.HasFocus(1904)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1904_text4">
+        <value condition="Control.HasFocus(1904)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1905_text">
+        <value condition="Control.HasFocus(1905)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1905_text3">
+        <value condition="Control.HasFocus(1905)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1905_text4">
+        <value condition="Control.HasFocus(1905)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <variable name="SSF1906_text">
+        <value condition="Control.HasFocus(1906)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="SSF1906_text3">
+        <value condition="Control.HasFocus(1906)">on_focus</value>
+        <value>text3</value>
+    </variable>
+    <variable name="SSF1906_text4">
+        <value condition="Control.HasFocus(1906)">on_focus</value>
+        <value>text4</value>
+    </variable>
+    <!-- 3.0.35: posters view (51) as the examples -->
+    <variable name="Pst51Kicker">
+        <value condition="Container.Content(tvshows) + String.Contains(ListItem.Status,ended)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31557]</value>
+        <value condition="Container.Content(tvshows) + [String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)]">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31558]</value>
+        <value condition="Container.Content(tvshows) + String.Contains(ListItem.Status,cancel)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31559]</value>
+        <value condition="Container.Content(tvshows) + [String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)]">$LOCALIZE[31976]$INFO[ListItem.Year, · ,] · $LOCALIZE[31560]</value>
+        <value condition="Container.Content(tvshows)">$LOCALIZE[31976]$INFO[ListItem.Year, · ,]</value>
+        <value condition="Container.Content(movies) + Integer.IsGreater(ListItem.Duration(mins),0)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[MasterWorkWallTime]</value>
+        <value condition="Container.Content(movies)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,]</value>
+        <value condition="Container.Content(seasons)">$LOCALIZE[31976] · $INFO[ListItem.TVShowTitle]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="Pst51Genre">
+        <value>$INFO[ListItem.Genre]</value>
+    </variable>
+    <variable name="Pst51Tmdb">
+        <value condition="!String.IsEmpty(ListItem.Rating(tmdb))">$INFO[ListItem.Rating(tmdb)]</value>
+        <value>$INFO[ListItem.Rating(themoviedb)]</value>
+    </variable>
+    <!-- the third score: Rotten Tomatoes (tomato) for films, the audience score (popcorn) for series -->
+    <variable name="Pst51RtLogo">
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(home).Property(masterwork.omdbl.rta)) + !Skin.HasSetting(masterwork.rate.hide.rta)">$VAR[MasterWorkLogoRtaList]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.omdbl.rt)) + !Skin.HasSetting(masterwork.rate.hide.rt)">$VAR[MasterWorkLogoRtList]</value>
+        <value>$VAR[MasterWorkLogoRtaList]</value>
+    </variable>
+    <variable name="Pst51RtValue">
+        <value condition="Container.Content(tvshows) + !String.IsEmpty(Window(home).Property(masterwork.omdbl.rta)) + !Skin.HasSetting(masterwork.rate.hide.rta)">$INFO[Window(home).Property(masterwork.omdbl.rta)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.omdbl.rt)) + !Skin.HasSetting(masterwork.rate.hide.rt)">$INFO[Window(home).Property(masterwork.omdbl.rt)]</value>
+        <value condition="!Skin.HasSetting(masterwork.rate.hide.rta)">$INFO[Window(home).Property(masterwork.omdbl.rta)]</value>
+    </variable>
+    <!-- 3.0.35: the search screen as the example -->
+    <variable name="SrchCursor">
+        <value condition="Control.HasFocus(400) | Control.HasFocus(401)">[COLOR FFFFFFFF]|[/COLOR]</value>
+    </variable>
+    <variable name="SrchKeyText">
+        <value condition="Control.HasFocus(400)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="SrchRecentText">
+        <value condition="Control.HasFocus(200)">FF0B1119</value>
+        <value>FFDCE2E7</value>
+    </variable>
+    <variable name="SrchDim301">
+        <value condition="Control.HasFocus(301)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim302">
+        <value condition="Control.HasFocus(302)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim304">
+        <value condition="Control.HasFocus(304)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <variable name="SrchDim305">
+        <value condition="Control.HasFocus(305)">FFFFFFFF</value>
+        <value>FF999999</value>
+    </variable>
+    <!-- 3.0.35: the info page as the series page -->
+    <variable name="InfoKicker">
+        <value condition="String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.Duration(mins),0) + $EXP[MasterWorkShowEndTime]">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[MasterWorkWallTime] · $LOCALIZE[31957] $VAR[MasterWorkEndTime]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie) + Integer.IsGreater(ListItem.Duration(mins),0)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,] · $VAR[MasterWorkWallTime]</value>
+        <value condition="String.IsEqual(ListItem.DBType,movie)">$LOCALIZE[20338]$INFO[ListItem.Year, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,tvshow)">$LOCALIZE[31976]$INFO[ListItem.Property(TotalSeasons), · , $LOCALIZE[31562]]$VAR[InfoStatus]</value>
+        <value condition="String.IsEqual(ListItem.DBType,season)">$LOCALIZE[31976]$INFO[ListItem.TVShowTitle, · ,]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode) + $EXP[MasterWorkShowEndTime]">$VAR[ItemSE]$INFO[ListItem.TVShowTitle, · ,] · $LOCALIZE[31957] $VAR[MasterWorkEndTime]</value>
+        <value condition="String.IsEqual(ListItem.DBType,episode)">$VAR[ItemSE]$INFO[ListItem.TVShowTitle, · ,]</value>
+        <value>$INFO[ListItem.Year]</value>
+    </variable>
+    <variable name="InfoStatus">
+        <value condition="String.Contains(ListItem.Status,ended)"> · $LOCALIZE[31557]</value>
+        <value condition="String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)"> · $LOCALIZE[31558]</value>
+        <value condition="String.Contains(ListItem.Status,cancel)"> · $LOCALIZE[31559]</value>
+        <value condition="String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)"> · $LOCALIZE[31560]</value>
+    </variable>
+    <variable name="InfoAge">
+        <value condition="!String.IsEmpty(ListItem.MPAA)">$VAR[MasterWorkCleanMPAA]</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),NC-17)">NC-17</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),PG-13)">PG-13</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),TV-MA)">TV-MA</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),TV-14)">TV-14</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),TV-PG)">TV-PG</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),TV-Y7)">TV-Y7</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),TV-Y)">TV-Y</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),TV-G)">TV-G</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.info.mpaa),R) | String.Contains(Window(home).Property(masterwork.info.mpaa),:R) | String.Contains(Window(home).Property(masterwork.info.mpaa),Rated R) | String.EndsWith(Window(home).Property(masterwork.info.mpaa), R)">R</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.info.mpaa),PG) | String.Contains(Window(home).Property(masterwork.info.mpaa),:PG) | String.Contains(Window(home).Property(masterwork.info.mpaa),Rated PG)">PG</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.info.mpaa),G) | String.Contains(Window(home).Property(masterwork.info.mpaa),:G) | String.Contains(Window(home).Property(masterwork.info.mpaa),Rated G)">G</value>
+        <value condition="String.Contains(Window(home).Property(masterwork.info.mpaa),NR) | String.Contains(Window(home).Property(masterwork.info.mpaa),Not Rated) | String.Contains(Window(home).Property(masterwork.info.mpaa),Unrated)">NR</value>
+        <value>$INFO[Window(home).Property(masterwork.info.mpaa)]</value>
+    </variable>
+    <!-- 3.0.35: a season folder (view 58) -->
+    <variable name="S58Play">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.s58.state),continue)">$LOCALIZE[31998]: $INFO[Window(home).Property(masterwork.s58.next)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.s58.state),again)">$LOCALIZE[31989]</value>
+        <value>$LOCALIZE[31990]</value>
+    </variable>
+    <!-- 3.1.1: dynamic side menu background height per content page (item count × 68 + gaps + spacers) -->
+    <variable name="MasterWorkSideMenuHeight">
+        <value condition="Window.IsActive(addonbrowser)">344</value>
+        <value condition="Window.IsActive(videos) + [Container.Content(movies) | Container.Content(tvshows)] + [String.StartsWith(Container.FolderPath,videodb://) | String.StartsWith(Container.FolderPath,library://)]">616</value>
+        <value condition="Window.IsActive(videos) + Container.Content(movies) + !String.StartsWith(Container.FolderPath,videodb://) + !String.StartsWith(Container.FolderPath,library://)">500</value>
+        <value condition="Window.IsActive(videos) + String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)">408</value>
+        <value condition="Window.IsActive(videos) + Container.Content(episodes)">340</value>
+        <value condition="Window.IsActive(videos) + Container.Content(seasons)">340</value>
+        <value>500</value>
+    </variable>
+    <!-- 4.0: masterwork flag badge path mappings (fontset + flagstyle + InfoLabel → flat badge filename) -->
+    <!-- Fontset prefix: Default/iMWriting/iMWritingPropo → serif, iMWritingMono → mono, Inter → inter -->
+    <variable name="SkinFontLabel">
+        <value condition="String.IsEqual(Skin.Font,Default)">Monadi Poppins</value>
+        <value>$INFO[Skin.Font]</value>
+    </variable>
+    <variable name="FontsetFlagPath">
+        <value condition="String.IsEqual(Skin.String(masterwork.fontset),IBMPlexSerif)">serif</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.fontset),iMWriting)">mono</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.fontset),iMWritingPropo)">mono</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.fontset),iMWritingMono)">mono</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.fontset),Inter)">inter</value>
+        <value>inter</value>
+    </variable>
+    <!-- Flag style for general badges: empty → black (Pure Black), hdr/all → tintable -->
+    <variable name="FlagStyleDirAll"><value condition="String.IsEqual(Skin.String(masterwork.flagstyle),all)">tintable</value><value>black</value></variable>
+    <!-- Flag style for HDR badges: always tintable -->
+    <variable name="FlagStyleDirHdr"><value condition="String.IsEqual(Skin.String(masterwork.flagstyle),all) | [String.IsEqual(Skin.String(masterwork.flagstyle),hdr) + !String.IsEmpty(ListItem.HdrType)]">tintable</value><value>black</value></variable>
+    <!-- VideoResolution → badge filename (8K, 4K, 1080p, 720p, SD) -->
+    <variable name="masterwork.flag.res">
+        <value condition="String.IsEqual(ListItem.VideoResolution,8K)">8K</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,4320) | String.IsEqual(ListItem.VideoResolution,4320p)">4320p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,4K)">4K</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,2160) | String.IsEqual(ListItem.VideoResolution,2160p)">2160p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,1440) | String.IsEqual(ListItem.VideoResolution,1440p)">1440p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,1080) | String.IsEqual(ListItem.VideoResolution,1080p)">1080p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,768) | String.IsEqual(ListItem.VideoResolution,768p)">768p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,720) | String.IsEqual(ListItem.VideoResolution,720p)">720p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,576) | String.IsEqual(ListItem.VideoResolution,576p)">576p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,540) | String.IsEqual(ListItem.VideoResolution,540p)">540p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,480) | String.IsEqual(ListItem.VideoResolution,480p)">480p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,360) | String.IsEqual(ListItem.VideoResolution,360p)">360p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,240) | String.IsEqual(ListItem.VideoResolution,240p)">240p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,144) | String.IsEqual(ListItem.VideoResolution,144p)">144p</value>
+        <value condition="String.IsEqual(ListItem.VideoResolution,SD)">SD</value>
+        <value>unknown</value>
+    </variable>
+    <!-- HdrType → badge filename (dolbyvision→DV, hdr10→HDR10, hdr10+→HDR10+, hlg→HLG) -->
+    <variable name="masterwork.flag.hdr">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision)">DV</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10)">HDR10</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10+)">HDR10+</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hlg)">HLG</value>
+        <value>SDR</value>
+    </variable>
+    <!-- VideoCodec → badge filename (vvc/h266→VVC, evc→EVC, avs3→AVS3, avs2→AVS2, lcevc→LCEVC, av1→AV1, hevc/h265→HEVC, vp9→VP9, avc/h264→AVC, vp8→VP8, vp7→VP7, vp6→VP6, vc1→VC1, mpeg4/xvid→XVID, mpeg4/divx→DIVX, mpeg2→MPEG2, wmv→WMV, vob→VOB, h263→H263, h261→H261, flv1→FLV1, mjpeg→MJPEG, theora→THEORA, dirac→DIRAC, mpeg1→MPEG1, prores→PRORES, dnxhd→DNXHD, dnxhr→DNXHR, cineform→CINEFORM, ffv1→FFV1, huffyuv→HUFFYUV, utvideo→UTVIDEO, lagarith→LAGARITH, rawvideo→RAWVIDEO, indeo→INDEO, bink→BINK, smacker→SMACKER, jpeg2000→JPEG2000) -->
+    <variable name="masterwork.flag.codec">
+        <!-- Next-gen / emerging -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,vvc)">VVC</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,h266)">H266</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,evc)">EVC</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,lcevc)">LCEVC</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,avs3)">AVS3</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,avs2)">AVS2</value>
+        <!-- Modern popular -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,av1)">AV1</value>
+        <!-- HEVC family -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,hevc)">HEVC</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,h265)">H265</value>
+        <!-- VP family -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp9)">VP9</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp8)">VP8</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp7)">VP7</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp6)">VP6</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp6f)">VP6</value>
+        <!-- AVC family -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,avc)">AVC</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,h264)">H264</value>
+        <!-- Legacy / other -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,vc1)">VC1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vc-1)">VC1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,wvc1)">VC1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,xvid)">XVID</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,divx)">DIVX</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mpeg4)">MPEG4</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mpeg2)">MPEG2</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,wmv3)">WMV3</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,wmv2)">WMV2</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,wmv1)">WMV1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,wmv)">WMV</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vob)">VOB</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,h263)">H263</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,h261)">H261</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,flv1)">FLV1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mjpeg)">MJPEG</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mjpg)">MJPEG</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,theora)">THEORA</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,dirac)">DIRAC</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mpeg1)">MPEG1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,svq3)">SVQ3</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,ezbg)">EZBG</value>
+        <!-- Professional / broadcast -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,prores)">PRORES</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,dnxhd)">DNXHD</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,dnxhr)">DNXHR</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,cineform)">CINEFORM</value>
+        <!-- Lossless / archival -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,ffv1)">FFV1</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,huffyuv)">HUFFYUV</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,utvideo)">UTVIDEO</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,lagarith)">LAGARITH</value>
+        <!-- Raw / other -->
+        <value condition="String.IsEqual(ListItem.VideoCodec,rawvideo)">RAWVIDEO</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,indeo)">INDEO</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,indeo3)">INDEO</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,bink)">BINK</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,smacker)">SMACKER</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,jpeg2000)">JPEG2000</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,cinepak)">CINEPAK</value>
+        <value>unknown</value>
+    </variable>
+    <!-- AudioCodec → badge filename (truehd→TRUEHD, dtshd_ma→DTS-HDMA, dts-hdhr→DTS-HDHR, dts-x→DTS-X, dts→DTS, eac3→EAC3, ddplus→DD+, ac3→AC3, dd→DD, atmos→ATMOS, aac→AAC, he-aac→HE-AAC, mp3→MP3, mp2→MP2, mp1→MP1, flac→FLAC, opus→OPUS, vorbis→VORBIS, wavpack→WAVPACK, ape→APE, alac→ALAC, lpcm→LPCM, pcm→PCM, wma→WMA, wmapro→WMAPRO, wmalossless→WMALOSSLESS, dts-hd→DTS, dts-hd-hra→DTS-HDHR, dts-x→DTS-X, tta→TTA, tak→TAK, shortens→SHORTEN, musepack→MUSEPACK, qdesign→QDESIGN, adpcm→ADPCM, g711→G711, g722→G722, g726→G726, atrac→ATRAC, speex→SPEEX, amr→AMR, realaudio→REALAUDIO, ac4→AC4, mpegh→MPEGH, iamf→IAMF, dsd→DSD, mp4a→AAC) -->
+    <variable name="masterwork.flag.acodec">
+        <!-- Dolby family -->
+        <value condition="String.StartsWith(ListItem.AudioCodec,truehd)">TRUEHD</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,atmos)">ATMOS</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,eac3)">EAC3</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,ddplus)">DD+</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,ac3)">AC3</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dd)">DD</value>
+        <!-- DTS family (order: most specific first) -->
+        <value condition="String.StartsWith(ListItem.AudioCodec,dtshd_hra) | String.IsEqual(ListItem.AudioCodec,dts-hd-hra)">DTS-HDHR</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,dtshd_ma) | String.IsEqual(ListItem.AudioCodec,dts-hdma) | String.IsEqual(ListItem.AudioCodec,dts-hd)">DTS-HDMA</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dts-x)">DTS-X</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dts)">DTS</value>
+        <!-- AAC family -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,aac)">AAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,he-aac)">HE-AAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,mp4a)">AAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,aac-latm)">AAC</value>
+        <!-- Lossless / high-res -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,flac)">FLAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,alac)">ALAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,lpcm)">LPCM</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,pcm)">PCM</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wmalossless)">WMALOSSLESS</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wmapro)">WMAPRO</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wma1)">WMA1</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wma2)">WMA2</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wmv)">WMA</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wma)">WMA</value>
+        <!-- Lossy compressed -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,mp3)">MP3</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,mp2)">MP2</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,mp1)">MP1</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,vorbis)">VORBIS</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,opus)">OPUS</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,mpa)">MP3</value>
+        <!-- Specialized / archival -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,tta)">TTA</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,tak)">TAK</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,shntool)">SHORTEN</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,shorten)">SHORTEN</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,musepack)">MUSEPACK</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,qdesign)">QDESIGN</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,qdmc)">QDESIGN</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,ape)">APE</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wavpack)">WAVPACK</value>
+        <!-- Surround / immersive -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,ac4)">AC4</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,mpegh)">MPEGH</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,iamf)">IAMF</value>
+        <!-- Legacy / radio -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,adpcm)">ADPCM</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,g711a)">G711</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,g711u)">G711</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,g722)">G722</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,g726)">G726</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,atrac3)">ATRAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,atrac9)">ATRAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,atrac1)">ATRAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,atrac3p)">ATRAC</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,speex)">SPEEX</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,amrnb)">AMR</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,amrwb)">AMR</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,amr)">AMR</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,ra10)">REALAUDIO</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,ra28)">REALAUDIO</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,cook)">REALAUDIO</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,realtext)">REALAUDIO</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,sipr)">REALAUDIO</value>
+        <value condition="String.StartsWith(ListItem.AudioCodec,dsd)">DSD</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dsf)">DSD</value>
+        <!-- MLP (Dolby Digital in transport streams) -->
+        <value condition="String.IsEqual(ListItem.AudioCodec,mlp)">MLP</value>
+        <value>unknown</value>
+    </variable>
+    <!-- AudioChannels → badge filename (1→1.0, 2→2.0, 5.1→5.1, 7.1→7.1) -->
+    <variable name="masterwork.flag.channels">
+        <value condition="String.IsEqual(ListItem.AudioChannels,1)">1.0</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,2)">2.0</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,6)">5.1</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,7)">6.1</value>
+        <value condition="String.IsEqual(ListItem.AudioChannels,8)">7.1</value>
+        <value>unknown</value>
+    </variable>
+    <!-- VideoAspect → badge filename (all 24 aspect ratios) — direct match -->
+    <variable name="masterwork.flag.aspect.dec">
+        <value condition="String.StartsWith(ListItem.VideoAspect,0.82)">0.82</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.00)">1.00</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1:1)">1.00</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.20)">1.20</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.33)">1.33</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,4:3)">1.33</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.38)">1.38</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.37)">1.38</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.39)">1.39</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.42)">1.42</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.43)">1.43</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.50)">1.50</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.56)">1.56</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.60)">1.60</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.66)">1.67</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.67)">1.67</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.75)">1.75</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.78)">1.78</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,16:9)">1.78</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.80)">1.80</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.85)">1.85</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.88)">1.88</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.00)">2.00</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2:1)">2.00</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.20)">2.20</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.35)">2.35</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.35:1)">2.35</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.37)">2.35</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.37:1)">2.35</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.39)">2.39</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.39:1)">2.39</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.40)">2.39</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.40:1)">2.39</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.55)">2.55</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.55:1)">2.55</value>
+        <value>1.78</value>
+    </variable>
+    <variable name="masterwork.flag.aspect.rat">
+        <value condition="String.StartsWith(ListItem.VideoAspect,0.82)">0.82_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.00)">1_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1:1)">1_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.20)">6_5</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.33)">4_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,4:3)">4_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.38)">1.38_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.37)">1.38_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.39)">1.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.42)">1.42_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.43)">1.43_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.50)">3_2</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.56)">25_16</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.60)">8_5</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.66)">5_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.67)">5_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.75)">7_4</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.78)">16_9</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,16:9)">16_9</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.80)">9_5</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.85)">1.85_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.88)">1.88_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.00)">2_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2:1)">2_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.20)">2.20_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.35)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.35:1)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.37)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.37:1)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.39)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.39:1)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.40)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.40:1)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.55)">2.55_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.55:1)">2.55_1</value>
+        <value>16_9</value>
+    </variable>
+    <variable name="masterwork.flag.aspect">
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,0.82)">0.82</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.00)">1.00</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1:1)">1.00</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.20)">1.20</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.33)">1.33</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,4:3)">1.33</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.38)">1.38</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.37)">1.38</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.39)">1.39</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.42)">1.42</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.43)">1.43</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.50)">1.50</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.56)">1.56</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.60)">1.60</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.66)">1.67</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.67)">1.67</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.75)">1.75</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.78)">1.78</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,16:9)">1.78</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.80)">1.80</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.85)">1.85</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,1.88)">1.88</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.00)">2.00</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2:1)">2.00</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.20)">2.20</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.35)">2.35</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.35:1)">2.35</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.37)">2.35</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.37:1)">2.35</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.39)">2.39</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.39:1)">2.39</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.40)">2.39</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.40:1)">2.39</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.55)">2.55</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec) + String.StartsWith(ListItem.VideoAspect,2.55:1)">2.55</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,0.82)">0.82_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.00)">1_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1:1)">1_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.20)">6_5</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.33)">4_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,4:3)">4_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.38)">1.38_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.37)">1.38_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.39)">1.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.42)">1.42_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.43)">1.43_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.50)">3_2</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.56)">25_16</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.60)">8_5</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.66)">5_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.67)">5_3</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.75)">7_4</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.78)">16_9</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,16:9)">16_9</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.80)">9_5</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.85)">1.85_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,1.88)">1.88_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.00)">2_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2:1)">2_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.20)">2.20_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.35)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.35:1)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.37)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.37:1)">2.35_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.39)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.39:1)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.40)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.40:1)">2.39_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.55)">2.55_1</value>
+        <value condition="String.StartsWith(ListItem.VideoAspect,2.55:1)">2.55_1</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec)">1.78</value>
+        <value>16_9</value>
+    </variable>
+    <!-- Aspect flag path prefix — used by controls that build aspect texture paths -->
+    <variable name="AspectFormatPrefix">
+        <value condition="String.IsEqual(Skin.String(masterwork.aspectformat),dec)">dec_</value>
+        <value>rat_</value>
+    </variable>
+    <!-- Aspect overlay directory — black for all/hdr (tinted by fill bg), tintable for OLED -->
+    <variable name="FlagFgColAll"><value condition="String.IsEqual(Skin.String(masterwork.flagstyle),all)">on_focus</value><value>FFFFFFFF</value></variable>
+    <variable name="FlagFgColHdr"><value condition="String.IsEqual(Skin.String(masterwork.flagstyle),all) | [String.IsEqual(Skin.String(masterwork.flagstyle),hdr) + !String.IsEmpty(ListItem.HdrType)]">on_focus</value><value>FFFFFFFF</value></variable>
+    <variable name="AspectOverlayDir"><value condition="String.IsEqual(Skin.String(masterwork.flagstyle),all)">overlay</value><value>black</value></variable>
+    <!-- Media Flag Fill background — gradient (diagonal) or solid -->
+    <variable name="FlagFillBg"><value condition="String.IsEqual(Skin.String(masterwork.flagfill),solid)">flags/flag_bg_solid.png</value><value>flags/flag_bg_diag.png</value></variable>
+    <!-- Aspect fill subdirectory — fill or solid -->
+    <variable name="FlagAspectFill"><value condition="String.IsEqual(Skin.String(masterwork.flagfill),solid)">aspect/solid/</value><value>aspect/fill/</value></variable>
+    <!-- Bit Depth flag filename (maps window property to media/flags font/black or tintable) -->
+    <variable name="FlagBitDepth">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),8-BIT)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/8-BIT.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),10-BIT)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/10-BIT.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),12-BIT)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/12-BIT.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),16-BIT)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/16-BIT.png</value>
+        <value>media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/unknown.png</value>
+    </variable>
+    <!-- Colour Space flag filename (maps window property to media/flags font/black or tintable) -->
+    <variable name="FlagColorSpace">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),BT.709)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/BT.709.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),REC.709)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/REC.709.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),BT.2020)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/BT.2020.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),REC.2020)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/REC.2020.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),BT.601)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/BT.601.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),SMPTE-C)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/SMPTE-C.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),DCI-P3)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/DCI-P3.png</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),SRGB)">media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/SRGB.png</value>
+        <value>media/flags/$INFO[Window(home).Property(masterwork.font.family)]/$INFO[Window(home).Property(masterwork.flagstyle,black)]/unknown.png</value>
+    </variable>
+    <!-- 4.3: bit depth and color space stem filenames for texture path building -->
+    <variable name="masterwork.flag.bitdepth">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),8-BIT)">8-BIT</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),10-BIT)">10-BIT</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),12-BIT)">12-BIT</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.bitdepth),16-BIT)">16-BIT</value>
+        <value>unknown</value>
+    </variable>
+    <variable name="masterwork.flag.colorspace">
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),BT.709)">BT.709</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),REC.709)">REC.709</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),BT.2020)">BT.2020</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),REC.2020)">REC.2020</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),BT.601)">BT.601</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),SMPTE-C)">SMPTE-C</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),DCI-P3)">DCI-P3</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.mf.colorspace),SRGB)">SRGB</value>
+        <value>unknown</value>
+    </variable>
+    <variable name="PosterRingColor1">
+      <value condition="!String.IsEmpty(Window(Home).Property(masterwork.tint.ring1))">$INFO[Window(Home).Property(masterwork.tint.ring1)]</value>
+      <value>focus</value>
+  </variable>
+  <variable name="PosterRingColor2">
+      <value condition="!String.IsEmpty(Window(Home).Property(masterwork.tint.ring2))">$INFO[Window(Home).Property(masterwork.tint.ring2)]</value>
+      <value>focus</value>
+  </variable>
+  <variable name="MasterWorkScrollDelayLabel">
+      <value condition="String.IsEqual(Skin.String(masterwork.scroll.delay),3)">$LOCALIZE[31080]</value>
+      <value condition="String.IsEqual(Skin.String(masterwork.scroll.delay),5)">$LOCALIZE[31081]</value>
+      <value condition="String.IsEqual(Skin.String(masterwork.scroll.delay),7)">$LOCALIZE[31082]</value>
+      <value condition="String.IsEqual(Skin.String(masterwork.scroll.delay),10)">$LOCALIZE[31083]</value>
+      <value condition="String.IsEmpty(Skin.String(masterwork.scroll.delay))">$LOCALIZE[31081]</value>
+  </variable>
+    <variable name="MasterWorkCleanMPAA">
+        <value condition="String.Contains(ListItem.MPAA,PG-13)">PG-13</value>
+        <value condition="String.Contains(ListItem.MPAA,NC-17)">NC-17</value>
+        <value condition="String.Contains(ListItem.MPAA,TV-MA)">TV-MA</value>
+        <value condition="String.Contains(ListItem.MPAA,TV-14)">TV-14</value>
+        <value condition="String.Contains(ListItem.MPAA,TV-PG)">TV-PG</value>
+        <value condition="String.Contains(ListItem.MPAA,TV-Y7)">TV-Y7</value>
+        <value condition="String.Contains(ListItem.MPAA,TV-Y)">TV-Y</value>
+        <value condition="String.Contains(ListItem.MPAA,TV-G)">TV-G</value>
+        <value condition="String.IsEqual(ListItem.MPAA,R) | String.Contains(ListItem.MPAA,:R) | String.Contains(ListItem.MPAA,Rated R) | String.EndsWith(ListItem.MPAA, R)">R</value>
+        <value condition="String.IsEqual(ListItem.MPAA,PG) | String.Contains(ListItem.MPAA,:PG) | String.Contains(ListItem.MPAA,Rated PG)">PG</value>
+        <value condition="String.IsEqual(ListItem.MPAA,G) | String.Contains(ListItem.MPAA,:G) | String.Contains(ListItem.MPAA,Rated G)">G</value>
+        <value condition="String.Contains(ListItem.MPAA,NR) | String.Contains(ListItem.MPAA,Not Rated) | String.Contains(ListItem.MPAA,Unrated)">NR</value>
+        <value>$INFO[ListItem.MPAA]</value>
+    </variable>
+    <variable name="MasterWorkSearchBgLabel">
+        <value condition="String.IsEqual(Skin.String(masterwork.search.bg),raw)">$LOCALIZE[31214]</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.search.bg),fanart)">$LOCALIZE[31215]</value>
+        <value>$LOCALIZE[31211]</value>
+    </variable>
+</includes>

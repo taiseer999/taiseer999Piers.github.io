@@ -1,0 +1,1995 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+        <expression name="MasterWorkHasNextWidget">!String.IsEmpty(Window(home).Property(masterwork.slot.2.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.3.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.4.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.5.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.6.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.7.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.8.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.9.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.10.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.11.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.12.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.13.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.14.label)) | !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))</expression>
+        <variable name="MasterWorkNextWidgetLabel">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.2.label))">$INFO[Window(home).Property(masterwork.slot.2.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.3.label))">$INFO[Window(home).Property(masterwork.slot.3.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.4.label))">$INFO[Window(home).Property(masterwork.slot.4.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.5.label))">$INFO[Window(home).Property(masterwork.slot.5.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.6.label))">$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.7.label))">$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201) | String.IsEmpty(Window(home).Property(masterwork.row))] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.3.label))">$INFO[Window(home).Property(masterwork.slot.3.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.4.label))">$INFO[Window(home).Property(masterwork.slot.4.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.5.label))">$INFO[Window(home).Property(masterwork.slot.5.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.6.label))">$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.7.label))">$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.4.label))">$INFO[Window(home).Property(masterwork.slot.4.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.5.label))">$INFO[Window(home).Property(masterwork.slot.5.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.6.label))">$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.7.label))">$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.5.label))">$INFO[Window(home).Property(masterwork.slot.5.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.6.label))">$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.7.label))">$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.6.label))">$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.7.label))">$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.7.label))">$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.8.label))">$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.9.label))">$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + !String.IsEmpty(Window(home).Property(masterwork.slot.10.label))">$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + !String.IsEmpty(Window(home).Property(masterwork.slot.11.label))">$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + !String.IsEmpty(Window(home).Property(masterwork.slot.12.label))">$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8112) | String.IsEqual(Window(home).Property(masterwork.row),8212)] + !String.IsEmpty(Window(home).Property(masterwork.slot.13.label))">$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8112) | String.IsEqual(Window(home).Property(masterwork.row),8212)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8112) | String.IsEqual(Window(home).Property(masterwork.row),8212)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8113) | String.IsEqual(Window(home).Property(masterwork.row),8213)] + !String.IsEmpty(Window(home).Property(masterwork.slot.14.label))">$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8113) | String.IsEqual(Window(home).Property(masterwork.row),8213)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8114) | String.IsEqual(Window(home).Property(masterwork.row),8214)] + !String.IsEmpty(Window(home).Property(masterwork.slot.15.label))">$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+    </variable>
+    <variable name="MasterWorkW1Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.1.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.2.label)]</value>
+    </variable>
+    <!-- widget 1: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW1Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.1.limit))">$INFO[Window(home).Property(masterwork.slot.1.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW2Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.2.limit))">$INFO[Window(home).Property(masterwork.slot.2.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW3Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.3.limit))">$INFO[Window(home).Property(masterwork.slot.3.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW4Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.4.limit))">$INFO[Window(home).Property(masterwork.slot.4.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW5Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.5.limit))">$INFO[Window(home).Property(masterwork.slot.5.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW6Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.6.limit))">$INFO[Window(home).Property(masterwork.slot.6.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW7Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.7.limit))">$INFO[Window(home).Property(masterwork.slot.7.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW8Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.8.limit))">$INFO[Window(home).Property(masterwork.slot.8.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW9Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.9.limit))">$INFO[Window(home).Property(masterwork.slot.9.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW10Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.10.limit))">$INFO[Window(home).Property(masterwork.slot.10.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW1Sort">
+        <!-- A-Z goes by the name on screen: many add-on folders and genre rows give a name but no title, and sorting
+             on an empty title left them in the order of the source (issue #9) -->
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.1.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.1.sort))">$INFO[Window(home).Property(masterwork.slot.1.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW1Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.1.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.1.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.1.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 2: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW2Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.2.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.2.sort))">$INFO[Window(home).Property(masterwork.slot.2.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW2Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.2.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.2.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.2.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 3: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW3Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.3.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.3.sort))">$INFO[Window(home).Property(masterwork.slot.3.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW3Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.3.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.3.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.3.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 4: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW4Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.4.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.4.sort))">$INFO[Window(home).Property(masterwork.slot.4.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW4Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.4.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.4.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.4.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 5: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW5Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.5.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.5.sort))">$INFO[Window(home).Property(masterwork.slot.5.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW5Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.5.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.5.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.5.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 6: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW6Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.6.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.6.sort))">$INFO[Window(home).Property(masterwork.slot.6.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW6Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.6.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.6.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.6.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 7: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW7Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.7.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.7.sort))">$INFO[Window(home).Property(masterwork.slot.7.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW7Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.7.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.7.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.7.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 8: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW8Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.8.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.8.sort))">$INFO[Window(home).Property(masterwork.slot.8.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW8Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.8.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.8.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.8.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 9: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW9Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.9.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.9.sort))">$INFO[Window(home).Property(masterwork.slot.9.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW9Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.9.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.9.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.9.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- widget 10: sort chosen in Menu and widgets (empty = as the source gives it) -->
+    <variable name="MasterWorkW10Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.10.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.10.sort))">$INFO[Window(home).Property(masterwork.slot.10.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW10Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.10.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.10.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.10.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- own title picture / background / hidden title per widget (Menu and widgets > a widget) -->
+    <expression name="MasterWorkW1HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.1.timg))]</expression>
+    <expression name="MasterWorkW1HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.1.bg))]</expression>
+    <expression name="MasterWorkW1HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.1.notitle))]</expression>
+    <expression name="MasterWorkW2HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.2.timg))]</expression>
+    <expression name="MasterWorkW2HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.2.bg))]</expression>
+    <expression name="MasterWorkW2HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.2.notitle))]</expression>
+    <expression name="MasterWorkW3HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.3.timg))]</expression>
+    <expression name="MasterWorkW3HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.3.bg))]</expression>
+    <expression name="MasterWorkW3HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.3.notitle))]</expression>
+    <expression name="MasterWorkW4HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.4.timg))]</expression>
+    <expression name="MasterWorkW4HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.4.bg))]</expression>
+    <expression name="MasterWorkW4HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.4.notitle))]</expression>
+    <expression name="MasterWorkW5HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.5.timg))]</expression>
+    <expression name="MasterWorkW5HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.5.bg))]</expression>
+    <expression name="MasterWorkW5HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.5.notitle))]</expression>
+    <expression name="MasterWorkW6HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.6.timg))]</expression>
+    <expression name="MasterWorkW6HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.6.bg))]</expression>
+    <expression name="MasterWorkW6HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.6.notitle))]</expression>
+    <expression name="MasterWorkW7HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.7.timg))]</expression>
+    <expression name="MasterWorkW7HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.7.bg))]</expression>
+    <expression name="MasterWorkW7HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.7.notitle))]</expression>
+    <expression name="MasterWorkW8HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.8.timg))]</expression>
+    <expression name="MasterWorkW8HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.8.bg))]</expression>
+    <expression name="MasterWorkW8HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.8.notitle))]</expression>
+    <expression name="MasterWorkW9HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.9.timg))]</expression>
+    <expression name="MasterWorkW9HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.9.bg))]</expression>
+    <expression name="MasterWorkW9HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.9.notitle))]</expression>
+    <expression name="MasterWorkW10HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.10.timg))]</expression>
+    <expression name="MasterWorkW10HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.10.bg))]</expression>
+    <expression name="MasterWorkW10HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.10.notitle))]</expression>
+    <variable name="MasterWorkW1TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.1.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.1.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW1Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.1.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.1.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW2TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.2.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.2.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW2Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.2.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.2.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW3TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.3.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.3.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW3Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.3.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.3.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW4TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.4.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.4.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW4Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.4.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.4.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW5TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.5.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.5.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW5Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.5.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.5.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW6TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.6.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.6.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW6Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.6.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.6.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW7TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.7.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.7.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW7Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.7.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.7.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW8TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.8.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.8.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW8Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.8.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.8.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW9TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.9.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.9.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW9Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.9.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.9.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW10TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.10.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.10.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW10Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.10.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.10.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW1Path">
+        <!-- 2.1.15: a row of the video add-on loads again by itself when the add-on says it has new content -->
+        <value>$INFO[Window(home).Property(masterwork.slot.1.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.1.path)]</value>
+    </variable>
+    <variable name="MasterWorkW2Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.2.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.2.label)]</value>
+    </variable>
+    <variable name="MasterWorkW2Path">
+        <value>$INFO[Window(home).Property(masterwork.slot.2.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.2.path)]</value>
+    </variable>
+    <variable name="MasterWorkW3Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.3.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.3.label)]</value>
+    </variable>
+    <variable name="MasterWorkW3Path">
+        <value>$INFO[Window(home).Property(masterwork.slot.3.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.3.path)]</value>
+    </variable>
+    <variable name="MasterWorkW4Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.4.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.4.label)]</value>
+    </variable>
+    <variable name="MasterWorkW4Path">
+        <value>$INFO[Window(home).Property(masterwork.slot.4.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.4.path)]</value>
+    </variable>
+    <variable name="MasterWorkW5Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.5.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.5.label)]</value>
+    </variable>
+    <variable name="MasterWorkW5Path">
+        <value>$INFO[Window(home).Property(masterwork.slot.5.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.5.path)]</value>
+    </variable>
+    <variable name="MasterWorkW6Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.6.label)]</value>
+    </variable>
+    <variable name="MasterWorkW6Path">
+        <value>$INFO[Window(home).Property(masterwork.slot.6.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.6.path)]</value>
+    </variable>
+    <variable name="MasterWorkW7Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.7.label)]</value>
+    </variable>
+    <variable name="MasterWorkW7Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.7.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.7.path)]</value>
+    </variable>
+    <variable name="MasterWorkW8Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.8.label)]</value>
+    </variable>
+    <variable name="MasterWorkW8Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.8.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.8.path)]</value>
+    </variable>
+    <variable name="MasterWorkW9Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.9.label)]</value>
+    </variable>
+    <variable name="MasterWorkW9Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.9.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.9.path)]</value>
+    </variable>
+    <variable name="MasterWorkW10Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.10.label)]</value>
+    </variable>
+    <variable name="MasterWorkW10Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.10.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.10.path)]</value>
+    </variable>
+    <variable name="MasterWorkW1Src">
+        <value>$VAR[MasterWorkW1Path]</value>
+    </variable>
+    <variable name="MasterWorkW1PathPoster">
+        <value condition="!$EXP[MasterWorkW1Land]">$VAR[MasterWorkW1Src]</value>
+    </variable>
+    <variable name="MasterWorkW1PathLand">
+        <value condition="$EXP[MasterWorkW1Land]">$VAR[MasterWorkW1Src]</value>
+    </variable>
+    <variable name="MasterWorkW2Src">
+        <value>$VAR[MasterWorkW2Path]</value>
+    </variable>
+    <variable name="MasterWorkW2PathPoster">
+        <value condition="!$EXP[MasterWorkW2Land]">$VAR[MasterWorkW2Src]</value>
+    </variable>
+    <variable name="MasterWorkW2PathLand">
+        <value condition="$EXP[MasterWorkW2Land]">$VAR[MasterWorkW2Src]</value>
+    </variable>
+    <variable name="MasterWorkW3Src">
+        <value>$VAR[MasterWorkW3Path]</value>
+    </variable>
+    <variable name="MasterWorkW3PathPoster">
+        <value condition="!$EXP[MasterWorkW3Land]">$VAR[MasterWorkW3Src]</value>
+    </variable>
+    <variable name="MasterWorkW3PathLand">
+        <value condition="$EXP[MasterWorkW3Land]">$VAR[MasterWorkW3Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait4">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.4))</expression>
+    <variable name="MasterWorkW4Src">
+        <value condition="$EXP[MasterWorkLazyWait4]"></value>
+        <value>$VAR[MasterWorkW4Path]</value>
+    </variable>
+    <variable name="MasterWorkW4PathPoster">
+        <value condition="!$EXP[MasterWorkW4Land]">$VAR[MasterWorkW4Src]</value>
+    </variable>
+    <variable name="MasterWorkW4PathLand">
+        <value condition="$EXP[MasterWorkW4Land]">$VAR[MasterWorkW4Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait5">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.5))</expression>
+    <variable name="MasterWorkW5Src">
+        <value condition="$EXP[MasterWorkLazyWait5]"></value>
+        <value>$VAR[MasterWorkW5Path]</value>
+    </variable>
+    <variable name="MasterWorkW5PathPoster">
+        <value condition="!$EXP[MasterWorkW5Land]">$VAR[MasterWorkW5Src]</value>
+    </variable>
+    <variable name="MasterWorkW5PathLand">
+        <value condition="$EXP[MasterWorkW5Land]">$VAR[MasterWorkW5Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait6">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.6))</expression>
+    <variable name="MasterWorkW6Src">
+        <value condition="$EXP[MasterWorkLazyWait6]"></value>
+        <value>$VAR[MasterWorkW6Path]</value>
+    </variable>
+    <variable name="MasterWorkW6PathPoster">
+        <value condition="!$EXP[MasterWorkW6Land]">$VAR[MasterWorkW6Src]</value>
+    </variable>
+    <variable name="MasterWorkW6PathLand">
+        <value condition="$EXP[MasterWorkW6Land]">$VAR[MasterWorkW6Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait7">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.7))</expression>
+    <variable name="MasterWorkW7Src">
+        <value condition="$EXP[MasterWorkLazyWait7]"></value>
+        <value>$VAR[MasterWorkW7Path]</value>
+    </variable>
+    <variable name="MasterWorkW7PathPoster">
+        <value condition="!$EXP[MasterWorkW7Land]">$VAR[MasterWorkW7Src]</value>
+    </variable>
+    <variable name="MasterWorkW7PathLand">
+        <value condition="$EXP[MasterWorkW7Land]">$VAR[MasterWorkW7Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait8">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.8))</expression>
+    <variable name="MasterWorkW8Src">
+        <value condition="$EXP[MasterWorkLazyWait8]"></value>
+        <value>$VAR[MasterWorkW8Path]</value>
+    </variable>
+    <variable name="MasterWorkW8PathPoster">
+        <value condition="!$EXP[MasterWorkW8Land]">$VAR[MasterWorkW8Src]</value>
+    </variable>
+    <variable name="MasterWorkW8PathLand">
+        <value condition="$EXP[MasterWorkW8Land]">$VAR[MasterWorkW8Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait9">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.9))</expression>
+    <variable name="MasterWorkW9Src">
+        <value condition="$EXP[MasterWorkLazyWait9]"></value>
+        <value>$VAR[MasterWorkW9Path]</value>
+    </variable>
+    <variable name="MasterWorkW9PathPoster">
+        <value condition="!$EXP[MasterWorkW9Land]">$VAR[MasterWorkW9Src]</value>
+    </variable>
+    <variable name="MasterWorkW9PathLand">
+        <value condition="$EXP[MasterWorkW9Land]">$VAR[MasterWorkW9Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait10">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.10))</expression>
+    <variable name="MasterWorkW10Src">
+        <value condition="$EXP[MasterWorkLazyWait10]"></value>
+        <value>$VAR[MasterWorkW10Path]</value>
+    </variable>
+    <variable name="MasterWorkW10PathPoster">
+        <value condition="!$EXP[MasterWorkW10Land]">$VAR[MasterWorkW10Src]</value>
+    </variable>
+    <variable name="MasterWorkW10PathLand">
+        <value condition="$EXP[MasterWorkW10Land]">$VAR[MasterWorkW10Src]</value>
+    </variable>
+    <variable name="MasterWorkGlowColour">
+        <value condition="String.IsEqual(Skin.String(masterwork.glow),subtle)">glow_subtle</value>
+        <value condition="String.IsEqual(Skin.String(masterwork.glow),bold)">glow_bold</value>
+        <value>glow</value>
+    </variable>
+
+    <expression name="MasterWorkW1Has">!String.IsEmpty(Window(home).Property(masterwork.slot.1.path))</expression>
+    <expression name="MasterWorkW1Land">[String.IsEqual(Window(home).Property(masterwork.slot.1.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.1.style),icon)]</expression>
+    <expression name="MasterWorkRow8101">$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land] + [Integer.IsGreater(Container(8101).NumItems,0) | Container(8101).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.1))]</expression>
+    <expression name="MasterWorkRow8201">$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land] + [Integer.IsGreater(Container(8201).NumItems,0) | Container(8201).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.1))]</expression>
+    <expression name="MasterWorkW2Has">[!String.IsEmpty(Window(home).Property(masterwork.slot.2.path))]</expression>
+    <expression name="MasterWorkW2Land">[String.IsEqual(Window(home).Property(masterwork.slot.2.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.2.style),icon)]</expression>
+    <expression name="MasterWorkRow8102">$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land] + [Integer.IsGreater(Container(8102).NumItems,0) | Container(8102).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.2))]</expression>
+    <expression name="MasterWorkRow8202">$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land] + [Integer.IsGreater(Container(8202).NumItems,0) | Container(8202).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.2))]</expression>
+    <expression name="MasterWorkW3Has">[!String.IsEmpty(Window(home).Property(masterwork.slot.3.path))]</expression>
+    <expression name="MasterWorkW3Land">[String.IsEqual(Window(home).Property(masterwork.slot.3.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.3.style),icon)]</expression>
+    <expression name="MasterWorkRow8103">$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land] + [Integer.IsGreater(Container(8103).NumItems,0) | Container(8103).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.3))]</expression>
+    <expression name="MasterWorkRow8203">$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land] + [Integer.IsGreater(Container(8203).NumItems,0) | Container(8203).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.3))]</expression>
+    <expression name="MasterWorkW4Has">[!String.IsEmpty(Window(home).Property(masterwork.slot.4.path))]</expression>
+    <expression name="MasterWorkW4Land">[String.IsEqual(Window(home).Property(masterwork.slot.4.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.4.style),icon)]</expression>
+    <expression name="MasterWorkRow8104">$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land] + [Integer.IsGreater(Container(8104).NumItems,0) | Container(8104).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.4)) | $EXP[MasterWorkLazyWait4]]</expression>
+    <expression name="MasterWorkRow8204">$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land] + [Integer.IsGreater(Container(8204).NumItems,0) | Container(8204).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.4)) | $EXP[MasterWorkLazyWait4]]</expression>
+    <expression name="MasterWorkW5Has">[!String.IsEmpty(Window(home).Property(masterwork.slot.5.path))]</expression>
+    <expression name="MasterWorkW5Land">[String.IsEqual(Window(home).Property(masterwork.slot.5.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.5.style),icon)]</expression>
+    <expression name="MasterWorkRow8105">$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land] + [Integer.IsGreater(Container(8105).NumItems,0) | Container(8105).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.5)) | $EXP[MasterWorkLazyWait5]]</expression>
+    <expression name="MasterWorkRow8205">$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land] + [Integer.IsGreater(Container(8205).NumItems,0) | Container(8205).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.5)) | $EXP[MasterWorkLazyWait5]]</expression>
+    <expression name="MasterWorkW6Has">[!String.IsEmpty(Window(home).Property(masterwork.slot.6.path))]</expression>
+    <expression name="MasterWorkW6Land">[String.IsEqual(Window(home).Property(masterwork.slot.6.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.6.style),icon)]</expression>
+    <expression name="MasterWorkRow8106">$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land] + [Integer.IsGreater(Container(8106).NumItems,0) | Container(8106).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.6)) | $EXP[MasterWorkLazyWait6]]</expression>
+    <expression name="MasterWorkRow8206">$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land] + [Integer.IsGreater(Container(8206).NumItems,0) | Container(8206).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.6)) | $EXP[MasterWorkLazyWait6]]</expression>
+    <expression name="MasterWorkW7Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.7.path))]]</expression>
+    <expression name="MasterWorkW7Land">[String.IsEqual(Window(home).Property(masterwork.slot.7.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.7.style),icon)]</expression>
+    <expression name="MasterWorkRow8107">$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land] + [Integer.IsGreater(Container(8107).NumItems,0) | Container(8107).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.7)) | $EXP[MasterWorkLazyWait7]]</expression>
+    <expression name="MasterWorkRow8207">$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land] + [Integer.IsGreater(Container(8207).NumItems,0) | Container(8207).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.7)) | $EXP[MasterWorkLazyWait7]]</expression>
+    <expression name="MasterWorkW8Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.8.path))]]</expression>
+    <expression name="MasterWorkW8Land">[String.IsEqual(Window(home).Property(masterwork.slot.8.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.8.style),icon)]</expression>
+    <expression name="MasterWorkRow8108">$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land] + [Integer.IsGreater(Container(8108).NumItems,0) | Container(8108).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.8)) | $EXP[MasterWorkLazyWait8]]</expression>
+    <expression name="MasterWorkRow8208">$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land] + [Integer.IsGreater(Container(8208).NumItems,0) | Container(8208).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.8)) | $EXP[MasterWorkLazyWait8]]</expression>
+    <expression name="MasterWorkW9Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.9.path))]]</expression>
+    <expression name="MasterWorkW9Land">[String.IsEqual(Window(home).Property(masterwork.slot.9.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.9.style),icon)]</expression>
+    <expression name="MasterWorkRow8109">$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land] + [Integer.IsGreater(Container(8109).NumItems,0) | Container(8109).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.9)) | $EXP[MasterWorkLazyWait9]]</expression>
+    <expression name="MasterWorkRow8209">$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land] + [Integer.IsGreater(Container(8209).NumItems,0) | Container(8209).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.9)) | $EXP[MasterWorkLazyWait9]]</expression>
+    <expression name="MasterWorkW10Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.10.path))]]</expression>
+    <expression name="MasterWorkW10Land">[String.IsEqual(Window(home).Property(masterwork.slot.10.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.10.style),icon)]</expression>
+    <expression name="MasterWorkRow8110">$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land] + [Integer.IsGreater(Container(8110).NumItems,0) | Container(8110).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.10)) | $EXP[MasterWorkLazyWait10]]</expression>
+    <expression name="MasterWorkRow8210">$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land] + [Integer.IsGreater(Container(8210).NumItems,0) | Container(8210).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.10)) | $EXP[MasterWorkLazyWait10]]</expression>
+    <!-- 3.0.30: slots 11-15 (extended from 10 to 15 slots) -->
+    <expression name="MasterWorkW11Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.11.path))]]</expression>
+    <expression name="MasterWorkW11Land">[String.IsEqual(Window(home).Property(masterwork.slot.11.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.11.style),icon)]</expression>
+    <expression name="MasterWorkRow8111">$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land] + [Integer.IsGreater(Container(8111).NumItems,0) | Container(8111).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.11)) | $EXP[MasterWorkLazyWait11]]</expression>
+    <expression name="MasterWorkRow8211">$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land] + [Integer.IsGreater(Container(8211).NumItems,0) | Container(8211).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.11)) | $EXP[MasterWorkLazyWait11]]</expression>
+    <expression name="MasterWorkW12Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.12.path))]]</expression>
+    <expression name="MasterWorkW12Land">[String.IsEqual(Window(home).Property(masterwork.slot.12.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.12.style),icon)]</expression>
+    <expression name="MasterWorkRow8112">$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land] + [Integer.IsGreater(Container(8112).NumItems,0) | Container(8112).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.12)) | $EXP[MasterWorkLazyWait12]]</expression>
+    <expression name="MasterWorkRow8212">$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land] + [Integer.IsGreater(Container(8212).NumItems,0) | Container(8212).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.12)) | $EXP[MasterWorkLazyWait12]]</expression>
+    <expression name="MasterWorkW13Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.13.path))]]</expression>
+    <expression name="MasterWorkW13Land">[String.IsEqual(Window(home).Property(masterwork.slot.13.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.13.style),icon)]</expression>
+    <expression name="MasterWorkRow8113">$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land] + [Integer.IsGreater(Container(8113).NumItems,0) | Container(8113).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.13)) | $EXP[MasterWorkLazyWait13]]</expression>
+    <expression name="MasterWorkRow8213">$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land] + [Integer.IsGreater(Container(8213).NumItems,0) | Container(8213).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.13)) | $EXP[MasterWorkLazyWait13]]</expression>
+    <expression name="MasterWorkW14Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.14.path))]]</expression>
+    <expression name="MasterWorkW14Land">[String.IsEqual(Window(home).Property(masterwork.slot.14.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.14.style),icon)]</expression>
+    <expression name="MasterWorkRow8114">$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land] + [Integer.IsGreater(Container(8114).NumItems,0) | Container(8114).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.14)) | $EXP[MasterWorkLazyWait14]]</expression>
+    <expression name="MasterWorkRow8214">$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land] + [Integer.IsGreater(Container(8214).NumItems,0) | Container(8214).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.14)) | $EXP[MasterWorkLazyWait14]]</expression>
+    <expression name="MasterWorkW15Has">!Skin.HasSetting(masterwork.lite) + [[!String.IsEmpty(Window(home).Property(masterwork.slot.15.path))]]</expression>
+    <expression name="MasterWorkW15Land">[String.IsEqual(Window(home).Property(masterwork.slot.15.style),land)] | String.IsEqual(Skin.String(masterwork.landscape),home) | [String.IsEqual(Window(home).Property(masterwork.slot.15.style),icon)]</expression>
+    <expression name="MasterWorkRow8115">$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land] + [Integer.IsGreater(Container(8115).NumItems,0) | Container(8115).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.15)) | $EXP[MasterWorkLazyWait15]]</expression>
+    <expression name="MasterWorkRow8215">$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land] + [Integer.IsGreater(Container(8215).NumItems,0) | Container(8215).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.15)) | $EXP[MasterWorkLazyWait15]]</expression>
+    <!-- Tall poster portrait rows 1-10 -->
+    <expression name="MasterWorkRow8301">$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land] + [Integer.IsGreater(Container(8301).NumItems,0) | Container(8301).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.1))]</expression>
+    <expression name="MasterWorkRow8302">$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land] + [Integer.IsGreater(Container(8302).NumItems,0) | Container(8302).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.2))]</expression>
+    <expression name="MasterWorkRow8303">$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land] + [Integer.IsGreater(Container(8303).NumItems,0) | Container(8303).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.3))]</expression>
+    <expression name="MasterWorkRow8304">$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land] + [Integer.IsGreater(Container(8304).NumItems,0) | Container(8304).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.4)) | $EXP[MasterWorkLazyWait4]]</expression>
+    <expression name="MasterWorkRow8305">$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land] + [Integer.IsGreater(Container(8305).NumItems,0) | Container(8305).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.5)) | $EXP[MasterWorkLazyWait5]]</expression>
+    <expression name="MasterWorkRow8306">$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land] + [Integer.IsGreater(Container(8306).NumItems,0) | Container(8306).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.6)) | $EXP[MasterWorkLazyWait6]]</expression>
+    <expression name="MasterWorkRow8307">$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land] + [Integer.IsGreater(Container(8307).NumItems,0) | Container(8307).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.7)) | $EXP[MasterWorkLazyWait7]]</expression>
+    <expression name="MasterWorkRow8308">$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land] + [Integer.IsGreater(Container(8308).NumItems,0) | Container(8308).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.8)) | $EXP[MasterWorkLazyWait8]]</expression>
+    <expression name="MasterWorkRow8309">$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land] + [Integer.IsGreater(Container(8309).NumItems,0) | Container(8309).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.9)) | $EXP[MasterWorkLazyWait9]]</expression>
+    <expression name="MasterWorkRow8310">$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land] + [Integer.IsGreater(Container(8310).NumItems,0) | Container(8310).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.10)) | $EXP[MasterWorkLazyWait10]]</expression>
+    <!-- Landscape tall rows 1-10 -->
+    <expression name="MasterWorkRow8311">$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land] + [Integer.IsGreater(Container(8311).NumItems,0) | Container(8311).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.1))]</expression>
+    <expression name="MasterWorkRow8312">$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land] + [Integer.IsGreater(Container(8312).NumItems,0) | Container(8312).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.2))]</expression>
+    <expression name="MasterWorkRow8313">$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land] + [Integer.IsGreater(Container(8313).NumItems,0) | Container(8313).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.3))]</expression>
+    <expression name="MasterWorkRow8314">$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land] + [Integer.IsGreater(Container(8314).NumItems,0) | Container(8314).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.4)) | $EXP[MasterWorkLazyWait4]]</expression>
+    <expression name="MasterWorkRow8315">$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land] + [Integer.IsGreater(Container(8315).NumItems,0) | Container(8315).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.5)) | $EXP[MasterWorkLazyWait5]]</expression>
+    <expression name="MasterWorkRow8316">$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land] + [Integer.IsGreater(Container(8316).NumItems,0) | Container(8316).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.6)) | $EXP[MasterWorkLazyWait6]]</expression>
+    <expression name="MasterWorkRow8317">$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land] + [Integer.IsGreater(Container(8317).NumItems,0) | Container(8317).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.7)) | $EXP[MasterWorkLazyWait7]]</expression>
+    <expression name="MasterWorkRow8318">$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land] + [Integer.IsGreater(Container(8318).NumItems,0) | Container(8318).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.8)) | $EXP[MasterWorkLazyWait8]]</expression>
+    <expression name="MasterWorkRow8319">$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land] + [Integer.IsGreater(Container(8319).NumItems,0) | Container(8319).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.9)) | $EXP[MasterWorkLazyWait9]]</expression>
+    <expression name="MasterWorkRow8320">$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land] + [Integer.IsGreater(Container(8320).NumItems,0) | Container(8320).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.10)) | $EXP[MasterWorkLazyWait10]]</expression>
+    <!-- Tall poster portrait rows 11-15 -->
+    <expression name="MasterWorkRow8321">$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land] + [Integer.IsGreater(Container(8321).NumItems,0) | Container(8321).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.11)) | $EXP[MasterWorkLazyWait11]]</expression>
+    <expression name="MasterWorkRow8322">$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land] + [Integer.IsGreater(Container(8322).NumItems,0) | Container(8322).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.12)) | $EXP[MasterWorkLazyWait12]]</expression>
+    <expression name="MasterWorkRow8323">$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land] + [Integer.IsGreater(Container(8323).NumItems,0) | Container(8323).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.13)) | $EXP[MasterWorkLazyWait13]]</expression>
+    <expression name="MasterWorkRow8324">$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land] + [Integer.IsGreater(Container(8324).NumItems,0) | Container(8324).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.14)) | $EXP[MasterWorkLazyWait14]]</expression>
+    <expression name="MasterWorkRow8325">$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land] + [Integer.IsGreater(Container(8325).NumItems,0) | Container(8325).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.15)) | $EXP[MasterWorkLazyWait15]]</expression>
+    <!-- Tall poster landscape rows 11-15 -->
+    <expression name="MasterWorkRow8326">$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land] + [Integer.IsGreater(Container(8326).NumItems,0) | Container(8326).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.11)) | $EXP[MasterWorkLazyWait11]]</expression>
+    <expression name="MasterWorkRow8327">$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land] + [Integer.IsGreater(Container(8327).NumItems,0) | Container(8327).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.12)) | $EXP[MasterWorkLazyWait12]]</expression>
+    <expression name="MasterWorkRow8328">$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land] + [Integer.IsGreater(Container(8328).NumItems,0) | Container(8328).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.13)) | $EXP[MasterWorkLazyWait13]]</expression>
+    <expression name="MasterWorkRow8329">$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land] + [Integer.IsGreater(Container(8329).NumItems,0) | Container(8329).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.14)) | $EXP[MasterWorkLazyWait14]]</expression>
+    <expression name="MasterWorkRow8330">$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land] + [Integer.IsGreater(Container(8330).NumItems,0) | Container(8330).IsUpdating | !String.IsEmpty(Window(home).Property(masterwork.rowok.15)) | $EXP[MasterWorkLazyWait15]]</expression>
+    <variable name="MasterWorkW11Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.11.limit))">$INFO[Window(home).Property(masterwork.slot.11.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW12Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.12.limit))">$INFO[Window(home).Property(masterwork.slot.12.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW13Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.13.limit))">$INFO[Window(home).Property(masterwork.slot.13.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW14Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.14.limit))">$INFO[Window(home).Property(masterwork.slot.14.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW15Limit">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.15.limit))">$INFO[Window(home).Property(masterwork.slot.15.limit)]</value>
+        <value>25</value>
+    </variable>
+    <variable name="MasterWorkW11Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.11.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.11.sort))">$INFO[Window(home).Property(masterwork.slot.11.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW12Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.12.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.12.sort))">$INFO[Window(home).Property(masterwork.slot.12.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW13Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.13.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.13.sort))">$INFO[Window(home).Property(masterwork.slot.13.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW14Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.14.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.14.sort))">$INFO[Window(home).Property(masterwork.slot.14.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW15Sort">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.15.sort),title)]">label</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.slot.15.sort))">$INFO[Window(home).Property(masterwork.slot.15.sort)]</value>
+        <!-- 2.1.8: no 'unsorted' (Kodi reloads unsorted rows every time a video - also a poster trailer - starts or stops);
+             'playlist' keeps the order. 3.1.3: rows.py sorts the rows itself and gives a new path when a list changed -->
+        <value>playlist</value>
+    </variable>
+    <variable name="MasterWorkW11Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.11.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.11.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.11.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <variable name="MasterWorkW12Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.12.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.12.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.12.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <variable name="MasterWorkW13Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.13.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.13.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.13.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <variable name="MasterWorkW14Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.14.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.14.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.14.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <variable name="MasterWorkW15Order">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.15.sort),title)]">ascending</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.slot.15.sort),userpreference)] | [String.IsEmpty(Window(home).Property(masterwork.slot.15.sort))]"></value>
+        <value>descending</value>
+    </variable>
+    <!-- own title picture / background / hidden title per widget (Menu and widgets > a widget) -->
+    <expression name="MasterWorkW11HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.11.timg))]</expression>
+    <expression name="MasterWorkW11HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.11.bg))]</expression>
+    <expression name="MasterWorkW11HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.11.notitle))]</expression>
+    <expression name="MasterWorkW12HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.12.timg))]</expression>
+    <expression name="MasterWorkW12HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.12.bg))]</expression>
+    <expression name="MasterWorkW12HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.12.notitle))]</expression>
+    <expression name="MasterWorkW13HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.13.timg))]</expression>
+    <expression name="MasterWorkW13HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.13.bg))]</expression>
+    <expression name="MasterWorkW13HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.13.notitle))]</expression>
+    <expression name="MasterWorkW14HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.14.timg))]</expression>
+    <expression name="MasterWorkW14HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.14.bg))]</expression>
+    <expression name="MasterWorkW14HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.14.notitle))]</expression>
+    <expression name="MasterWorkW15HasTitleImg">[!String.IsEmpty(Window(home).Property(masterwork.slot.15.timg))]</expression>
+    <expression name="MasterWorkW15HasBg">[!String.IsEmpty(Window(home).Property(masterwork.slot.15.bg))]</expression>
+    <expression name="MasterWorkW15HasNoTitle">[!String.IsEmpty(Window(home).Property(masterwork.slot.15.notitle))]</expression>
+    <variable name="MasterWorkW11TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.11.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.11.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW11Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.11.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.11.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW12TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.12.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.12.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW12Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.12.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.12.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW13TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.13.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.13.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW13Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.13.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.13.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW14TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.14.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.14.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW14Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.14.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.14.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW15TitleImg">
+        <value>$INFO[Window(home).Property(masterwork.slot.15.timg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.15.timg)]</value>
+    </variable>
+    <variable name="MasterWorkW15Bg">
+        <value>$INFO[Window(home).Property(masterwork.slot.15.bg)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.15.bg)]</value>
+    </variable>
+    <variable name="MasterWorkW11Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.11.label)]</value>
+    </variable>
+    <variable name="MasterWorkW12Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.12.label)]</value>
+    </variable>
+    <variable name="MasterWorkW13Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.13.label)]</value>
+    </variable>
+    <variable name="MasterWorkW14Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.14.label)]</value>
+    </variable>
+    <variable name="MasterWorkW15Label">
+        <value>$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.15.label)]</value>
+    </variable>
+    <variable name="MasterWorkW11Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.11.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.11.path)]</value>
+    </variable>
+    <variable name="MasterWorkW12Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.12.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.12.path)]</value>
+    </variable>
+    <variable name="MasterWorkW13Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.13.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.13.path)]</value>
+    </variable>
+    <variable name="MasterWorkW14Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.14.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.14.path)]</value>
+    </variable>
+    <variable name="MasterWorkW15Path">
+        <value condition="Skin.HasSetting(masterwork.lite)"></value>
+        <value>$INFO[Window(home).Property(masterwork.slot.15.path)]</value>
+        <value>$INFO[Window(home).Property(masterwork.slot.15.path)]</value>
+    </variable>
+    <variable name="MasterWorkW11Src">
+        <value condition="$EXP[MasterWorkLazyWait11]"></value>
+        <value>$VAR[MasterWorkW11Path]</value>
+    </variable>
+    <variable name="MasterWorkW12Src">
+        <value condition="$EXP[MasterWorkLazyWait12]"></value>
+        <value>$VAR[MasterWorkW12Path]</value>
+    </variable>
+    <variable name="MasterWorkW13Src">
+        <value condition="$EXP[MasterWorkLazyWait13]"></value>
+        <value>$VAR[MasterWorkW13Path]</value>
+    </variable>
+    <variable name="MasterWorkW14Src">
+        <value condition="$EXP[MasterWorkLazyWait14]"></value>
+        <value>$VAR[MasterWorkW14Path]</value>
+    </variable>
+    <variable name="MasterWorkW15Src">
+        <value condition="$EXP[MasterWorkLazyWait15]"></value>
+        <value>$VAR[MasterWorkW15Path]</value>
+    </variable>
+    <variable name="MasterWorkW11PathPoster">
+        <value condition="!$EXP[MasterWorkW11Land]">$VAR[MasterWorkW11Src]</value>
+    </variable>
+    <variable name="MasterWorkW12PathPoster">
+        <value condition="!$EXP[MasterWorkW12Land]">$VAR[MasterWorkW12Src]</value>
+    </variable>
+    <variable name="MasterWorkW13PathPoster">
+        <value condition="!$EXP[MasterWorkW13Land]">$VAR[MasterWorkW13Src]</value>
+    </variable>
+    <variable name="MasterWorkW14PathPoster">
+        <value condition="!$EXP[MasterWorkW14Land]">$VAR[MasterWorkW14Src]</value>
+    </variable>
+    <variable name="MasterWorkW15PathPoster">
+        <value condition="!$EXP[MasterWorkW15Land]">$VAR[MasterWorkW15Src]</value>
+    </variable>
+    <variable name="MasterWorkW11PathLand">
+        <value condition="$EXP[MasterWorkW11Land]">$VAR[MasterWorkW11Src]</value>
+    </variable>
+    <variable name="MasterWorkW12PathLand">
+        <value condition="$EXP[MasterWorkW12Land]">$VAR[MasterWorkW12Src]</value>
+    </variable>
+    <variable name="MasterWorkW13PathLand">
+        <value condition="$EXP[MasterWorkW13Land]">$VAR[MasterWorkW13Src]</value>
+    </variable>
+    <variable name="MasterWorkW14PathLand">
+        <value condition="$EXP[MasterWorkW14Land]">$VAR[MasterWorkW14Src]</value>
+    </variable>
+    <variable name="MasterWorkW15PathLand">
+        <value condition="$EXP[MasterWorkW15Land]">$VAR[MasterWorkW15Src]</value>
+    </variable>
+    <expression name="MasterWorkLazyWait11">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.11))</expression>
+    <expression name="MasterWorkLazyWait12">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.12))</expression>
+    <expression name="MasterWorkLazyWait13">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.13))</expression>
+    <expression name="MasterWorkLazyWait14">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.14))</expression>
+    <expression name="MasterWorkLazyWait15">!Skin.HasSetting(masterwork.lazy.off) + String.IsEmpty(Window(home).Property(masterwork.load.15))</expression>
+    <!-- 2.1.6: a finale - from your video add-on (masterwork.season.finale) or from TMDb Helper and add-ons built on it (episode_type, #19) -->
+    <expression name="MasterWorkFinale">[!String.IsEmpty(ListItem.Property(masterwork.season.finale)) | String.IsEqual(ListItem.Property(episode_type),season_finale) | String.IsEqual(ListItem.Property(episode_type),series_finale) | String.IsEqual(ListItem.Property(episode_type),mid_season_finale)]</expression>
+    <!-- 2.1.31: a poster with badges of MasterWork Video's poster maker has its own text at the bottom: no percentage label over it -->
+    <expression name="MasterWorkBadgePoster">!String.IsEmpty(Window(home).Property(masterwork.video.posters)) + [[String.IsEqual(ListItem.DBType,movie) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.movie.prefix))] | [String.IsEqual(ListItem.DBType,tvshow) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.shows)) + !String.IsEmpty(Window(home).Property(masterwork.video.poster.tv.prefix))]] + [[String.IsEqual(Window(home).Property(masterwork.video.poster.id),imdb) + [String.StartsWith(ListItem.UniqueID(imdb),tt) | String.StartsWith(ListItem.IMDBNumber,tt)]] | [String.IsEqual(Window(home).Property(masterwork.video.poster.id),tmdb) + Integer.IsGreater(ListItem.UniqueID(tmdb),0)]]</expression>
+    <expression name="MasterWorkPctShown">!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</expression>
+    <expression name="MasterWorkPctShownPoster">$EXP[MasterWorkPctShown] + !$EXP[MasterWorkBadgePoster]</expression>
+    <variable name="MasterWorkForYouYear"><value condition="String.IsEmpty(Container(8091).ListItem.Label2)">$INFO[Container(8091).ListItem.Year]</value></variable>
+    <variable name="MasterWorkForYouRating"><value condition="String.IsEmpty(Container(8091).ListItem.Property(rating))">$INFO[Container(8091).ListItem.Rating]</value></variable>
+    <variable name="MasterWorkForYouPlot"><value condition="String.IsEmpty(Container(8091).ListItem.Property(plot))">$INFO[Container(8091).ListItem.Plot]</value></variable>
+    <variable name="MasterWorkForYouPoster">
+        <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
+        <value>$INFO[ListItem.Thumb]</value>
+    </variable>
+    <variable name="MasterWorkForYouPath">
+    </variable>
+    <!-- 2.1.13: the Up Next add-on's pop-up (xml/script-upnext-*.xml) -->
+    <variable name="MasterWorkUpNextArt">
+        <value condition="!String.IsEmpty(Window.Property(thumb))">$INFO[Window.Property(thumb)]</value>
+        <value condition="!String.IsEmpty(Window.Property(landscape))">$INFO[Window.Property(landscape)]</value>
+        <value>$INFO[Window.Property(fanart)]</value>
+    </variable>
+
+
+
+    <!-- Single-target Up/Down row transition variables matching exact row visibility expressions -->
+    <variable name="MasterWorkWideUp1">
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown1">
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp2">
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown2">
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp3">
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown3">
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp4">
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown4">
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp5">
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown5">
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp6">
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown6">
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp7">
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown7">
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp8">
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown8">
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp9">
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown9">
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp10">
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown10">
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp11">
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown11">
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp12">
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown12">
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp13">
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown13">
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp14">
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown14">
+        <value condition="$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]">8115</value>
+        <value condition="$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]">8215</value>
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkWideUp15">
+        <value condition="$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]">8114</value>
+        <value condition="$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]">8214</value>
+        <value condition="$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]">8113</value>
+        <value condition="$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]">8213</value>
+        <value condition="$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]">8112</value>
+        <value condition="$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]">8212</value>
+        <value condition="$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]">8111</value>
+        <value condition="$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]">8211</value>
+        <value condition="$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]">8110</value>
+        <value condition="$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]">8210</value>
+        <value condition="$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]">8109</value>
+        <value condition="$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]">8209</value>
+        <value condition="$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]">8108</value>
+        <value condition="$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]">8208</value>
+        <value condition="$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]">8107</value>
+        <value condition="$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]">8207</value>
+        <value condition="$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]">8106</value>
+        <value condition="$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]">8206</value>
+        <value condition="$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]">8105</value>
+        <value condition="$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]">8205</value>
+        <value condition="$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]">8104</value>
+        <value condition="$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]">8204</value>
+        <value condition="$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]">8103</value>
+        <value condition="$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]">8203</value>
+        <value condition="$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]">8102</value>
+        <value condition="$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]">8202</value>
+        <value condition="$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]">8101</value>
+        <value condition="$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]">8201</value>
+        <value>9093</value>
+    </variable>
+    <variable name="MasterWorkWideDown15">
+        <value>9094</value>
+    </variable>
+    <variable name="MasterWorkTallUp1">
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown1">
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp2">
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown2">
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp3">
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown3">
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp4">
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown4">
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp5">
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown5">
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp6">
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown6">
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp7">
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown7">
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp8">
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown8">
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp9">
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown9">
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp10">
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown10">
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown11">
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown12">
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown13">
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown14">
+        <value condition="$EXP[MasterWorkRow8325]">SetFocus(8325)</value>
+        <value condition="$EXP[MasterWorkRow8330]">SetFocus(8330)</value>
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallDown15">
+        <value condition="$EXP[MasterWorkBarBottom]">SetFocus(9094)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp11">
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp12">
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp13">
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp14">
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+    <variable name="MasterWorkTallUp15">
+        <value condition="$EXP[MasterWorkRow8324]">SetFocus(8324)</value>
+        <value condition="$EXP[MasterWorkRow8329]">SetFocus(8329)</value>
+        <value condition="$EXP[MasterWorkRow8323]">SetFocus(8323)</value>
+        <value condition="$EXP[MasterWorkRow8328]">SetFocus(8328)</value>
+        <value condition="$EXP[MasterWorkRow8322]">SetFocus(8322)</value>
+        <value condition="$EXP[MasterWorkRow8327]">SetFocus(8327)</value>
+        <value condition="$EXP[MasterWorkRow8321]">SetFocus(8321)</value>
+        <value condition="$EXP[MasterWorkRow8326]">SetFocus(8326)</value>
+        <value condition="$EXP[MasterWorkRow8310]">SetFocus(8310)</value>
+        <value condition="$EXP[MasterWorkRow8410]">SetFocus(8410)</value>
+        <value condition="$EXP[MasterWorkRow8309]">SetFocus(8309)</value>
+        <value condition="$EXP[MasterWorkRow8409]">SetFocus(8409)</value>
+        <value condition="$EXP[MasterWorkRow8308]">SetFocus(8308)</value>
+        <value condition="$EXP[MasterWorkRow8408]">SetFocus(8408)</value>
+        <value condition="$EXP[MasterWorkRow8307]">SetFocus(8307)</value>
+        <value condition="$EXP[MasterWorkRow8407]">SetFocus(8407)</value>
+        <value condition="$EXP[MasterWorkRow8306]">SetFocus(8306)</value>
+        <value condition="$EXP[MasterWorkRow8406]">SetFocus(8406)</value>
+        <value condition="$EXP[MasterWorkRow8305]">SetFocus(8305)</value>
+        <value condition="$EXP[MasterWorkRow8405]">SetFocus(8405)</value>
+        <value condition="$EXP[MasterWorkRow8304]">SetFocus(8304)</value>
+        <value condition="$EXP[MasterWorkRow8404]">SetFocus(8404)</value>
+        <value condition="$EXP[MasterWorkRow8303]">SetFocus(8303)</value>
+        <value condition="$EXP[MasterWorkRow8403]">SetFocus(8403)</value>
+        <value condition="$EXP[MasterWorkRow8302]">SetFocus(8302)</value>
+        <value condition="$EXP[MasterWorkRow8402]">SetFocus(8402)</value>
+        <value condition="$EXP[MasterWorkRow8301]">SetFocus(8301)</value>
+        <value condition="$EXP[MasterWorkRow8401]">SetFocus(8401)</value>
+        <value condition="$EXP[MasterWorkBarTop]">SetFocus(9093)</value>
+        <value>Noop</value>
+    </variable>
+</includes>

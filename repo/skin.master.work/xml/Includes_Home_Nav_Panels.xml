@@ -1,0 +1,1274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ==== Home: own screens for tabs without rows (tabpanels.py) ==== -->
+    <expression name="MasterWorkPAdd">[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.Contains(Container(9000).ListItem.Property(act),AddonBrowser) + $EXP[MasterWorkBarLeft]] | [String.IsEmpty(Container(9001).ListItem.Property(w1.path)) + String.Contains(Container(9001).ListItem.Property(act),AddonBrowser) + $EXP[MasterWorkBarRight]] | [String.IsEmpty(Container(9002).ListItem.Property(w1.path)) + String.Contains(Container(9002).ListItem.Property(act),AddonBrowser) + $EXP[MasterWorkBarBottom]] | [String.IsEmpty(Container(9003).ListItem.Property(w1.path)) + String.Contains(Container(9003).ListItem.Property(act),AddonBrowser) + $EXP[MasterWorkBarTop]]</expression>
+    <expression name="MasterWorkPSet">[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + String.Contains(Container(9000).ListItem.Property(act),Settings) + !String.Contains(Container(9000).ListItem.Property(act),SkinSettings) + !String.Contains(Container(9000).ListItem.Property(act),OpenSettings) + !String.Contains(Container(9000).ListItem.Property(act),.py) + $EXP[MasterWorkBarLeft]] | [String.IsEmpty(Container(9001).ListItem.Property(w1.path)) + String.Contains(Container(9001).ListItem.Property(act),Settings) + !String.Contains(Container(9001).ListItem.Property(act),SkinSettings) + !String.Contains(Container(9001).ListItem.Property(act),OpenSettings) + !String.Contains(Container(9001).ListItem.Property(act),.py) + $EXP[MasterWorkBarRight]] | [String.IsEmpty(Container(9002).ListItem.Property(w1.path)) + String.Contains(Container(9002).ListItem.Property(act),Settings) + !String.Contains(Container(9002).ListItem.Property(act),SkinSettings) + !String.Contains(Container(9002).ListItem.Property(act),OpenSettings) + !String.Contains(Container(9002).ListItem.Property(act),.py) + $EXP[MasterWorkBarBottom]] | [String.IsEmpty(Container(9003).ListItem.Property(w1.path)) + String.Contains(Container(9003).ListItem.Property(act),Settings) + !String.Contains(Container(9003).ListItem.Property(act),SkinSettings) + !String.Contains(Container(9003).ListItem.Property(act),OpenSettings) + !String.Contains(Container(9003).ListItem.Property(act),.py) + $EXP[MasterWorkBarTop]]</expression>
+    <expression name="MasterWorkPPow">[String.IsEmpty(Container(9000).ListItem.Property(w1.path)) + [String.Contains(Container(9000).ListItem.Property(act),ShutdownMenu) | String.Contains(Container(9000).ListItem.Property(act),powermenu.py)] + $EXP[MasterWorkBarLeft]] | [String.IsEmpty(Container(9001).ListItem.Property(w1.path)) + [String.Contains(Container(9001).ListItem.Property(act),ShutdownMenu) | String.Contains(Container(9001).ListItem.Property(act),powermenu.py)] + $EXP[MasterWorkBarRight]] | [String.IsEmpty(Container(9002).ListItem.Property(w1.path)) + [String.Contains(Container(9002).ListItem.Property(act),ShutdownMenu) | String.Contains(Container(9002).ListItem.Property(act),powermenu.py)] + $EXP[MasterWorkBarBottom]] | [String.IsEmpty(Container(9003).ListItem.Property(w1.path)) + [String.Contains(Container(9003).ListItem.Property(act),ShutdownMenu) | String.Contains(Container(9003).ListItem.Property(act),powermenu.py)] + $EXP[MasterWorkBarTop]]</expression>
+    <expression name="MasterWorkPPlay">[[String.Contains(Container(9000).ListItem.Property(act),videoplaylists) | String.IsEqual(Container(9000).ListItem.Property(tab),playlists) | String.IsEqual(Container(9000).ListItem.Label,Playlists)] + $EXP[MasterWorkBarLeft]] | [[String.Contains(Container(9001).ListItem.Property(act),videoplaylists) | String.IsEqual(Container(9001).ListItem.Property(tab),playlists) | String.IsEqual(Container(9001).ListItem.Label,Playlists)] + $EXP[MasterWorkBarRight]] | [[String.Contains(Container(9002).ListItem.Property(act),videoplaylists) | String.IsEqual(Container(9002).ListItem.Property(tab),playlists) | String.IsEqual(Container(9002).ListItem.Label,Playlists)] + $EXP[MasterWorkBarBottom]] | [[String.Contains(Container(9003).ListItem.Property(act),videoplaylists) | String.IsEqual(Container(9003).ListItem.Property(tab),playlists) | String.IsEqual(Container(9003).ListItem.Label,Playlists)] + $EXP[MasterWorkBarTop]]</expression>
+    <expression name="MasterWorkPSearch">[[String.Contains(Container(9000).ListItem.Icon,search.png) | String.Contains(Container(9000).ListItem.Property(act),search.py)] + $EXP[MasterWorkBarLeft]] | [[String.Contains(Container(9001).ListItem.Icon,search.png) | String.Contains(Container(9001).ListItem.Property(act),search.py)] + $EXP[MasterWorkBarRight]] | [[String.Contains(Container(9002).ListItem.Icon,search.png) | String.Contains(Container(9002).ListItem.Property(act),search.py)] + $EXP[MasterWorkBarBottom]] | [[String.Contains(Container(9003).ListItem.Icon,search.png) | String.Contains(Container(9003).ListItem.Property(act),search.py)] + $EXP[MasterWorkBarTop]]</expression>
+    <expression name="MasterWorkPanel">$EXP[MasterWorkPSearch] | $EXP[MasterWorkPAdd] | $EXP[MasterWorkPSet] | $EXP[MasterWorkPPow] | $EXP[MasterWorkPPlay]</expression>
+    <expression name="MasterWorkBarLeft">String.IsEqual(Skin.String(masterwork.menubar.corner),left) | String.IsEmpty(Skin.String(masterwork.menubar.corner))</expression>
+    <expression name="MasterWorkBarBottom">String.IsEqual(Skin.String(masterwork.menubar.corner),bottom)</expression>
+    <expression name="MasterWorkBarRight">String.IsEqual(Skin.String(masterwork.menubar.corner),right)</expression>
+    <expression name="MasterWorkBarTop">String.IsEqual(Skin.String(masterwork.menubar.corner),top)</expression>
+    	<variable name="MasterWorkBarId">
+		<value condition="$EXP[MasterWorkBarRight]">9001</value>
+		<value condition="$EXP[MasterWorkBarBottom]">9002</value>
+		<value condition="$EXP[MasterWorkBarTop]">9003</value>
+		<value>9000</value>
+	</variable>
+		<variable name="MasterWorkShortMenuLabel">
+		<value>$INFO[ListItem.Label]</value>
+	</variable>
+	<variable name="MasterWorkMenubarPosLabel">
+        <value condition="$EXP[MasterWorkBarBottom]">$LOCALIZE[31234]</value>
+        <value condition="$EXP[MasterWorkBarRight]">$LOCALIZE[31231]</value>
+        <value condition="$EXP[MasterWorkBarTop]">$LOCALIZE[31233]</value>
+        <value>$LOCALIZE[31218]</value>
+    </variable>
+    <variable name="MasterWorkPowIcon">
+        <value condition="Control.HasFocus(9360)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="MasterWorkPowBg">
+        <value condition="Control.HasFocus(9360)">focus</value>
+        <value>glass_strong</value>
+    </variable>
+    <variable name="MasterWorkPowText">
+        <value condition="Control.HasFocus(9360)">on_focus</value>
+        <value>text</value>
+    </variable>
+    <variable name="MasterWorkPanelGlow">
+        <value condition="$EXP[MasterWorkPAdd]">4D7B4BC8</value>
+        <value condition="$EXP[MasterWorkPCal]">332A6A9A</value>
+        <value condition="$EXP[MasterWorkPSet]">33607090</value>
+        <value condition="$EXP[MasterWorkPPow]">33705A90</value>
+        <value condition="$EXP[MasterWorkPPlay]">335A70B8</value>
+        <value>00000000</value>
+    </variable>
+    <variable name="MasterWorkAddonName">
+        <value condition="Control.HasFocus(9341)">$INFO[Container(9341).ListItem.Label]</value>
+        <value>$INFO[Container(9340).ListItem.Label]</value>
+    </variable>
+    <variable name="MasterWorkAddonKick">
+        <value condition="Control.HasFocus(9341)">$LOCALIZE[31699]$INFO[Container(9341).ListItem.AddonVersion,  ·  $LOCALIZE[31702] ,]</value>
+        <value>$LOCALIZE[31701]$INFO[Container(9340).ListItem.AddonVersion,  ·  $LOCALIZE[31702] ,]</value>
+    </variable>
+    <variable name="MasterWorkAddonSummary">
+        <value condition="Control.HasFocus(9341)">$INFO[Container(9341).ListItem.AddonSummary]</value>
+        <value>$INFO[Container(9340).ListItem.AddonSummary]</value>
+    </variable>
+    <variable name="MasterWorkAddonText">
+        <value condition="Control.HasFocus(9341)">$INFO[Container(9341).ListItem.AddonDescription]</value>
+        <value>$INFO[Container(9340).ListItem.AddonDescription]</value>
+    </variable>
+    <include name="MasterWorkPanelBg">
+        <control type="group">
+            <visible>$EXP[MasterWorkPanel]</visible>
+            <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+            <control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture>white.png</texture><colordiffuse>bg</colordiffuse></control>
+            <control type="image"><left>900</left><top>-300</top><width>1300</width><height>1100</height><texture>tint_glow.png</texture><colordiffuse>$VAR[MasterWorkPanelGlow]</colordiffuse><visible>Skin.HasSetting(masterwork.home.glow)</visible></control>
+            <!-- ==== Playlists (up to 20 button tiles: 5x4 Wide / 4x5 Tall, zero panel OOM) ==== -->
+            <control type="group">
+                <visible>$EXP[MasterWorkPPlay]</visible>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+                <control type="group"><left>160</left><top>110</top>
+                    <control type="label"><left>0</left><top>0</top><width>1500</width><height>36</height><font>font_caps</font><textcolor>text3</textcolor><label>$LOCALIZE[31092]</label></control>
+                    <control type="label"><left>0</left><top>40</top><width>1300</width><height>96</height><font>font_hero</font><textcolor>text</textcolor><aligny>center</aligny><label>$LOCALIZE[31070]</label></control>
+                </control>
+
+                <!-- Wide 5x4 Grid (buttons 9401..9420) -->
+                <control type="group">
+                    <visible>!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+                    <left>160</left><top>270</top><width>1640</width><height>688</height>
+                    <control type="group">
+                        <left>0</left><top>0</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.1.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9401)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9401)</visible></control>
+                        <control type="button" id="9401">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.2.label))">9402</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.6.label))">9406</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.1.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.1.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>328</left><top>0</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.2.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9402)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9402)</visible></control>
+                        <control type="button" id="9402">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9401</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.3.label))">9403</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.7.label))">9407</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.2.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.2.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>656</left><top>0</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.3.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9403)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9403)</visible></control>
+                        <control type="button" id="9403">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9402</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.4.label))">9404</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.8.label))">9408</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.3.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.3.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>984</left><top>0</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.4.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9404)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9404)</visible></control>
+                        <control type="button" id="9404">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9403</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.5.label))">9405</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.9.label))">9409</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.4.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.4.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1312</left><top>0</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.5.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9405)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9405)</visible></control>
+                        <control type="button" id="9405">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9404</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.10.label))">9410</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.5.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.5.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>172</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.6.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9406)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9406)</visible></control>
+                        <control type="button" id="9406">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.7.label))">9407</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9401</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.11.label))">9411</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.6.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.6.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>328</left><top>172</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.7.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9407)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9407)</visible></control>
+                        <control type="button" id="9407">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9406</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.8.label))">9408</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9402</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.12.label))">9412</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.7.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.7.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>656</left><top>172</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.8.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9408)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9408)</visible></control>
+                        <control type="button" id="9408">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9407</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.9.label))">9409</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9403</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.13.label))">9413</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.8.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.8.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>984</left><top>172</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.9.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9409)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9409)</visible></control>
+                        <control type="button" id="9409">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9408</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.10.label))">9410</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9404</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.14.label))">9414</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.9.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.9.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1312</left><top>172</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.10.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9410)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9410)</visible></control>
+                        <control type="button" id="9410">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9409</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9405</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.15.label))">9415</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.10.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.10.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>344</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.11.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9411)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9411)</visible></control>
+                        <control type="button" id="9411">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.12.label))">9412</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9406</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.16.label))">9416</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.11.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.11.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>328</left><top>344</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.12.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9412)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9412)</visible></control>
+                        <control type="button" id="9412">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9411</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.13.label))">9413</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9407</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.17.label))">9417</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.12.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.12.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>656</left><top>344</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.13.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9413)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9413)</visible></control>
+                        <control type="button" id="9413">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9412</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.14.label))">9414</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9408</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.18.label))">9418</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.13.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.13.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>984</left><top>344</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.14.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9414)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9414)</visible></control>
+                        <control type="button" id="9414">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9413</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.15.label))">9415</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9409</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.19.label))">9419</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.14.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.14.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1312</left><top>344</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.15.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9415)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9415)</visible></control>
+                        <control type="button" id="9415">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9414</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9410</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.20.label))">9420</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.15.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.15.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>516</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.16.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9416)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9416)</visible></control>
+                        <control type="button" id="9416">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.17.label))">9417</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9411</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.16.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.16.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>328</left><top>516</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.17.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9417)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9417)</visible></control>
+                        <control type="button" id="9417">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9416</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.18.label))">9418</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9412</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.17.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.17.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>656</left><top>516</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.18.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9418)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9418)</visible></control>
+                        <control type="button" id="9418">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9417</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.19.label))">9419</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9413</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.18.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.18.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>984</left><top>516</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.19.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9419)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9419)</visible></control>
+                        <control type="button" id="9419">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9418</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.20.label))">9420</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9414</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.19.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.19.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1312</left><top>516</top><width>308</width><height>152</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.20.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>356</width><height>200</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9420)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>308</width><height>152</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9420)</visible></control>
+                        <control type="button" id="9420">
+                            <left>0</left><top>0</top><width>308</width><height>152</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9419</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9415</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.20.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>56</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>212</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.20.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>212</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                </control>
+
+                <!-- Tall 4x5 Grid (buttons 9421..9440) -->
+                <control type="group">
+                    <visible>String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+                    <left>160</left><top>270</top><width>1468</width><height>860</height>
+                    <control type="group">
+                        <left>0</left><top>0</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.1.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9421)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9421)</visible></control>
+                        <control type="button" id="9421">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.2.label))">9422</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.5.label))">9425</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.1.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.1.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>367</left><top>0</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.2.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9422)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9422)</visible></control>
+                        <control type="button" id="9422">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9421</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.3.label))">9423</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.6.label))">9426</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.2.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.2.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>734</left><top>0</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.3.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9423)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9423)</visible></control>
+                        <control type="button" id="9423">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9422</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.4.label))">9424</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.7.label))">9427</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.3.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.3.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1101</left><top>0</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.4.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9424)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9424)</visible></control>
+                        <control type="button" id="9424">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9423</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.8.label))">9428</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.4.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.4.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>172</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.5.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9425)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9425)</visible></control>
+                        <control type="button" id="9425">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.6.label))">9426</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9421</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.9.label))">9429</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.5.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.5.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>367</left><top>172</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.6.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9426)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9426)</visible></control>
+                        <control type="button" id="9426">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9425</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.7.label))">9427</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9422</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.10.label))">9430</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.6.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.6.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>734</left><top>172</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.7.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9427)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9427)</visible></control>
+                        <control type="button" id="9427">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9426</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.8.label))">9428</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9423</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.11.label))">9431</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.7.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.7.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1101</left><top>172</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.8.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9428)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9428)</visible></control>
+                        <control type="button" id="9428">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9427</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9424</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.12.label))">9432</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.8.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.8.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>344</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.9.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9429)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9429)</visible></control>
+                        <control type="button" id="9429">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.10.label))">9430</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9425</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.13.label))">9433</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.9.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.9.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>367</left><top>344</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.10.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9430)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9430)</visible></control>
+                        <control type="button" id="9430">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9429</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.11.label))">9431</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9426</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.14.label))">9434</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.10.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.10.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>734</left><top>344</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.11.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9431)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9431)</visible></control>
+                        <control type="button" id="9431">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9430</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.12.label))">9432</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9427</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.15.label))">9435</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.11.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.11.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1101</left><top>344</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.12.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9432)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9432)</visible></control>
+                        <control type="button" id="9432">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9431</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9428</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.16.label))">9436</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.12.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.12.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>516</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.13.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9433)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9433)</visible></control>
+                        <control type="button" id="9433">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.14.label))">9434</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9429</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.17.label))">9437</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.13.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.13.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>367</left><top>516</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.14.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9434)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9434)</visible></control>
+                        <control type="button" id="9434">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9433</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.15.label))">9435</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9430</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.18.label))">9438</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.14.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.14.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>734</left><top>516</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.15.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9435)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9435)</visible></control>
+                        <control type="button" id="9435">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9434</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.16.label))">9436</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9431</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.19.label))">9439</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.15.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.15.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1101</left><top>516</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.16.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9436)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9436)</visible></control>
+                        <control type="button" id="9436">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9435</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9432</onup>
+                            <ondown condition="!String.IsEmpty(Window(home).Property(masterwork.pl.20.label))">9440</ondown><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.16.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.16.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>0</left><top>688</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.17.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9437)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9437)</visible></control>
+                        <control type="button" id="9437">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.18.label))">9438</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9433</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.17.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.17.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>367</left><top>688</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.18.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9438)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9438)</visible></control>
+                        <control type="button" id="9438">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9437</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.19.label))">9439</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9434</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.18.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.18.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>734</left><top>688</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.19.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9439)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9439)</visible></control>
+                        <control type="button" id="9439">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9438</onleft>
+                            <onright condition="!String.IsEmpty(Window(home).Property(masterwork.pl.20.label))">9440</onright><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9435</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.19.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.19.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                    <control type="group">
+                        <left>1101</left><top>688</top><width>345</width><height>150</height>
+                        <visible>!String.IsEmpty(Window(home).Property(masterwork.pl.20.label))</visible>
+                        <control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9440)</visible></control>
+                        <control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9440)</visible></control>
+                        <control type="button" id="9440">
+                            <left>0</left><top>0</top><width>345</width><height>150</height>
+                            <label/>
+                            <texturefocus border="20" colordiffuse="glass_strong">rr20.png</texturefocus>
+                            <texturenofocus border="20" colordiffuse="glass">rr20.png</texturenofocus>
+                            <onleft>9439</onleft>
+                            <onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright>
+                            <onup>9436</onup>
+                            <ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown>
+                            <onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                            <onclick>ActivateWindow(Videos,$INFO[Window(home).Property(masterwork.pl.20.path)],return)</onclick>
+                        </control>
+                        <control type="image"><left>22</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">icons/list.png</texture></control>
+                        <control type="label"><left>78</left><top>34</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[Window(home).Property(masterwork.pl.20.label)]</label><scroll>true</scroll></control>
+                        <control type="label"><left>78</left><top>78</top><width>249</width><height>34</height><font>font10</font><textcolor>text3</textcolor><label>$LOCALIZE[31072]</label></control>
+                    </control>
+                </control>
+
+                <!-- Empty state hint if user has 0 playlists -->
+                <control type="label">
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.pl.1.label))</visible>
+                    <left>160</left><top>290</top><width>1200</width><height>48</height>
+                    <font>font13</font><textcolor>text3</textcolor>
+                    <label>$LOCALIZE[31091]</label>
+                </control>
+            </control>
+        </control>
+    </include>
+    <include name="MasterWorkTabPanels">
+        <control type="group">
+            <visible>$EXP[MasterWorkPanel]</visible>
+            <!-- Centered Spotlight Search Panel (shown immediately when Search tab is highlighted) -->
+            <control type="group">
+                <visible>$EXP[MasterWorkPSearch]</visible>
+                <animation effect="fade" start="0" end="100" time="180">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+
+                <!-- Pure OLED black backdrop (default) -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>100%</width><height>100%</height>
+                    <texture>white.png</texture>
+                    <colordiffuse>FF000000</colordiffuse>
+                </control>
+                <!-- Optional fanart of last searched title (unblurred or blurred) -->
+                <control type="image">
+                    <left>0</left><top>0</top><width>100%</width><height>100%</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <texture background="true">$INFO[Window(home).Property(masterwork.search.blurbg)]</texture>
+                    <visible>[String.IsEqual(Skin.String(masterwork.search.bg),raw) | String.IsEqual(Skin.String(masterwork.search.bg),fanart)] + !String.IsEmpty(Window(home).Property(masterwork.search.blurbg))</visible>
+                </control>
+                <control type="image">
+                    <left>0</left><top>0</top><width>100%</width><height>100%</height>
+                    <texture>white.png</texture>
+                    <colordiffuse>88080A0F</colordiffuse>
+                    <visible>String.IsEqual(Skin.String(masterwork.search.bg),raw) + !String.IsEmpty(Window(home).Property(masterwork.search.blurbg))</visible>
+                </control>
+                <control type="image">
+                    <left>0</left><top>0</top><width>100%</width><height>100%</height>
+                    <texture>white.png</texture>
+                    <colordiffuse>B8080A0F</colordiffuse>
+                    <visible>String.IsEqual(Skin.String(masterwork.search.bg),fanart) + !String.IsEmpty(Window(home).Property(masterwork.search.blurbg))</visible>
+                </control>
+
+                <!-- Dead-center Spotlight Search Group (centertop=50%, centerleft=50% on all aspect ratios) -->
+                <control type="group">
+                    <centerleft>50%</centerleft>
+                    <centertop>50%</centertop>
+                    <width>1040</width>
+                    <height>78</height>
+
+                    <!-- Unfocused subtle hairline -->
+                    <control type="image">
+                        <left>-1</left><top>-1</top><width>1042</width><height>80</height>
+                        <texture border="14">rr14.png</texture>
+                        <colordiffuse>38FFFFFF</colordiffuse>
+                        <visible>!Control.HasFocus(9370)</visible>
+                    </control>
+                    <!-- Focused accent ring -->
+                    <control type="image">
+                        <left>-4</left><top>-4</top><width>1048</width><height>86</height>
+                        <texture border="14">rr14_edge.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                        <visible>Control.HasFocus(9370)</visible>
+                    </control>
+                    <control type="image">
+                        <left>-7</left><top>-7</top><width>1054</width><height>92</height>
+                        <texture border="14">rr14_edge.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                        <visible>Control.HasFocus(9370) + Skin.HasSetting(masterwork.ring.thick)</visible>
+                    </control>
+                    <!-- Single always-visible Search Bar button id=9370 -->
+                    <control type="button" id="9370">
+                        <left>0</left><top>0</top><width>1040</width><height>78</height>
+                        <label/>
+                        <texturefocus border="14" colordiffuse="FF232730">rr14.png</texturefocus>
+                        <texturenofocus border="14" colordiffuse="E6181B22">rr14.png</texturenofocus>
+                        <onleft>9000</onleft>
+                        <onright>9001</onright>
+                        <onup>9003</onup>
+                        <ondown>9379</ondown>
+                        <onclick>RunScript(special://skin/scripts/search.py,input)</onclick>
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>23</top><width>32</width><height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FF9CA3AF">icons/search.png</texture>
+                        <visible>!Control.HasFocus(9370)</visible>
+                    </control>
+                    <control type="image">
+                        <left>26</left><top>23</top><width>32</width><height>32</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="FFFFFFFF">icons/search.png</texture>
+                        <visible>Control.HasFocus(9370)</visible>
+                    </control>
+                    <control type="label">
+                        <left>76</left><top>0</top><width>920</width><height>78</height>
+                        <font>font13</font>
+                        <textcolor>FF8E96A4</textcolor>
+                        <aligny>center</aligny>
+                        <label>$LOCALIZE[31093]</label>
+                        <visible>!Control.HasFocus(9370)</visible>
+                    </control>
+                    <control type="label">
+                        <left>76</left><top>0</top><width>920</width><height>78</height>
+                        <font>font13_bold</font>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <aligny>center</aligny>
+                        <label>$LOCALIZE[31093]</label>
+                        <visible>Control.HasFocus(9370)</visible>
+                    </control>
+
+                    <!-- Last 5 Searches Dropdown locked directly beneath the Search Bar (top=88) -->
+                    <control type="group">
+                        <left>0</left>
+                        <top>88</top>
+                        <width>1040</width>
+                        <height>324</height>
+                        <visible>!String.IsEmpty(Skin.String(masterwork.search.hist1))</visible>
+                        <control type="image">
+                            <left>-1</left><top>-1</top><width>1042</width><height>326</height>
+                            <texture border="14">rr14.png</texture>
+                            <colordiffuse>26FFFFFF</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>0</left><top>0</top><width>1040</width><height>324</height>
+                            <texture border="14" colordiffuse="F2111318">rr14.png</texture>
+                        </control>
+                        <control type="grouplist" id="9379">
+                            <left>12</left><top>10</top><width>1016</width><height>304</height>
+                            <orientation>vertical</orientation>
+                            <itemgap>2</itemgap>
+                            <onup>9370</onup>
+                            <ondown>9002</ondown>
+                            <onleft>9000</onleft>
+                            <onright>9001</onright>
+                        <control type="button" id="9371">
+                            <width>1016</width>
+                            <height>58</height>
+                            <font>font12_bold</font>
+                            <textcolor>FFD1D5DB</textcolor>
+                            <focusedcolor>FFFFFFFF</focusedcolor>
+                            <textoffsetx>24</textoffsetx>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus>
+                            <texturenofocus border="14" colordiffuse="00FFFFFF">rr14.png</texturenofocus>
+                            <label>$INFO[Skin.String(masterwork.search.hist1)]</label>
+                            <label2>$LOCALIZE[31108]</label2>
+                            <onleft>9000</onleft>
+                            <onright>9001</onright>
+                            <onclick>RunScript(special://skin/scripts/search.py,hist,1)</onclick>
+                            <visible>!String.IsEmpty(Skin.String(masterwork.search.hist1))</visible>
+                        </control>
+                        <control type="button" id="9372">
+                            <width>1016</width>
+                            <height>58</height>
+                            <font>font12_bold</font>
+                            <textcolor>FFD1D5DB</textcolor>
+                            <focusedcolor>FFFFFFFF</focusedcolor>
+                            <textoffsetx>24</textoffsetx>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus>
+                            <texturenofocus border="14" colordiffuse="00FFFFFF">rr14.png</texturenofocus>
+                            <label>$INFO[Skin.String(masterwork.search.hist2)]</label>
+                            <label2>$LOCALIZE[31108]</label2>
+                            <onleft>9000</onleft>
+                            <onright>9001</onright>
+                            <onclick>RunScript(special://skin/scripts/search.py,hist,2)</onclick>
+                            <visible>!String.IsEmpty(Skin.String(masterwork.search.hist2))</visible>
+                        </control>
+                        <control type="button" id="9373">
+                            <width>1016</width>
+                            <height>58</height>
+                            <font>font12_bold</font>
+                            <textcolor>FFD1D5DB</textcolor>
+                            <focusedcolor>FFFFFFFF</focusedcolor>
+                            <textoffsetx>24</textoffsetx>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus>
+                            <texturenofocus border="14" colordiffuse="00FFFFFF">rr14.png</texturenofocus>
+                            <label>$INFO[Skin.String(masterwork.search.hist3)]</label>
+                            <label2>$LOCALIZE[31108]</label2>
+                            <onleft>9000</onleft>
+                            <onright>9001</onright>
+                            <onclick>RunScript(special://skin/scripts/search.py,hist,3)</onclick>
+                            <visible>!String.IsEmpty(Skin.String(masterwork.search.hist3))</visible>
+                        </control>
+                        <control type="button" id="9374">
+                            <width>1016</width>
+                            <height>58</height>
+                            <font>font12_bold</font>
+                            <textcolor>FFD1D5DB</textcolor>
+                            <focusedcolor>FFFFFFFF</focusedcolor>
+                            <textoffsetx>24</textoffsetx>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus>
+                            <texturenofocus border="14" colordiffuse="00FFFFFF">rr14.png</texturenofocus>
+                            <label>$INFO[Skin.String(masterwork.search.hist4)]</label>
+                            <label2>$LOCALIZE[31108]</label2>
+                            <onleft>9000</onleft>
+                            <onright>9001</onright>
+                            <onclick>RunScript(special://skin/scripts/search.py,hist,4)</onclick>
+                            <visible>!String.IsEmpty(Skin.String(masterwork.search.hist4))</visible>
+                        </control>
+                        <control type="button" id="9375">
+                            <width>1016</width>
+                            <height>58</height>
+                            <font>font12_bold</font>
+                            <textcolor>FFD1D5DB</textcolor>
+                            <focusedcolor>FFFFFFFF</focusedcolor>
+                            <textoffsetx>24</textoffsetx>
+                            <align>left</align>
+                            <aligny>center</aligny>
+                            <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus>
+                            <texturenofocus border="14" colordiffuse="00FFFFFF">rr14.png</texturenofocus>
+                            <label>$INFO[Skin.String(masterwork.search.hist5)]</label>
+                            <label2>$LOCALIZE[31108]</label2>
+                            <onleft>9000</onleft>
+                            <onright>9001</onright>
+                            <onclick>RunScript(special://skin/scripts/search.py,hist,5)</onclick>
+                            <visible>!String.IsEmpty(Skin.String(masterwork.search.hist5))</visible>
+                        </control>
+                        </control>
+                    </control>
+                </control>
+            </control>
+
+
+
+            <!-- ==== Add-ons ==== -->
+            <control type="group">
+                <visible>$EXP[MasterWorkPAdd]</visible>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+                <control type="group">
+                    <left>160</left><top>130</top>
+                    <control type="label"><left>0</left><top>0</top><width>1500</width><height>36</height><font>font_caps</font><textcolor>text3</textcolor><label>$VAR[MasterWorkAddonKick]</label></control>
+                    <control type="label"><left>0</left><top>44</top><width>1300</width><height>110</height><font>font_hero</font><textcolor>text</textcolor><aligny>center</aligny><label>$VAR[MasterWorkAddonName]</label></control>
+                    <control type="label"><left>0</left><top>164</top><width>1300</width><height>40</height><font>font13</font><textcolor>text2</textcolor><label>$VAR[MasterWorkAddonSummary]</label></control>
+                    <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>0</left><top>214</top><width>1000</width><height>100</height><font>font_body</font><textcolor>text3</textcolor><label>$VAR[MasterWorkAddonText]</label></control>
+                </control>
+                <control type="group"><left>160</left><top>460</top>
+                    <control type="label"><left>0</left><top>0</top><width>1200</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[31698]</label></control>
+                    <control type="list" id="9340">
+                        <onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">RunAddon($INFO[ListItem.Property(Addon.ID)])</onclick>
+                        <left>0</left><top>40</top><right>120</right><height>232</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">220</scrolltime>
+                        <onleft>9090</onleft><onright>9092</onright><onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback><onup>9093</onup><ondown>9341</ondown>
+                        <itemlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                        <focusedlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9340)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9340)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                        <content>addons://sources/video/</content>
+                    </control>
+                </control>
+                <control type="group"><left>160</left><top>730</top>
+                    <control type="label"><left>0</left><top>0</top><width>1200</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[31699]</label></control>
+                    <control type="list" id="9341">
+                        <onclick condition="!String.IsEmpty(ListItem.Property(Addon.ID))">RunAddon($INFO[ListItem.Property(Addon.ID)])</onclick>
+                        <left>0</left><top>40</top><right>120</right><height>232</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">220</scrolltime>
+                        <onleft>9090</onleft><onright>9092</onright><onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback><onup>9340</onup><ondown>9094</ondown>
+                        <itemlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                        <focusedlayout width="222" height="232"><control type="group"><left>0</left><top>16</top><control type="image"><left>-24</left><top>-24</top><width>244</width><height>244</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9341)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9341)</visible></control><control type="image"><left>0</left><top>0</top><width>196</width><height>196</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>34</left><top>22</top><width>128</width><height>116</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Icon]</texture></control><control type="label"><left>10</left><top>146</top><width>176</width><height>40</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control></control></focusedlayout>
+                        <content>addons://sources/executable/</content>
+                    </control>
+                </control>
+            </control>
+
+            <!-- ==== Settings ==== -->
+            <control type="group">
+                <visible>$EXP[MasterWorkPSet]</visible>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+                <control type="group"><left>160</left><top>130</top>
+                    <control type="label"><left>0</left><top>0</top><width>1500</width><height>36</height><font>font_caps</font><textcolor>text3</textcolor><label>MasterWork $INFO[System.AddonVersion(skin.master.work)]  ·  Kodi $INFO[System.BuildVersionShort]</label></control>
+                    <control type="label"><left>0</left><top>44</top><width>1300</width><height>110</height><font>font_hero</font><textcolor>text</textcolor><aligny>center</aligny><label>$LOCALIZE[5]</label></control>
+                </control>
+                <control type="panel" id="9350">
+                    <left>160</left><top>690</top><right>120</right><height>344</height>
+                    <orientation>vertical</orientation>
+                    <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright><onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown><onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                    <itemlayout width="367" height="172"><control type="group"><left>0</left><top>0</top><control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>24</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">$INFO[ListItem.Icon]</texture></control><control type="label"><left>82</left><top>26</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control><control type="textbox"><left>82</left><top>68</top><width>249</width><height>56</height><font>font10</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label2]</label></control></control></itemlayout>
+                    <focusedlayout width="367" height="172"><control type="group"><left>0</left><top>0</top><control type="image"><left>-24</left><top>-24</top><width>393</width><height>198</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9350)</visible></control><control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9350)</visible></control><control type="image"><left>0</left><top>0</top><width>345</width><height>150</height><texture border="20">rr20.png</texture><colordiffuse>glass_strong</colordiffuse></control><control type="image"><left>24</left><top>55</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture colordiffuse="text">$INFO[ListItem.Icon]</texture></control><control type="label"><left>82</left><top>26</top><width>249</width><height>40</height><font>font13_bold</font><textcolor>text</textcolor><label>$INFO[ListItem.Label]</label></control><control type="textbox"><left>82</left><top>68</top><width>249</width><height>56</height><font>font10</font><textcolor>text3</textcolor><label>$INFO[ListItem.Label2]</label></control></control></focusedlayout>
+                    <content>
+<item><label>$LOCALIZE[31700]</label><label2>$LOCALIZE[31681]</label2><icon>icons/settings.png</icon><onclick>ActivateWindow(SkinSettings)</onclick></item>
+<item><label>$LOCALIZE[31682]</label><label2>$LOCALIZE[31683]</label2><icon>icons/layout.png</icon><onclick>RunScript(special://skin/scripts/menu.py)</onclick></item>
+<item><label>$LOCALIZE[31684]</label><label2>$LOCALIZE[31685]</label2><icon>icons/play.png</icon><onclick>ActivateWindow(PlayerSettings)</onclick></item>
+<item><label>$LOCALIZE[31336]</label><label2>$LOCALIZE[31337]</label2><icon>icons/sparkle.png</icon><onclick>RunScript(special://skin/scripts/whatsnew.py)</onclick></item>
+<item><label>$LOCALIZE[31690]</label><label2>$LOCALIZE[31691]</label2><icon>icons/monitor.png</icon><onclick>ActivateWindow(SystemSettings)</onclick></item>
+<item><label>$LOCALIZE[31758]</label><label2>$LOCALIZE[31759]</label2><icon>icons/refresh.png</icon><onclick>RunScript(special://skin/scripts/updater.py,check)</onclick></item>
+                    </content>
+                </control>
+            </control>
+
+            <!-- ==== Power ==== -->
+            <control type="group">
+                <visible>$EXP[MasterWorkPPow]</visible>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+                <control type="group"><left>160</left><top>200</top>
+                    <control type="label"><left>-6</left><top>0</top><width>1200</width><height>170</height><font>font_score</font><textcolor>text</textcolor><aligny>center</aligny><label>$INFO[System.Time(hh:mm)]</label></control>
+                    <control type="label"><left>0</left><top>170</top><width>1200</width><height>50</height><font>font30</font><textcolor>text2</textcolor><label>$INFO[System.Date(dddd d mmmm)]</label></control>
+                    <control type="label"><left>0</left><top>236</top><width>1200</width><height>40</height><font>font13</font><textcolor>text3</textcolor><label>$LOCALIZE[31692] $INFO[System.Uptime]</label></control>
+                </control>
+                <control type="list" id="9360">
+                    <left>160</left><top>760</top><right>120</right><height>260</height>
+                    <orientation>horizontal</orientation>
+                    <onleft condition="$EXP[MasterWorkBarLeft]">9000</onleft><onleft>noop</onleft><onright condition="$EXP[MasterWorkBarRight]">9001</onright><onright>noop</onright><onup condition="$EXP[MasterWorkBarTop]">9003</onup><onup>noop</onup><ondown condition="$EXP[MasterWorkBarBottom]">9002</ondown><ondown>noop</ondown><onback condition="$EXP[MasterWorkBarLeft]">9000</onback><onback condition="$EXP[MasterWorkBarRight]">9001</onback><onback condition="$EXP[MasterWorkBarBottom]">9002</onback><onback condition="$EXP[MasterWorkBarTop]">9003</onback>
+                    <itemlayout width="258" height="250"><control type="group"><left>0</left><top>20</top><control type="image"><left>0</left><top>0</top><width>236</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>glass</colordiffuse></control><control type="image"><left>88</left><top>44</top><width>60</width><height>60</height><aspectratio>keep</aspectratio><texture colordiffuse="text">$INFO[ListItem.Icon]</texture></control><control type="label"><left>8</left><top>124</top><width>220</width><height>40</height><font>font12_bold</font><textcolor>text</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></itemlayout>
+                    <focusedlayout width="258" height="250"><control type="group"><left>0</left><top>20</top><control type="image"><left>-24</left><top>-24</top><width>284</width><height>248</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(9360)</visible></control><control type="image"><left>0</left><top>0</top><width>236</width><height>200</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(9360)</visible></control><control type="image"><left>0</left><top>0</top><width>236</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>$VAR[MasterWorkPowBg]</colordiffuse></control><control type="image"><left>88</left><top>44</top><width>60</width><height>60</height><aspectratio>keep</aspectratio><texture colordiffuse="$VAR[MasterWorkPowIcon]">$INFO[ListItem.Icon]</texture></control><control type="label"><left>8</left><top>124</top><width>220</width><height>40</height><font>font12_bold</font><textcolor>$VAR[MasterWorkPowText]</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control></control></focusedlayout>
+                    <content>
+<item><label>$LOCALIZE[31693]</label><icon>icons/power.png</icon><onclick>ShutDown()</onclick></item>
+<item><label>$LOCALIZE[31694]</label><icon>icons/refresh.png</icon><onclick>Reboot()</onclick><visible>System.CanReboot</visible></item>
+<item><label>$LOCALIZE[31695]</label><icon>icons/clock.png</icon><onclick>Suspend()</onclick><visible>System.CanSuspend</visible></item>
+<item><label>$LOCALIZE[31696]</label><icon>icons/bell.png</icon><onclick>RunScript(special://skin/scripts/sleep.py)</onclick></item>
+<item><label>$LOCALIZE[31697]</label><icon>icons/user.png</icon><onclick>System.LogOff</onclick><visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible></item>
+                    </content>
+                </control>
+            </control>
+
+
+        </control>
+    </include>
+</includes>

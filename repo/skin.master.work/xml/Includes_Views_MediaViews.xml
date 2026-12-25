@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="MediaViews">
+        <!-- 3.0.21 (#44): with "Remember view per kind" on, the list stays see-through until the remembered view is on
+             screen (scripts/views.py marks the folder done), so a new folder no longer shows the default view first.
+             At most one second after the last key press; only while the helper's quick view loop runs.
+             3.0.30: not while the new folder still loads - Kodi keeps the old list on screen then, so a slow add-on
+             (MasterWork Video on a Fire TV Cube needs about a second) no longer leaves an empty screen while you browse -->
+        <control type="group">
+        <animation effect="fade" start="100" end="0" time="0" condition="!Skin.HasSetting(masterwork.view.remember.off) + !String.IsEmpty(Window(home).Property(masterwork.view.guard)) + !String.IsEqual(Window(home).Property(masterwork.view.done),Container.FolderPath) + !Container.IsUpdating + !System.IdleTime(1)">Conditional</animation>
+        <include>View_56</include>
+        <include>View_58</include>
+        <include>View_57</include>
+        <include>View_51</include>
+        <include>View_52</include>
+        <include>View_55</include>
+        <include>View_53</include>
+        <include>View_50</include>
+        <include>MediaViews2</include>
+        <include>Viewtype_591_UltrawideShowcase</include>
+        <include>Viewtype_592_TwoPanePosters</include>
+        <include>Viewtype_593_TwoPaneList</include>
+        <include>Viewtype_594_PortraitShowcase</include>
+        <include>Viewtype_595_PosterShowcaseNoBlurredFanart</include>
+        </control>
+    </include>
+    <include name="View_54">
+        <control type="group" id="9254">
+            <control type="panel" id="54">
+                <left>72</left>
+                <top>170</top>
+                <width>1776</width>
+                <height>880</height>
+                <orientation>vertical</orientation>
+                <onleft>9050</onleft>
+                <scrolltime tween="quadratic">250</scrolltime>
+                <visible>Container.Content(albums) | Container.Content(artists)</visible>
+                <viewtype label="$LOCALIZE[31798]">wrap</viewtype>
+                <include>Anim_SlideLeft</include>
+                <itemlayout width="296" height="380">
+                    <control type="image">
+                        <left>18</left>
+                        <top>18</top>
+                        <width>260</width>
+                        <height>260</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>290</top>
+                        <width>260</width>
+                        <height>34</height>
+                        <font>font_label</font>
+                        <textcolor>text2</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>324</top>
+                        <width>260</width>
+                        <height>30</height>
+                        <font>font10</font>
+                        <textcolor>text4</textcolor>
+                        <label>$INFO[ListItem.Artist]$INFO[ListItem.Year,  ·  ,]</label>
+                        <visible>Container.Content(albums)</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="296" height="380">
+                    <control type="image">
+                        <left>8</left>
+                        <top>8</top>
+                        <width>280</width>
+                        <height>280</height>
+                        <texture border="20" colordiffuse="FFFFFFFF">rr20.png</texture>
+                        <visible>Control.HasFocus(54)</visible>
+                    </control>
+                    <control type="image">
+                        <left>14</left>
+                        <top>14</top>
+                        <width>268</width>
+                        <height>268</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>290</top>
+                        <width>260</width>
+                        <height>34</height>
+                        <font>font_label</font>
+                        <textcolor>text</textcolor>
+                        <scroll>true</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>18</left>
+                        <top>324</top>
+                        <width>260</width>
+                        <height>30</height>
+                        <font>font10</font>
+                        <textcolor>text3</textcolor>
+                        <label>$INFO[ListItem.Artist]$INFO[ListItem.Year,  ·  ,]</label>
+                        <visible>Container.Content(albums)</visible>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </include>
+</includes>

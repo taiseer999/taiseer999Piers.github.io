@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated: pause screen expressions and picture / sound badge variables -->
+<includes>
+    <!-- "Clean picture" when paused (issue #4): after a few seconds without a key press the bar and info go away -->
+    <!-- a title of the video add-on that asks itself where to continue: no second question from Kodi -->
+    <expression name="MasterWorkOwnResume">String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.masterwork/) + ListItem.IsResumable + !ListItem.IsFolder + ![Skin.HasSetting(masterwork.ok.movie.page) + String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(masterwork_open))] + ![Skin.HasSetting(masterwork.ok.episode.page) + String.IsEqual(ListItem.DBType,episode)]</expression>
+    <!-- 2.1.21: a title of the video add-on's own library (.strm): the add-on asks about resuming with its own screen,
+         only when it says it can (masterwork.video.libresume); other add-ons' library items keep Kodi's question -->
+    <expression name="MasterWorkLibOwnResume">String.IsEqual(Window(home).Property(masterwork.video.libresume),1) + String.Contains(ListItem.Path,plugin.video.masterwork/library) + ListItem.IsResumable + !ListItem.IsFolder + ![Skin.HasSetting(masterwork.ok.movie.page) + String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(masterwork_open))] + ![Skin.HasSetting(masterwork.ok.episode.page) + String.IsEqual(ListItem.DBType,episode)]</expression>
+    <!-- 2.1.21: a half-watched film or episode of the Kodi library (any add-on, or a file) or of an add-on's own row: the skin asks with its own
+         screen (scripts/resume.py, MasterWork_Resume.xml) instead of Kodi's small menu -->
+    <expression name="MasterWorkSkinResume">ListItem.IsResumable + !ListItem.IsFolder + [[Integer.IsGreater(ListItem.DBID,0) + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)]] | [String.StartsWith(ListItem.FilenameAndPath,plugin://) + !String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.masterwork/)]] + !$EXP[MasterWorkOwnResume] + !$EXP[MasterWorkLibOwnResume] + ![Skin.HasSetting(masterwork.ok.movie.page) + String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(masterwork_open))] + ![Skin.HasSetting(masterwork.ok.episode.page) + String.IsEqual(ListItem.DBType,episode)]</expression>
+    <expression name="MasterWorkPauseClean">Player.Paused + !Player.Seeking + [[String.IsEqual(Skin.String(masterwork.pauseinfo),clean3) + System.IdleTime(3)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),clean5) + System.IdleTime(5)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),clean10) + System.IdleTime(10)]]</expression>
+    <expression name="MasterWorkPauseInfo">Player.Paused + !Player.Seeking + !Player.Caching + !String.IsEqual(Skin.String(masterwork.pauseinfo),off) + [[String.IsEmpty(Skin.String(masterwork.pauseinfo)) + System.IdleTime(5)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),3) + System.IdleTime(3)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),5) + System.IdleTime(5)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),10) + System.IdleTime(10)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),15) + System.IdleTime(15)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),30) + System.IdleTime(30)] | [String.IsEqual(Skin.String(masterwork.pauseinfo),60) + System.IdleTime(60)] | [String.StartsWith(Skin.String(masterwork.pauseinfo),clean) + System.IdleTime(1)]]</expression>
+    <expression name="MasterWorkDV2Named">String.IsEqual(VideoPlayer.HdrType,dolbyvision) + [String.Contains(Player.Filename,.dv2.) | String.Contains(Player.Filename,.dv2-) | String.Contains(Player.Filename,-dv2.) | String.Contains(Player.Filename,_dv2_) | String.Contains(Player.Filename,.dv2_) | String.Contains(Player.Filename,dovi2) | String.Contains(Player.Filename,dovi.2.) | String.Contains(Player.Filename,dolby.vision.2.) | String.Contains(Player.Filename,dolbyvision2) | String.Contains(Player.FilenameAndPath,.dv2.) | String.Contains(Player.FilenameAndPath,.dv2-) | String.Contains(Player.FilenameAndPath,-dv2.) | String.Contains(Player.FilenameAndPath,_dv2_) | String.Contains(Player.FilenameAndPath,.dv2_) | String.Contains(Player.FilenameAndPath,dovi2) | String.Contains(Player.FilenameAndPath,dovi.2.) | String.Contains(Player.FilenameAndPath,dolby.vision.2.) | String.Contains(Player.FilenameAndPath,dolbyvision2)]</expression>
+    <variable name="MasterWorkFlagImg_res">
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,8K) + !String.IsEmpty(Skin.String(masterwork.flag.8k))">$INFO[Skin.String(masterwork.flag.8k)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,8K)">flags/8K.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K) + !String.IsEmpty(Skin.String(masterwork.flag.4k))">$INFO[Skin.String(masterwork.flag.4k)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,4K)">flags/4K.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080) + !String.IsEmpty(Skin.String(masterwork.flag.1080))">$INFO[Skin.String(masterwork.flag.1080)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,1080)">flags/1080P.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,720) + !String.IsEmpty(Skin.String(masterwork.flag.720))">$INFO[Skin.String(masterwork.flag.720)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoResolution,720)">flags/720P.png</value>
+        <value condition="[String.IsEqual(VideoPlayer.VideoResolution,480) | String.IsEqual(VideoPlayer.VideoResolution,540) | String.IsEqual(VideoPlayer.VideoResolution,576)] + !String.IsEmpty(Skin.String(masterwork.flag.sd))">$INFO[Skin.String(masterwork.flag.sd)]</value>
+        <value condition="[String.IsEqual(VideoPlayer.VideoResolution,480) | String.IsEqual(VideoPlayer.VideoResolution,540) | String.IsEqual(VideoPlayer.VideoResolution,576)]">flags/SD.png</value>
+    </variable>
+    <variable name="MasterWorkFlagImg_hdr">
+        <value condition="$EXP[MasterWorkDV2Named]">flags/DV2.png</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(Skin.String(masterwork.flag.dolbyvision))">$INFO[Skin.String(masterwork.flag.dolbyvision)]</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">flags/DV.png</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus) + !String.IsEmpty(Skin.String(masterwork.flag.hdr10plus))">$INFO[Skin.String(masterwork.flag.hdr10plus)]</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10plus)">flags/HDR10+.png</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10) + !String.IsEmpty(Skin.String(masterwork.flag.hdr10))">$INFO[Skin.String(masterwork.flag.hdr10)]</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hdr10)">flags/HDR10.png</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hlg) + !String.IsEmpty(Skin.String(masterwork.flag.hlg))">$INFO[Skin.String(masterwork.flag.hlg)]</value>
+        <value condition="String.IsEqual(VideoPlayer.HdrType,hlg)">flags/HLG.png</value>
+    </variable>
+    <variable name="MasterWorkFlagImg_vcodec">
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,hevc) + !String.IsEmpty(Skin.String(masterwork.flag.hevc))">$INFO[Skin.String(masterwork.flag.hevc)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,hevc)">flags/HEVC.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,av1) + !String.IsEmpty(Skin.String(masterwork.flag.av1))">$INFO[Skin.String(masterwork.flag.av1)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,av1)">flags/AV1.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,h264) + !String.IsEmpty(Skin.String(masterwork.flag.h264))">$INFO[Skin.String(masterwork.flag.h264)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,h264)">flags/AVC.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,vp9) + !String.IsEmpty(Skin.String(masterwork.flag.vp9))">$INFO[Skin.String(masterwork.flag.vp9)]</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,vp9)">flags/VP9.png</value>
+    </variable>
+    <variable name="MasterWorkFlagImg_atmos">
+        <value condition="[String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)] + !String.IsEmpty(Skin.String(masterwork.flag.atmos))">$INFO[Skin.String(masterwork.flag.atmos)]</value>
+        <value condition="[String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)]">flags/ATMOS.png</value>
+    </variable>
+    <variable name="MasterWorkFlagImg_acodec">
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x) + !String.IsEmpty(Skin.String(masterwork.flag.dtsx))">$INFO[Skin.String(masterwork.flag.dtsx)]</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x)">flags/DTS-X.png</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,truehd) + !String.IsEmpty(Skin.String(masterwork.flag.truehd))">$INFO[Skin.String(masterwork.flag.truehd)]</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,truehd)">flags/TRUEHD.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma) + !String.IsEmpty(Skin.String(masterwork.flag.dtshd_ma))">$INFO[Skin.String(masterwork.flag.dtshd_ma)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)">flags/DTS-HDMA.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra) + !String.IsEmpty(Skin.String(masterwork.flag.dtshd_hra))">$INFO[Skin.String(masterwork.flag.dtshd_hra)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra)">flags/DTS-HDHR.png</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dts) + !String.IsEmpty(Skin.String(masterwork.flag.dts))">$INFO[Skin.String(masterwork.flag.dts)]</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dts)">flags/DTS.png</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3) + !String.IsEmpty(Skin.String(masterwork.flag.eac3))">$INFO[Skin.String(masterwork.flag.eac3)]</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3)">flags/DD+.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3) + !String.IsEmpty(Skin.String(masterwork.flag.ac3))">$INFO[Skin.String(masterwork.flag.ac3)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3)">flags/DD.png</value>
+        <value condition="[String.StartsWith(VideoPlayer.AudioCodec,aac) | String.StartsWith(VideoPlayer.AudioCodec,he_aac)] + !String.IsEmpty(Skin.String(masterwork.flag.aac))">$INFO[Skin.String(masterwork.flag.aac)]</value>
+        <value condition="[String.StartsWith(VideoPlayer.AudioCodec,aac) | String.StartsWith(VideoPlayer.AudioCodec,he_aac)]">flags/AAC.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,flac) + !String.IsEmpty(Skin.String(masterwork.flag.flac))">$INFO[Skin.String(masterwork.flag.flac)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,flac)">flags/FLAC.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,opus) + !String.IsEmpty(Skin.String(masterwork.flag.opus))">$INFO[Skin.String(masterwork.flag.opus)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,opus)">flags/OPUS.png</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,pcm) + !String.IsEmpty(Skin.String(masterwork.flag.pcm))">$INFO[Skin.String(masterwork.flag.pcm)]</value>
+        <value condition="String.StartsWith(VideoPlayer.AudioCodec,pcm)">flags/PCM.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,mp3) + !String.IsEmpty(Skin.String(masterwork.flag.mp3))">$INFO[Skin.String(masterwork.flag.mp3)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,mp3)">flags/MP3.png</value>
+    </variable>
+    <variable name="MasterWorkFlagImg_ch">
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8) + !String.IsEmpty(Skin.String(masterwork.flag.71))">$INFO[Skin.String(masterwork.flag.71)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,8)">flags/7.1.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,7) + !String.IsEmpty(Skin.String(masterwork.flag.61))">$INFO[Skin.String(masterwork.flag.61)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,7)">flags/6.1.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6) + !String.IsEmpty(Skin.String(masterwork.flag.51))">$INFO[Skin.String(masterwork.flag.51)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,6)">flags/5.1.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2) + !String.IsEmpty(Skin.String(masterwork.flag.20))">$INFO[Skin.String(masterwork.flag.20)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,2)">flags/2.0.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1) + !String.IsEmpty(Skin.String(masterwork.flag.10))">$INFO[Skin.String(masterwork.flag.10)]</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioChannels,1)">flags/1.0.png</value>
+    </variable>
+</includes>

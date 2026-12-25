@@ -1,0 +1,31 @@
+{
+  "name": "مسلسلاتي",
+  "icon": "",
+  "list": [
+    {
+      "name": "قائمة المشاهدة",
+      "icon": "special://skin/extras/icons/watchlist.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_watchlist&list_name=Watchlist&tmdb_type=tv"
+    },
+    {
+      "name": "المجموعة",
+      "icon": "special://skin/extras/icons/collection.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_collection&tmdb_type=tv"
+    },
+    {
+      "name": "المفضلة",
+      "icon": "special://skin/extras/icons/likedlist.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_favorites&list_name=Favourites&tmdb_type=tv"
+    },
+    {
+      "name": "شاهدتها مؤخرًا",
+      "icon": "special://skin/extras/icons/recentlywatched.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_history&tmdb_type=tv"
+    },
+    {
+      "name": "مقترحة مما شاهدته مؤخرًا",
+      "icon": "special://skin/extras/icons/recommended.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_becauseyouwatched&tmdb_type=tv"
+    }
+  ]
+}

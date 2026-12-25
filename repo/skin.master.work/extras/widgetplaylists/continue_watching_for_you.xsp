@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartPlaylist type="movies">
+    <name>Continue Watching for You</name>
+    <rules>
+        <rule field="playcount" operator="is">
+            <value>0</value>
+        </rule>
+    </rules>
+    <order direction="descending">lastplayed</order>
+    <limit>9999</limit>
+</smartPlaylist>

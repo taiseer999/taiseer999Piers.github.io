@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <variable name="MasterWorkShowStatusText">
+        <value condition="String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)">$LOCALIZE[31558]</value>
+        <value condition="String.Contains(ListItem.Status,ended)">$LOCALIZE[31557]</value>
+        <value condition="String.Contains(ListItem.Status,cancel)">$LOCALIZE[31559]</value>
+        <value condition="String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)">$LOCALIZE[31560]</value>
+    </variable>
+    <variable name="MasterWorkShowStatusColour">
+        <value condition="String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)">green</value>
+        <value condition="String.Contains(ListItem.Status,cancel)">red</value>
+        <value condition="String.Contains(ListItem.Status,production) | String.Contains(ListItem.Status,planned) | String.Contains(ListItem.Status,upcoming) | String.Contains(ListItem.Status,pilot)">amber</value>
+        <value>text3</value>
+    </variable>
+    <variable name="MasterWorkShowProgress">
+        <value condition="Integer.IsGreater(ListItem.Property(TotalEpisodes),0)">$INFO[ListItem.Property(WatchedEpisodes)] / $INFO[ListItem.Property(TotalEpisodes)]  ·  $LOCALIZE[31116]</value>
+    </variable>
+    <variable name="MasterWorkNextReason">
+        <value condition="Integer.IsGreater(ListItem.PercentPlayed,0)">$LOCALIZE[31855] $INFO[ListItem.PercentPlayed]%</value>
+        <value condition="!Integer.IsGreater(ListItem.Playcount,0) + !String.IsEmpty(ListItem.DateAdded)">$LOCALIZE[31856]  ·  $LOCALIZE[31857] $INFO[ListItem.DateAdded]</value>
+        <value condition="!Integer.IsGreater(ListItem.Playcount,0)">$LOCALIZE[31858]</value>
+        <value>$LOCALIZE[31116]</value>
+    </variable>
+</includes>

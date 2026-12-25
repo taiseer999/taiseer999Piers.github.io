@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="View_50">
+        <control type="group">
+            <visible>Control.IsVisible(50)</visible>
+            <include>Anim_SlideLeft</include>
+            <control type="group">
+                <visible>!String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)</visible>
+                <left>72</left><top>170</top><right>830</right><bottom>40</bottom>
+                <include content="GlassPanel"><param name="left">0</param><param name="top">0</param><param name="width">100%</param><param name="height">100%</param><param name="body">26000000</param></include>
+            </control>
+            <control type="group">
+                <visible>String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)</visible>
+                <left>72</left><top>170</top><width>2440</width><bottom>40</bottom>
+                <include content="GlassPanel"><param name="left">0</param><param name="top">0</param><param name="width">100%</param><param name="height">100%</param><param name="body">26000000</param></include>
+            </control>
+            <!-- Right side: 15% glass backing + expands into reclaimed 32:9 space -->
+            <control type="group">
+                <right>72</right><top>170</top><width>730</width><bottom>40</bottom>
+                <visible>!String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)</visible>
+                <include content="GlassPanel"><param name="left">0</param><param name="top">0</param><param name="width">100%</param><param name="height">100%</param><param name="body">26000000</param></include>
+                <control type="image">
+                    <left>24</left>
+                    <top>24</top>
+                    <width>682</width>
+                    <height>310</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <fadetime>250</fadetime>
+                    <texture background="true">$VAR[ItemLogo]</texture>
+                </control>
+                <control type="image">
+                    <centerleft>50%</centerleft>
+                    <top>24</top>
+                    <width>253</width>
+                    <height>380</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
+                    <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + [!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]</visible>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>200</width>
+                    <height>200</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[ListItem.Icon]</texture>
+                    <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + ![Container.Content(albums) | Container.Content(artists) | Container.Content(songs)]</visible>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>380</width>
+                    <height>380</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <fadetime>200</fadetime>
+                    <texture background="true">$INFO[ListItem.Icon]</texture>
+                    <visible>[Container.Content(albums) | Container.Content(artists) | Container.Content(songs)] + String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                </control>
+                <control type="group">
+                    <visible>![String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + [!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]]</visible>
+                    <control type="label"><left>24</left><top>354</top><width>682</width><height>52</height><font>font32</font><label>$VAR[ItemTitle]</label></control>
+                    <control type="label"><left>24</left><top>410</top><width>682</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Artist,,   ]$VAR[ItemSE]$INFO[ListItem.Year,   ,]$INFO[ListItem.Rating,   ★ ,]$VAR[MasterWorkListScores]</label></control>
+                    <control type="label"><left>24</left><top>446</top><width>682</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Genre,   ,]</label></control>
+                    <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>24</left><top>496</top><width>682</width><bottom>24</bottom><font>font_body</font><textcolor>text3</textcolor><include>TextAutoScroll</include><label>$INFO[ListItem.Plot]</label></control>
+                </control>
+                <control type="group">
+                    <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + [!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]</visible>
+                    <control type="label"><left>24</left><top>420</top><width>682</width><height>52</height><font>font32</font><label>$VAR[ItemTitle]</label></control>
+                    <control type="label"><left>24</left><top>476</top><width>682</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Artist,,   ]$VAR[ItemSE]$INFO[ListItem.Year,   ,]$INFO[ListItem.Rating,   ★ ,]$VAR[MasterWorkListScores]</label></control>
+                    <control type="label"><left>24</left><top>512</top><width>682</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Genre,   ,]</label></control>
+                    <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>24</left><top>562</top><width>682</width><bottom>24</bottom><font>font_body</font><textcolor>text3</textcolor><include>TextAutoScroll</include><label>$INFO[ListItem.Plot]</label></control>
+                </control>
+            </control>
+            <!-- Right side: 15% glass backing + expands into reclaimed 32:9 space -->
+            <control type="group">
+                <left>2558</left><right>72</right><top>170</top><bottom>40</bottom>
+                <visible>String.IsEqual(Window(Home).Property(masterwork.screen.ratio),32:9)</visible>
+                <include content="GlassPanel"><param name="left">0</param><param name="top">0</param><param name="width">100%</param><param name="height">100%</param><param name="body">26000000</param></include>
+                <control type="image">
+                    <left>24</left>
+                    <top>24</top>
+                    <width>1162</width>
+                    <height>310</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <fadetime>250</fadetime>
+                    <texture background="true">$VAR[ItemLogo]</texture>
+                </control>
+                <control type="image">
+                    <centerleft>50%</centerleft>
+                    <top>24</top>
+                    <width>253</width>
+                    <height>380</height>
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
+                    <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + [!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]</visible>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>200</width>
+                    <height>200</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <texture background="true">$INFO[ListItem.Icon]</texture>
+                    <visible>String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster)) + String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + ![Container.Content(albums) | Container.Content(artists) | Container.Content(songs)]</visible>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>380</width>
+                    <height>380</height>
+                    <aspectratio align="left" aligny="top">keep</aspectratio>
+                    <fadetime>200</fadetime>
+                    <texture background="true">$INFO[ListItem.Icon]</texture>
+                    <visible>[Container.Content(albums) | Container.Content(artists) | Container.Content(songs)] + String.IsEmpty(ListItem.Art(clearlogo))</visible>
+                </control>
+                <control type="group">
+                    <visible>![String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + [!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]]</visible>
+                    <control type="label"><left>24</left><top>354</top><width>1162</width><height>52</height><font>font32</font><label>$VAR[ItemTitle]</label></control>
+                    <control type="label"><left>24</left><top>410</top><width>1162</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Artist,,   ]$VAR[ItemSE]$INFO[ListItem.Year,   ,]$INFO[ListItem.Rating,   ★ ,]$VAR[MasterWorkListScores]</label></control>
+                    <control type="label"><left>24</left><top>446</top><width>1162</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Genre,   ,]</label></control>
+                    <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>24</left><top>496</top><width>1162</width><bottom>24</bottom><font>font_body</font><textcolor>text3</textcolor><include>TextAutoScroll</include><label>$INFO[ListItem.Plot]</label></control>
+                </control>
+                <control type="group">
+                    <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo)) + [!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]</visible>
+                    <control type="label"><left>24</left><top>420</top><width>1162</width><height>52</height><font>font32</font><label>$VAR[ItemTitle]</label></control>
+                    <control type="label"><left>24</left><top>476</top><width>1162</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Artist,,   ]$VAR[ItemSE]$INFO[ListItem.Year,   ,]$INFO[ListItem.Rating,   ★ ,]$VAR[MasterWorkListScores]</label></control>
+                    <control type="label"><left>24</left><top>512</top><width>1162</width><height>36</height><font>font12</font><textcolor>text3</textcolor><label>$INFO[ListItem.Genre,   ,]</label></control>
+                    <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>24</left><top>562</top><width>1162</width><bottom>24</bottom><font>font_body</font><textcolor>text3</textcolor><include>TextAutoScroll</include><label>$INFO[ListItem.Plot]</label></control>
+                </control>
+            </control>
+        </control>
+        <control type="group" id="9250">
+            <control type="list" id="50">
+                <left>92</left>
+                <top>190</top>
+                <right>850</right>
+                <bottom>60</bottom>
+                <orientation>vertical</orientation>
+                <ondown>50</ondown>
+                <onup>50</onup>
+                <onright>60</onright>
+                <onleft>9050</onleft>
+                <pagecontrol>60</pagecontrol>
+                <visible>!Container.Content(seasons)</visible>
+                <viewtype label="$LOCALIZE[31031]">list</viewtype>
+                <include>Anim_SlideLeft</include>
+                <itemlayout height="90" width="2400">
+                    <control type="image">
+                        <left>18</left>
+                        <top>17</top>
+                        <width>56</width>
+                        <height>56</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                    </control>
+                    <control type="label">
+                        <left>96</left>
+                        <top>6</top>
+                        <right>270</right>
+                        <height>78</height>
+                        <font>font_label</font>
+                        <textcolor>text2</textcolor>
+                        <selectedcolor>text2</selectedcolor>
+                        <label>$INFO[ListItem.Label]$VAR[MasterWorkRowArtist]</label>
+                    </control>
+                    <control type="label">
+                        <right>72</right>
+                        <top>6</top>
+                        <width>190</width>
+                        <height>78</height>
+                        <font>font12</font>
+                        <align>right</align>
+                        <textcolor>text4</textcolor>
+                        <selectedcolor>text4</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                    </control>
+                    <control type="image">
+                        <right>20</right>
+                        <top>27</top>
+                        <width>36</width>
+                        <height>36</height>
+                        <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                        <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                        <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                    </control>
+                    <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                    <control type="image">
+                        <right>20</right>
+                        <top>29</top>
+                        <width>112</width>
+                        <height>32</height>
+                        <texture border="18" colordiffuse="red">pill44.png</texture>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                    <control type="label">
+                        <right>20</right>
+                        <top>29</top>
+                        <width>112</width>
+                        <height>32</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font10_bold</font>
+                        <textcolor>white</textcolor>
+                        <selectedcolor>white</selectedcolor>
+                        <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout height="90" width="2400">
+                    <control type="image">
+                        <left>0</left>
+                        <top>6</top>
+                        <width>100%</width>
+                        <height>78</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>focus</colordiffuse>
+                        <visible>Control.HasFocus(50)</visible>
+                        <animation effect="fade" start="70" end="100" time="160">Focus</animation>
+                    </control>
+                    <control type="image">
+                        <left>0</left>
+                        <top>6</top>
+                        <width>100%</width>
+                        <height>78</height>
+                        <texture border="20">rr20.png</texture>
+                        <colordiffuse>glass_strong</colordiffuse>
+                        <visible>!Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>17</top>
+                        <width>56</width>
+                        <height>56</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true" colordiffuse="on_focus">$INFO[ListItem.Icon]</texture>
+                        <visible>$EXP[MasterWorkGlyphIcon] + Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <left>18</left>
+                        <top>17</top>
+                        <width>56</width>
+                        <height>56</height>
+                        <aspectratio>keep</aspectratio>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
+                        <visible>![$EXP[MasterWorkGlyphIcon] + Control.HasFocus(50)]</visible>
+                    </control>
+                    <control type="label">
+                        <left>96</left>
+                        <top>6</top>
+                        <right>270</right>
+                        <height>78</height>
+                        <font>font_label_bold</font>
+                        <textcolor>on_focus</textcolor>
+                        <scroll>true</scroll>
+                        <selectedcolor>on_focus</selectedcolor>
+                        <label>$INFO[ListItem.Label]$VAR[MasterWorkRowArtist]</label>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <left>96</left>
+                        <top>6</top>
+                        <right>270</right>
+                        <height>78</height>
+                        <font>font_label_bold</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.Label]$VAR[MasterWorkRowArtist]</label>
+                        <visible>!Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <right>72</right>
+                        <top>6</top>
+                        <width>190</width>
+                        <height>78</height>
+                        <font>font12</font>
+                        <align>right</align>
+                        <textcolor>on_focus2</textcolor>
+                        <selectedcolor>on_focus2</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <right>72</right>
+                        <top>6</top>
+                        <width>190</width>
+                        <height>78</height>
+                        <font>font12</font>
+                        <align>right</align>
+                        <textcolor>text3</textcolor>
+                        <selectedcolor>text3</selectedcolor>
+                        <label>$INFO[ListItem.Label2]</label>
+                        <visible>!Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="image">
+                        <right>20</right>
+                        <top>27</top>
+                        <width>36</width>
+                        <height>36</height>
+                        <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                        <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                        <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                    </control>
+                    <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                    <control type="image">
+                        <right>20</right>
+                        <top>29</top>
+                        <width>112</width>
+                        <height>32</height>
+                        <texture border="18" colordiffuse="red">pill44.png</texture>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                    <control type="label">
+                        <right>20</right>
+                        <top>29</top>
+                        <width>112</width>
+                        <height>32</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font10_bold</font>
+                        <textcolor>white</textcolor>
+                        <selectedcolor>white</selectedcolor>
+                        <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                        <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </include>
+</includes>

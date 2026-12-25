@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="MediaSideMenu">
+        <!-- 2.1.39 (#30): on a touch screen (phone, tablet) a button bottom left opens the side menu, like Estuary's
+             Options. Only shown there (Skin.HasSetting(masterwork.touch), set by scripts/startup.py); not in the remote's path -->
+        <control type="button" id="9049">
+            <left>40</left><top>996</top><width>auto</width><height>60</height>
+            <label>$LOCALIZE[31899]</label>
+            <font>font12_bold</font><textoffsetx>70</textoffsetx><aligny>center</aligny>
+            <textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor>
+            <texturefocus border="30" colordiffuse="focus">pill60.png</texturefocus>
+            <texturenofocus border="30" colordiffuse="D9141824">pill60.png</texturenofocus>
+            <onclick>SetFocus(9050)</onclick>
+            <visible>Skin.HasSetting(masterwork.touch) + ![ControlGroup(9050).HasFocus | ControlGroup(9800).HasFocus]</visible>
+        </control>
+        <control type="image">
+            <left>66</left><top>1012</top><width>28</width><height>28</height>
+            <texture colordiffuse="text">icons/list.png</texture>
+            <visible>Skin.HasSetting(masterwork.touch) + ![ControlGroup(9050).HasFocus | ControlGroup(9800).HasFocus]</visible>
+        </control>
+        <!-- Side menu with view and window options: press left (or up) in a list -->
+        <control type="group">
+            <visible allowhiddenfocus="true">[ControlGroup(9050).HasFocus | ControlGroup(9800).HasFocus]</visible>
+            <!-- 2.1.37 (#30): while closed, the panel's (hidden) buttons sat on the left of the screen, so a tap or a click
+                 there opened it on touch screens. Closed, it is moved far off screen; the remote still opens it -->
+            <animation effect="slide" start="0,0" end="-3000,0" time="0" condition="![ControlGroup(9050).HasFocus | ControlGroup(9800).HasFocus]">Conditional</animation>
+            <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="160">Hidden</animation>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>100%</width>
+                <height>100%</height>
+                <texture>white.png</texture>
+                <colordiffuse>bg_70</colordiffuse>
+            </control>
+            <control type="group">
+                <animation effect="slide" start="-660,0" end="0,0" time="260" tween="cubic" easing="out">Visible</animation>
+                <animation effect="slide" start="0,0" end="-660,0" time="200" tween="cubic" easing="in">Hidden</animation>
+                <!-- a floating panel with round corners (look A, 1.35.3) -->
+                <control type="image">
+                    <left>24</left>
+                    <top>24</top>
+                    <width>596</width>
+                    <height>740</height>
+                    <texture border="20">rr20.png</texture>
+                    <colordiffuse>bg_98</colordiffuse>
+                    <visible>Window.IsActive(videos)</visible>
+                </control>
+                <control type="image">
+                    <left>24</left>
+                    <top>24</top>
+                    <width>596</width>
+                    <height>740</height>
+                    <texture border="20">rr20_edge.png</texture>
+                    <colordiffuse>hairline</colordiffuse>
+                    <visible>Window.IsActive(videos)</visible>
+                </control>
+                <control type="image">
+                    <left>24</left>
+                    <top>24</top>
+                    <width>596</width>
+                    <height>500</height>
+                    <texture border="20">rr20.png</texture>
+                    <colordiffuse>bg_98</colordiffuse>
+                    <visible>!Window.IsActive(videos)</visible>
+                </control>
+                <control type="image">
+                    <left>24</left>
+                    <top>24</top>
+                    <width>596</width>
+                    <height>500</height>
+                    <texture border="20">rr20_edge.png</texture>
+                    <colordiffuse>hairline</colordiffuse>
+                    <visible>!Window.IsActive(videos)</visible>
+                </control>
+                <control type="grouplist" id="9050">
+                    <left>44</left>
+                    <top>44</top>
+                    <width>556</width>
+                    <height>1052</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>4</itemgap>
+                    <onright condition="Control.IsVisible(50)">50</onright>
+                    <onright condition="Control.IsVisible(51)">51</onright>
+                    <onright condition="Control.IsVisible(52)">52</onright>
+                    <onright condition="Control.IsVisible(53)">53</onright>
+                    <onright condition="Control.IsVisible(55)">55</onright>
+                    <onright condition="Control.IsVisible(56)">56</onright><onright condition="Control.IsVisible(58)">5810</onright>
+                    <onright condition="Control.IsVisible(57)">57</onright><onright condition="Control.IsVisible(54)">54</onright><onright condition="Control.IsVisible(70)">70</onright><onright condition="Control.IsVisible(72)">72</onright><onright condition="Control.IsVisible(73)">73</onright><onright condition="Control.IsVisible(74)">74</onright><onright condition="Control.IsVisible(75)">75</onright><onright condition="Control.IsVisible(76)">76</onright><onright condition="Control.IsVisible(77)">77</onright><onright condition="Control.IsVisible(78)">78</onright><onright condition="Control.IsVisible(79)">79</onright><onright condition="Control.IsVisible(80)">80</onright><onright condition="Control.IsVisible(81)">81</onright><onright condition="Control.IsVisible(82)">82</onright><onright condition="Control.IsVisible(83)">83</onright><onright condition="Control.IsVisible(84)">84</onright><onright condition="Control.IsVisible(85)">85</onright><onright condition="Control.IsVisible(86)">86</onright><onright condition="Control.IsVisible(591)">591</onright><onright condition="Control.IsVisible(592)">592</onright><onright condition="Control.IsVisible(593)">593</onright><onright condition="Control.IsVisible(594)">594</onright><onright condition="Control.IsVisible(595)">595</onright>
+                    <onleft>noop</onleft>
+                    <!-- Back closes the menu and returns to the list. A control id (not SetFocus) so Kodi treats Back as handled and does not also go up a folder -->
+                    <onback condition="Control.IsVisible(50)">50</onback>
+                    <onback condition="Control.IsVisible(51)">51</onback>
+                    <onback condition="Control.IsVisible(52)">52</onback>
+                    <onback condition="Control.IsVisible(53)">53</onback>
+                    <onback condition="Control.IsVisible(55)">55</onback>
+                    <onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback>
+                    <onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback>
+                <control type="label" id="9051">
+                    <left>0</left>
+                    <width>100%</width>
+                    <height>58</height>
+                    <font>font_caps</font>
+                    <textcolor>text4</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textoffsetx>0</textoffsetx>
+                    <label>[B]$LOCALIZE[31177][/B]</label>
+                    <visible>true</visible>
+                </control>
+                <control type="button" id="9048">
+                    <width>556</width>
+                    <height>52</height>
+                    <font>font_label</font>
+                    <textcolor>focus</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus border="20" colordiffuse="1AFFFFFF">rr20.png</texturenofocus>
+                    <label>$LOCALIZE[31109]: $INFO[Window(home).Property(masterwork.search.scopelabel)]</label>
+                    <onclick>RunScript(special://skin/scripts/search.py,cycle)</onclick>
+                    <onback condition="Control.IsVisible(50)">50</onback>
+                    <onback condition="Control.IsVisible(51)">51</onback>
+                    <onback condition="Control.IsVisible(52)">52</onback>
+                    <onback condition="Control.IsVisible(53)">53</onback>
+                    <onback condition="Control.IsVisible(55)">55</onback>
+                    <onback condition="Control.IsVisible(56)">56</onback>
+                    <onback condition="Control.IsVisible(58)">58</onback>
+                    <onback condition="Control.IsVisible(57)">57</onback>
+                    <onback condition="Control.IsVisible(591)">591</onback>
+                    <onback condition="Control.IsVisible(592)">592</onback>
+                    <onback condition="Control.IsVisible(593)">593</onback>
+                    <onback condition="Control.IsVisible(594)">594</onback>
+                    <onback condition="Control.IsVisible(595)">595</onback>
+                    <visible>Window.IsActive(videos) + !String.IsEmpty(Window(home).Property(masterwork.search.query)) + String.Contains(Container.FolderPath,?xsp=)</visible>
+                </control>
+
+                <control type="button" id="2">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31022]: $INFO[Container.Viewmode]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>!Window.IsActive(addonbrowser)</visible></control>
+                <control type="button" id="9072">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31867]: $VAR[MasterWorkS56EpsLabel]</label>
+                    <onclick>RunScript(special://skin/scripts/views.py,s56eps)</onclick>
+                    <onback>56</onback>
+                    <visible>Control.IsVisible(56)</visible>
+                </control>
+                <control type="button" id="3">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31023]: $INFO[Container.SortMethod]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>true</visible></control>
+                <control type="button" id="4">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31179]</label>
+                    <label2>$VAR[MasterWorkSortOrder]</label2>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>true</visible></control>
+                <control type="edit" id="19">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31180]</label>
+                    <hinttext></hinttext>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Container.CanFilter</visible></control>
+                <control type="button" id="10">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label></label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(videos)</visible></control>
+                <control type="label" id="9052">
+                    <left>0</left>
+                    <width>100%</width>
+                    <height>58</height>
+                    <font>font_caps</font>
+                    <textcolor>text4</textcolor>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textoffsetx>0</textoffsetx>
+                    <label>    [B]$LOCALIZE[31178][/B]</label>
+                    <visible>Window.IsActive(addonbrowser) | [Window.IsActive(videos) | Window.IsActive(music)]</visible>
+                </control>
+                <control type="button" id="9">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[24034]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(addonbrowser)</visible></control>
+                <control type="button" id="5">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[5]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(addonbrowser)</visible></control>
+                <control type="radiobutton" id="7">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <radioposx>460</radioposx>
+                    <label>$LOCALIZE[25001]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(addonbrowser)</visible></control>
+                <control type="radiobutton" id="8">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <radioposx>460</radioposx>
+                    <label>$LOCALIZE[24999]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(addonbrowser)</visible></control>
+                <control type="button" id="9061">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31002]</label>
+                    <onclick>VideoLibrary.Search</onclick>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(videos)</visible></control>
+                <!-- Go to playlist (as in Estuary): only when something is queued -->
+                <control type="button" id="9070">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31839]</label>
+                    <label2>$INFO[Playlist.Length(video)]</label2>
+                    <textcolor2>text4</textcolor2>
+                    <onclick>ActivateWindow(VideoPlaylist)</onclick>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(videos) + Integer.IsGreater(Playlist.Length(video),0)</visible></control>
+                <!-- Go to playlist (as in Estuary): only when something is queued -->
+                <control type="button" id="9071">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31839]</label>
+                    <label2>$INFO[Playlist.Length(music)]</label2>
+                    <textcolor2>text4</textcolor2>
+                    <onclick>ActivateWindow(MusicPlaylist)</onclick>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(music) + Integer.IsGreater(Playlist.Length(music),0)</visible></control>
+                <control type="button" id="20">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[653]</label>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>[Window.IsActive(videos) | Window.IsActive(music)]</visible></control>
+                <!-- in an add-on: open the settings of that add-on -->
+                <control type="button" id="9069">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31833]</label>
+                    <onclick>Addon.OpenSettings($INFO[Container.PluginName])</onclick>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>[Window.IsActive(videos) | Window.IsActive(music)] + !String.IsEmpty(Container.PluginName) + String.StartsWith(Container.FolderPath,plugin://)</visible></control>
+                <control type="button" id="9068">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>▶  $LOCALIZE[31595]</label>
+                    <onclick>RunScript(special://skin/scripts/libtools.py,nextinset,$INFO[Container.FolderPath])</onclick>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Integer.IsGreater(Container.TotalUnWatched,0) + String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)</visible></control>
+                <control type="button" id="9060">
+                    <width>556</width>
+                    <height>68</height>
+                    <font>font_label</font>
+                    <textcolor>text2</textcolor>
+                    <focusedcolor>on_focus</focusedcolor>
+                    <disabledcolor>text5</disabledcolor>
+                    <textoffsetx>70</textoffsetx>
+                    <aligny>center</aligny>
+                    <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                    <texturenofocus/>
+                    <label>$LOCALIZE[31588]</label>
+                    <onclick>SetFocus(9810)</onclick>
+                <onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(51)">51</onback><onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(53)">53</onback><onback condition="Control.IsVisible(55)">55</onback><onback condition="Control.IsVisible(56)">56</onback><onback condition="Control.IsVisible(58)">58</onback><onback condition="Control.IsVisible(57)">57</onback><onback condition="Control.IsVisible(54)">54</onback><onback condition="Control.IsVisible(70)">70</onback><onback condition="Control.IsVisible(72)">72</onback><onback condition="Control.IsVisible(73)">73</onback><onback condition="Control.IsVisible(74)">74</onback><onback condition="Control.IsVisible(75)">75</onback><onback condition="Control.IsVisible(76)">76</onback><onback condition="Control.IsVisible(77)">77</onback><onback condition="Control.IsVisible(78)">78</onback><onback condition="Control.IsVisible(79)">79</onback><onback condition="Control.IsVisible(80)">80</onback><onback condition="Control.IsVisible(81)">81</onback><onback condition="Control.IsVisible(82)">82</onback><onback condition="Control.IsVisible(83)">83</onback><onback condition="Control.IsVisible(84)">84</onback><onback condition="Control.IsVisible(85)">85</onback><onback condition="Control.IsVisible(86)">86</onback><onback condition="Control.IsVisible(591)">591</onback><onback condition="Control.IsVisible(592)">592</onback><onback condition="Control.IsVisible(593)">593</onback><onback condition="Control.IsVisible(594)">594</onback><onback condition="Control.IsVisible(595)">595</onback><visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(tvshows)]</visible></control>
+
+
+
+                </control>
+                <!-- icons next to the side menu rows: a second column with the same rows, so the buttons stay plain children of 9050 (navigation) -->
+                <control type="grouplist">
+                    <left>68</left>
+                    <top>44</top>
+                    <width>40</width>
+                    <height>1052</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>4</itemgap>
+                    <usecontrolcoords>false</usecontrolcoords>
+                    <control type="label"><width>40</width><height>58</height><label></label><visible>true</visible></control><control type="group"><width>40</width><height>52</height><visible>Control.IsVisible(9048)</visible><control type="image"><left>0</left><top>13</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/search.png</texture><visible>Control.HasFocus(9048)</visible></control><control type="image"><left>0</left><top>13</top><width>26</width><height>26</height><texture colordiffuse="focus">icons/search.png</texture><visible>!Control.HasFocus(9048)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>!Window.IsActive(addonbrowser)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/view.png</texture><visible>Control.HasFocus(2)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/view.png</texture><visible>!Control.HasFocus(2)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Control.IsVisible(56)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/layout.png</texture><visible>Control.HasFocus(9072)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/layout.png</texture><visible>!Control.HasFocus(9072)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>true</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/list.png</texture><visible>Control.HasFocus(3)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/list.png</texture><visible>!Control.HasFocus(3)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>true</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/arrow_up.png</texture><visible>Control.HasFocus(4)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/arrow_up.png</texture><visible>!Control.HasFocus(4)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Container.CanFilter</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/search.png</texture><visible>Control.HasFocus(19)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/search.png</texture><visible>!Control.HasFocus(19)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(videos)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/movies.png</texture><visible>Control.HasFocus(10)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/movies.png</texture><visible>!Control.HasFocus(10)</visible></control></control><control type="label"><width>40</width><height>58</height><label></label><visible>Window.IsActive(addonbrowser) | [Window.IsActive(videos) | Window.IsActive(music)]</visible></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(addonbrowser)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/download.png</texture><visible>Control.HasFocus(9)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/download.png</texture><visible>!Control.HasFocus(9)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(addonbrowser)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/settings.png</texture><visible>Control.HasFocus(5)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/settings.png</texture><visible>!Control.HasFocus(5)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(addonbrowser)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/eye.png</texture><visible>Control.HasFocus(7)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/eye.png</texture><visible>!Control.HasFocus(7)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(addonbrowser)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/eye.png</texture><visible>Control.HasFocus(8)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/eye.png</texture><visible>!Control.HasFocus(8)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(videos)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/search.png</texture><visible>Control.HasFocus(9061)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/search.png</texture><visible>!Control.HasFocus(9061)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>[Window.IsActive(videos) | Window.IsActive(music)]</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/refresh.png</texture><visible>Control.HasFocus(20)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/refresh.png</texture><visible>!Control.HasFocus(20)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>[Window.IsActive(videos) | Window.IsActive(music)] + !String.IsEmpty(Container.PluginName) + String.StartsWith(Container.FolderPath,plugin://)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/settings.png</texture><visible>Control.HasFocus(9069)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/settings.png</texture><visible>!Control.HasFocus(9069)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Integer.IsGreater(Container.TotalUnWatched,0) + String.StartsWith(Container.FolderPath,videodb://movies/sets/) + !String.IsEqual(Container.FolderPath,videodb://movies/sets/)</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/play.png</texture><visible>Control.HasFocus(9068)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/play.png</texture><visible>!Control.HasFocus(9068)</visible></control></control><control type="group"><width>40</width><height>68</height><visible>Window.IsActive(videos) + [Container.Content(movies) | Container.Content(tvshows)]</visible><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="on_focus">icons/sparkle.png</texture><visible>Control.HasFocus(9060)</visible></control><control type="image"><left>0</left><top>21</top><width>26</width><height>26</height><texture colordiffuse="text3">icons/sparkle.png</texture><visible>!Control.HasFocus(9060)</visible></control></control>
+                </control>
+            </control>
+        </control>
+    
+
+    <!-- Quick Filters: modal panel -->
+<control type="group" id="9800"><visible allowhiddenfocus="true">ControlGroup(9800).HasFocus</visible><centerleft>50%</centerleft><centertop>50%</centertop><width>600</width><height>860</height><control type="image"><left>0</left><top>0</top><width>600</width><height>860</height><texture border="20">rr20.png</texture><colordiffuse>bg_98</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>600</width><height>860</height><texture border="20">rr20_edge.png</texture><colordiffuse>hairline</colordiffuse></control><control type="label"><left>36</left><top>20</top><width>528</width><height>44</height><font>font_caps</font><textcolor>text4</textcolor><aligny>center</aligny><label>[B]$LOCALIZE[31588][/B]</label></control><control type="grouplist" id="9803"><left>22</left><top>72</top><width>556</width><height>768</height><orientation>vertical</orientation><itemgap>2</itemgap><onleft>9060</onleft><onback>9060</onback><control type="button" id="9810"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31590]</label><onclick>Container.Update(videodb://$VAR[MasterWorkFilterNode]/genres/)</onclick><onup>9818</onup><ondown>9811</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9811"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31591]</label><onclick>Container.Update(videodb://$VAR[MasterWorkFilterNode]/years/)</onclick><onup>9810</onup><ondown>9812</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9812"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31927]</label><onclick>RunScript(special://skin/scripts/runtime.py)</onclick><onup>9811</onup><ondown>9813</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9813"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31593]</label><onclick>Container.Update($VAR[MasterWorkFilterRecent],replace)</onclick><onup>9812</onup><ondown>9819</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9819"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31069]</label><onclick>Container.Update($VAR[MasterWorkFilterOldest],replace)</onclick><onup>9813</onup><ondown>9820</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9820"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31068]</label><onclick>Container.Update($VAR[MasterWorkFilterTopRated])</onclick><onup>9819</onup><ondown>9814</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9814"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31011]</label><onclick>Container.Update(videodb://$VAR[MasterWorkFilterNode]/studios/)</onclick><onup>9820</onup><ondown>9815</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9815"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31008]</label><onclick>Container.Update(videodb://$VAR[MasterWorkFilterNode]/directors/)</onclick><onup>9814</onup><ondown>9816</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9816"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31007]</label><onclick>RunScript(special://skin/scripts/writers.py,$VAR[MasterWorkFilterNode])</onclick><onup>9815</onup><ondown>9822</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9822"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31010]</label><onclick>RunScript(special://skin/scripts/composers.py,$VAR[MasterWorkFilterNode])</onclick><onup>9816</onup><ondown>9821</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9821"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31037]</label><onclick>Container.Update(videodb://$VAR[MasterWorkFilterNode]/tags/)</onclick><onup>9822</onup><ondown>9817</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9817"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31035]</label><onclick>Container.Update(videodb://movies/sets/)</onclick><onup>9821</onup><ondown>9818</ondown><onleft>9060</onleft><onback>9060</onback></control><control type="button" id="9818"><width>556</width><height>56</height><font>font_label</font><textcolor>text2</textcolor><focusedcolor>on_focus</focusedcolor><textoffsetx>32</textoffsetx><aligny>center</aligny><texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus><texturenofocus/><label>$LOCALIZE[31581]</label><onclick>RunScript(special://skin/scripts/libtools.py,surprise,$VAR[MasterWorkFilterPick])</onclick><onup>9817</onup><ondown>9810</ondown><onleft>9060</onleft><onback>9060</onback></control></control></control></include></includes>

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+    <defaultcontrol always="true">400</defaultcontrol>
+    <controls>
+        <!-- Pure black base background -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>FF000000</colordiffuse>
+        </control>
+        <!-- Optional blurred fanart of last searched item -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <texture background="true">$INFO[Window.Property(blurbg)]</texture>
+            <visible>String.IsEqual(Skin.String(masterwork.search.bg),fanart) + !String.IsEmpty(Window.Property(blurbg))</visible>
+        </control>
+        <!-- Dark translucent scrim over blurred fanart so the sharp search bar stands out -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>B8080A0F</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.search.bg),fanart) + !String.IsEmpty(Window.Property(blurbg))</visible>
+        </control>
+
+        <!-- Centered Spotlight Search Container -->
+        <control type="group">
+            <centerleft>50%</centerleft>
+            <centertop>42%</centertop>
+            <width>1120</width>
+            <height>460</height>
+            <include>Anim_Dialog</include>
+
+            <!-- Frosted Search Bar (sharp rounded bar with subtle border) -->
+            <control type="group">
+                <left>0</left>
+                <top>0</top>
+                <width>1120</width>
+                <height>78</height>
+                <!-- Subtle outer hairline border -->
+                <control type="image">
+                    <left>-1</left>
+                    <top>-1</top>
+                    <width>1122</width>
+                    <height>80</height>
+                    <texture border="14">rr14.png</texture>
+                    <colordiffuse>38FFFFFF</colordiffuse>
+                </control>
+                <!-- Interactive search bar button -->
+                <control type="button" id="400">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>1120</width>
+                    <height>78</height>
+                    <label/>
+                    <texturefocus border="14" colordiffuse="FF232730">rr14.png</texturefocus>
+                    <texturenofocus border="14" colordiffuse="E6181B22">rr14.png</texturenofocus>
+                    <onup>400</onup>
+                    <ondown condition="String.IsEqual(Window.Property(has_recent),1)">200</ondown>
+                    <ondown condition="!String.IsEqual(Window.Property(has_recent),1)">400</ondown>
+                    <onleft>400</onleft>
+                    <onright>401</onright>
+                </control>
+                <!-- Magnifying glass icon -->
+                <control type="image">
+                    <left>26</left>
+                    <top>23</top>
+                    <width>32</width>
+                    <height>32</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture colordiffuse="FF9CA3AF">icons/search.png</texture>
+                </control>
+                <!-- Placeholder prompt (muted grey) -->
+                <control type="label">
+                    <left>76</left>
+                    <top>0</top>
+                    <width>940</width>
+                    <height>78</height>
+                    <font>font13</font>
+                    <textcolor>FF8E96A4</textcolor>
+                    <aligny>center</aligny>
+                    <label>$INFO[Window.Property(prompt)]</label>
+                    <visible>!String.IsEqual(Window.Property(has_query),1)</visible>
+                </control>
+                <!-- Active typed query (bright white) -->
+                <control type="label">
+                    <left>76</left>
+                    <top>0</top>
+                    <width>940</width>
+                    <height>78</height>
+                    <font>font13_bold</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <aligny>center</aligny>
+                    <label>$INFO[Window.Property(prompt)]</label>
+                    <visible>String.IsEqual(Window.Property(has_query),1)</visible>
+                </control>
+                <!-- Clear / Close button inside right end of bar -->
+                <control type="button" id="401">
+                    <right>16</right>
+                    <top>17</top>
+                    <width>44</width>
+                    <height>44</height>
+                    <font>font11_bold</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FF8E96A4</textcolor>
+                    <focusedcolor>FFFFFFFF</focusedcolor>
+                    <texturefocus border="14" colordiffuse="33FFFFFF">rr14.png</texturefocus>
+                    <texturenofocus border="14" colordiffuse="00FFFFFF">rr14.png</texturenofocus>
+                    <label>×</label>
+                    <onleft>400</onleft>
+                    <onright>401</onright>
+                    <onup>400</onup>
+                    <ondown condition="String.IsEqual(Window.Property(has_recent),1)">200</ondown>
+                </control>
+            </control>
+
+            <!-- Dropdown Card for Last 5 Searches -->
+            <control type="group">
+                <left>0</left>
+                <top>88</top>
+                <width>1120</width>
+                <height>356</height>
+                <visible>String.IsEqual(Window.Property(has_recent),1)</visible>
+
+                <!-- Subtle border + dark surface -->
+                <control type="image">
+                    <left>-1</left>
+                    <top>-1</top>
+                    <width>1122</width>
+                    <height>358</height>
+                    <texture border="14">rr14.png</texture>
+                    <colordiffuse>26FFFFFF</colordiffuse>
+                </control>
+                <control type="image">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>1120</width>
+                    <height>356</height>
+                    <texture border="14" colordiffuse="F2111318">rr14.png</texture>
+                </control>
+
+                <!-- Section kicker -->
+                <control type="label">
+                    <left>26</left>
+                    <top>10</top>
+                    <width>1068</width>
+                    <height>28</height>
+                    <font>font_tiny</font>
+                    <textcolor>FF6B7280</textcolor>
+                    <aligny>center</aligny>
+                    <label>$INFO[Window.Property(recent_title)]</label>
+                </control>
+
+                <!-- Last 5 searches list -->
+                <control type="list" id="200">
+                    <left>12</left>
+                    <top>42</top>
+                    <width>1096</width>
+                    <height>300</height>
+                    <orientation>vertical</orientation>
+                    <onup>400</onup>
+                    <ondown>200</ondown>
+                    <onleft>400</onleft>
+                    <onright>401</onright>
+                    <scrolltime tween="cubic" easing="out">160</scrolltime>
+                    <itemlayout width="1096" height="60">
+                        <control type="image">
+                            <left>16</left>
+                            <top>16</top>
+                            <width>28</width>
+                            <height>28</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture colordiffuse="FF6B7280">icons/clock.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>62</left>
+                            <top>0</top>
+                            <width>840</width>
+                            <height>60</height>
+                            <font>font12</font>
+                            <textcolor>FFD1D5DB</textcolor>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="1096" height="60">
+                        <control type="image">
+                            <left>0</left>
+                            <top>2</top>
+                            <width>1096</width>
+                            <height>56</height>
+                            <texture border="12" colordiffuse="FF252934">rr14.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>16</left>
+                            <top>16</top>
+                            <width>28</width>
+                            <height>28</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture colordiffuse="FFFFFFFF">icons/search.png</texture>
+                        </control>
+                        <control type="label">
+                            <left>62</left>
+                            <top>0</top>
+                            <width>820</width>
+                            <height>60</height>
+                            <font>font12_bold</font>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Label]</label>
+                        </control>
+                        <!-- Right-aligned action pill matching Zen/Firefox Spotlight style -->
+                        <control type="image">
+                            <right>16</right>
+                            <top>12</top>
+                            <width>132</width>
+                            <height>36</height>
+                            <texture border="10" colordiffuse="26FFFFFF">rr14.png</texture>
+                        </control>
+                        <control type="label">
+                            <right>16</right>
+                            <top>12</top>
+                            <width>132</width>
+                            <height>36</height>
+                            <font>font10_bold</font>
+                            <textcolor>FFE5E7EB</textcolor>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <label>$INFO[ListItem.Property(badge)]</label>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

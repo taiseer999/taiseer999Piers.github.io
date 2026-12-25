@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="View_58">
+        <control type="group">
+            <visible>Control.IsVisible(58)</visible>
+            <include>Anim_SlideLeft</include>
+            <control type="label"><left>96</left><top>110</top><width>1200</width><height>24</height><font>osd32_kick</font><textcolor>FFB8C2CC</textcolor><label>[UPPERCASE]$LOCALIZE[31976] · $LOCALIZE[20373] $INFO[Window(home).Property(masterwork.s58.season)][/UPPERCASE]</label></control>
+            <control type="image"><left>96</left><top>142</top><width>640</width><height>96</height><aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$INFO[Window(home).Property(masterwork.s58.logo)]</texture></control>
+            <control type="label"><left>96</left><top>142</top><width>1300</width><height>92</height><font>s56_title</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window(home).Property(masterwork.s58.show)]</label><visible>String.IsEmpty(Window(home).Property(masterwork.s58.logo))</visible></control>
+            <control type="grouplist">
+                <left>96</left><top>252</top><width>1400</width><height>34</height>
+                <orientation>horizontal</orientation><itemgap>0</itemgap><usecontrolcoords>true</usecontrolcoords>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window(home).Property(masterwork.s58.year)]</label><visible>!String.IsEmpty(Window(home).Property(masterwork.s58.year))</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(masterwork.s58.year))</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$LOCALIZE[20373] $INFO[Window(home).Property(masterwork.s58.season)]</label><visible>true</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>true</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FFDCE2E7</textcolor><label>$INFO[Window(home).Property(masterwork.s58.count)] $LOCALIZE[31563]</label><visible>true</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(masterwork.s58.mpaa))</visible></control>
+                <control type="button"><width>auto</width><height>32</height><top>1</top><font>s56_age</font><textoffsetx>9</textoffsetx><textcolor>FFDCE2E7</textcolor><disabledcolor>FFDCE2E7</disabledcolor><align>center</align><aligny>center</aligny><texturenofocus border="8">s56_age.png</texturenofocus><texturefocus border="8">s56_age.png</texturefocus><enable>false</enable><label>$INFO[Window(home).Property(masterwork.s58.mpaa)]</label><visible>!String.IsEmpty(Window(home).Property(masterwork.s58.mpaa))</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_meta</font><textcolor>FF6F7B87</textcolor><label>  ·  </label><visible>!String.IsEmpty(Window(home).Property(masterwork.s58.left))</visible></control>
+                <control type="label"><width>auto</width><height>34</height><font>s56_metab</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31978] $INFO[Window(home).Property(masterwork.s58.left)] $LOCALIZE[31979]</label><visible>!String.IsEmpty(Window(home).Property(masterwork.s58.left))</visible></control>
+            </control>
+            <!-- the season as an underlined tab, as the series page -->
+            <control type="grouplist"><left>96</left><top>596</top><width>800</width><height>52</height><orientation>horizontal</orientation>
+                <control type="button"><width>auto</width><height>52</height><font>s56_tab</font><textoffsetx>0</textoffsetx><textcolor>FFFFFFFF</textcolor><disabledcolor>FFFFFFFF</disabledcolor><enable>false</enable><texturenofocus border="4,0,4,8">info_tab_ul.png</texturenofocus><texturefocus border="4,0,4,8">info_tab_ul.png</texturefocus><label>$LOCALIZE[20373] $INFO[Window(home).Property(masterwork.s58.season)]</label></control>
+            </control>
+        </control>
+        <control type="group" id="9258">
+            <visible>Control.IsVisible(58)</visible>
+            <control type="grouplist" id="5810">
+                <left>96</left><top>381</top><right>96</right><height>72</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <ondown>58</ondown><onleft>9050</onleft><onup>noop</onup>
+                <control type="button" id="5811">
+                    <width>auto</width><height>72</height><font>s56_btn</font>
+                    <textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx>
+                    <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <animation effect="zoom" start="100" end="104" center="auto" time="150" tween="cubic" easing="out">Focus</animation>
+                    <animation effect="zoom" start="104" end="100" center="auto" time="150" tween="cubic" easing="out">Unfocus</animation>
+                    <label>▶  $VAR[S58Play]</label>
+                    <onclick>Control.SetFocus(58,$INFO[Window(home).Property(masterwork.s58.idx)],absolute)</onclick>
+                    <onclick>Action(Play)</onclick>
+                </control>
+                <control type="button" id="5812">
+                    <width>auto</width><height>72</height><font>s56_btn</font>
+                    <textcolor>FFFFFFFF</textcolor><focusedcolor>FF0B1119</focusedcolor><textoffsetx>30</textoffsetx>
+                    <texturefocus border="32" colordiffuse="FFFFFFFF">pill64.png</texturefocus>
+                    <texturenofocus border="32" colordiffuse="1AFFFFFF">pill64.png</texturenofocus>
+                    <label>$LOCALIZE[31619]</label>
+                    <onclick>SetFocus(58)</onclick>
+                    <onclick>RunScript(special://skin/scripts/options.py)</onclick>
+                    <visible>!Skin.HasSetting(masterwork.kids) + !String.IsEmpty(Container(58).ListItem.DBID)</visible>
+                </control>
+            </control>
+            <control type="list" id="58">
+                <left>87</left>
+                <top>646</top>
+                <right>0</right>
+                <height>395</height>
+                <orientation>horizontal</orientation>
+                <onup>5810</onup>
+                <onleft>9050</onleft>
+                <scrolltime tween="cubic" easing="out">260</scrolltime>
+                <preloaditems>1</preloaditems>
+                <animation effect="slide" start="0,0" end="-410,0" time="0" condition="!String.IsEmpty(Window(home).Property(masterwork.s58.parent))">Conditional</animation>
+                <viewtype label="$LOCALIZE[31997]">list</viewtype>
+                <visible>Container.Content(episodes) + String.IsEqual(Window(home).Property(masterwork.seasonfolder),Container.FolderPath)</visible>
+                <itemlayout width="404" height="390" condition="String.IsEqual(Skin.String(masterwork.s56.eps),cards)">
+                    <control type="group">
+                        <control type="image"><left>12</left><top>4</top><width>380</width><height>380</height><texture border="20" colordiffuse="card">rr20.png</texture></control>
+                        <control type="image"><left>22</left><top>14</top><width>360</width><height>202</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture></control>
+                        <control type="image"><left>22</left><top>14</top><width>360</width><height>202</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>80000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="progress"><left>34</left><top>204</top><width>336</width><height>6</height><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible></control>
+                        <control type="image"><left>340</left><top>24</top><width>32</width><height>32</height><texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture><visible>Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="label"><left>26</left><top>226</top><width>352</width><height>30</height><font>font12_bold</font><textcolor>text</textcolor><label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label></control>
+                        <control type="label"><left>26</left><top>260</top><width>352</width><height>24</height><font>font10</font><textcolor>text4</textcolor><label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31001]]$INFO[ListItem.Premiered,  ·  ,]</label></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>26</left><top>290</top><width>352</width><height>86</height><font>font10</font><textcolor>text3</textcolor><label>$INFO[ListItem.Plot]</label></control>
+                    </control>
+                </itemlayout>
+                <itemlayout width="410" height="340">
+                    <control type="group"><visible>!String.IsEqual(ListItem.Label,..)</visible>
+                    <control type="group">
+                        <visible>String.IsEmpty(Skin.String(masterwork.s56.eps))</visible>
+                        <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
+                             '✓ klaar' and a full bar when watched, AFLEVERING 1 · 48 MIN and the title under it -->
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>FF1A2230</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="s56_mask.png" background="true">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                        <control type="group">
+                            <left>9</left><top>217</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)]</visible>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>66000000</colordiffuse></control>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                            <control type="progress"><left>0</left><top>0</top><width>380</width><height>6</height><info>ListItem.PercentPlayed</info><texturebg colordiffuse="00FFFFFF">white.png</texturebg><midtexture colordiffuse="FFFFFFFF">white.png</midtexture><visible>!Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        </control>
+                        <control type="group">
+                            <left>293</left><top>21</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            <control type="image"><left>0</left><top>0</top><width>84</width><height>28</height><texture border="14">pill44.png</texture><colordiffuse>BF0B1119</colordiffuse></control>
+                            <control type="label"><left>0</left><top>0</top><width>84</width><height>28</height><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>✓ $LOCALIZE[31980]</label></control>
+                        </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>239</top><width>380</width><height>24</height>
+                            <font>s56_epk</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$LOCALIZE[31972]$INFO[ListItem.Episode, ,]$INFO[ListItem.Duration(mins), · , $LOCALIZE[31001]][/UPPERCASE]</label>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>269</top><width>380</width><height>32</height>
+                            <font>s56_ept</font><textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Title]</label>
+                        </control>
+                        <!-- 3.0.34: picture and sound of the episode (4K | DOLBY VISION | TRUEHD ATMOS 7.1), when Kodi knows them -->
+                        <control type="label">
+                            <left>9</left><top>306</top><width>380</width><height>22</height>
+                            <font>wall_tech</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$VAR[MasterWorkEpTech][/UPPERCASE]</label>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
+                        <visible>String.IsEqual(Skin.String(masterwork.s56.eps),timeline)</visible>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><left>24</left><top>14</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>80000000</colordiffuse>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>38</left><top>232</top><width>392</width><height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                        </control>
+                        <control type="image">
+                            <left>398</left><top>26</top><width>34</width><height>34</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <include content="MasterWorkReadyBadge"><param name="left">320</param><param name="top">26</param><param name="height">34</param><param name="shift">-42</param></include>
+                        <control type="image">
+                            <left>0</left><top>270</top><width>446</width><height>4</height>
+                            <texture>white.png</texture><colordiffuse>separator</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>220</left><top>260</top><width>24</width><height>24</height>
+                            <texture colordiffuse="glass_strong">mask_circle.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>220</left><top>260</top><width>24</width><height>24</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">mask_circle.png</texture>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left><top>292</top><width>420</width><height>32</height>
+                            <font>font12</font><textcolor>text3</textcolor>
+                            <align>center</align>
+                            <label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
+                        <visible>String.IsEqual(Skin.String(masterwork.s56.eps),cards)</visible>
+                        <control type="image">
+                            <left>14</left><top>4</top><width>352</width><height>352</height>
+                            <texture border="20" colordiffuse="card">rr20.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>332</width><height>187</height>
+                            <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><left>24</left><top>14</top><width>332</width><height>187</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>332</width><height>187</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>80000000</colordiffuse>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>38</left><top>189</top><width>304</width><height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                        </control>
+                        <control type="image">
+                            <left>310</left><top>26</top><width>34</width><height>34</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <include content="MasterWorkReadyBadge"><param name="left">232</param><param name="top">26</param><param name="height">34</param><param name="shift">-42</param></include>
+                        <control type="label">
+                            <left>28</left><top>208</top><width>324</width><height>30</height>
+                            <font>font12_bold</font><textcolor>text</textcolor>
+                            <label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label>
+                        </control>
+                        <control type="label">
+                            <left>28</left><top>238</top><width>324</width><height>24</height>
+                            <font>font10</font><textcolor>text4</textcolor>
+                            <label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31001]]$INFO[ListItem.Premiered,  ·  ,]</label>
+                        </control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                            <left>28</left><top>264</top><width>324</width><height>80</height>
+                            <font>font10</font><textcolor>text3</textcolor>
+                            <label>$INFO[ListItem.Plot]</label>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
+                        <visible>String.IsEqual(Skin.String(masterwork.s56.eps),flags)</visible>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><left>24</left><top>14</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>80000000</colordiffuse>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>38</left><top>232</top><width>392</width><height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                        </control>
+                        <control type="image">
+                            <left>398</left><top>26</top><width>34</width><height>34</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <include content="MasterWorkReadyBadge"><param name="left">320</param><param name="top">26</param><param name="height">34</param><param name="shift">-42</param></include>
+                        <control type="label">
+                            <left>24</left><top>258</top><width>420</width><height>34</height>
+                            <font>font12_bold</font><textcolor>text</textcolor>
+                            <label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label>
+                        </control>
+                        <control type="label">
+                            <left>24</left><top>292</top><width>420</width><height>30</height>
+                            <font>font10_bold</font><textcolor>text3</textcolor>
+                            <label>$INFO[ListItem.VideoResolution]$INFO[ListItem.HdrType,  ·  ]$INFO[ListItem.AudioChannels,  ·  , ch]$INFO[ListItem.SubtitleLanguage,  ·  CC ]</label>
+                        </control>
+                    </control>                    </control>
+                </itemlayout>
+                <focusedlayout width="404" height="390" condition="String.IsEqual(Skin.String(masterwork.s56.eps),cards)">
+                    <control type="group">
+                        <control type="image"><left>12</left><top>4</top><width>380</width><height>380</height><texture border="20" colordiffuse="panel">rr20.png</texture></control>
+                        <control type="image"><left>22</left><top>14</top><width>360</width><height>202</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture></control>
+                        <control type="image"><left>22</left><top>14</top><width>360</width><height>202</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>80000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="progress"><left>34</left><top>204</top><width>336</width><height>6</height><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible></control>
+                        <control type="image"><left>340</left><top>24</top><width>32</width><height>32</height><texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture><visible>Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image"><left>10</left><top>2</top><width>384</width><height>384</height><texture border="20">rr20_ring.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Control.HasFocus(58) + String.IsEqual(Skin.String(PosterRingMode),white)</visible></control>
+                        <control type="group"><left>10</left><top>2</top><width>384</width><height>384</height><visible>Control.HasFocus(58) + !String.IsEqual(Skin.String(PosterRingMode),off) + !String.IsEqual(Skin.String(PosterRingMode),white)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="label"><left>26</left><top>226</top><width>352</width><height>30</height><font>font12_bold</font><textcolor>text</textcolor><label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label></control>
+                        <control type="label"><left>26</left><top>260</top><width>352</width><height>24</height><font>font10</font><textcolor>text4</textcolor><label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31001]]$INFO[ListItem.Premiered,  ·  ,]</label></control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><left>26</left><top>290</top><width>352</width><height>86</height><font>font10</font><textcolor>text3</textcolor><label>$INFO[ListItem.Plot]</label><include>TextAutoScroll</include></control>
+                    </control>
+                </focusedlayout>
+                <focusedlayout width="410" height="340">
+                    <control type="group"><visible>!String.IsEqual(ListItem.Label,..)</visible>
+                    <control type="group">
+                        <visible>String.IsEmpty(Skin.String(masterwork.s56.eps))</visible>
+                        <!-- 3.0.32: the card of the example: 380 x 214, darker when not chosen, a white outline when chosen,
+                             '✓ klaar' and a full bar when watched, AFLEVERING 1 · 48 MIN and the title under it -->
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>FF1A2230</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="s56_mask.png" background="true">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                        <control type="group">
+                            <left>9</left><top>217</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | [Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)]</visible>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>66000000</colordiffuse></control>
+                            <control type="image"><left>0</left><top>0</top><width>380</width><height>6</height><texture>white.png</texture><colordiffuse>FFFFFFFF</colordiffuse><visible>Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                            <control type="progress"><left>0</left><top>0</top><width>380</width><height>6</height><info>ListItem.PercentPlayed</info><texturebg colordiffuse="00FFFFFF">white.png</texturebg><midtexture colordiffuse="FFFFFFFF">white.png</midtexture><visible>!Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        </control>
+                        <control type="group">
+                            <left>293</left><top>21</top>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            <control type="image"><left>0</left><top>0</top><width>84</width><height>28</height><texture border="14">pill44.png</texture><colordiffuse>BF0B1119</colordiffuse></control>
+                            <control type="label"><left>0</left><top>0</top><width>84</width><height>28</height><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>✓ $LOCALIZE[31980]</label></control>
+                        </control>
+                        <control type="group">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <visible>Control.HasFocus(58)</visible>
+                            <include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include>
+                        </control>
+                        <control type="image">
+                            <left>9</left><top>9</top><width>380</width><height>214</height>
+                            <texture diffuse="s56_mask.png">white.png</texture>
+                            <colordiffuse>66000000</colordiffuse>
+                            <visible>!Control.HasFocus(58)</visible>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>239</top><width>380</width><height>24</height>
+                            <font>s56_epk</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$LOCALIZE[31972]$INFO[ListItem.Episode, ,]$INFO[ListItem.Duration(mins), · , $LOCALIZE[31001]][/UPPERCASE]</label>
+                        </control>
+                        <control type="label">
+                            <left>9</left><top>269</top><width>380</width><height>32</height>
+                            <font>s56_ept</font><textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Title]</label>
+                        </control>
+                        <!-- 3.0.34: picture and sound of the episode (4K | DOLBY VISION | TRUEHD ATMOS 7.1), when Kodi knows them -->
+                        <control type="label">
+                            <left>9</left><top>306</top><width>380</width><height>22</height>
+                            <font>wall_tech</font><textcolor>FFB8C2CC</textcolor>
+                            <label>[UPPERCASE]$VAR[MasterWorkEpTech][/UPPERCASE]</label>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
+                        <visible>String.IsEqual(Skin.String(masterwork.s56.eps),timeline)</visible>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><left>24</left><top>14</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>80000000</colordiffuse>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>38</left><top>232</top><width>392</width><height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                        </control>
+                        <control type="image">
+                            <left>398</left><top>26</top><width>34</width><height>34</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <include content="MasterWorkReadyBadge"><param name="left">320</param><param name="top">26</param><param name="height">34</param><param name="shift">-42</param></include>
+                        <control type="group"><left>24</left><top>14</top><width>420</width><height>236</height><visible>Control.HasFocus(58)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="image">
+                            <left>0</left><top>270</top><width>446</width><height>4</height>
+                            <texture>white.png</texture><colordiffuse>separator</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>220</left><top>260</top><width>24</width><height>24</height>
+                            <texture colordiffuse="focus">mask_circle.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>220</left><top>260</top><width>24</width><height>24</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">mask_circle.png</texture>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>24</left><top>292</top><width>420</width><height>32</height>
+                            <font>font12_bold</font><textcolor>text</textcolor>
+                            <align>center</align>
+                            <label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
+                        <visible>String.IsEqual(Skin.String(masterwork.s56.eps),cards)</visible>
+                        <control type="image">
+                            <left>14</left><top>4</top><width>352</width><height>352</height>
+                            <texture border="20" colordiffuse="panel">rr20.png</texture>
+                        </control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>332</width><height>187</height>
+                            <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><left>24</left><top>14</top><width>332</width><height>187</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>332</width><height>187</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>80000000</colordiffuse>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>38</left><top>189</top><width>304</width><height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                        </control>
+                        <control type="image">
+                            <left>310</left><top>26</top><width>34</width><height>34</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <include content="MasterWorkReadyBadge"><param name="left">232</param><param name="top">26</param><param name="height">34</param><param name="shift">-42</param></include>
+                        <control type="group"><left>24</left><top>14</top><width>332</width><height>187</height><visible>Control.HasFocus(58)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="label">
+                            <left>28</left><top>208</top><width>324</width><height>30</height>
+                            <font>font12_bold</font><textcolor>text</textcolor>
+                            <label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label>
+                        </control>
+                        <control type="label">
+                            <left>28</left><top>238</top><width>324</width><height>24</height>
+                            <font>font10</font><textcolor>text4</textcolor>
+                            <label>$INFO[ListItem.Duration(mins),, $LOCALIZE[31001]]$INFO[ListItem.Premiered,  ·  ,]</label>
+                        </control>
+                        <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                            <left>28</left><top>264</top><width>324</width><height>80</height>
+                            <include>TextAutoScroll</include>
+                            <font>font10</font><textcolor>text3</textcolor>
+                            <label>$INFO[ListItem.Plot]</label>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <animation effect="zoom" start="92" end="92" center="0,0" time="0" condition="true">Conditional</animation>
+                        <visible>String.IsEqual(Skin.String(masterwork.s56.eps),flags)</visible>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png" background="true" fallback="DefaultTVShows.png">$VAR[MasterWorkEpThumb]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><left>24</left><top>14</top><width>420</width><height>236</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <left>24</left><top>14</top><width>420</width><height>236</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>80000000</colordiffuse>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>38</left><top>232</top><width>392</width><height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                        </control>
+                        <control type="image">
+                            <left>398</left><top>26</top><width>34</width><height>34</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <include content="MasterWorkReadyBadge"><param name="left">320</param><param name="top">26</param><param name="height">34</param><param name="shift">-42</param></include>
+                        <control type="group"><left>24</left><top>14</top><width>420</width><height>236</height><visible>Control.HasFocus(58)</visible><include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include></control>
+                        <control type="label">
+                            <left>24</left><top>258</top><width>420</width><height>34</height>
+                            <font>font12_bold</font><textcolor>text</textcolor>
+                            <label>E$INFO[ListItem.Episode]  ·  $INFO[ListItem.Title]</label>
+                        </control>
+                        <control type="label">
+                            <left>24</left><top>292</top><width>420</width><height>30</height>
+                            <font>font10_bold</font><textcolor>focus</textcolor>
+                            <label>$INFO[ListItem.VideoResolution]$INFO[ListItem.HdrType,  ·  ]$INFO[ListItem.AudioChannels,  ·  , ch]$INFO[ListItem.SubtitleLanguage,  ·  CC ]</label>
+                        </control>
+                    </control>                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </include>
+</includes>

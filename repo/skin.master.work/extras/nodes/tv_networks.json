@@ -1,0 +1,106 @@
+{
+  "name": "منصات المسلسلات",
+  "icon": "",
+  "list": [
+    {
+      "name": "Netflix",
+      "icon": "special://skin/extras/icons/netflix1.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=8"
+    },
+    {
+      "name": "Apple TV",
+      "icon": "special://skin/extras/icons/Aptv.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=350"
+    },
+    {
+      "name": "OSN",
+      "icon": "special://skin/extras/icons/OSN.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=OSN&tmdb_type=tv&with_id=True&watch_region=SA&with_watch_providers=629"
+    },
+    {
+      "name": "Disney+",
+      "icon": "special://skin/extras/icons/disney.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Disney%2B&tmdb_type=tv&with_id=True&with_networks=2739"
+    },
+    {
+      "name": "Peacock",
+      "icon": "special://skin/extras/icons/pea.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Peacock&tmdb_type=tv&with_id=True&with_networks=3353"
+    },
+    {
+      "name": "Hulu",
+      "icon": "special://skin/extras/icons/hulu.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Hulu&tmdb_type=tv&with_id=True&with_networks=453"
+    },
+    {
+      "name": "Paramount+",
+      "icon": "special://skin/extras/icons/paramount.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Paramount%2B&tmdb_type=tv&with_id=True&with_networks=4330"
+    },
+    {
+      "name": "Magellan TV",
+      "icon": "special://skin/extras/icons/mag.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=551"
+    },
+    {
+      "name": "Rakuten Viki",
+      "icon": "special://skin/extras/icons/Rakuten.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=344"
+    },
+    {
+      "name": "STARZPLAY",
+      "icon": "special://skin/extras/icons/starz.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=630"
+    },
+    {
+      "name": "Prime",
+      "icon": "special://skin/extras/icons/prime.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=119"
+    },
+    {
+      "name": "Shahid VIP",
+      "icon": "special://skin/extras/icons/SHAHID.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1715"
+    },
+    {
+      "name": "TOD",
+      "icon": "special://skin/extras/icons/tod.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1750"
+    },
+    {
+      "name": "AD tv",
+      "icon": "special://skin/extras/icons/ADTV.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&tmdb_type=tv&watch_region=SA&with_id=True&with_watch_providers=1958"
+    },
+    {
+      "name": "History",
+      "icon": "special://skin/extras/icons/his.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=History&tmdb_type=tv&with_id=True&with_networks=65"
+    },
+    {
+      "name": "HBO",
+      "icon": "special://skin/extras/icons/hbo.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=HBO&tmdb_type=tv&with_id=True&with_networks=49"
+    },
+    {
+      "name": "Food Network",
+      "icon": "special://skin/extras/icons/food.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Food%20Network&tmdb_type=tv&with_id=True&with_networks=2793"
+    },
+    {
+      "name": "FX",
+      "icon": "special://skin/extras/icons/fx.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=FX&tmdb_type=tv&with_id=True&with_networks=88"
+    },
+    {
+      "name": "Discovery",
+      "icon": "special://skin/extras/icons/disc.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=discover&plugin_category=Discovery&tmdb_type=tv&with_id=True&with_networks=64"
+    },
+    {
+      "name": "ABC / A&E / AMC",
+      "icon": "special://skin/extras/icons/AE.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_userlist&list_name=ABC%20%2f%20A%26E%20%2f%20AMC&list_slug=abc-a-e-amc&plugin_category=ABC%20%2f%20A%26E%20%2f%20AMC&tmdb_type=both&user_slug=autistically-driven"
+    }
+  ]
+}

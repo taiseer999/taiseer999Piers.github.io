@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<include name="Viewtype_593_TwoPaneList">
+		<control type="group">
+			<!-- DARK BACKDROP PANEL BEHIND RIGHT PANE -->
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + !Integer.IsGreater(System.ScreenWidth,2100)</visible>
+				<left>36%</left><top>0</top><width>64%</width><height>100%</height>
+				<texture colordiffuse="CC000000">media/pill6.png</texture>
+			</control>
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + Integer.IsGreater(System.ScreenWidth,2100) + !Integer.IsGreater(System.ScreenWidth,3100)</visible>
+				<left>32%</left><top>0</top><width>68%</width><height>100%</height>
+				<texture colordiffuse="CC000000">media/pill6.png</texture>
+			</control>
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + Integer.IsGreater(System.ScreenWidth,3100)</visible>
+				<left>32%</left><top>0</top><width>68%</width><height>100%</height>
+				<texture colordiffuse="CC000000">media/pill6.png</texture>
+			</control>
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + System.HasTouchscreen</visible>
+				<left>50%</left><top>0</top><width>50%</width><height>100%</height>
+				<texture colordiffuse="CC000000">media/pill6.png</texture>
+			</control>
+			<!-- 1. LEFT PANE: FULL-HEIGHT POSTER (KEEPS ASPECT RATIO) -->
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + !Integer.IsGreater(System.ScreenWidth,2100)</visible>
+				<left>0</left><top>0</top><width>36%</width><height>100%</height>
+				<aspectratio align="center" aligny="center">keep</aspectratio>
+				<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+			</control>
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + Integer.IsGreater(System.ScreenWidth,2100) + !Integer.IsGreater(System.ScreenWidth,3100)</visible>
+				<left>0</left><top>0</top><width>32%</width><height>100%</height>
+				<aspectratio align="center" aligny="center">keep</aspectratio>
+				<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+			</control>
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + Integer.IsGreater(System.ScreenWidth,3100)</visible>
+				<left>0</left><top>0</top><width>32%</width><height>100%</height>
+				<aspectratio align="center" aligny="center">keep</aspectratio>
+				<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+			</control>
+			<control type="image">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + System.HasTouchscreen</visible>
+				<left>0</left><top>0</top><width>50%</width><height>100%</height>
+				<aspectratio align="center" aligny="center">keep</aspectratio>
+				<texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture>
+			</control>
+			<!-- 2. RIGHT PANE: TOP HALF (RESPONSIVE TIERS) -->
+			<control type="group">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + !Integer.IsGreater(System.ScreenWidth,2100)</visible>
+				<left>37.5%</left><top>35</top><width>61%</width><height>620</height>
+				<include>TwoPane_RightTop_593</include>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + Integer.IsGreater(System.ScreenWidth,2100) + !Integer.IsGreater(System.ScreenWidth,3100)</visible>
+				<left>33.5%</left><top>35</top><width>65%</width><height>620</height>
+				<include>TwoPane_RightTop_593</include>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !System.HasTouchscreen + Integer.IsGreater(System.ScreenWidth,3100)</visible>
+				<left>33.5%</left><top>35</top><width>65%</width><height>620</height>
+				<include>TwoPane_RightTop_593</include>
+			</control>
+			<control type="group">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + System.HasTouchscreen</visible>
+				<left>51.5%</left><top>35</top><width>47%</width><height>620</height>
+				<include>TwoPane_RightTop_593</include>
+			</control>
+			<!-- 3. LIST VIEW & PORTRAIT / SQUARE MODE -->
+			<control type="button" id="59399">
+				<visible>Control.IsVisible(593) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+				<right>1.5%</right><top>665</top><width>350</width><height>32</height>
+				<font>Description</font><align>center</align><aligny>center</aligny>
+				<textcolor>FFFFFFFF</textcolor><focusedcolor>on_focus</focusedcolor>
+				<texturefocus border="12" colordiffuse="focus">pill6.png</texturefocus>
+				<texturenofocus border="12" colordiffuse="33FFFFFF">pill6.png</texturenofocus>
+				<label>$LOCALIZE[31084]</label><scroll>false</scroll>
+				<onclick>Container.SetViewMode(592)</onclick>
+				<onleft>59360</onleft><ondown>593</ondown><onup>9050</onup>
+			</control>
+			<!-- PORTRAIT / SQUARE HEADER + ALIGNED POSTER & GLASS INFO CARD (Lower-left stays blank) -->
+			<control type="group">
+				<visible>Control.IsVisible(593) + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+				<control type="image"><left>1.5%</left><top>80</top><width>97%</width><height>440</height><aspectratio align="center" aligny="center">keep</aspectratio><texture background="true">$VAR[MasterWorkCroppedClearlogo]</texture><visible>!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
+				<control type="label"><left>1.5%</left><top>80</top><width>97%</width><height>440</height><font>font45_title</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><label>[B]$INFO[ListItem.Title][/B]</label><visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible>
+					<control type="image"><left>29</left><top>536</top><width>907</width><height>1360</height><aspectratio align="left" aligny="top">keep</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="group"><left>964</left><top>536</top><width>927</width><height>1360</height><include>TwoPane_RightPortrait_592</include></control>
+				</control>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(masterwork.screen.ratio),1:1)</visible>
+					<control type="image"><left>29</left><top>536</top><width>614</width><height>920</height><aspectratio align="left" aligny="top">keep</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="group"><left>671</left><top>536</top><width>1220</width><height>920</height><include>TwoPane_RightPortrait_592</include></control>
+				</control>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(masterwork.screen.ratio),5:4)</visible>
+					<control type="image"><left>29</left><top>536</top><width>456</width><height>684</height><aspectratio align="left" aligny="top">keep</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="group"><left>513</left><top>536</top><width>1378</width><height>684</height><include>TwoPane_RightPortrait_592</include></control>
+				</control>
+			</control>
+			<!-- Title List aligned cleanly below Right Info Card on Portrait/Square -->
+			<control type="group">
+				<animation effect="slide" start="0,0" end="292,1210" time="0" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-1,770" time="0" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),1:1)">Conditional</animation>
+				<animation effect="slide" start="0,0" end="-159,538" time="0" condition="String.IsEqual(Window(Home).Property(masterwork.screen.ratio),5:4)">Conditional</animation>
+				<control type="label"><visible>Control.IsVisible(593)</visible><left>35%</left><top>673</top><width>600</width><height>28</height><font>Description</font><textcolor>focus</textcolor><label>[B]$LOCALIZE[31073][/B]</label></control>
+				<control type="list" id="593">
+					<left>35%</left><top>705</top><right>3%</right><height>350</height>
+					<onleft>9050</onleft><onright condition="Control.IsVisible(59360)">59360</onright><onright condition="!Control.IsVisible(59360)">59399</onright><onup>59399</onup><ondown>593</ondown><pagecontrol>59360</pagecontrol>
+					<scrolltime>200</scrolltime>
+					<viewtype label="Two-Pane List">list</viewtype>
+					<itemlayout height="44" width="1114">
+						<control type="label"><left>15</left><top>0</top><right>210</right><height>44</height><font>Body</font><aligny>center</aligny><textcolor>FF8A95A5</textcolor><label>$INFO[ListItem.Label]</label></control>
+						<control type="label"><right>15</right><top>0</top><width>190</width><height>44</height><font>Description</font><align>right</align><aligny>center</aligny><textcolor>FF8A95A5</textcolor><label>$INFO[ListItem.DateAdded]</label></control>
+					</itemlayout>
+					<focusedlayout height="44" width="1114">
+						<control type="image"><left>0</left><top>2</top><width>100%</width><height>40</height><texture border="12" colordiffuse="focus">media/pill6.png</texture></control>
+						<control type="label"><left>15</left><top>0</top><right>210</right><height>44</height><font>Body</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend><label>[B]$INFO[ListItem.Label][/B]</label></control>
+						<control type="label"><right>15</right><top>0</top><width>190</width><height>44</height><font>Description</font><align>right</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>[B]$INFO[ListItem.DateAdded][/B]</label></control>
+					</focusedlayout>
+				</control>
+				<control type="scrollbar" id="59360">
+					<visible>Control.IsVisible(593)</visible>
+					<right>1.5%</right><top>705</top><width>12</width><height>350</height>
+					<orientation>vertical</orientation>
+					<onleft>593</onleft><onright>SetFocus(59399)</onright><onup>59399</onup><onback>593</onback>
+					<texturesliderbackground border="3" colordiffuse="22FFFFFF">pill6.png</texturesliderbackground>
+					<texturesliderbar border="3" colordiffuse="focus">pill6.png</texturesliderbar>
+					<texturesliderbarfocus border="3" colordiffuse="focus">pill6.png</texturesliderbarfocus>
+					<showonepage>false</showonepage>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="TwoPane_RightTop_593">
+<!-- ClearLogo + Title Fallback -->
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>500</width>
+					<height>125</height>
+					<aspectratio align="left" aligny="center">keep</aspectratio>
+					<texture background="true">$VAR[MasterWorkCroppedClearlogo]</texture>
+					<visible>!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>25</top>
+					<width>100%</width>
+					<height>55</height>
+					<font>Strip_Title</font>
+					<aligny>center</aligny>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>[B]$INFO[ListItem.Title][/B]</label>
+					<visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+				</control>
+				<!-- Tagline (top="140") -->
+				<control type="label">
+					<left>0</left>
+					<top>140</top>
+					<width>100%</width>
+					<height>34</height>
+					<font>List_Info</font>
+					<textcolor>focus</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>$INFO[ListItem.Tagline]</label>
+				</control>
+				<!-- Native Ratings Row (Extra Breathing Room Below Tagline at top="196") -->
+				<control type="grouplist">
+					<left>0</left>
+					<top>196</top>
+					<width>100%</width>
+					<height>40</height>
+					<orientation>horizontal</orientation>
+					<itemgap>10</itemgap>
+					<!-- IMDb -->
+					<control type="image">
+						<width>32</width>
+						<height>32</height>
+						<aspectratio>keep</aspectratio>
+						<texture>ratings/imdb.png</texture>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.imdb)) | !String.IsEmpty(ListItem.Rating(imdb))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[Window(Home).Property(ListItemHelper.rating.imdb)][/B]  </label>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.imdb))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[ListItem.Rating(imdb)][/B]  </label>
+						<visible>String.IsEmpty(Window(Home).Property(ListItemHelper.rating.imdb)) + !String.IsEmpty(ListItem.Rating(imdb))</visible>
+					</control>
+					<!-- TMDb -->
+					<control type="image">
+						<width>32</width>
+						<height>32</height>
+						<aspectratio>keep</aspectratio>
+						<texture>ratings/tmdb.png</texture>
+						<visible>!String.IsEmpty(ListItem.Rating(themoviedb))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[ListItem.Rating(themoviedb)][/B]  </label>
+						<visible>!String.IsEmpty(ListItem.Rating(themoviedb))</visible>
+					</control>
+					<!-- RT Critics -->
+					<control type="image">
+						<width>32</width>
+						<height>32</height>
+						<aspectratio>keep</aspectratio>
+						<texture fallback="ratings/rt.png">$INFO[Window(Home).Property(ListItemHelper.rating.rottentomatoes.image)]</texture>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.rottentomatoes.percent)) | !String.IsEmpty(ListItem.Rating(tomatometerallcritics))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[Window(Home).Property(ListItemHelper.rating.rottentomatoes.percent)]%[/B]  </label>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.rottentomatoes.percent))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[ListItem.Rating(tomatometerallcritics)]%[/B]  </label>
+						<visible>String.IsEmpty(Window(Home).Property(ListItemHelper.rating.rottentomatoes.percent)) + !String.IsEmpty(ListItem.Rating(tomatometerallcritics))</visible>
+					</control>
+					<!-- RT Audience -->
+					<control type="image">
+						<width>32</width>
+						<height>32</height>
+						<aspectratio>keep</aspectratio>
+						<texture fallback="ratings/rt_audience.png">$INFO[Window(Home).Property(ListItemHelper.rating.rottentomatoes.audience.image)]</texture>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.rottentomatoes.audience))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[Window(Home).Property(ListItemHelper.rating.rottentomatoes.audience)]%[/B]  </label>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.rottentomatoes.audience))</visible>
+					</control>
+					<!-- Letterboxd -->
+					<control type="image">
+						<width>32</width>
+						<height>32</height>
+						<aspectratio>keep</aspectratio>
+						<texture>ratings/letterboxd.png</texture>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.letterboxd)) | !String.IsEmpty(ListItem.Rating(letterboxd))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[Window(Home).Property(ListItemHelper.rating.letterboxd)]/5[/B]  </label>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.letterboxd))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[ListItem.Rating(letterboxd)]/5[/B]  </label>
+						<visible>String.IsEmpty(Window(Home).Property(ListItemHelper.rating.letterboxd)) + !String.IsEmpty(ListItem.Rating(letterboxd))</visible>
+					</control>
+					<!-- Metacritic -->
+					<control type="image">
+						<width>32</width>
+						<height>32</height>
+						<aspectratio>keep</aspectratio>
+						<texture>ratings/metacritic.png</texture>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.metacritic.percent)) | !String.IsEmpty(ListItem.Rating(metacritic))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[Window(Home).Property(ListItemHelper.rating.metacritic.percent)][/B]  </label>
+						<visible>!String.IsEmpty(Window(Home).Property(ListItemHelper.rating.metacritic.percent))</visible>
+					</control>
+					<control type="label">
+						<width>auto</width>
+						<height>34</height>
+						<font>Body</font>
+						<aligny>center</aligny>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>[B]$INFO[ListItem.Rating(metacritic)][/B]  </label>
+						<visible>String.IsEmpty(Window(Home).Property(ListItemHelper.rating.metacritic.percent)) + !String.IsEmpty(ListItem.Rating(metacritic))</visible>
+					</control>
+				</control>
+				<!-- Release Date, Runtime, MPAA, Genre & Director (top="248") -->
+				<control type="label">
+					<left>0</left>
+					<top>248</top>
+					<width>100%</width>
+					<height>32</height>
+					<font>Body</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>$INFO[ListItem.Premiered]  |  [COLOR focus]$INFO[ListItem.Duration][/COLOR] $LOCALIZE[31003]  |  $VAR[MasterWorkCleanMPAA]  |  $INFO[ListItem.Genre]</label>
+					<visible>!String.IsEmpty(ListItem.Premiered)</visible>
+				</control>
+				<control type="label">
+					<left>0</left>
+					<top>248</top>
+					<width>100%</width>
+					<height>32</height>
+					<font>Body</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>$INFO[ListItem.Year]  |  [COLOR focus]$INFO[ListItem.Duration][/COLOR] $LOCALIZE[31003]  |  $VAR[MasterWorkCleanMPAA]  |  $INFO[ListItem.Genre]</label>
+					<visible>String.IsEmpty(ListItem.Premiered)</visible>
+				</control>
+				<control type="grouplist"><left>0</left><top>284</top><width>48%</width><height>32</height><orientation>horizontal</orientation><itemgap>5</itemgap><control type="label"><width>auto</width><height>32</height><font>Description</font><textcolor>focus</textcolor><label>[B]$LOCALIZE[31008]:[/B]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Director]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Director]</label></control></control>
+				<control type="grouplist"><left>50%</left><top>284</top><width>50%</width><height>32</height><orientation>horizontal</orientation><itemgap>5</itemgap><control type="label"><width>auto</width><height>32</height><font>Description</font><textcolor>focus</textcolor><label>[B]$LOCALIZE[31007]:[/B]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Writer]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Writer]</label></control></control>
+				<control type="grouplist"><left>0</left><top>318</top><width>48%</width><height>32</height><orientation>horizontal</orientation><itemgap>5</itemgap><control type="label"><width>auto</width><height>32</height><font>Description</font><textcolor>focus</textcolor><label>[B]$LOCALIZE[31010]:[/B]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[Window(Home).Property(ListItemHelper.composer)]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[Window(Home).Property(ListItemHelper.composer)]</label></control></control>
+				<control type="grouplist"><left>50%</left><top>318</top><width>50%</width><height>32</height><orientation>horizontal</orientation><itemgap>5</itemgap><control type="label"><width>auto</width><height>32</height><font>Description</font><textcolor>focus</textcolor><label>[B]$LOCALIZE[31011]:[/B]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>false</scroll><visible>!String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Studio]</label></control><control type="label"><width>fill</width><height>32</height><font>Description</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll><scrollspeed>12</scrollspeed><scrollout>true</scrollout><pauseatend>3000</pauseatend><visible>String.IsEqual(Window(Home).Property(masterwork.scroll.ready),true)</visible><label>$INFO[ListItem.Studio]</label></control></control>
+				<!-- Plot Summary: Wide (60% beside flags) vs Narrow (100% above flags) -->
+				<control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+					<left>0</left>
+					<top>356</top>
+					<width>60%</width>
+					<height>210</height>
+					<font>Body</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<align>justify</align>
+					<autoscroll delay="6000" time="3300" repeat="10000">true</autoscroll>
+					<label>$INFO[ListItem.Plot]</label>
+					<visible>Integer.IsGreater(System.ScreenWidth,1800)</visible>
+				</control>
+				<control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+					<left>0</left>
+					<top>290</top>
+					<width>100%</width>
+					<height>155</height>
+					<font>Body</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<align>justify</align>
+					<autoscroll delay="6000" time="3300" repeat="10000">true</autoscroll>
+					<label>$INFO[ListItem.Plot]</label>
+					<visible>!Integer.IsGreater(System.ScreenWidth,1800)</visible>
+				</control>
+				<!-- Collection / Set Label (Wide: top="578" width="60%") -->
+				<control type="label">
+					<left>0</left><top>578</top><width>60%</width><height>32</height>
+					<font>Body</font><align>left</align><textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>[COLOR focus][B]$LOCALIZE[31030]:[/B][/COLOR] [COLOR focus]$INFO[ListItem.Set][/COLOR]</label>
+					<visible>Integer.IsGreater(System.ScreenWidth,1800) + !String.IsEmpty(ListItem.Set) + [Integer.IsGreater(ListItem.PlayCount,0) + String.IsEmpty(Window(Home).Property(collection_unwatched))]</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>578</top><width>60%</width><height>32</height>
+					<font>Body</font><align>left</align><textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>[COLOR focus][B]$LOCALIZE[31030]:[/B][/COLOR] $INFO[ListItem.Set]</label>
+					<visible>Integer.IsGreater(System.ScreenWidth,1800) + !String.IsEmpty(ListItem.Set) + ![Integer.IsGreater(ListItem.PlayCount,0) + String.IsEmpty(Window(Home).Property(collection_unwatched))]</visible>
+				</control>
+				<!-- Vertical Dividing Line (Wide only) -->
+				<control type="image">
+					<left>62%</left><top>356</top><width>2</width><height>254</height>
+					<texture colordiffuse="44FFFFFF">white.png</texture>
+					<visible>Integer.IsGreater(System.ScreenWidth,1800)</visible>
+				</control>
+				<!-- Media Flags Sidebar: Wide (>1800px) at left="64%" width="36%" -->
+				<control type="group">
+					<left>64%</left><top>356</top><width>36%</width><height>254</height>
+					<visible>Integer.IsGreater(System.ScreenWidth,1800)</visible>
+					<include>TwoPane_FlagsBlock_Content</include>
+				</control>
+								<!-- Collection / Set Label (Narrow: top="448" width="100%") -->
+				<control type="label">
+					<left>0</left><top>448</top><width>100%</width><height>28</height>
+					<font>Body</font><align>left</align><textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>[COLOR focus][B]$LOCALIZE[31030]:[/B][/COLOR] [COLOR focus]$INFO[ListItem.Set][/COLOR]</label>
+					<visible>!Integer.IsGreater(System.ScreenWidth,1800) + !String.IsEmpty(ListItem.Set) + [Integer.IsGreater(ListItem.PlayCount,0) + String.IsEmpty(Window(Home).Property(collection_unwatched))]</visible>
+				</control>
+				<control type="label">
+					<left>0</left><top>448</top><width>100%</width><height>28</height>
+					<font>Body</font><align>left</align><textcolor>FFFFFFFF</textcolor>
+					<scroll>true</scroll><scrollspeed>11</scrollspeed><scrollout>true</scrollout><pauseatend>6000</pauseatend>
+					<label>[COLOR focus][B]$LOCALIZE[31030]:[/B][/COLOR] $INFO[ListItem.Set]</label>
+					<visible>!Integer.IsGreater(System.ScreenWidth,1800) + !String.IsEmpty(ListItem.Set) + ![Integer.IsGreater(ListItem.PlayCount,0) + String.IsEmpty(Window(Home).Property(collection_unwatched))]</visible>
+				</control>
+				<!-- Media Flags Block: Narrow (<=1800px) Full-Width Below Plot at top="480" -->
+				<control type="group">
+					<left>0</left><top>480</top><width>100%</width><height>180</height>
+					<visible>!Integer.IsGreater(System.ScreenWidth,1800)</visible>
+					<include>TwoPane_FlagsBlock_Narrow</include>
+				</control>
+	</include>
+</includes>

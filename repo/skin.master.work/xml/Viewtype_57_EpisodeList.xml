@@ -1,0 +1,755 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="View_57">
+        <control type="group">
+            <visible>Control.IsVisible(57) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+            <include>Anim_SlideLeft</include>
+            <control type="grouplist">
+                <left>96</left>
+                <top>770</top>
+                <right>96</right>
+                <height>44</height>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                    <include content="InfoPill">
+                        <param name="label">$LOCALIZE[31558]</param>
+                        <param name="bg">green</param>
+                        <param name="color">white</param>
+                        <param name="font">font10_bold</param>
+                        <param name="visible">String.Contains(ListItem.Status,returning) | String.Contains(ListItem.Status,continuing)</param>
+                    </include>
+                    <include content="InfoPill">
+                        <param name="label">$LOCALIZE[31557]</param>
+                        <param name="bg">glass_strong</param>
+                        <param name="color">text</param>
+                        <param name="font">font10_bold</param>
+                        <param name="visible">String.Contains(ListItem.Status,ended)</param>
+                    </include>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text2</textcolor>
+                        <label>$INFO[ListItem.Year]</label>
+                        <visible>!String.IsEmpty(ListItem.Year)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text5</textcolor>
+                        <label>|</label>
+                        <visible>Integer.IsGreater(ListItem.Duration(mins),0)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text2</textcolor>
+                        <label>$VAR[ItemDuration]</label>
+                        <visible>Integer.IsGreater(ListItem.Duration(mins),0)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text5</textcolor>
+                        <label>|</label>
+                        <visible>!String.IsEmpty(ListItem.Rating(imdb)) | !String.IsEmpty(ListItem.Rating(trakt))</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text2</textcolor>
+                        <label>IMDb $INFO[ListItem.Rating(imdb)]</label>
+                        <visible>!String.IsEmpty(ListItem.Rating(imdb))</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text2</textcolor>
+                        <label>Trakt $INFO[ListItem.Rating(trakt)]</label>
+                        <visible>!String.IsEmpty(ListItem.Rating(trakt))</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text5</textcolor>
+                        <label>|</label>
+                        <visible>!String.IsEmpty(ListItem.MPAA)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text2</textcolor>
+                        <label>$VAR[MasterWorkCleanMPAA]</label>
+                        <visible>!String.IsEmpty(ListItem.MPAA)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text5</textcolor>
+                        <label>|</label>
+                        <visible>!String.IsEmpty(ListItem.Genre)</visible>
+                    </control>
+                    <control type="label">
+                        <width>auto</width>
+                        <height>44</height>
+                        <font>font12</font>
+                        <textcolor>text3</textcolor>
+                        <label>$INFO[ListItem.Genre]</label>
+                        <visible>!String.IsEmpty(ListItem.Genre)</visible>
+                    </control>
+            </control>
+            <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                <left>96</left>
+                <top>830</top>
+                <right>96</right>
+                <height>124</height>
+                <font>font_body</font>
+                <textcolor>text3</textcolor>
+                <label>$INFO[ListItem.Plot]</label>
+<include>TextAutoScroll</include>
+</control>
+        </control>
+        <control type="group" id="9257">
+            <control type="fixedlist" id="57">
+                <left>72</left>
+                <top>140</top>
+                <right>0</right>
+                <height>620</height>
+                <orientation>horizontal</orientation>
+                <focusposition>0</focusposition>
+                <preloaditems>2</preloaditems>
+                <onup>9050</onup>
+                <onleft condition="Integer.IsEqual(Container(57).CurrentItem,1)">9050</onleft>
+                <ondown>Action(PageDown)</ondown>
+                <pagecontrol>60</pagecontrol>
+                <viewtype label="$LOCALIZE[31571]">bigwrap</viewtype>
+                <visible>!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + [Container.Content(movies) | Container.Content(tvshows) | Container.Content(episodes) | Container.Content(videos)]</visible>
+                <include>Anim_SlideUp</include>
+                <itemlayout width="990" height="600" condition="!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + ![String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:3) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),3:2) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),16:10)]">
+                    <control type="group">
+                        <left>24</left>
+                        <top>24</top>
+                        <control type="image">
+                            <width>960</width>
+                            <height>540</height>
+                            <texture diffuse="mask_landscape.png">default_landscape.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>960</width>
+                            <height>540</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><width>960</width><height>540</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <top>220</top>
+                            <width>960</width>
+                            <height>320</height>
+                            <texture diffuse="mask_landscape.png">grad_bottom.png</texture>
+                            <colordiffuse>E6000000</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>34</left>
+                            <top>270</top>
+                            <width>480</width>
+                            <height>160</height>
+                            <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                            <texture background="true">$VAR[ItemLogo]</texture>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>360</top>
+                            <width>892</width>
+                            <height>70</height>
+                            <font>font45_title</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+                        </control>
+                        <control type="image">
+                            <left>34</left>
+                            <top>452</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <texture border="20">pill44.png</texture>
+                            <colordiffuse>glass_strong</colordiffuse>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>452</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$VAR[ItemSE]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>200</left>
+                            <top>452</top>
+                            <width>726</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$VAR[ItemDuration]$INFO[ListItem.Premiered,  ·  ,]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>452</top>
+                            <width>892</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Year]$VAR[ItemDuration,  ·  ,]$INFO[ListItem.Rating,  ·  ★ ,]</label>
+                            <visible>String.IsEmpty(ListItem.Episode) | !Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>34</left>
+                            <top>506</top>
+                            <width>892</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+                        <control type="progress">
+                            <left>34</left>
+                            <top>506</top>
+                            <width>892</width>
+                            <height>6</height>
+                            <info>ListItem.Property(WatchedProgress)</info>
+                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+                        </control>
+                        <!-- Percentage watched (issue #7) -->
+                        <control type="group"><left>34</left><top>466</top><visible>!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkPct]%</label></control></control>
+                        <control type="image">
+                            <left>900</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                        </control>
+                        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                        <control type="image">
+                            <left>830</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <texture border="18" colordiffuse="red">pill44.png</texture>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>830</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>18</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture>buttons/play_fo.png</texture>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="990" height="600" condition="!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + ![String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:3) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),3:2) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),16:10)]">
+                    <control type="group">
+                        <left>24</left>
+                        <top>24</top>
+                        <animation effect="zoom" start="100" end="103" center="auto" time="200" tween="cubic" easing="out">Focus</animation>
+                        <animation effect="zoom" start="103" end="100" center="auto" time="160" tween="cubic" easing="out">UnFocus</animation>
+                        <control type="image">
+                            <width>960</width>
+                            <height>540</height>
+                            <texture diffuse="mask_landscape.png">default_landscape.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>960</width>
+                            <height>540</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><width>960</width><height>540</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <top>220</top>
+                            <width>960</width>
+                            <height>320</height>
+                            <texture diffuse="mask_landscape.png">grad_bottom.png</texture>
+                            <colordiffuse>E6000000</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>34</left>
+                            <top>270</top>
+                            <width>480</width>
+                            <height>160</height>
+                            <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                            <texture background="true">$VAR[ItemLogo]</texture>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>360</top>
+                            <width>892</width>
+                            <height>70</height>
+                            <font>font45_title</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+                        </control>
+                        <control type="image">
+                            <left>34</left>
+                            <top>452</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <texture border="20">pill44.png</texture>
+                            <colordiffuse>focus</colordiffuse>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>452</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>on_focus</textcolor>
+                            <selectedcolor>on_focus</selectedcolor>
+                            <label>$VAR[ItemSE]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>200</left>
+                            <top>452</top>
+                            <width>726</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$VAR[ItemDuration]$INFO[ListItem.Premiered,  ·  ,]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>452</top>
+                            <width>892</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Year]$VAR[ItemDuration,  ·  ,]$INFO[ListItem.Rating,  ·  ★ ,]</label>
+                            <visible>String.IsEmpty(ListItem.Episode) | !Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>34</left>
+                            <top>506</top>
+                            <width>892</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+                        <control type="progress">
+                            <left>34</left>
+                            <top>506</top>
+                            <width>892</width>
+                            <height>6</height>
+                            <info>ListItem.Property(WatchedProgress)</info>
+                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+                        </control>
+                        <!-- Percentage watched (issue #7) -->
+                        <control type="group"><left>34</left><top>466</top><visible>!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkPct]%</label></control></control>
+                        <control type="image">
+                            <left>900</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                        </control>
+                        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                        <control type="image">
+                            <left>830</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <texture border="18" colordiffuse="red">pill44.png</texture>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>830</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>18</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture>buttons/play_fo.png</texture>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="group">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>960</width>
+                            <height>540</height>
+                            <visible>Control.HasFocus(57)</visible>
+                            <include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include>
+                        </control>
+                    </control>
+                </focusedlayout>
+<itemlayout width="768" height="480" condition="!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + [String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:3) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),3:2) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),16:10)]">
+                    <control type="group">
+                        <left>24</left>
+                        <top>24</top>
+                        <control type="image">
+                            <width>740</width>
+                            <height>416</height>
+                            <texture diffuse="mask_landscape.png">default_landscape.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>740</width>
+                            <height>416</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><width>960</width><height>540</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <top>166</top>
+                            <width>740</width>
+                            <height>250</height>
+                            <texture diffuse="mask_landscape.png">grad_bottom.png</texture>
+                            <colordiffuse>E6000000</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>28</left>
+                            <top>180</top>
+                            <width>380</width>
+                            <height>130</height>
+                            <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                            <texture background="true">$VAR[ItemLogo]</texture>
+                        </control>
+                        <control type="label">
+                            <left>28</left>
+                            <top>248</top>
+                            <width>684</width>
+                            <height>70</height>
+                            <font>font45_title</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+                        </control>
+                        <control type="image">
+                            <left>34</left>
+                            <top>334</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <texture border="20">pill44.png</texture>
+                            <colordiffuse>glass_strong</colordiffuse>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>334</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$VAR[ItemSE]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>200</left>
+                            <top>334</top>
+                            <width>518</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$VAR[ItemDuration]$INFO[ListItem.Premiered,  ·  ,]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>334</top>
+                            <width>684</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Year]$VAR[ItemDuration,  ·  ,]$INFO[ListItem.Rating,  ·  ★ ,]</label>
+                            <visible>String.IsEmpty(ListItem.Episode) | !Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>34</left>
+                            <top>388</top>
+                            <width>684</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+                        <control type="progress">
+                            <left>34</left>
+                            <top>388</top>
+                            <width>684</width>
+                            <height>6</height>
+                            <info>ListItem.Property(WatchedProgress)</info>
+                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+                        </control>
+                        <!-- Percentage watched (issue #7) -->
+                        <control type="group"><left>34</left><top>348</top><visible>!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkPct]%</label></control></control>
+                        <control type="image">
+                            <left>680</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                        </control>
+                        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                        <control type="image">
+                            <left>610</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <texture border="18" colordiffuse="red">pill44.png</texture>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>610</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>18</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture>buttons/play_fo.png</texture>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="768" height="480" condition="!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + [String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:3) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),3:2) | String.IsEqual(Window(Home).Property(masterwork.screen.ratio),16:10)]">
+                    <control type="group">
+                        <left>24</left>
+                        <top>24</top>
+                        <animation effect="zoom" start="100" end="103" center="auto" time="200" tween="cubic" easing="out">Focus</animation>
+                        <animation effect="zoom" start="103" end="100" center="auto" time="160" tween="cubic" easing="out">UnFocus</animation>
+                        <control type="image">
+                            <width>740</width>
+                            <height>416</height>
+                            <texture diffuse="mask_landscape.png">default_landscape.png</texture>
+                        </control>
+                        <control type="image">
+                            <width>740</width>
+                            <height>416</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                        </control>
+                            <!-- 2.1.31: "Watched titles: dim" in the lists too -->
+                            <control type="image"><width>960</width><height>540</height><texture diffuse="mask_landscape.png">white.png</texture><colordiffuse>A6000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+                        <control type="image">
+                            <top>166</top>
+                            <width>740</width>
+                            <height>250</height>
+                            <texture diffuse="mask_landscape.png">grad_bottom.png</texture>
+                            <colordiffuse>E6000000</colordiffuse>
+                        </control>
+                        <control type="image">
+                            <left>28</left>
+                            <top>180</top>
+                            <width>380</width>
+                            <height>130</height>
+                            <aspectratio align="left" aligny="bottom">keep</aspectratio>
+                            <texture background="true">$VAR[ItemLogo]</texture>
+                        </control>
+                        <control type="label">
+                            <left>28</left>
+                            <top>248</top>
+                            <width>684</width>
+                            <height>70</height>
+                            <font>font45_title</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+                        </control>
+                        <control type="image">
+                            <left>34</left>
+                            <top>334</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <texture border="20">pill44.png</texture>
+                            <colordiffuse>focus</colordiffuse>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>334</top>
+                            <width>150</width>
+                            <height>40</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>on_focus</textcolor>
+                            <selectedcolor>on_focus</selectedcolor>
+                            <label>$VAR[ItemSE]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>200</left>
+                            <top>334</top>
+                            <width>518</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$VAR[ItemDuration]$INFO[ListItem.Premiered,  ·  ,]</label>
+                            <visible>!String.IsEmpty(ListItem.Episode) + Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>34</left>
+                            <top>334</top>
+                            <width>684</width>
+                            <height>40</height>
+                            <aligny>center</aligny>
+                            <font>font12</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Year]$VAR[ItemDuration,  ·  ,]$INFO[ListItem.Rating,  ·  ★ ,]</label>
+                            <visible>String.IsEmpty(ListItem.Episode) | !Integer.IsGreater(ListItem.Episode,0)</visible>
+                        </control>
+                        <control type="progress">
+                            <left>34</left>
+                            <top>388</top>
+                            <width>684</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+                        <control type="progress">
+                            <left>34</left>
+                            <top>388</top>
+                            <width>684</width>
+                            <height>6</height>
+                            <info>ListItem.Property(WatchedProgress)</info>
+                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+                        </control>
+                        <!-- Percentage watched (issue #7) -->
+                        <control type="group"><left>34</left><top>348</top><visible>!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkPct]%</label></control></control>
+                        <control type="image">
+                            <left>680</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0) | ListItem.IsSelected</visible>
+                        </control>
+                        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                        <control type="image">
+                            <left>610</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <texture border="18" colordiffuse="red">pill44.png</texture>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="label">
+                            <left>610</left>
+                            <top>20</top>
+                            <width>112</width>
+                            <height>38</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                            <visible>String.IsEqual(ListItem.DBType,tvshow) + Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0) + Integer.IsGreater(ListItem.Property(WatchedEpisodes),0)</visible>
+                        </control>
+                        <control type="image">
+                            <left>18</left>
+                            <top>18</top>
+                            <width>42</width>
+                            <height>42</height>
+                            <texture>buttons/play_fo.png</texture>
+                            <visible>ListItem.IsPlaying</visible>
+                        </control>
+                        <control type="group">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>740</width>
+                            <height>416</height>
+                            <visible>Control.HasFocus(57)</visible>
+                            <include>FocusedLandRing</include><include>FocusedLandGradientOverlay</include>
+                        </control>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </include>
+</includes>

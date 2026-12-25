@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="tvshows">
+    <name>Mystery TV Shows</name>
+    <rules>
+        <rule field="genre" operator="contains">
+            <value>Mystery</value>
+        </rule>
+    </rules>
+    <order direction="random">random</order>
+    <limit>9999</limit>
+</smartplaylist>

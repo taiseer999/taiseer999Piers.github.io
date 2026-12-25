@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MasterWork: home screen -->
+<window>
+    <defaultcontrol>9100</defaultcontrol>
+    <!-- First time: write the default menu; once per session: select the start tab -->
+    <!-- boxes with 2 GB memory or less get the light mode once (Skin settings > Advanced) -->
+    <onload>RunScript(special://skin/scripts/playlists.py)</onload>
+    <onload>RunScript(special://skin/scripts/search.py,sync)</onload>
+    <onload>ClearProperty(masterwork.kids.ok,home)</onload>
+    <onload condition="!String.IsEmpty(Window(home).Property(masterwork.started)) + [[Skin.HasSetting(masterwork.lite) + String.IsEmpty(Skin.String(masterwork.lite.built))] | [!Skin.HasSetting(masterwork.lite) + !String.IsEmpty(Skin.String(masterwork.lite.built))]]">RunScript(special://skin/scripts/settings.py,litebuild)</onload>
+    <onload condition="Skin.HasSetting(masterwork.trailer.test)">Skin.Reset(masterwork.trailer.test)</onload>   <!-- old test switch, no longer in Skin settings -->
+    <!-- 1.31.58: bigger posters without the names under them (once; switch back in Skin settings) -->
+    <onload condition="String.IsEmpty(Skin.String(masterwork.posters.big))">Skin.SetBool(masterwork.posterlabels.hide)</onload>
+    <onload condition="String.IsEmpty(Skin.String(masterwork.posters.big))">Skin.SetString(masterwork.posters.big,1)</onload>
+    <!-- the one-time jobs of a new installation run one after the other in startup.py; this one stays for a video
+         add-on installed later -->
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEmpty(Skin.String(masterwork.homepos))">Control.SetFocus(9000,$INFO[Skin.String(masterwork.homepos)])</onload>
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onload>
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onload>
+    <onload condition="!String.IsEmpty(Window(home).Property(masterwork.started)) + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !$EXP[MasterWorkPanel]">SetFocus(9101)</onload>
+    <onload condition="$EXP[MasterWorkPPlay] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9401)</onload>
+    <onload condition="$EXP[MasterWorkPPlay] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9421)</onload>
+    <onload condition="[!$EXP[MasterWorkAnyRow] | $EXP[MasterWorkPanel]] + $EXP[MasterWorkBarLeft]">SetFocus(9000)</onload>
+    <onload condition="[!$EXP[MasterWorkAnyRow] | $EXP[MasterWorkPanel]] + $EXP[MasterWorkBarRight]">SetFocus(9001)</onload>
+    <onload condition="[!$EXP[MasterWorkAnyRow] | $EXP[MasterWorkPanel]] + $EXP[MasterWorkBarBottom]">SetFocus(9002)</onload>
+    <onload condition="[!$EXP[MasterWorkAnyRow] | $EXP[MasterWorkPanel]] + $EXP[MasterWorkBarTop]">SetFocus(9003)</onload>
+    <!-- once per Kodi start, one Python start: key maps, rating logos, Calendar / Sport tabs, then the background helper
+         (calendar, sport, updates, Tonight for you, poster colour, subtitles). After a skin update masterwork.started is cleared so it runs again. -->
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started))">RunScript(special://skin/scripts/startup.py)</onload>
+
+    <!-- poster trailers are switched off for now (set the skin setting masterwork.trailers.menu to bring them back) -->
+    <onload condition="!Skin.HasSetting(masterwork.trailers.menu)">Skin.Reset(masterwork.posterfocus)</onload>
+    <onload condition="!Skin.HasSetting(masterwork.trailers.menu)">Skin.Reset(masterwork.trailer.test)</onload>
+    <!-- the very first time: the setup assistant (the most important settings and logins) -->
+    <onload>SetProperty(masterwork.started,1,home)</onload>
+    <onload>SetProperty(masterwork.load.4,1,home)</onload>
+    <onload>SetProperty(masterwork.load.5,1,home)</onload>
+    <onload>SetProperty(masterwork.load.6,1,home)</onload>
+    <onload>SetProperty(masterwork.load.7,1,home)</onload>
+    <onload>SetProperty(masterwork.load.8,1,home)</onload>
+    <onload>SetProperty(masterwork.load.9,1,home)</onload>
+    <onload>SetProperty(masterwork.load.10,1,home)</onload>
+    <onload>SetProperty(masterwork.load.11,1,home)</onload>
+    <onload>SetProperty(masterwork.load.12,1,home)</onload>
+    <onload>SetProperty(masterwork.load.13,1,home)</onload>
+    <onload>SetProperty(masterwork.load.14,1,home)</onload>
+    <onload>SetProperty(masterwork.load.15,1,home)</onload>
+    <onload>ClearProperty(masterwork.tall.scrolled,home)</onload>
+    <onload>ClearProperty(masterwork.tall.page,home)</onload>
+    <controls>
+        <include>MasterWorkHomeMarkers</include>
+        <!-- ============ Poster focus trailer ============
+             The video is drawn behind the whole skin: it has to come first and no opaque
+             control may cover it, so while a trailer plays the background is only drawn around it. -->
+        <control type="videowindow">
+            <depth>-0.80</depth>
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEmpty(Window(home).Property(masterwork.trailer.zoom))</visible>
+        </control>
+        <control type="videowindow"><depth>-0.80</depth><left>-48</left><top>-27</top><width>2016</width><height>1134</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),105)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-96</left><top>-54</top><width>2112</width><height>1188</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),110)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-144</left><top>-81</top><width>2208</width><height>1242</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),115)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-192</left><top>-108</top><width>2304</width><height>1296</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),120)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-240</left><top>-135</top><width>2400</width><height>1350</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),125)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-288</left><top>-162</top><width>2496</width><height>1404</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),130)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-317</left><top>-178</top><width>2554</width><height>1436</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),133)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-336</left><top>-189</top><width>2592</width><height>1458</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),135)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-384</left><top>-216</top><width>2688</width><height>1512</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),140)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-432</left><top>-243</top><width>2784</width><height>1566</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),145)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>-480</left><top>-270</top><width>2880</width><height>1620</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),150)</visible></control>
+        <control type="videowindow">
+            <depth>-0.80</depth>
+            <left>640</left>
+            <top>0</top>
+            <width>1280</width>
+            <height>720</height>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEmpty(Window(home).Property(masterwork.trailer.zoom))</visible>
+        </control>
+        <control type="videowindow"><depth>-0.80</depth><left>608</left><top>-18</top><width>1344</width><height>756</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),105)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>576</left><top>-36</top><width>1392</width><height>792</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),110)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>544</left><top>-54</top><width>1472</width><height>828</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),115)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>512</left><top>-72</top><width>1536</width><height>864</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),120)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>480</left><top>-90</top><width>1600</width><height>900</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),125)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>448</left><top>-108</top><width>1664</width><height>936</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),130)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>429</left><top>-119</top><width>1702</width><height>958</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),133)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>416</left><top>-126</top><width>1728</width><height>972</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),135)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>384</left><top>-144</top><width>1792</width><height>1008</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),140)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>352</left><top>-162</top><width>1856</width><height>1044</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),145)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>320</left><top>-180</top><width>1920</width><height>100%</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop) + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),150)</visible></control>
+        <control type="videowindow">
+            <depth>-0.80</depth>
+            <left>960</left>
+            <top>60</top>
+            <width>880</width>
+            <height>495</height>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEmpty(Window(home).Property(masterwork.trailer.zoom))</visible>
+        </control>
+        <control type="videowindow"><depth>-0.80</depth><left>938</left><top>48</top><width>924</width><height>520</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),105)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>916</left><top>36</top><width>968</width><height>544</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),110)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>894</left><top>23</top><width>1012</width><height>569</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),115)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>872</left><top>11</top><width>1056</width><height>594</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),120)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>850</left><top>-2</top><width>1100</width><height>619</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),125)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>828</left><top>-14</top><width>1144</width><height>644</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),130)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>815</left><top>-21</top><width>1200</width><height>658</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),133)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>806</left><top>-26</top><width>1188</width><height>668</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),135)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>784</left><top>-39</top><width>1232</width><height>693</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),140)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>762</left><top>-51</top><width>1276</width><height>718</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),145)</visible></control>
+        <control type="videowindow"><depth>-0.80</depth><left>740</left><top>-63</top><width>1320</width><height>742</height><visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + String.IsEqual(Window(home).Property(masterwork.trailer.zoom),150)</visible></control>
+        <!-- ============ Backdrop ============ -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>!$EXP[MasterWorkTrailerBg]</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>640</width>
+            <height>100%</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop)</visible>
+        </control>
+        <control type="image">
+            <left>640</left>
+            <top>720</top>
+            <width>1280</width>
+            <height>360</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),hero) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo + !Skin.HasSetting(masterwork.fullbackdrop)</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>60</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>555</top>
+            <width>100%</width>
+            <height>525</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>60</top>
+            <width>960</width>
+            <height>495</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo</visible>
+        </control>
+        <control type="image">
+            <left>1840</left>
+            <top>60</top>
+            <width>80</width>
+            <height>495</height>
+            <texture>white.png</texture>
+            <colordiffuse>bg</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo</visible>
+        </control>
+        <control type="group">
+            <visible>!$EXP[MasterWorkTrailerBg]</visible>
+            <animation effect="fade" start="0" end="100" time="400">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="600">Hidden</animation>
+            <animation effect="fade" start="0" end="100" time="600">WindowOpen</animation>
+            <!-- Netflix style (setting off): picture shrinks into the top-right corner -->
+            
+            <include>HomeBackdrops</include>
+        </control>
+        <control type="group">
+            <visible>!String.IsEqual(Skin.String(masterwork.posterfocus),window) | !$EXP[MasterWorkTrailerBg]</visible>
+            <include>BackdropFades</include>
+        </control>
+        <control type="group">
+            <visible>false</visible>
+            <!-- left edge of the picture melts into the background: a long soft fade, and a second one close to the edge
+                 so no line of the picture shows there -->
+            <control type="image">
+                <left>624</left>
+                <top>0</top>
+                <width>820</width>
+                <height>730</height>
+                <texture>grad_left.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>624</left>
+                <top>0</top>
+                <width>360</width>
+                <height>730</height>
+                <texture>grad_left.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <!-- bottom edge of the picture melts into the background, the same way -->
+            <control type="image">
+                <left>640</left>
+                <top>180</top>
+                <width>1280</width>
+                <height>544</height>
+                <texture>grad_bottom.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>640</left>
+                <top>470</top>
+                <width>1280</width>
+                <height>254</height>
+                <texture>grad_bottom.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>640</left>
+                <top>718</top>
+                <width>1280</width>
+                <height>8</height>
+                <texture>white.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>640</left>
+                <top>0</top>
+                <width>1280</width>
+                <height>160</height>
+                <texture>grad_top.png</texture>
+                <colordiffuse>bg_60</colordiffuse>
+            </control>
+        </control>
+        <!-- Poster focus "trailer window with soft edge" -->
+        <control type="group">
+            <visible>String.IsEqual(Skin.String(masterwork.posterfocus),window) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo</visible>
+            <animation effect="fade" start="0" end="100" time="600">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="300">Hidden</animation>
+            <control type="image">
+                <left>958</left>
+                <top>60</top>
+                <width>360</width>
+                <height>495</height>
+                <texture>grad_left.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>1640</left>
+                <top>60</top>
+                <width>202</width>
+                <height>495</height>
+                <texture flipx="true">grad_left.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>960</left>
+                <top>58</top>
+                <width>880</width>
+                <height>170</height>
+                <texture>grad_top.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+            <control type="image">
+                <left>960</left>
+                <top>297</top>
+                <width>880</width>
+                <height>260</height>
+                <texture>grad_bottom.png</texture>
+                <colordiffuse>bg</colordiffuse>
+            </control>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>grad_bottom.png</texture>
+            <colordiffuse>bg_90</colordiffuse>
+        </control>
+        <include>MasterWorkPanelBg</include>
+
+        <control type="group"><visible>Skin.HasSetting(masterwork.home.glow)</visible><include>PosterTint</include></control>
+        <include>SeasonDecor</include>
+        <!-- ============ Hero + rows (slide right while the side menu is open) ============ -->
+        <control type="group">
+            
+
+            <control type="group">
+                <visible>!$EXP[MasterWorkPanel]</visible>
+                <include>Anim_SlideLeft</include>
+                <include>HomeHero</include>
+            </control>
+
+            <!-- Wide / Landscape Widget Stack (unconditional coords, native vertical grouplist scroll) -->
+            <control type="grouplist" id="9100">
+                <include>Anim_SlideUp</include>
+                <left>108</left>
+                <bottom>62</bottom>
+                <right>92</right>
+                <height>478</height>
+                <orientation>vertical</orientation>
+                <itemgap>0</itemgap>
+                <scrolltime tween="cubic" easing="out">260</scrolltime>
+                <onleft>9090</onleft>
+                <onright>9092</onright>
+                <visible>!$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+                <onload condition="String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">ReloadSkin</onload>
+                <include>HomeRowsWide</include>
+            </control>
+            <!-- Tall / Portrait Widget Stack (reserves x=0..544 for FentasticPlus left details panel, native vertical grouplist scroll) -->
+                        <!-- Non-interactive Next-Widget Peek Bar (Wide Home, fixed left=92 top=1026, hides automatically on last row) -->
+            <control type="group">
+                <left>92</left>
+                <bottom>22</bottom>
+                <width>1760</width>
+                <height>34</height>
+                <visible>!$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !String.IsEmpty(Control.GetLabel(9199))</visible>
+                <control type="image"><left>0</left><top>7</top><width>20</width><height>20</height><aspectratio>keep</aspectratio><colordiffuse>focus</colordiffuse><texture>icons/arrow_down.png</texture></control>
+                <control type="label" id="9199"><left>30</left><top>0</top><width>1730</width><height>34</height><font>font12_bold</font><textcolor>text2</textcolor><aligny>center</aligny><label>$VAR[MasterWorkNextWidgetLabel]</label></control>
+            </control>
+            <!-- Tall (4:5) 4-row paged widget stack: jumps 4 rows per page (1744px) so row 5/9/13 lands at top slot 1 -->
+            <control type="group">
+                <left>644</left>
+                <left condition="!$EXP[MasterWorkBarLeft]">564</left>
+                <top>84</top>
+                <right>36</right>
+                <bottom>56</bottom>
+                <visible>!$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+                <control type="grouplist" id="9101">
+                    <include>Anim_SlideUp</include>
+                    <left>0</left>
+                    <top>0</top>
+                    <right>0</right>
+                    <height>6800</height>
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <scrolltime tween="cubic" easing="out">260</scrolltime>
+                    <animation effect="slide" start="0,0" end="0,-1744" time="260" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(masterwork.tall.page),1)">Conditional</animation>
+                    <animation effect="slide" start="0,0" end="0,-3488" time="260" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(masterwork.tall.page),2)">Conditional</animation>
+                    <animation effect="slide" start="0,0" end="0,-5232" time="260" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(masterwork.tall.page),3)">Conditional</animation>
+                    <onleft>9090</onleft>
+                    <onright>9092</onright>
+                    <onload condition="!String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">ReloadSkin</onload>
+                    <include>HomeRowsTall</include>
+                </control>
+            </control>
+
+            <!-- Tall (4:5) Top Peek Bar (shown above row 1 when scrolled onto Page 2, 3, or 4) -->
+            <control type="group">
+                <left>644</left>
+                <left condition="!$EXP[MasterWorkBarLeft]">564</left>
+                <top>28</top>
+                <right>36</right>
+                <height>38</height>
+                <visible>!$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !String.IsEmpty(Window(home).Property(masterwork.tall.page))</visible>
+                <control type="image">
+                    <left>0</left><top>9</top><width>20</width><height>20</height>
+                    <aspectratio>keep</aspectratio>
+                    <colordiffuse>focus</colordiffuse>
+                    <texture flipy="true">icons/arrow_down.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left><top>0</top><right>20</right><height>38</height>
+                    <font>font12_bold</font>
+                    <textcolor>text2</textcolor>
+                    <aligny>center</aligny>
+                    <label>$LOCALIZE[31086]</label>
+                    <visible>String.IsEqual(Window(home).Property(masterwork.tall.page),1)</visible>
+                </control>
+                <control type="label">
+                    <left>30</left><top>0</top><right>20</right><height>38</height>
+                    <font>font12_bold</font>
+                    <textcolor>text2</textcolor>
+                    <aligny>center</aligny>
+                    <label>$LOCALIZE[31087]</label>
+                    <visible>String.IsEqual(Window(home).Property(masterwork.tall.page),2)</visible>
+                </control>
+                <control type="label">
+                    <left>30</left><top>0</top><right>20</right><height>38</height>
+                    <font>font12_bold</font>
+                    <textcolor>text2</textcolor>
+                    <aligny>center</aligny>
+                    <label>$LOCALIZE[31090]</label>
+                    <visible>String.IsEqual(Window(home).Property(masterwork.tall.page),3)</visible>
+                </control>
+            </control>
+
+            <!-- Tall (4:5) Bottom Peek Bar (shown when more widget pages exist below) -->
+            <control type="group">
+                <left>644</left>
+                <left condition="!$EXP[MasterWorkBarLeft]">564</left>
+                <bottom>14</bottom>
+                <right>36</right>
+                <height>38</height>
+                <visible>!$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + $EXP[MasterWorkW5Has] + String.IsEmpty(Window(home).Property(masterwork.tall.page))</visible>
+                <control type="image">
+                    <left>0</left><top>9</top><width>20</width><height>20</height>
+                    <aspectratio>keep</aspectratio>
+                    <colordiffuse>focus</colordiffuse>
+                    <texture>icons/arrow_down.png</texture>
+                </control>
+                <control type="label">
+                    <left>30</left><top>0</top><right>20</right><height>38</height>
+                    <font>font12_bold</font>
+                    <textcolor>text2</textcolor>
+                    <aligny>center</aligny>
+                    <label>$LOCALIZE[31085]</label>
+                </control>
+            </control>
+
+            
+            <!-- Calendar / TV / Sport / Add-ons / Settings / Power tab without rows of its own: its own screen -->
+            <include>MasterWorkTabPanels</include>
+
+            <!-- Shown when the tab has no widgets (or none of them has content) -->
+            <control type="group">
+                <left>160</left>
+                <top>620</top>
+                <visible>!Control.IsVisible(9991) + ![String.IsEqual(Container(9000).ListItem.Property(tab),kids) | String.IsEqual(Container(9001).ListItem.Property(tab),kids) | String.IsEqual(Container(9002).ListItem.Property(tab),kids) | String.IsEqual(Container(9003).ListItem.Property(tab),kids)] + !$EXP[MasterWorkPanel] + ![$EXP[MasterWorkW1Has] | $EXP[MasterWorkW2Has] | $EXP[MasterWorkW3Has] | $EXP[MasterWorkW4Has] | $EXP[MasterWorkW5Has] | $EXP[MasterWorkW6Has] | $EXP[MasterWorkW7Has] | $EXP[MasterWorkW8Has] | $EXP[MasterWorkW9Has] | $EXP[MasterWorkW10Has] | $EXP[MasterWorkW11Has] | $EXP[MasterWorkW12Has] | $EXP[MasterWorkW13Has] | $EXP[MasterWorkW14Has] | $EXP[MasterWorkW15Has]]</visible>
+                <animation effect="fade" start="0" end="100" time="300" delay="1500">Visible</animation>
+                <control type="label">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>1400</width>
+                    <height>48</height>
+                    <font>font_mainmenu_small</font>
+                    <label>$LOCALIZE[31088]</label>
+                </control>
+                <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                    <left>0</left>
+                    <top>56</top>
+                    <width>1100</width>
+                    <height>120</height>
+                    <font>font_body</font>
+                    <label>$LOCALIZE[31104]</label>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.rows.set))</visible>
+<include>TextAutoScroll</include>
+</control>
+                <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                    <left>0</left>
+                    <top>56</top>
+                    <width>1100</width>
+                    <height>120</height>
+                    <font>font_body</font>
+                    <label>$LOCALIZE[31089]</label>
+                    <visible>!String.IsEmpty(Window(home).Property(masterwork.rows.set))</visible>
+<include>TextAutoScroll</include>
+</control>
+
+            </control>
+        </control>
+
+        <!-- ============ Side menu ============ -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>820</width>
+            <height>100%</height>
+            <texture>grad_left.png</texture>
+            <colordiffuse>bg_98</colordiffuse>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+            <visible>false</visible>
+        </control>
+        <control type="group">
+            <include>Anim_Window</include>
+            <control type="image">
+                <left>36</left>
+                <top>64</top>
+                <width>48</width>
+                <height>48</height>
+                <texture colordiffuse="text">icons/logo.png</texture>
+                <visible>!$EXP[MasterWorkPanel] + !$EXP[MasterWorkBarLeft] + !$EXP[MasterWorkBarTop]</visible>
+            </control>
+            <control type="group"><visible>[Control.HasFocus(9000) | Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003)]</visible>
+                <include>SeasonBadge</include>
+            </control>
+            <control type="label">
+                <left>100</left>
+                <top>62</top>
+                <width>280</width>
+                <height>52</height>
+                <font>font27_title</font>
+                <label>[B]MasterWork[/B]</label>
+                <visible>[Control.HasFocus(9000) | Control.HasFocus(9001) | Control.HasFocus(9002) | Control.HasFocus(9003)] + !System.HasVisibleModalDialog</visible>
+            </control>
+            <!-- Focus proxy id=9090: Left widget edge exit -> focuses 9000 ONLY when Left dock is active, else wraps active row to end -->
+            <control type="button" id="9090">
+                <left>0</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkBarLeft]">SetFocus(9000)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + $EXP[MasterWorkPSearch]">SetFocus(9370)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + $EXP[MasterWorkPAdd]">SetFocus(9340)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + $EXP[MasterWorkPSet]">SetFocus(9350)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + $EXP[MasterWorkPPow]">SetFocus(9360)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + !$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarLeft] + !String.IsEmpty(Window(home).Property(masterwork.row))">Control.Move($INFO[Window(home).Property(masterwork.row)],-1)</onfocus>
+            </control>
+            <!-- Focus proxy id=9092: Right edge exit -> focuses 9001 when Right dock is active, else wraps active panel/row to item #1 -->
+            <control type="button" id="9092">
+                <left>2</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkBarRight]">SetFocus(9001)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + $EXP[MasterWorkPSearch]">SetFocus(9370)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + $EXP[MasterWorkPAdd]">SetFocus(9340)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + $EXP[MasterWorkPSet]">SetFocus(9350)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + $EXP[MasterWorkPPow]">SetFocus(9360)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + !$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + !$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarRight] + !$EXP[MasterWorkPanel] + !String.IsEmpty(Window(home).Property(masterwork.row))">Control.SetFocus($INFO[Window(home).Property(masterwork.row)],0,absolute)</onfocus>
+            </control>
+            <!-- Wrap-around proxy id=9091: second press on dock wraps cleanly to active page/widgets (never traps focus!) -->
+            <control type="button" id="9091">
+                <left>4</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkPSearch]">SetFocus(9370)</onfocus>
+                <onfocus condition="$EXP[MasterWorkPAdd]">SetFocus(9340)</onfocus>
+                <onfocus condition="$EXP[MasterWorkPSet]">SetFocus(9350)</onfocus>
+                <onfocus condition="$EXP[MasterWorkPPow]">SetFocus(9360)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkPanel] + !$EXP[MasterWorkBarTop] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkPanel] + !$EXP[MasterWorkBarTop] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarLeft] + !$EXP[MasterWorkPanel] + !String.IsEmpty(Window(home).Property(masterwork.row))">Control.Move($INFO[Window(home).Property(masterwork.row)],-1)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarRight] + !$EXP[MasterWorkPanel] + !String.IsEmpty(Window(home).Property(masterwork.row))">Control.SetFocus($INFO[Window(home).Property(masterwork.row)],0,absolute)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8215)">SetFocus(8215)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8115)">SetFocus(8115)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8214)">SetFocus(8214)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8114)">SetFocus(8114)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8213)">SetFocus(8213)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8113)">SetFocus(8113)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8212)">SetFocus(8212)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8112)">SetFocus(8112)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8211)">SetFocus(8211)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8111)">SetFocus(8111)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8210)">SetFocus(8210)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8110)">SetFocus(8110)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8209)">SetFocus(8209)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8109)">SetFocus(8109)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8208)">SetFocus(8208)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8108)">SetFocus(8108)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8207)">SetFocus(8207)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8107)">SetFocus(8107)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8206)">SetFocus(8206)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8106)">SetFocus(8106)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8205)">SetFocus(8205)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8105)">SetFocus(8105)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8204)">SetFocus(8204)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8104)">SetFocus(8104)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8203)">SetFocus(8203)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8103)">SetFocus(8103)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8202)">SetFocus(8202)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8102)">SetFocus(8102)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8201)">SetFocus(8201)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + Control.IsVisible(8101)">SetFocus(8101)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop] + $EXP[MasterWorkForYouRow]">SetFocus(8091)</onfocus>
+            </control>
+            <!-- Top-of-content proxy id=9093: pressing Up on top row/tiles focuses Top dock 9003, else returns to active content -->
+            <control type="button" id="9093">
+                <left>6</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkBarTop]">SetFocus(9003)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarTop] + $EXP[MasterWorkPSearch]">SetFocus(9370)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarTop] + $EXP[MasterWorkPAdd]">SetFocus(9340)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarTop] + $EXP[MasterWorkPSet]">SetFocus(9350)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarTop] + $EXP[MasterWorkPPow]">SetFocus(9360)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarTop] + !$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarTop] + !$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onfocus>
+            </control>
+            <!-- Bottom-of-content proxy id=9094: pressing Down on bottom row/tiles focuses Bottom dock 9002, else returns to active content -->
+            <control type="button" id="9094">
+                <left>8</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkBarBottom]">SetFocus(9002)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarBottom] + $EXP[MasterWorkPSearch]">SetFocus(9370)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarBottom] + $EXP[MasterWorkPAdd]">SetFocus(9340)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarBottom] + $EXP[MasterWorkPSet]">SetFocus(9350)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarBottom] + $EXP[MasterWorkPPow]">SetFocus(9360)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarBottom] + !$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkBarBottom] + !$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onfocus>
+            </control>
+            <!-- Dock-to-content proxy id=9095: enters Search (9370), Add-ons (9340), Settings (9350), Power (9360), or Widgets (9100/9101) -->
+            <control type="button" id="9095">
+                <left>10</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkPSearch]">SetFocus(9370)</onfocus>
+            <onfocus condition="$EXP[MasterWorkPPlay] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9401)</onfocus>
+            <onfocus condition="$EXP[MasterWorkPPlay] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9421)</onfocus>
+                <onfocus condition="$EXP[MasterWorkPAdd]">SetFocus(9340)</onfocus>
+                <onfocus condition="$EXP[MasterWorkPSet]">SetFocus(9350)</onfocus>
+                <onfocus condition="$EXP[MasterWorkPPow]">SetFocus(9360)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkPanel] + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onfocus>
+                <onfocus condition="!$EXP[MasterWorkPanel] + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onfocus>
+            </control>
+
+            <!-- Active-dock proxy id=9096: pressing Back anywhere on Home focuses whichever edge dock (9000..9003) is active -->
+            <control type="button" id="9096">
+                <left>12</left><top>0</top><width>2</width><height>2</height>
+                <label> </label>
+                <texturefocus colordiffuse="01FFFFFF">white.png</texturefocus>
+                <texturenofocus colordiffuse="01FFFFFF">white.png</texturenofocus>
+                <onfocus condition="$EXP[MasterWorkBarLeft]">SetFocus(9000)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarRight]">SetFocus(9001)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarBottom]">SetFocus(9002)</onfocus>
+                <onfocus condition="$EXP[MasterWorkBarTop]">SetFocus(9003)</onfocus>
+            </control>
+                        <!-- 9000 VERTICAL DOCK (4 themes: Translucent / Accent / White / Black) -->
+            <control type="group">
+                <left>0</left>
+                <centertop>50%</centertop>
+                <width>280</width>
+                <height>800</height>
+                <visible>$EXP[MasterWorkBarLeft]</visible>
+
+                <!-- Mode 1: Translucent (default "") -->
+                <control type="image"><left>0</left><top>20</top><width>84</width><height>760</height><texture>dock_left_compact.png</texture><colordiffuse>E60B1119</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>20</top><width>84</width><height>760</height><texture>dock_left_compact_edge.png</texture><colordiffuse>38FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>280</width><height>800</height><texture>dock_left_expanded.png</texture><colordiffuse>FF000000</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>280</width><height>800</height><texture>dock_left_expanded_edge.png</texture><colordiffuse>59FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9000)</visible></control>
+
+                <!-- Mode 2: Accent ("accent") -->
+                <control type="image"><left>0</left><top>20</top><width>84</width><height>760</height><texture>dock_left_compact.png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>20</top><width>84</width><height>760</height><texture>dock_left_compact_edge.png</texture><colordiffuse>33FFFFFF</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>280</width><height>800</height><texture>dock_left_expanded.png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>280</width><height>800</height><texture>dock_left_expanded_edge.png</texture><colordiffuse>40FFFFFF</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + Control.HasFocus(9000)</visible></control>
+
+                <!-- Mode 3: White ("white") -->
+                <control type="image"><left>0</left><top>20</top><width>84</width><height>760</height><texture>dock_left_compact.png</texture><colordiffuse>FFF4F6F9</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + !Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>20</top><width>84</width><height>760</height><texture>dock_left_compact_edge.png</texture><colordiffuse>26000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + !Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>280</width><height>800</height><texture>dock_left_expanded.png</texture><colordiffuse>FFF4F6F9</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + Control.HasFocus(9000)</visible></control>
+                <control type="image"><left>0</left><top>0</top><width>280</width><height>800</height><texture>dock_left_expanded_edge.png</texture><colordiffuse>33000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + Control.HasFocus(9000)</visible></control>
+
+                <!-- Mode 4: Classic Pure Black (verbatim from 0b8c2eb) -->
+                <control type="group">
+                    <visible>String.IsEqual(Skin.String(masterwork.dock.theme),black)</visible>
+                    <control type="image"><left>-20</left><top>64</top><width>104</width><height>672</height><texture border="20">rr20.png</texture><colordiffuse>FF000000</colordiffuse><visible>!Control.HasFocus(9000)</visible></control>
+                    <control type="image"><left>-20</left><top>64</top><width>300</width><height>672</height><texture border="20">rr20.png</texture><colordiffuse>FF000000</colordiffuse><visible>Control.HasFocus(9000)</visible></control>
+                    <control type="image"><left>0</left><top>16</top><width>48</width><height>48</height><colordiffuse>FF000000</colordiffuse><texture>caelestia_fillet_tl.png</texture></control>
+                    <control type="image"><left>0</left><top>736</top><width>48</width><height>48</height><colordiffuse>FF000000</colordiffuse><texture>caelestia_fillet_bl.png</texture></control>
+                </control>
+
+                <control type="list" id="9000">
+                    <left>0</left><top>64</top><width>280</width><height>672</height>
+                    <orientation>vertical</orientation><itemgap>0</itemgap>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onright>9095</onright>
+                    <onleft>9091</onleft>
+                    <itemlayout width="280" height="84">
+                        <control type="image"><left>26</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>26</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>34</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFB8C2CC">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>34</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>34</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>80</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>left</align><aligny>center</aligny><textcolor>FFB8C2CC</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>80</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>left</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>80</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>left</align><aligny>center</aligny><textcolor>FF0B1119</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                    </itemlayout>
+                    <focusedlayout width="280" height="84">
+                        <control type="image"><left>16</left><top>16</top><width>248</width><height>52</height><texture border="20" colordiffuse="focus">rr20.png</texture><visible>Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>16</left><top>16</top><width>248</width><height>52</height><texture border="20" colordiffuse="FF000000">rr20.png</texture><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>34</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>34</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>80</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>left</align><aligny>center</aligny><textcolor>on_focus</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>80</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>left</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>26</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="focus">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9000) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>26</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FF000000">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9000) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                    </focusedlayout>
+                    <content><include>HomeMenuItems</include></content>
+                </control>
+            </control>
+
+            <!-- 9001 VERTICAL DOCK (4 themes: Translucent / Accent / White / Black) -->
+            <control type="group">
+                <right>0</right>
+                <centertop>50%</centertop>
+                <width>280</width>
+                <height>800</height>
+                <visible>$EXP[MasterWorkBarRight]</visible>
+
+                <!-- Mode 1: Translucent (default "") -->
+                <control type="image"><right>0</right><top>20</top><width>84</width><height>760</height><texture>dock_right_compact.png</texture><colordiffuse>E60B1119</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>20</top><width>84</width><height>760</height><texture>dock_right_compact_edge.png</texture><colordiffuse>38FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>0</top><width>280</width><height>800</height><texture>dock_right_expanded.png</texture><colordiffuse>FF000000</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>0</top><width>280</width><height>800</height><texture>dock_right_expanded_edge.png</texture><colordiffuse>59FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9001)</visible></control>
+
+                <!-- Mode 2: Accent ("accent") -->
+                <control type="image"><right>0</right><top>20</top><width>84</width><height>760</height><texture>dock_right_compact.png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>20</top><width>84</width><height>760</height><texture>dock_right_compact_edge.png</texture><colordiffuse>33FFFFFF</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>0</top><width>280</width><height>800</height><texture>dock_right_expanded.png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>0</top><width>280</width><height>800</height><texture>dock_right_expanded_edge.png</texture><colordiffuse>40FFFFFF</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent) + Control.HasFocus(9001)</visible></control>
+
+                <!-- Mode 3: White ("white") -->
+                <control type="image"><right>0</right><top>20</top><width>84</width><height>760</height><texture>dock_right_compact.png</texture><colordiffuse>FFF4F6F9</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + !Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>20</top><width>84</width><height>760</height><texture>dock_right_compact_edge.png</texture><colordiffuse>26000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + !Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>0</top><width>280</width><height>800</height><texture>dock_right_expanded.png</texture><colordiffuse>FFF4F6F9</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + Control.HasFocus(9001)</visible></control>
+                <control type="image"><right>0</right><top>0</top><width>280</width><height>800</height><texture>dock_right_expanded_edge.png</texture><colordiffuse>33000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white) + Control.HasFocus(9001)</visible></control>
+
+                <!-- Mode 4: Classic Pure Black (verbatim from 0b8c2eb) -->
+                <control type="group">
+                    <visible>String.IsEqual(Skin.String(masterwork.dock.theme),black)</visible>
+                    <control type="image"><right>-20</right><top>64</top><width>104</width><height>672</height><texture border="20">rr20.png</texture><colordiffuse>FF000000</colordiffuse><visible>!Control.HasFocus(9001)</visible></control>
+                    <control type="image"><right>-20</right><top>64</top><width>300</width><height>672</height><texture border="20">rr20.png</texture><colordiffuse>FF000000</colordiffuse><visible>Control.HasFocus(9001)</visible></control>
+                    <control type="image"><right>0</right><top>16</top><width>48</width><height>48</height><colordiffuse>FF000000</colordiffuse><texture>caelestia_fillet_tr.png</texture></control>
+                    <control type="image"><right>0</right><top>736</top><width>48</width><height>48</height><colordiffuse>FF000000</colordiffuse><texture>caelestia_fillet_br.png</texture></control>
+                </control>
+
+                <control type="list" id="9001">
+                    <right>0</right><top>64</top><width>280</width><height>672</height>
+                    <orientation>vertical</orientation><itemgap>0</itemgap>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onleft>9095</onleft>
+                    <onright>9091</onright>
+                    <itemlayout width="280" height="84">
+                        <control type="image"><left>222</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>222</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>214</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFB8C2CC">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>214</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>214</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>20</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>right</align><aligny>center</aligny><textcolor>FFB8C2CC</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>20</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>right</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>20</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>right</align><aligny>center</aligny><textcolor>FF0B1119</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                    </itemlayout>
+                    <focusedlayout width="280" height="84">
+                        <control type="image"><left>16</left><top>16</top><width>248</width><height>52</height><texture border="20" colordiffuse="focus">rr20.png</texture><visible>Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>16</left><top>16</top><width>248</width><height>52</height><texture border="20" colordiffuse="FF000000">rr20.png</texture><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>214</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>214</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>20</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>right</align><aligny>center</aligny><textcolor>on_focus</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>20</left><top>14</top><width>180</width><height>56</height><font>font_mainmenu_small</font><align>right</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>222</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="focus">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9001) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>222</left><top>26</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="FF000000">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9001) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                    </focusedlayout>
+                    <content><include>HomeMenuItems</include></content>
+                </control>
+            </control>
+
+            <!-- 9002 HORIZONTAL DOCK (4 themes: Translucent / Accent / White / Black) -->
+            <control type="group">
+                <visible>$EXP[MasterWorkBarBottom]</visible>
+
+                <!-- Mode 1: Translucent -->
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom.png</texture><colordiffuse>E60B1119</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9002)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom_edge.png</texture><colordiffuse>38FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9002)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom.png</texture><colordiffuse>FF000000</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9002)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom_edge.png</texture><colordiffuse>59FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9002)</visible></control>
+
+                <!-- Mode 2: Accent -->
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom.png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom_edge.png</texture><colordiffuse>38FFFFFF</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+
+                <!-- Mode 3: White -->
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom.png</texture><colordiffuse>FFF4F6F9</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><bottom>0</bottom><width>1392</width><height>76</height><texture>dock_bottom_edge.png</texture><colordiffuse>26000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+
+                <!-- Mode 4: Classic Pure Black -->
+                <control type="group">
+                    <centerleft>50%</centerleft>
+                    <bottom>0</bottom>
+                    <width>1408</width>
+                    <height>76</height>
+                    <visible>String.IsEqual(Skin.String(masterwork.dock.theme),black)</visible>
+                    <control type="image"><left>48</left><bottom>-20</bottom><width>1312</width><height>96</height><texture border="20">rr20.png</texture><colordiffuse>FF000000</colordiffuse></control>
+                    <control type="image"><left>0</left><bottom>0</bottom><width>48</width><height>48</height><texture>caelestia_fillet_tr.png</texture><colordiffuse>FF000000</colordiffuse></control>
+                    <control type="image"><left>1360</left><bottom>0</bottom><width>48</width><height>48</height><texture>caelestia_fillet_tl.png</texture><colordiffuse>FF000000</colordiffuse></control>
+                </control>
+
+                <control type="list" id="9002">
+                    <centerleft>50%</centerleft><bottom>0</bottom><width>1312</width><height>76</height>
+                    <orientation>horizontal</orientation><itemgap>0</itemgap>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <onup>9095</onup>
+                    <ondown>9091</ondown>
+                    <itemlayout width="164" height="76">
+                        <control type="image"><left>10</left><top>24</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="FFB8C2CC">$INFO[ListItem.Icon]</texture><visible>!String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>10</left><top>24</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>10</left><top>24</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>42</left><top>10</top><width>114</width><height>56</height><font>font_pi_sub</font><align>center</align><aligny>center</aligny><textcolor>FFB8C2CC</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>!String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>42</left><top>10</top><width>114</width><height>56</height><font>font_pi_sub</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>42</left><top>10</top><width>114</width><height>56</height><font>font_pi_sub</font><align>center</align><aligny>center</aligny><textcolor>FF0B1119</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                    </itemlayout>
+                    <focusedlayout width="164" height="76">
+                        <control type="image"><left>12</left><top>12</top><width>140</width><height>52</height><texture border="20" colordiffuse="focus">rr20.png</texture><visible>Control.HasFocus(9002) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>12</left><top>12</top><width>140</width><height>52</height><texture border="20" colordiffuse="FF000000">rr20.png</texture><visible>Control.HasFocus(9002) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>10</left><top>24</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture><visible>!String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>10</left><top>24</top><width>28</width><height>28</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>42</left><top>10</top><width>114</width><height>56</height><font>font_pi_sub</font><align>center</align><aligny>center</aligny><textcolor>on_focus</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>!String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>42</left><top>10</top><width>114</width><height>56</height><font>font_pi_sub</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                    </focusedlayout>
+                    <content><include>HomeMenuItems</include></content>
+                </control>
+            </control>
+
+            <!-- 9003 HORIZONTAL DOCK (4 themes: Translucent / Accent / White / Black) -->
+            <control type="group">
+                <visible>$EXP[MasterWorkBarTop]</visible>
+
+                <!-- Mode 1: Translucent -->
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_half.png</texture><colordiffuse>E60B1119</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9003)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_edge_half.png</texture><colordiffuse>38FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + !Control.HasFocus(9003)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_half.png</texture><colordiffuse>FF000000</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9003)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_edge_half.png</texture><colordiffuse>59FFFFFF</colordiffuse><visible>String.IsEmpty(Skin.String(masterwork.dock.theme)) + Control.HasFocus(9003)</visible></control>
+
+                <!-- Mode 2: Accent -->
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_half.png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_edge_half.png</texture><colordiffuse>38FFFFFF</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+
+                <!-- Mode 3: White -->
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_half.png</texture><colordiffuse>FFF4F6F9</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                <control type="image"><centerleft>50%</centerleft><top>0</top><width>736</width><height>76</height><texture>dock_top_edge_half.png</texture><colordiffuse>26000000</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+
+                <!-- Mode 4: Classic Pure Black -->
+                <control type="group">
+                    <centerleft>50%</centerleft>
+                    <top>0</top>
+                    <width>752</width>
+                    <height>76</height>
+                    <visible>String.IsEqual(Skin.String(masterwork.dock.theme),black)</visible>
+                    <control type="image"><left>48</left><top>-20</top><width>656</width><height>96</height><texture border="20">rr20.png</texture><colordiffuse>FF000000</colordiffuse></control>
+                    <control type="image"><left>0</left><top>0</top><width>48</width><height>48</height><texture>caelestia_fillet_br.png</texture><colordiffuse>FF000000</colordiffuse></control>
+                    <control type="image"><left>704</left><top>0</top><width>48</width><height>48</height><texture>caelestia_fillet_bl.png</texture><colordiffuse>FF000000</colordiffuse></control>
+                </control>
+
+                <control type="list" id="9003">
+                    <centerleft>50%</centerleft><top>0</top><width>656</width><height>76</height>
+                    <orientation>horizontal</orientation><itemgap>0</itemgap>
+                    <scrolltime tween="cubic" easing="out">220</scrolltime>
+                    <ondown>9095</ondown>
+                    <onup>9091</onup>
+                    <itemlayout width="82" height="76">
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="FFB8C2CC">$INFO[ListItem.Icon]</texture><visible>!String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>FFB8C2CC</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>!String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>FF0B1119</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                    </itemlayout>
+                    <focusedlayout width="82" height="76">
+                        <control type="image"><left>1</left><top>6</top><width>80</width><height>62</height><texture border="20" colordiffuse="focus">rr20.png</texture><visible>Control.HasFocus(9003) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>1</left><top>6</top><width>80</width><height>62</height><texture border="20" colordiffuse="FF000000">rr20.png</texture><visible>Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="on_focus">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9003) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="focus">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9003) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="FF0B1119">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[ListItem.Icon]</texture><visible>Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="image"><left>28</left><top>12</top><width>26</width><height>26</height><aspectratio>keep</aspectratio><texture colordiffuse="FF000000">$INFO[ListItem.Icon]</texture><visible>!Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>on_focus</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>Control.HasFocus(9003) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>focus</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>!Control.HasFocus(9003) + !String.IsEqual(Skin.String(masterwork.dock.theme),accent) + !String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>FF0B1119</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>!Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),white)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                        <control type="label"><left>2</left><top>40</top><width>78</width><height>24</height><font>font_dock</font><align>center</align><aligny>center</aligny><textcolor>FF000000</textcolor><label>$VAR[MasterWorkShortMenuLabel]</label><visible>!Control.HasFocus(9003) + String.IsEqual(Skin.String(masterwork.dock.theme),accent)</visible></control>
+                    </focusedlayout>
+                    <content><include>HomeMenuItems</include></content>
+                </control>
+            </control>
+
+        </control>
+
+        <!-- TEST (only with the trailer test switch): what Kodi thinks about the video -->
+        <control type="label">
+            <left>40</left>
+            <top>4</top>
+            <width>1880</width>
+            <height>30</height>
+            <font>rows_btn</font>
+            <textcolor>FFFFD54A</textcolor>
+            <label>[B]TEST[/B]  mode: $INFO[Skin.String(masterwork.posterfocus)]  |  eigen: $INFO[Window(home).Property(masterwork.trailer.playing)]  |  [COLOR FF9EE7FF]$INFO[Window(home).Property(masterwork.trailer.dbg)][/COLOR]  |  decoder: $INFO[Player.Process(videodecoder)] $INFO[Player.Process(videohwdecoder),HW ,]  |  $INFO[Player.Process(videowidth)]x$INFO[Player.Process(videoheight)]</label>
+            <visible>Skin.HasSetting(masterwork.trailer.test)</visible>
+        </control>
+        <include>ClockWeather</include>
+        <include>MasterWorkNowBar</include>
+    </controls>
+</window>

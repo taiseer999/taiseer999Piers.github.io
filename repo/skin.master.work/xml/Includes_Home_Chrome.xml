@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <variable name="MasterWorkUpNextTitle">
+        <value condition="!String.IsEmpty(Window.Property(tvshowtitle))">$INFO[Window.Property(tvshowtitle)]</value>
+        <value>$INFO[Window.Property(title)]</value>
+    </variable>
+    <!-- 2.1.13: a streaming service tile is always one logo on a calm dark card: the skin's own logo, else the service's
+         wide logo, else its icon (a tile with its own picture and a logo on top showed two logos) -->
+    <variable name="MasterWorkSvcLogo">
+        <value condition="!String.IsEmpty(ListItem.Property(svclogo))">$INFO[ListItem.Property(svclogo)]</value>
+        <value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
+        <value>$INFO[ListItem.Icon]</value>
+    </variable>
+    <!-- 3.0.15 (#40): the dark tile behind a picture only shows under a real poster/landscape or when there is no picture;
+         a folder or add-on with its own icon (often transparent) sits straight on the background -->
+    <expression name="MasterWorkPosterTile">!String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster)) | [String.IsEmpty(ListItem.Art(thumb)) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]]</expression>
+    <!-- 3.1.3: a streaming service card (logo on a dark card): the art behind it is not drawn at all, so it cannot shine
+         through when the row is dimmed (the dark card only covered it; at 45 % in a dimmed row both logos showed) -->
+    <expression name="MasterWorkSvcCard">!String.IsEmpty(ListItem.Property(svclogo)) | !String.IsEmpty(ListItem.Property(masterwork_open))</expression>
+    <expression name="MasterWorkLandTile">!String.IsEmpty(ListItem.Art(landscape)) | !String.IsEmpty(ListItem.Art(tvshow.landscape)) | !String.IsEmpty(ListItem.Art(fanart)) | !String.IsEmpty(ListItem.Art(tvshow.fanart)) | !String.IsEmpty(ListItem.Property(Fanart_Image)) | !String.IsEmpty(ListItem.ChannelName) | [String.IsEmpty(ListItem.Art(thumb)) + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]]</expression>
+    <expression name="MasterWorkForYouRow">false</expression>
+    <expression name="MasterWorkSportRow">!String.IsEmpty(Window(home).Property(masterwork.hs.show)) + !Skin.HasSetting(masterwork.hs.off)</expression>
+    <expression name="MasterWorkTrailerOn">!String.IsEmpty(Skin.String(masterwork.posterfocus)) + !String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + Player.HasVideo</expression>
+    <expression name="MasterWorkTrailerBg">$EXP[MasterWorkTrailerOn] + !String.IsEqual(Skin.String(masterwork.posterfocus),expand)</expression>
+    <expression name="MasterWorkAnyRow">$EXP[MasterWorkRow8101] | $EXP[MasterWorkRow8201] | $EXP[MasterWorkRow8102] | $EXP[MasterWorkRow8202] | $EXP[MasterWorkRow8103] | $EXP[MasterWorkRow8203] | $EXP[MasterWorkRow8104] | $EXP[MasterWorkRow8204] | $EXP[MasterWorkRow8105] | $EXP[MasterWorkRow8205] | $EXP[MasterWorkRow8106] | $EXP[MasterWorkRow8206] | $EXP[MasterWorkRow8107] | $EXP[MasterWorkRow8207] | $EXP[MasterWorkRow8108] | $EXP[MasterWorkRow8208] | $EXP[MasterWorkRow8109] | $EXP[MasterWorkRow8209] | $EXP[MasterWorkRow8110] | $EXP[MasterWorkRow8210] | $EXP[MasterWorkRow8111] | $EXP[MasterWorkRow8211] | $EXP[MasterWorkRow8112] | $EXP[MasterWorkRow8212] | $EXP[MasterWorkRow8113] | $EXP[MasterWorkRow8213] | $EXP[MasterWorkRow8114] | $EXP[MasterWorkRow8214] | $EXP[MasterWorkRow8115] | $EXP[MasterWorkRow8215] | $EXP[MasterWorkRow8301] | $EXP[MasterWorkRow8311] | $EXP[MasterWorkRow8302] | $EXP[MasterWorkRow8312] | $EXP[MasterWorkRow8303] | $EXP[MasterWorkRow8313] | $EXP[MasterWorkRow8304] | $EXP[MasterWorkRow8314] | $EXP[MasterWorkRow8305] | $EXP[MasterWorkRow8315] | $EXP[MasterWorkRow8306] | $EXP[MasterWorkRow8316] | $EXP[MasterWorkRow8307] | $EXP[MasterWorkRow8317] | $EXP[MasterWorkRow8308] | $EXP[MasterWorkRow8318] | $EXP[MasterWorkRow8309] | $EXP[MasterWorkRow8319] | $EXP[MasterWorkRow8310] | $EXP[MasterWorkRow8320] | $EXP[MasterWorkRow8321] | $EXP[MasterWorkRow8326] | $EXP[MasterWorkRow8322] | $EXP[MasterWorkRow8327] | $EXP[MasterWorkRow8323] | $EXP[MasterWorkRow8328] | $EXP[MasterWorkRow8324] | $EXP[MasterWorkRow8329] | $EXP[MasterWorkRow8325] | $EXP[MasterWorkRow8330]</expression>
+
+    <!-- MasterWork 1.30.116: each row condition is worked out ONCE per frame by these empty groups;
+         the rest of Home asks Control.IsVisible(id) instead of repeating the long expression. -->
+    <include name="MasterWorkHomeMarkers">
+        <control type="group" id="9901"><visible>$EXP[MasterWorkRow8101]</visible></control>
+        <control type="group" id="9902"><visible>$EXP[MasterWorkRow8102]</visible></control>
+        <control type="group" id="9903"><visible>$EXP[MasterWorkRow8103]</visible></control>
+        <control type="group" id="9904"><visible>$EXP[MasterWorkRow8104]</visible></control>
+        <control type="group" id="9905"><visible>$EXP[MasterWorkRow8105]</visible></control>
+        <control type="group" id="9906"><visible>$EXP[MasterWorkRow8106]</visible></control>
+        <control type="group" id="9907"><visible>$EXP[MasterWorkRow8107]</visible></control>
+        <control type="group" id="9908"><visible>$EXP[MasterWorkRow8108]</visible></control>
+        <control type="group" id="9909"><visible>$EXP[MasterWorkRow8109]</visible></control>
+        <control type="group" id="9910"><visible>$EXP[MasterWorkRow8110]</visible></control>
+        <control type="group" id="9911"><visible>$EXP[MasterWorkRow8201]</visible></control>
+        <control type="group" id="9912"><visible>$EXP[MasterWorkRow8202]</visible></control>
+        <control type="group" id="9913"><visible>$EXP[MasterWorkRow8203]</visible></control>
+        <control type="group" id="9914"><visible>$EXP[MasterWorkRow8204]</visible></control>
+        <control type="group" id="9915"><visible>$EXP[MasterWorkRow8205]</visible></control>
+        <control type="group" id="9916"><visible>$EXP[MasterWorkRow8206]</visible></control>
+        <control type="group" id="9917"><visible>$EXP[MasterWorkRow8207]</visible></control>
+        <control type="group" id="9918"><visible>$EXP[MasterWorkRow8208]</visible></control>
+        <control type="group" id="9919"><visible>$EXP[MasterWorkRow8209]</visible></control>
+        <control type="group" id="9920"><visible>$EXP[MasterWorkRow8210]</visible></control>
+        <control type="group" id="9921"><visible>$EXP[MasterWorkRow8111]</visible></control>
+        <control type="group" id="9922"><visible>$EXP[MasterWorkRow8112]</visible></control>
+        <control type="group" id="9923"><visible>$EXP[MasterWorkRow8113]</visible></control>
+        <control type="group" id="9924"><visible>$EXP[MasterWorkRow8114]</visible></control>
+        <control type="group" id="9925"><visible>$EXP[MasterWorkRow8115]</visible></control>
+        <control type="group" id="9926"><visible>$EXP[MasterWorkRow8211]</visible></control>
+        <control type="group" id="9927"><visible>$EXP[MasterWorkRow8212]</visible></control>
+        <control type="group" id="9928"><visible>$EXP[MasterWorkRow8213]</visible></control>
+        <control type="group" id="9929"><visible>$EXP[MasterWorkRow8214]</visible></control>
+        <control type="group" id="9930"><visible>$EXP[MasterWorkRow8215]</visible></control>
+        <control type="group" id="9931"><visible>$EXP[MasterWorkRow8301]</visible></control>
+        <control type="group" id="9932"><visible>$EXP[MasterWorkRow8311]</visible></control>
+        <control type="group" id="9933"><visible>$EXP[MasterWorkRow8302]</visible></control>
+        <control type="group" id="9934"><visible>$EXP[MasterWorkRow8312]</visible></control>
+        <control type="group" id="9935"><visible>$EXP[MasterWorkRow8303]</visible></control>
+        <control type="group" id="9936"><visible>$EXP[MasterWorkRow8313]</visible></control>
+        <control type="group" id="9937"><visible>$EXP[MasterWorkRow8304]</visible></control>
+        <control type="group" id="9938"><visible>$EXP[MasterWorkRow8314]</visible></control>
+        <control type="group" id="9939"><visible>$EXP[MasterWorkRow8305]</visible></control>
+        <control type="group" id="9940"><visible>$EXP[MasterWorkRow8315]</visible></control>
+        <control type="group" id="9941"><visible>$EXP[MasterWorkRow8306]</visible></control>
+        <control type="group" id="9942"><visible>$EXP[MasterWorkRow8316]</visible></control>
+        <control type="group" id="9943"><visible>$EXP[MasterWorkRow8307]</visible></control>
+        <control type="group" id="9944"><visible>$EXP[MasterWorkRow8317]</visible></control>
+        <control type="group" id="9945"><visible>$EXP[MasterWorkRow8308]</visible></control>
+        <control type="group" id="9946"><visible>$EXP[MasterWorkRow8318]</visible></control>
+        <control type="group" id="9947"><visible>$EXP[MasterWorkRow8309]</visible></control>
+        <control type="group" id="9948"><visible>$EXP[MasterWorkRow8319]</visible></control>
+        <control type="group" id="9949"><visible>$EXP[MasterWorkRow8310]</visible></control>
+        <control type="group" id="9950"><visible>$EXP[MasterWorkRow8320]</visible></control>
+        <control type="group" id="9951"><visible>$EXP[MasterWorkRow8321]</visible></control>
+        <control type="group" id="9952"><visible>$EXP[MasterWorkRow8326]</visible></control>
+        <control type="group" id="9953"><visible>$EXP[MasterWorkRow8322]</visible></control>
+        <control type="group" id="9954"><visible>$EXP[MasterWorkRow8327]</visible></control>
+        <control type="group" id="9955"><visible>$EXP[MasterWorkRow8323]</visible></control>
+        <control type="group" id="9956"><visible>$EXP[MasterWorkRow8328]</visible></control>
+        <control type="group" id="9957"><visible>$EXP[MasterWorkRow8324]</visible></control>
+        <control type="group" id="9958"><visible>$EXP[MasterWorkRow8329]</visible></control>
+        <control type="group" id="9959"><visible>$EXP[MasterWorkRow8325]</visible></control>
+        <control type="group" id="9960"><visible>$EXP[MasterWorkRow8330]</visible></control>
+        <control type="group" id="9988"><visible>$EXP[MasterWorkSportRow]</visible></control>
+        <control type="group" id="9989"><visible>$EXP[MasterWorkForYouRow]</visible></control>
+        <control type="group" id="9990"><visible>[String.IsEqual(Window(home).Property(masterwork.row),8091) + $EXP[MasterWorkForYouRow]] | [String.IsEqual(Window(home).Property(masterwork.row),8090) + $EXP[MasterWorkSportRow]] | [String.IsEqual(Window(home).Property(masterwork.row),8101) + Control.IsVisible(9901)] | [String.IsEqual(Window(home).Property(masterwork.row),8201) + Control.IsVisible(9911)] | [String.IsEqual(Window(home).Property(masterwork.row),8102) + Control.IsVisible(9902)] | [String.IsEqual(Window(home).Property(masterwork.row),8202) + Control.IsVisible(9912)] | [String.IsEqual(Window(home).Property(masterwork.row),8103) + Control.IsVisible(9903)] | [String.IsEqual(Window(home).Property(masterwork.row),8203) + Control.IsVisible(9913)] | [String.IsEqual(Window(home).Property(masterwork.row),8104) + Control.IsVisible(9904)] | [String.IsEqual(Window(home).Property(masterwork.row),8204) + Control.IsVisible(9914)] | [String.IsEqual(Window(home).Property(masterwork.row),8105) + Control.IsVisible(9905)] | [String.IsEqual(Window(home).Property(masterwork.row),8205) + Control.IsVisible(9915)] | [String.IsEqual(Window(home).Property(masterwork.row),8106) + Control.IsVisible(9906)] | [String.IsEqual(Window(home).Property(masterwork.row),8206) + Control.IsVisible(9916)] | [String.IsEqual(Window(home).Property(masterwork.row),8107) + Control.IsVisible(9907)] | [String.IsEqual(Window(home).Property(masterwork.row),8207) + Control.IsVisible(9917)] | [String.IsEqual(Window(home).Property(masterwork.row),8108) + Control.IsVisible(9908)] | [String.IsEqual(Window(home).Property(masterwork.row),8208) + Control.IsVisible(9918)] | [String.IsEqual(Window(home).Property(masterwork.row),8109) + Control.IsVisible(9909)] | [String.IsEqual(Window(home).Property(masterwork.row),8209) + Control.IsVisible(9919)] | [String.IsEqual(Window(home).Property(masterwork.row),8110) + Control.IsVisible(9910)] | [String.IsEqual(Window(home).Property(masterwork.row),8210) + Control.IsVisible(9920)] | [String.IsEqual(Window(home).Property(masterwork.row),8111) + Control.IsVisible(9921)] | [String.IsEqual(Window(home).Property(masterwork.row),8211) + Control.IsVisible(9926)] | [String.IsEqual(Window(home).Property(masterwork.row),8112) + Control.IsVisible(9922)] | [String.IsEqual(Window(home).Property(masterwork.row),8212) + Control.IsVisible(9927)] | [String.IsEqual(Window(home).Property(masterwork.row),8113) + Control.IsVisible(9923)] | [String.IsEqual(Window(home).Property(masterwork.row),8213) + Control.IsVisible(9928)] | [String.IsEqual(Window(home).Property(masterwork.row),8114) + Control.IsVisible(9924)] | [String.IsEqual(Window(home).Property(masterwork.row),8214) + Control.IsVisible(9929)] | [String.IsEqual(Window(home).Property(masterwork.row),8115) + Control.IsVisible(9925)] | [String.IsEqual(Window(home).Property(masterwork.row),8215) + Control.IsVisible(9930)]</visible></control>
+        <control type="group" id="9991"><visible>!$EXP[MasterWorkPanel] + [Control.IsVisible(9901) | Control.IsVisible(9911) | Control.IsVisible(9902) | Control.IsVisible(9912) | Control.IsVisible(9903) | Control.IsVisible(9913) | Control.IsVisible(9904) | Control.IsVisible(9914) | Control.IsVisible(9905) | Control.IsVisible(9915) | Control.IsVisible(9906) | Control.IsVisible(9916) | Control.IsVisible(9907) | Control.IsVisible(9917) | Control.IsVisible(9908) | Control.IsVisible(9918) | Control.IsVisible(9909) | Control.IsVisible(9919) | Control.IsVisible(9910) | Control.IsVisible(9920) | Control.IsVisible(9921) | Control.IsVisible(9922) | Control.IsVisible(9923) | Control.IsVisible(9924) | Control.IsVisible(9925) | Control.IsVisible(9926) | Control.IsVisible(9927) | Control.IsVisible(9928) | Control.IsVisible(9929) | Control.IsVisible(9930)]</visible></control>
+    </include>
+    <variable name="MasterWorkHomeFanart">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8301) | [String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + String.IsEmpty(Window(home).Property(masterwork.row))]] + !String.IsEmpty(Container(8301).ListItem.Art(fanart))">$INFO[Container(8301).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8301) | [String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + String.IsEmpty(Window(home).Property(masterwork.row))]] + !String.IsEmpty(Container(8301).ListItem.Art(tvshow.fanart))">$INFO[Container(8301).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8401) + !String.IsEmpty(Container(8401).ListItem.Art(fanart))">$INFO[Container(8401).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8401) + !String.IsEmpty(Container(8401).ListItem.Art(tvshow.fanart))">$INFO[Container(8401).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8302)] + !String.IsEmpty(Container(8302).ListItem.Art(fanart))">$INFO[Container(8302).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8302)] + !String.IsEmpty(Container(8302).ListItem.Art(tvshow.fanart))">$INFO[Container(8302).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8402) + !String.IsEmpty(Container(8402).ListItem.Art(fanart))">$INFO[Container(8402).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8402) + !String.IsEmpty(Container(8402).ListItem.Art(tvshow.fanart))">$INFO[Container(8402).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8303)] + !String.IsEmpty(Container(8303).ListItem.Art(fanart))">$INFO[Container(8303).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8303)] + !String.IsEmpty(Container(8303).ListItem.Art(tvshow.fanart))">$INFO[Container(8303).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8403) + !String.IsEmpty(Container(8403).ListItem.Art(fanart))">$INFO[Container(8403).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8403) + !String.IsEmpty(Container(8403).ListItem.Art(tvshow.fanart))">$INFO[Container(8403).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8304)] + !String.IsEmpty(Container(8304).ListItem.Art(fanart))">$INFO[Container(8304).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8304)] + !String.IsEmpty(Container(8304).ListItem.Art(tvshow.fanart))">$INFO[Container(8304).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8404) + !String.IsEmpty(Container(8404).ListItem.Art(fanart))">$INFO[Container(8404).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8404) + !String.IsEmpty(Container(8404).ListItem.Art(tvshow.fanart))">$INFO[Container(8404).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8305)] + !String.IsEmpty(Container(8305).ListItem.Art(fanart))">$INFO[Container(8305).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8305)] + !String.IsEmpty(Container(8305).ListItem.Art(tvshow.fanart))">$INFO[Container(8305).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8405) + !String.IsEmpty(Container(8405).ListItem.Art(fanart))">$INFO[Container(8405).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8405) + !String.IsEmpty(Container(8405).ListItem.Art(tvshow.fanart))">$INFO[Container(8405).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8306)] + !String.IsEmpty(Container(8306).ListItem.Art(fanart))">$INFO[Container(8306).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8306)] + !String.IsEmpty(Container(8306).ListItem.Art(tvshow.fanart))">$INFO[Container(8306).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8406) + !String.IsEmpty(Container(8406).ListItem.Art(fanart))">$INFO[Container(8406).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8406) + !String.IsEmpty(Container(8406).ListItem.Art(tvshow.fanart))">$INFO[Container(8406).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8307)] + !String.IsEmpty(Container(8307).ListItem.Art(fanart))">$INFO[Container(8307).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8307)] + !String.IsEmpty(Container(8307).ListItem.Art(tvshow.fanart))">$INFO[Container(8307).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8407) + !String.IsEmpty(Container(8407).ListItem.Art(fanart))">$INFO[Container(8407).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8407) + !String.IsEmpty(Container(8407).ListItem.Art(tvshow.fanart))">$INFO[Container(8407).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8308)] + !String.IsEmpty(Container(8308).ListItem.Art(fanart))">$INFO[Container(8308).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8308)] + !String.IsEmpty(Container(8308).ListItem.Art(tvshow.fanart))">$INFO[Container(8308).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8408) + !String.IsEmpty(Container(8408).ListItem.Art(fanart))">$INFO[Container(8408).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8408) + !String.IsEmpty(Container(8408).ListItem.Art(tvshow.fanart))">$INFO[Container(8408).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8309)] + !String.IsEmpty(Container(8309).ListItem.Art(fanart))">$INFO[Container(8309).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8309)] + !String.IsEmpty(Container(8309).ListItem.Art(tvshow.fanart))">$INFO[Container(8309).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8409) + !String.IsEmpty(Container(8409).ListItem.Art(fanart))">$INFO[Container(8409).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8409) + !String.IsEmpty(Container(8409).ListItem.Art(tvshow.fanart))">$INFO[Container(8409).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8310)] + !String.IsEmpty(Container(8310).ListItem.Art(fanart))">$INFO[Container(8310).ListItem.Art(fanart)]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8310)] + !String.IsEmpty(Container(8310).ListItem.Art(tvshow.fanart))">$INFO[Container(8310).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8410) + !String.IsEmpty(Container(8410).ListItem.Art(fanart))">$INFO[Container(8410).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8410) + !String.IsEmpty(Container(8410).ListItem.Art(tvshow.fanart))">$INFO[Container(8410).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8101) + Control.IsVisible(9901) + $EXP[MasterWorkW1HasBg]">$VAR[MasterWorkW1Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8201) + Control.IsVisible(9911) + $EXP[MasterWorkW1HasBg]">$VAR[MasterWorkW1Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8102) + Control.IsVisible(9902) + $EXP[MasterWorkW2HasBg]">$VAR[MasterWorkW2Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8202) + Control.IsVisible(9912) + $EXP[MasterWorkW2HasBg]">$VAR[MasterWorkW2Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8103) + Control.IsVisible(9903) + $EXP[MasterWorkW3HasBg]">$VAR[MasterWorkW3Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8203) + Control.IsVisible(9913) + $EXP[MasterWorkW3HasBg]">$VAR[MasterWorkW3Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8104) + Control.IsVisible(9904) + $EXP[MasterWorkW4HasBg]">$VAR[MasterWorkW4Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8204) + Control.IsVisible(9914) + $EXP[MasterWorkW4HasBg]">$VAR[MasterWorkW4Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8105) + Control.IsVisible(9905) + $EXP[MasterWorkW5HasBg]">$VAR[MasterWorkW5Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8205) + Control.IsVisible(9915) + $EXP[MasterWorkW5HasBg]">$VAR[MasterWorkW5Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8106) + Control.IsVisible(9906) + $EXP[MasterWorkW6HasBg]">$VAR[MasterWorkW6Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8206) + Control.IsVisible(9916) + $EXP[MasterWorkW6HasBg]">$VAR[MasterWorkW6Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8107) + Control.IsVisible(9907) + $EXP[MasterWorkW7HasBg]">$VAR[MasterWorkW7Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8207) + Control.IsVisible(9917) + $EXP[MasterWorkW7HasBg]">$VAR[MasterWorkW7Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8108) + Control.IsVisible(9908) + $EXP[MasterWorkW8HasBg]">$VAR[MasterWorkW8Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8208) + Control.IsVisible(9918) + $EXP[MasterWorkW8HasBg]">$VAR[MasterWorkW8Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8109) + Control.IsVisible(9909) + $EXP[MasterWorkW9HasBg]">$VAR[MasterWorkW9Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8209) + Control.IsVisible(9919) + $EXP[MasterWorkW9HasBg]">$VAR[MasterWorkW9Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8110) + Control.IsVisible(9910) + $EXP[MasterWorkW10HasBg]">$VAR[MasterWorkW10Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8210) + Control.IsVisible(9920) + $EXP[MasterWorkW10HasBg]">$VAR[MasterWorkW10Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8111) + Control.IsVisible(9921) + $EXP[MasterWorkW11HasBg]">$VAR[MasterWorkW11Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8211) + Control.IsVisible(9926) + $EXP[MasterWorkW11HasBg]">$VAR[MasterWorkW11Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8112) + Control.IsVisible(9922) + $EXP[MasterWorkW12HasBg]">$VAR[MasterWorkW12Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8212) + Control.IsVisible(9927) + $EXP[MasterWorkW12HasBg]">$VAR[MasterWorkW12Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8113) + Control.IsVisible(9923) + $EXP[MasterWorkW13HasBg]">$VAR[MasterWorkW13Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8213) + Control.IsVisible(9928) + $EXP[MasterWorkW13HasBg]">$VAR[MasterWorkW13Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8114) + Control.IsVisible(9924) + $EXP[MasterWorkW14HasBg]">$VAR[MasterWorkW14Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8214) + Control.IsVisible(9929) + $EXP[MasterWorkW14HasBg]">$VAR[MasterWorkW14Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8115) + Control.IsVisible(9925) + $EXP[MasterWorkW15HasBg]">$VAR[MasterWorkW15Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8215) + Control.IsVisible(9930) + $EXP[MasterWorkW15HasBg]">$VAR[MasterWorkW15Bg]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8091) + $EXP[MasterWorkForYouRow]">$INFO[Container(8091).ListItem.Property(fanart)]$INFO[Container(8091).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8101) + Control.IsVisible(9901) + !String.IsEmpty(Container(8101).ListItem.Art(fanart))">$INFO[Container(8101).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8101) + Control.IsVisible(9901)">$INFO[Container(8101).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8201) + Control.IsVisible(9911) + !String.IsEmpty(Container(8201).ListItem.Art(fanart))">$INFO[Container(8201).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8201) + Control.IsVisible(9911)">$INFO[Container(8201).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8102) + Control.IsVisible(9902) + !String.IsEmpty(Container(8102).ListItem.Art(fanart))">$INFO[Container(8102).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8102) + Control.IsVisible(9902)">$INFO[Container(8102).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8202) + Control.IsVisible(9912) + !String.IsEmpty(Container(8202).ListItem.Art(fanart))">$INFO[Container(8202).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8202) + Control.IsVisible(9912)">$INFO[Container(8202).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8103) + Control.IsVisible(9903) + !String.IsEmpty(Container(8103).ListItem.Art(fanart))">$INFO[Container(8103).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8103) + Control.IsVisible(9903)">$INFO[Container(8103).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8203) + Control.IsVisible(9913) + !String.IsEmpty(Container(8203).ListItem.Art(fanart))">$INFO[Container(8203).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8203) + Control.IsVisible(9913)">$INFO[Container(8203).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8104) + Control.IsVisible(9904) + !String.IsEmpty(Container(8104).ListItem.Art(fanart))">$INFO[Container(8104).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8104) + Control.IsVisible(9904)">$INFO[Container(8104).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8204) + Control.IsVisible(9914) + !String.IsEmpty(Container(8204).ListItem.Art(fanart))">$INFO[Container(8204).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8204) + Control.IsVisible(9914)">$INFO[Container(8204).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8105) + Control.IsVisible(9905) + !String.IsEmpty(Container(8105).ListItem.Art(fanart))">$INFO[Container(8105).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8105) + Control.IsVisible(9905)">$INFO[Container(8105).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8205) + Control.IsVisible(9915) + !String.IsEmpty(Container(8205).ListItem.Art(fanart))">$INFO[Container(8205).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8205) + Control.IsVisible(9915)">$INFO[Container(8205).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8106) + Control.IsVisible(9906) + !String.IsEmpty(Container(8106).ListItem.Art(fanart))">$INFO[Container(8106).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8106) + Control.IsVisible(9906)">$INFO[Container(8106).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8206) + Control.IsVisible(9916) + !String.IsEmpty(Container(8206).ListItem.Art(fanart))">$INFO[Container(8206).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8206) + Control.IsVisible(9916)">$INFO[Container(8206).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8107) + Control.IsVisible(9907) + !String.IsEmpty(Container(8107).ListItem.Art(fanart))">$INFO[Container(8107).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8107) + Control.IsVisible(9907)">$INFO[Container(8107).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8207) + Control.IsVisible(9917) + !String.IsEmpty(Container(8207).ListItem.Art(fanart))">$INFO[Container(8207).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8207) + Control.IsVisible(9917)">$INFO[Container(8207).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8108) + Control.IsVisible(9908) + !String.IsEmpty(Container(8108).ListItem.Art(fanart))">$INFO[Container(8108).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8108) + Control.IsVisible(9908)">$INFO[Container(8108).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8208) + Control.IsVisible(9918) + !String.IsEmpty(Container(8208).ListItem.Art(fanart))">$INFO[Container(8208).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8208) + Control.IsVisible(9918)">$INFO[Container(8208).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8109) + Control.IsVisible(9909) + !String.IsEmpty(Container(8109).ListItem.Art(fanart))">$INFO[Container(8109).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8109) + Control.IsVisible(9909)">$INFO[Container(8109).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8209) + Control.IsVisible(9919) + !String.IsEmpty(Container(8209).ListItem.Art(fanart))">$INFO[Container(8209).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8209) + Control.IsVisible(9919)">$INFO[Container(8209).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8110) + Control.IsVisible(9910) + !String.IsEmpty(Container(8110).ListItem.Art(fanart))">$INFO[Container(8110).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8110) + Control.IsVisible(9910)">$INFO[Container(8110).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8210) + Control.IsVisible(9920) + !String.IsEmpty(Container(8210).ListItem.Art(fanart))">$INFO[Container(8210).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8210) + Control.IsVisible(9920)">$INFO[Container(8210).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8111) + Control.IsVisible(9921) + !String.IsEmpty(Container(8111).ListItem.Art(fanart))">$INFO[Container(8111).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8111) + Control.IsVisible(9921)">$INFO[Container(8111).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8211) + Control.IsVisible(9926) + !String.IsEmpty(Container(8211).ListItem.Art(fanart))">$INFO[Container(8211).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8211) + Control.IsVisible(9926)">$INFO[Container(8211).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8112) + Control.IsVisible(9922) + !String.IsEmpty(Container(8112).ListItem.Art(fanart))">$INFO[Container(8112).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8112) + Control.IsVisible(9922)">$INFO[Container(8112).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8212) + Control.IsVisible(9927) + !String.IsEmpty(Container(8212).ListItem.Art(fanart))">$INFO[Container(8212).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8212) + Control.IsVisible(9927)">$INFO[Container(8212).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8113) + Control.IsVisible(9923) + !String.IsEmpty(Container(8113).ListItem.Art(fanart))">$INFO[Container(8113).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8113) + Control.IsVisible(9923)">$INFO[Container(8113).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8213) + Control.IsVisible(9928) + !String.IsEmpty(Container(8213).ListItem.Art(fanart))">$INFO[Container(8213).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8213) + Control.IsVisible(9928)">$INFO[Container(8213).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8114) + Control.IsVisible(9924) + !String.IsEmpty(Container(8114).ListItem.Art(fanart))">$INFO[Container(8114).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8114) + Control.IsVisible(9924)">$INFO[Container(8114).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8214) + Control.IsVisible(9929) + !String.IsEmpty(Container(8214).ListItem.Art(fanart))">$INFO[Container(8214).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8214) + Control.IsVisible(9929)">$INFO[Container(8214).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8115) + Control.IsVisible(9925) + !String.IsEmpty(Container(8115).ListItem.Art(fanart))">$INFO[Container(8115).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8115) + Control.IsVisible(9925)">$INFO[Container(8115).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8215) + Control.IsVisible(9930) + !String.IsEmpty(Container(8215).ListItem.Art(fanart))">$INFO[Container(8215).ListItem.Art(fanart)]</value>
+        <value condition="String.IsEqual(Window(home).Property(masterwork.row),8215) + Control.IsVisible(9930)">$INFO[Container(8215).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9901) + !String.IsEmpty(Container(8101).ListItem.Art(fanart))">$INFO[Container(8101).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9901)">$INFO[Container(8101).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9911) + !String.IsEmpty(Container(8201).ListItem.Art(fanart))">$INFO[Container(8201).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9911)">$INFO[Container(8201).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9902) + !String.IsEmpty(Container(8102).ListItem.Art(fanart))">$INFO[Container(8102).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9902)">$INFO[Container(8102).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9912) + !String.IsEmpty(Container(8202).ListItem.Art(fanart))">$INFO[Container(8202).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9912)">$INFO[Container(8202).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9903) + !String.IsEmpty(Container(8103).ListItem.Art(fanart))">$INFO[Container(8103).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9903)">$INFO[Container(8103).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9913) + !String.IsEmpty(Container(8203).ListItem.Art(fanart))">$INFO[Container(8203).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9913)">$INFO[Container(8203).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9904) + !String.IsEmpty(Container(8104).ListItem.Art(fanart))">$INFO[Container(8104).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9904)">$INFO[Container(8104).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9914) + !String.IsEmpty(Container(8204).ListItem.Art(fanart))">$INFO[Container(8204).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9914)">$INFO[Container(8204).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9905) + !String.IsEmpty(Container(8105).ListItem.Art(fanart))">$INFO[Container(8105).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9905)">$INFO[Container(8105).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9915) + !String.IsEmpty(Container(8205).ListItem.Art(fanart))">$INFO[Container(8205).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9915)">$INFO[Container(8205).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9906) + !String.IsEmpty(Container(8106).ListItem.Art(fanart))">$INFO[Container(8106).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9906)">$INFO[Container(8106).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9916) + !String.IsEmpty(Container(8206).ListItem.Art(fanart))">$INFO[Container(8206).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9916)">$INFO[Container(8206).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9907) + !String.IsEmpty(Container(8107).ListItem.Art(fanart))">$INFO[Container(8107).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9907)">$INFO[Container(8107).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9917) + !String.IsEmpty(Container(8207).ListItem.Art(fanart))">$INFO[Container(8207).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9917)">$INFO[Container(8207).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9908) + !String.IsEmpty(Container(8108).ListItem.Art(fanart))">$INFO[Container(8108).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9908)">$INFO[Container(8108).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9918) + !String.IsEmpty(Container(8208).ListItem.Art(fanart))">$INFO[Container(8208).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9918)">$INFO[Container(8208).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9909) + !String.IsEmpty(Container(8109).ListItem.Art(fanart))">$INFO[Container(8109).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9909)">$INFO[Container(8109).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9919) + !String.IsEmpty(Container(8209).ListItem.Art(fanart))">$INFO[Container(8209).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9919)">$INFO[Container(8209).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9910) + !String.IsEmpty(Container(8110).ListItem.Art(fanart))">$INFO[Container(8110).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9910)">$INFO[Container(8110).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9920) + !String.IsEmpty(Container(8210).ListItem.Art(fanart))">$INFO[Container(8210).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9920)">$INFO[Container(8210).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9921) + !String.IsEmpty(Container(8111).ListItem.Art(fanart))">$INFO[Container(8111).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9921)">$INFO[Container(8111).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9926) + !String.IsEmpty(Container(8211).ListItem.Art(fanart))">$INFO[Container(8211).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9926)">$INFO[Container(8211).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9922) + !String.IsEmpty(Container(8112).ListItem.Art(fanart))">$INFO[Container(8112).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9922)">$INFO[Container(8112).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9927) + !String.IsEmpty(Container(8212).ListItem.Art(fanart))">$INFO[Container(8212).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9927)">$INFO[Container(8212).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9923) + !String.IsEmpty(Container(8113).ListItem.Art(fanart))">$INFO[Container(8113).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9923)">$INFO[Container(8113).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9928) + !String.IsEmpty(Container(8213).ListItem.Art(fanart))">$INFO[Container(8213).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9928)">$INFO[Container(8213).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9924) + !String.IsEmpty(Container(8114).ListItem.Art(fanart))">$INFO[Container(8114).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9924)">$INFO[Container(8114).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9929) + !String.IsEmpty(Container(8214).ListItem.Art(fanart))">$INFO[Container(8214).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9929)">$INFO[Container(8214).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9925) + !String.IsEmpty(Container(8115).ListItem.Art(fanart))">$INFO[Container(8115).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9925)">$INFO[Container(8115).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9930) + !String.IsEmpty(Container(8215).ListItem.Art(fanart))">$INFO[Container(8215).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9930)">$INFO[Container(8215).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9931) + !String.IsEmpty(Container(8301).ListItem.Art(fanart))">$INFO[Container(8301).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8401) + !String.IsEmpty(Container(8401).ListItem.Art(fanart))">$INFO[Container(8401).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8401)">$INFO[Container(8401).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9931)">$INFO[Container(8301).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9932) + !String.IsEmpty(Container(8311).ListItem.Art(fanart))">$INFO[Container(8311).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9932)">$INFO[Container(8311).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9933) + !String.IsEmpty(Container(8302).ListItem.Art(fanart))">$INFO[Container(8302).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8402) + !String.IsEmpty(Container(8402).ListItem.Art(fanart))">$INFO[Container(8402).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8402)">$INFO[Container(8402).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9933)">$INFO[Container(8302).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9934) + !String.IsEmpty(Container(8312).ListItem.Art(fanart))">$INFO[Container(8312).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9934)">$INFO[Container(8312).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9935) + !String.IsEmpty(Container(8303).ListItem.Art(fanart))">$INFO[Container(8303).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8403) + !String.IsEmpty(Container(8403).ListItem.Art(fanart))">$INFO[Container(8403).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8403)">$INFO[Container(8403).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9935)">$INFO[Container(8303).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9936) + !String.IsEmpty(Container(8313).ListItem.Art(fanart))">$INFO[Container(8313).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9936)">$INFO[Container(8313).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9937) + !String.IsEmpty(Container(8304).ListItem.Art(fanart))">$INFO[Container(8304).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8404) + !String.IsEmpty(Container(8404).ListItem.Art(fanart))">$INFO[Container(8404).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8404)">$INFO[Container(8404).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9937)">$INFO[Container(8304).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9938) + !String.IsEmpty(Container(8314).ListItem.Art(fanart))">$INFO[Container(8314).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9938)">$INFO[Container(8314).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9939) + !String.IsEmpty(Container(8305).ListItem.Art(fanart))">$INFO[Container(8305).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8405) + !String.IsEmpty(Container(8405).ListItem.Art(fanart))">$INFO[Container(8405).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8405)">$INFO[Container(8405).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9939)">$INFO[Container(8305).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9940) + !String.IsEmpty(Container(8315).ListItem.Art(fanart))">$INFO[Container(8315).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9940)">$INFO[Container(8315).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9941) + !String.IsEmpty(Container(8306).ListItem.Art(fanart))">$INFO[Container(8306).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8406) + !String.IsEmpty(Container(8406).ListItem.Art(fanart))">$INFO[Container(8406).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8406)">$INFO[Container(8406).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9941)">$INFO[Container(8306).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9942) + !String.IsEmpty(Container(8316).ListItem.Art(fanart))">$INFO[Container(8316).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9942)">$INFO[Container(8316).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9943) + !String.IsEmpty(Container(8307).ListItem.Art(fanart))">$INFO[Container(8307).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8407) + !String.IsEmpty(Container(8407).ListItem.Art(fanart))">$INFO[Container(8407).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8407)">$INFO[Container(8407).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9943)">$INFO[Container(8307).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9944) + !String.IsEmpty(Container(8317).ListItem.Art(fanart))">$INFO[Container(8317).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9944)">$INFO[Container(8317).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9945) + !String.IsEmpty(Container(8308).ListItem.Art(fanart))">$INFO[Container(8308).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8408) + !String.IsEmpty(Container(8408).ListItem.Art(fanart))">$INFO[Container(8408).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8408)">$INFO[Container(8408).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9945)">$INFO[Container(8308).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9946) + !String.IsEmpty(Container(8318).ListItem.Art(fanart))">$INFO[Container(8318).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9946)">$INFO[Container(8318).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9947) + !String.IsEmpty(Container(8309).ListItem.Art(fanart))">$INFO[Container(8309).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8409) + !String.IsEmpty(Container(8409).ListItem.Art(fanart))">$INFO[Container(8409).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8409)">$INFO[Container(8409).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9947)">$INFO[Container(8309).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9948) + !String.IsEmpty(Container(8319).ListItem.Art(fanart))">$INFO[Container(8319).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9948)">$INFO[Container(8319).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9949) + !String.IsEmpty(Container(8310).ListItem.Art(fanart))">$INFO[Container(8310).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8410) + !String.IsEmpty(Container(8410).ListItem.Art(fanart))">$INFO[Container(8410).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(8410)">$INFO[Container(8410).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9949)">$INFO[Container(8310).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9950) + !String.IsEmpty(Container(8320).ListItem.Art(fanart))">$INFO[Container(8320).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9950)">$INFO[Container(8320).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9951) + !String.IsEmpty(Container(8321).ListItem.Art(fanart))">$INFO[Container(8321).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9951)">$INFO[Container(8321).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9952) + !String.IsEmpty(Container(8326).ListItem.Art(fanart))">$INFO[Container(8326).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9952)">$INFO[Container(8326).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9953) + !String.IsEmpty(Container(8322).ListItem.Art(fanart))">$INFO[Container(8322).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9953)">$INFO[Container(8322).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9954) + !String.IsEmpty(Container(8327).ListItem.Art(fanart))">$INFO[Container(8327).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9954)">$INFO[Container(8327).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9955) + !String.IsEmpty(Container(8323).ListItem.Art(fanart))">$INFO[Container(8323).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9955)">$INFO[Container(8323).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9956) + !String.IsEmpty(Container(8328).ListItem.Art(fanart))">$INFO[Container(8328).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9956)">$INFO[Container(8328).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9957) + !String.IsEmpty(Container(8324).ListItem.Art(fanart))">$INFO[Container(8324).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9957)">$INFO[Container(8324).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9958) + !String.IsEmpty(Container(8329).ListItem.Art(fanart))">$INFO[Container(8329).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9958)">$INFO[Container(8329).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9959) + !String.IsEmpty(Container(8325).ListItem.Art(fanart))">$INFO[Container(8325).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9959)">$INFO[Container(8325).ListItem.Art(tvshow.fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9960) + !String.IsEmpty(Container(8330).ListItem.Art(fanart))">$INFO[Container(8330).ListItem.Art(fanart)]</value>
+        <value condition="!Control.IsVisible(9990) + Control.IsVisible(9960)">$INFO[Container(8330).ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+    <!-- 3.0.28: "now playing" bar under the clock on Home, when a video, music or live TV plays on in the background
+         (not for the trailers of Home). OK on it (Up from the top of the side menu) goes back to the player. -->
+    <expression name="MasterWorkNowBar">Player.HasMedia + !Skin.HasSetting(masterwork.nowbar.off) + String.IsEmpty(Window(home).Property(masterwork.trailer.playing)) + String.IsEmpty(Window(home).Property(masterwork.trailers.playing)) + String.IsEmpty(Window(home).Property(masterwork.trailer.active))</expression>
+    <variable name="MasterWorkNowBarTitle">
+        <value condition="!String.IsEmpty(VideoPlayer.TVShowTitle) + !String.IsEmpty(VideoPlayer.Season)">$INFO[VideoPlayer.TVShowTitle]$INFO[VideoPlayer.Season,  ·  S,]$INFO[VideoPlayer.Episode, A,]</value>
+        <value condition="Player.HasAudio + !String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Title]$INFO[MusicPlayer.Artist,  ·  ,]</value>
+        <value condition="VideoPlayer.Content(livetv)">$INFO[VideoPlayer.ChannelName]$INFO[VideoPlayer.Title,  ·  ,]</value>
+        <value>$INFO[Player.Title]</value>
+    </variable>
+    <include name="MasterWorkNowBar">
+        <control type="button" id="9400">
+            <right>96</right>
+            <top>104</top>
+            <width>470</width>
+            <height>84</height>
+            <label></label>
+            <texturefocus border="16" colordiffuse="FFFFFFFF">rr20.png</texturefocus>
+            <texturenofocus border="16" colordiffuse="panel">rr20.png</texturenofocus>
+            <onclick condition="Player.HasVideo">ActivateWindow(fullscreenvideo)</onclick>
+            <onclick condition="!Player.HasVideo">ActivateWindow(visualisation)</onclick>
+            <ondown>9000</ondown>
+            <onleft>9000</onleft>
+            <onup>9000</onup>
+            <visible>$EXP[MasterWorkNowBar]</visible>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+        </control>
+        <control type="group">
+            <right>96</right>
+            <top>104</top>
+            <width>470</width>
+            <height>84</height>
+            <visible>$EXP[MasterWorkNowBar]</visible>
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+            <control type="image">
+                <left>16</left>
+                <top>16</top>
+                <width>52</width>
+                <height>52</height>
+                <texture>$VAR[MasterWorkNowBarIcon]</texture>
+            </control>
+            <control type="label">
+                <left>84</left>
+                <top>12</top>
+                <width>370</width>
+                <height>34</height>
+                <font>font_small_bold</font>
+                <textcolor>text</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <label>$VAR[MasterWorkNowBarTitle]</label>
+                <visible>!Control.HasFocus(9400)</visible>
+            </control>
+            <control type="label">
+                <left>84</left>
+                <top>12</top>
+                <width>370</width>
+                <height>34</height>
+                <font>font_small_bold</font>
+                <textcolor>FF0B1119</textcolor>
+                <scroll>true</scroll>
+                <label>$VAR[MasterWorkNowBarTitle]</label>
+                <visible>Control.HasFocus(9400)</visible>
+            </control>
+            <control type="progress">
+                <left>84</left>
+                <top>56</top>
+                <width>250</width>
+                <height>6</height>
+                <info>Player.Progress</info>
+                <texturebg border="3" colordiffuse="33FFFFFF">pill6.png</texturebg>
+                <midtexture border="3" colordiffuse="$VAR[MasterWorkNowBarInk]">pill6.png</midtexture>
+            </control>
+            <control type="label">
+                <left>344</left>
+                <top>40</top>
+                <width>110</width>
+                <height>36</height>
+                <align>right</align>
+                <font>font12</font>
+                <textcolor>$VAR[MasterWorkNowBarInk2]</textcolor>
+                <label>−$INFO[Player.TimeRemaining(mins)] $LOCALIZE[31001]</label>
+                <visible>Integer.IsGreater(Player.TimeRemaining(mins),0)</visible>
+            </control>
+        </control>
+    </include>
+    <variable name="MasterWorkNowBarIcon">
+        <value condition="Control.HasFocus(9400) + Player.Paused">buttons/play_fo.png</value>
+        <value condition="Control.HasFocus(9400)">buttons/pause_fo.png</value>
+        <value condition="Player.Paused">buttons/play_nf.png</value>
+        <value>buttons/pause_nf.png</value>
+    </variable>
+    <variable name="MasterWorkNowBarInk">
+        <value condition="Control.HasFocus(9400)">FF0B1119</value>
+        <value>FFFFFFFF</value>
+    </variable>
+    <variable name="MasterWorkNowBarInk2">
+        <value condition="Control.HasFocus(9400)">FF33404D</value>
+        <value>text3</value>
+    </variable>
+    <!-- 3.1.0: hero/featured images for slots 11–15 -->
+    <variable name="MasterWorkHeroW11">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.hero.slot.11))">$INFO[Window(home).Property(masterwork.hero.slot.11)]</value>
+        <value>$INFO[Container(8111).ListItem.Art(fanart)]</value>
+        <value>$INFO[Container(8111).ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+    <variable name="MasterWorkHeroW12">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.hero.slot.12))">$INFO[Window(home).Property(masterwork.hero.slot.12)]</value>
+        <value>$INFO[Container(8112).ListItem.Art(fanart)]</value>
+        <value>$INFO[Container(8112).ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+    <variable name="MasterWorkHeroW13">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.hero.slot.13))">$INFO[Window(home).Property(masterwork.hero.slot.13)]</value>
+        <value>$INFO[Container(8113).ListItem.Art(fanart)]</value>
+        <value>$INFO[Container(8113).ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+    <variable name="MasterWorkHeroW14">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.hero.slot.14))">$INFO[Window(home).Property(masterwork.hero.slot.14)]</value>
+        <value>$INFO[Container(8114).ListItem.Art(fanart)]</value>
+        <value>$INFO[Container(8114).ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+    <variable name="MasterWorkHeroW15">
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.hero.slot.15))">$INFO[Window(home).Property(masterwork.hero.slot.15)]</value>
+        <value>$INFO[Container(8115).ListItem.Art(fanart)]</value>
+        <value>$INFO[Container(8115).ListItem.Art(tvshow.fanart)]</value>
+    </variable>
+    <variable name="MasterWorkNextWidgetLabel">
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9902) | Control.IsVisible(9912)]">$VAR[MasterWorkW2Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9903) | Control.IsVisible(9913)]">$VAR[MasterWorkW3Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9904) | Control.IsVisible(9914)]">$VAR[MasterWorkW4Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9905) | Control.IsVisible(9915)]">$VAR[MasterWorkW5Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9906) | Control.IsVisible(9916)]">$VAR[MasterWorkW6Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9907) | Control.IsVisible(9917)]">$VAR[MasterWorkW7Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8101) | String.IsEqual(Window(home).Property(masterwork.row),8201)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9903) | Control.IsVisible(9913)]">$VAR[MasterWorkW3Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9904) | Control.IsVisible(9914)]">$VAR[MasterWorkW4Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9905) | Control.IsVisible(9915)]">$VAR[MasterWorkW5Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9906) | Control.IsVisible(9916)]">$VAR[MasterWorkW6Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9907) | Control.IsVisible(9917)]">$VAR[MasterWorkW7Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8102) | String.IsEqual(Window(home).Property(masterwork.row),8202)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9904) | Control.IsVisible(9914)]">$VAR[MasterWorkW4Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9905) | Control.IsVisible(9915)]">$VAR[MasterWorkW5Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9906) | Control.IsVisible(9916)]">$VAR[MasterWorkW6Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9907) | Control.IsVisible(9917)]">$VAR[MasterWorkW7Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8103) | String.IsEqual(Window(home).Property(masterwork.row),8203)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9905) | Control.IsVisible(9915)]">$VAR[MasterWorkW5Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9906) | Control.IsVisible(9916)]">$VAR[MasterWorkW6Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9907) | Control.IsVisible(9917)]">$VAR[MasterWorkW7Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8104) | String.IsEqual(Window(home).Property(masterwork.row),8204)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9906) | Control.IsVisible(9916)]">$VAR[MasterWorkW6Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9907) | Control.IsVisible(9917)]">$VAR[MasterWorkW7Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8105) | String.IsEqual(Window(home).Property(masterwork.row),8205)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9907) | Control.IsVisible(9917)]">$VAR[MasterWorkW7Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8106) | String.IsEqual(Window(home).Property(masterwork.row),8206)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9908) | Control.IsVisible(9918)]">$VAR[MasterWorkW8Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8107) | String.IsEqual(Window(home).Property(masterwork.row),8207)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9909) | Control.IsVisible(9919)]">$VAR[MasterWorkW9Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8108) | String.IsEqual(Window(home).Property(masterwork.row),8208)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + [Control.IsVisible(9910) | Control.IsVisible(9920)]">$VAR[MasterWorkW10Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8109) | String.IsEqual(Window(home).Property(masterwork.row),8209)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + [Control.IsVisible(9911) | Control.IsVisible(9921)]">$VAR[MasterWorkW11Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8110) | String.IsEqual(Window(home).Property(masterwork.row),8210)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + [Control.IsVisible(9912) | Control.IsVisible(9922)]">$VAR[MasterWorkW12Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8111) | String.IsEqual(Window(home).Property(masterwork.row),8211)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8112) | String.IsEqual(Window(home).Property(masterwork.row),8212)] + [Control.IsVisible(9913) | Control.IsVisible(9923)]">$VAR[MasterWorkW13Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8112) | String.IsEqual(Window(home).Property(masterwork.row),8212)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8112) | String.IsEqual(Window(home).Property(masterwork.row),8212)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8113) | String.IsEqual(Window(home).Property(masterwork.row),8213)] + [Control.IsVisible(9914) | Control.IsVisible(9924)]">$VAR[MasterWorkW14Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8113) | String.IsEqual(Window(home).Property(masterwork.row),8213)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="[String.IsEqual(Window(home).Property(masterwork.row),8114) | String.IsEqual(Window(home).Property(masterwork.row),8214)] + [Control.IsVisible(9915) | Control.IsVisible(9925)]">$VAR[MasterWorkW15Label]</value>
+        <value condition="String.IsEmpty(Window(home).Property(masterwork.row)) + [Control.IsVisible(9902) | Control.IsVisible(9912)]">$VAR[MasterWorkW2Label]</value>
+    </variable>
+    <include name="HomeBackdrops">
+        <control type="image"><left>0</left><top>0</top><width>100%</width><height>100%</height><texture>white.png</texture><colordiffuse>FF0B1119</colordiffuse></control>
+        <control type="image">
+            <left>0</left><top>0</top><width>100%</width><height>100%</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <fadetime>400</fadetime>
+            <texture background="true">$INFO[Window(Home).Property(masterwork.blurbg.blur)]</texture>
+            <visible>!String.IsEmpty(Window(Home).Property(masterwork.blurbg.blur)) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>100%</width><height>100%</height>
+            <aspectratio align="center" aligny="center">keep</aspectratio>
+            <fadetime>400</fadetime>
+            <texture background="true">$INFO[Window(Home).Property(masterwork.blurbg.crop)]</texture>
+            <visible>!String.IsEmpty(Window(Home).Property(masterwork.blurbg.crop)) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+        </control>
+        <control type="image">
+            <left>0</left><top>0</top><width>100%</width><height>100%</height>
+            <aspectratio align="center" aligny="center">keep</aspectratio>
+            <fadetime>400</fadetime>
+            <texture background="true">$VAR[MasterWorkHomeFanart]</texture>
+            <visible>String.IsEmpty(Window(Home).Property(masterwork.blurbg.crop)) | String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)</visible>
+        </control>
+    </include>
+</includes>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<smartplaylist type="movies">
+    <name>Comedy Movies</name>
+    <rules>
+        <rule field="genre" operator="contains">
+            <value>Comedy</value>
+        </rule>
+    </rules>
+    <order direction="random">random</order>
+    <limit>9999</limit>
+</smartplaylist>

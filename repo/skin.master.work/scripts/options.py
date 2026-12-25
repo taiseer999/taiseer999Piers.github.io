@@ -1,0 +1,378 @@
+# -*- coding: utf-8 -*-
+"""MasterWork: the Options button on the info page of a film, series, season, episode or collection in the Kodi library.
+
+    RunScript(special://skin/scripts/options.py)
+    RunScript(special://skin/scripts/options.py,show)    3.0.30: the series of the seasons page (Options button there)
+
+The same choices as Kodi's own Manage menu (which Kodi only offers from a list's context menu):
+  Edit title  ·  Edit sort title  ·  Choose art  ·  Remove from library
+A title the video add-on put in the library is removed through that add-on (and from your account's collection),
+otherwise it would simply come back at its next library run.
+"""
+import json
+import time
+
+import xbmc
+from arabic import AR, ar
+import xbmcgui
+
+NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
+
+T = {
+    "options": ("Options", "Opties"),
+    "saved": ("Saved", "Opgeslagen"),
+    "not_saved": ("Not saved: {0}", "Niet opgeslagen: {0}"),
+    "none": ("None (remove this picture)", "Geen (deze afbeelding weghalen)"),
+    "nothing": ("No pictures found for this type", "Geen afbeeldingen gevonden voor dit soort"),
+    "remove_q": ("Remove [B]{0}[/B] from the library?", "[B]{0}[/B] uit de bibliotheek halen?"),
+    "removed": ("Removed from the library", "Uit de bibliotheek gehaald"),
+    "remove_part": ("Remove [B]{0}[/B] of {1} from the library?\n\nIt stays out, also after the next library update of the video add-on. "
+                    "Nothing changes on your account.",
+                    "[B]{0}[/B] van {1} uit de bibliotheek halen?\n\nHij blijft weg, ook na de volgende bibliotheekronde van de video-add-on. "
+                    "Op je account verandert niets."),
+    "season_word": ("season {0}", "seizoen {0}"),
+    "refresh_eps": ("Refresh the information of all episodes too?", "Ook de informatie van alle afleveringen vernieuwen?"),
+    "refreshing": ("Refreshing {0}...", "{0} wordt vernieuwd..."),
+}
+ART = {"poster": ("Poster", "Poster"), "fanart": ("Background", "Achtergrond"), "clearlogo": ("Logo", "Logo"),
+       "landscape": ("Landscape", "Liggend"), "banner": ("Banner", "Banner"), "clearart": ("Clear art", "Clearart"),
+       "discart": ("Disc", "Disc"), "keyart": ("Key art", "Keyart"), "thumb": ("Thumbnail", "Miniatuur"),
+       "characterart": ("Characters", "Personages")}
+# Kodi's own words for the menu (they are translated in every language)
+EDIT_TITLE, EDIT_SORT, CHOOSE_ART, REMOVE = 16105, 16107, 13511, 646
+KIND = {  # dbtype: (id field, details method, set method, remove method)
+    "movie": ("movieid", "VideoLibrary.GetMovieDetails", "VideoLibrary.SetMovieDetails", "VideoLibrary.RemoveMovie"),
+    "tvshow": ("tvshowid", "VideoLibrary.GetTVShowDetails", "VideoLibrary.SetTVShowDetails", "VideoLibrary.RemoveTVShow"),
+    "episode": ("episodeid", "VideoLibrary.GetEpisodeDetails", "VideoLibrary.SetEpisodeDetails", "VideoLibrary.RemoveEpisode"),
+    "season": ("seasonid", "VideoLibrary.GetSeasonDetails", "VideoLibrary.SetSeasonDetails", None),
+    "set": ("setid", "VideoLibrary.GetMovieSetDetails", "VideoLibrary.SetMovieSetDetails", None),
+}
+
+
+def tr(key, *args):
+    text = ar(T[key][1 if NL else 0])
+    return text.format(*args) if args else text
+
+
+def loc(number):
+    return xbmc.getLocalizedString(number)
+
+
+def log(text):
+    xbmc.log(f"[skin.master.work] options: {text}", xbmc.LOGINFO)
+
+
+LAST_ERROR = [""]
+
+
+def rpc(method, params):
+    request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    try:
+        answer = json.loads(xbmc.executeJSONRPC(json.dumps(request)))
+    except Exception as error:  # noqa: BLE001
+        log(f"{method}: {error}")
+        LAST_ERROR[0] = str(error)
+        return None
+    if "error" in answer:
+        log(f"{method} {json.dumps(params)[:200]}: {answer['error']}")
+        LAST_ERROR[0] = str((answer["error"].get("data") or {}).get("stack", {}).get("message") or answer["error"].get("message") or "")
+        return None
+    return answer.get("result")
+
+
+def info(label):
+    return xbmc.getInfoLabel(f"ListItem.{label}")
+
+
+def _show_from_path(path):
+    """videodb://tvshows/titles/901/ or .../titles/901/-1/ (all episodes) or .../genres/3/901/ -> 901."""
+    path = str(path or "")
+    if not path.startswith("videodb://tvshows/"):
+        return 0
+    parts = [p for p in path[len("videodb://tvshows/"):].split("?")[0].split("/") if p]
+    numbers = [p for p in parts[1:] if p.isdigit()]
+    if not numbers:
+        return 0
+    return int(numbers[0] if parts[0] == "titles" or len(numbers) == 1 else numbers[1])
+
+
+def _show_from_title(title):
+    if not title:
+        return 0
+    shows = (rpc("VideoLibrary.GetTVShows", {"filter": {"field": "title", "operator": "is", "value": title}}) or {}).get("tvshows") or []
+    return shows[0]["tvshowid"] if len(shows) == 1 else 0
+
+
+class Item:
+    def __init__(self, show=False):
+        self.show_mode = show
+        if show:
+            # 3.0.30: the Options button of the seasons page: the series itself, not the season under the cursor
+            self.kind = "tvshow"
+            self.title = info("TVShowTitle") or xbmc.getInfoLabel("Container.ShowTitle")
+            self.dbid = (int(info("TvShowDBID") or 0) or _show_from_path(xbmc.getInfoLabel("Container.FolderPath"))
+                         or _show_from_title(self.title))
+            self.season = 0
+            self.episode = 0
+            self.show_dbid = self.dbid
+            self.show_title = self.title
+            details = (rpc("VideoLibrary.GetTVShowDetails", {"tvshowid": self.dbid, "properties": ["file", "uniqueid"]}) or {}).get("tvshowdetails") or {} if self.dbid else {}
+            self.tmdb = str((details.get("uniqueid") or {}).get("tmdb") or "")
+            self.file = str(details.get("file") or "").replace("\\", "/")
+            return
+        self.kind = info("DBType")
+        self.dbid = int(info("DBID") or 0)
+        self.title = info("Title") or info("Label")
+        self.season = int(info("Season") or -1) if self.kind in ("season", "episode") else 0
+        self.episode = int(info("Episode") or 0) if self.kind == "episode" else 0
+        self.show_dbid = int(info("TvShowDBID") or 0)
+        self.show_title = info("TVShowTitle")
+        self.tmdb = info("UniqueID(tmdb)")
+        self.file = (info("FileNameAndPath") or info("Path")).replace("\\", "/")
+
+    @property
+    def ok(self):
+        return self.kind in KIND and self.dbid > 0
+
+    def ref(self):
+        return {KIND[self.kind][0]: self.dbid}
+
+
+
+    def choices(self):
+        out = []
+        if self.kind != "season" or self.season > 0:
+            out.append(("title", loc(EDIT_TITLE)))
+        if self.kind in ("movie", "tvshow"):
+            out.append(("sorttitle", loc(EDIT_SORT)))
+        out.append(("art", loc(CHOOSE_ART)))
+        if self.kind in ("movie", "tvshow", "episode") or (self.kind == "season" and self.season >= 0):
+            out.append(("remove", loc(REMOVE)))
+        out.append(("refresh", loc(184)))                  # 3.0.0: Kodi's Refresh (was a button of its own on the info page)
+        return out
+
+
+
+    def code(self):
+        return f"S{self.season:02d}E{self.episode:02d}" if self.kind == "episode" else f"S{self.season:02d}"
+
+
+def save(item, fields):
+    result = rpc(KIND[item.kind][2], dict(item.ref(), **fields))
+    if result is not None:
+        xbmcgui.Dialog().notification(tr("options"), tr("saved"), xbmcgui.NOTIFICATION_INFO, 2000)
+        return True
+    # 3.0.31: say so when Kodi refuses the change (before, the menu just came back as if nothing happened)
+    xbmcgui.Dialog().notification(tr("options"), tr("not_saved", LAST_ERROR[0] or "?"), xbmcgui.NOTIFICATION_ERROR, 6000)
+    return False
+
+
+class _Closed(Exception):
+    """A dialog closed before anyone could use it."""
+
+
+def edit_text(item, field, heading):
+    details = rpc(KIND[item.kind][1], dict(item.ref(), properties=[field])) or {}
+    current = next(iter(details.values()), {}).get(field, "") if details else ""
+    shown = time.time()
+    new = xbmcgui.Dialog().input(heading, defaultt=current or (item.title if field == "title" else ""))
+    if not new and time.time() - shown < 0.3:                # closed at once by something else: stop (see run)
+        raise _Closed()
+    log(f"edit {item.kind} {item.dbid} {field}: {current!r} -> {new!r}")
+    if new is None or new == current or (field == "title" and not new.strip()):
+        return False
+    return save(item, {field: new.strip()})
+
+
+def choose_art(item):
+    """Type list -> pictures of that type. Back from the pictures returns to the type list, back from there to Options."""
+    kinds = (rpc("VideoLibrary.GetAvailableArtTypes", {"item": item.ref()}) or {}).get("availablearttypes") or []
+    order = list(ART)
+    kinds = sorted(set(kinds) | {"poster", "fanart"}, key=lambda k: order.index(k) if k in order else 99)
+    labels = [ar(ART.get(k, (k, k))[1 if NL else 0]) for k in kinds]
+    pick = 0
+    while True:
+        pick = xbmcgui.Dialog().select(loc(CHOOSE_ART), labels, preselect=pick)
+        if pick < 0:
+            return False                                         # back: to the Options menu
+        kind = kinds[pick]
+        found = (rpc("VideoLibrary.GetAvailableArt", {"item": item.ref(), "arttype": kind}) or {}).get("availableart") or []
+        if not found:
+            xbmcgui.Dialog().notification(tr("options"), tr("nothing"), xbmcgui.NOTIFICATION_INFO, 3000)
+            continue
+        entries = [xbmcgui.ListItem(tr("none"))]
+        for n, art in enumerate(found, start=1):
+            li = xbmcgui.ListItem(f"{labels[pick]} {n}")
+            thumb = art.get("previewurl") or art.get("url") or ""
+            li.setArt({"thumb": thumb, "icon": thumb})
+            li.setProperty("full", art.get("url") or thumb)      # the big preview next to the list
+            entries.append(li)
+        home = xbmcgui.Window(10000)
+        home.setProperty("masterwork.artpick", kind)                 # DialogSelect: list to the left, big preview beside it
+        try:
+            choice = xbmcgui.Dialog().select(labels[pick], entries, useDetails=True, preselect=1)
+        finally:
+            home.clearProperty("masterwork.artpick")
+        if choice < 0:
+            continue                                             # back: to the list of picture types
+        value = None if choice == 0 else found[choice - 1].get("url")
+        return save(item, {"art": {kind: value}})
+
+
+def remove(item):
+    if item.kind in ("episode", "season"):
+        return remove_part(item)
+    if not xbmcgui.Dialog().yesno(loc(REMOVE), tr("remove_q", item.title)):
+        return False
+    xbmc.executebuiltin("Dialog.Close(movieinformation)")
+    rpc(KIND[item.kind][3], item.ref())
+    xbmcgui.Dialog().notification(tr("options"), tr("removed"), xbmcgui.NOTIFICATION_INFO, 2500)
+    xbmc.sleep(500)
+    xbmc.executebuiltin("Container.Refresh")
+    return True
+
+
+def remove_part(item):
+    """One episode or a whole season: Kodi simply forgets the episode(s)."""
+    what = item.code() if item.kind == "episode" else tr("season_word", item.season)
+    show = item.show_title or item.title
+    if not xbmcgui.Dialog().yesno(loc(REMOVE), tr("remove_part", what, show)):
+        return False
+    xbmc.executebuiltin("Dialog.Close(movieinformation)")
+    if item.kind == "episode":
+        rpc("VideoLibrary.RemoveEpisode", {"episodeid": item.dbid})
+        xbmcgui.Dialog().notification(tr("options"), tr("removed"), xbmcgui.NOTIFICATION_INFO, 2500)
+    else:
+        episodes = (rpc("VideoLibrary.GetEpisodes", {"tvshowid": item.show_dbid, "season": item.season}) or {}).get("episodes") or []
+        for ep in episodes:
+            rpc("VideoLibrary.RemoveEpisode", {"episodeid": ep["episodeid"]})
+        xbmcgui.Dialog().notification(tr("options"), tr("removed"), xbmcgui.NOTIFICATION_INFO, 2500)
+    xbmc.sleep(500)
+    xbmc.executebuiltin("Container.Refresh")
+    return True
+
+
+def reopen(item):
+    """Kodi's info page does not refresh by itself: show it again with the new title or picture."""
+    xbmc.executebuiltin("Container.Refresh")
+    if not xbmc.getCondVisibility("Window.IsActive(videos)"):
+        return
+    xbmc.executebuiltin("Dialog.Close(movieinformation)")
+    monitor = xbmc.Monitor()
+    for _ in range(20):
+        if not xbmc.getCondVisibility("Window.IsActive(movieinformation)") or monitor.waitForAbort(0.1):
+            break
+    for _ in range(20):                                   # wait for the refreshed list, then open the same item again
+        if xbmc.getInfoLabel("Container.ListItem.DBID") == str(item.dbid) and not xbmc.getCondVisibility("Container.IsUpdating"):
+            xbmc.executebuiltin("Action(Info)")
+            return
+        if monitor.waitForAbort(0.15):
+            return
+
+
+class _Watch(xbmc.Monitor):
+    """Notes when the video library changes (the refresh job of Kodi writes the series and its episodes)."""
+    def __init__(self):
+        super().__init__()
+        self.last = 0.0
+
+    def onNotification(self, sender, method, data):  # noqa: N802
+        if method in ("VideoLibrary.OnUpdate", "VideoLibrary.OnScanFinished"):
+            self.last = time.time()
+
+
+def refresh_show(item):
+    """3.0.31: Refresh on the seasons page: Kodi's own library refresh of the series (like Refresh on its info page),
+    optionally with all its episodes; afterwards the seasons page is reloaded."""
+    episodes = xbmcgui.Dialog().yesno(loc(184), tr("refresh_eps"))
+    watch = _Watch()
+    if rpc("VideoLibrary.RefreshTVShow", {"tvshowid": item.dbid, "refreshepisodes": bool(episodes)}) is None:
+        return
+    log(f"refresh tvshow {item.dbid} (episodes: {bool(episodes)})")
+    xbmcgui.Dialog().notification(item.title or loc(184), tr("refreshing", item.title or ""), xbmcgui.NOTIFICATION_INFO, 3000, False)
+    start = time.time()
+    while not watch.abortRequested() and time.time() - start < 180:   # wait for the job: first change, then 3 quiet s
+        if watch.waitForAbort(0.5):
+            return
+        if watch.last and time.time() - watch.last > 3:
+            break
+    xbmc.executebuiltin("Container.Refresh")
+
+
+def run(show=False):
+    item = Item(show)
+    if not item.ok:
+        log(f"not a library item ({item.kind} {item.dbid})")
+        return
+    choices = item.choices()
+    pick = 0
+    monitor = xbmc.Monitor()
+    quick = 0
+    while not monitor.abortRequested():                          # back from a choice returns here, back here closes
+        home = xbmcgui.Window(10000)
+        home.setProperty("masterwork.smallselect", "1")             # DialogSelect: compact, in the middle of the screen
+        home.setProperty("masterwork.select.kicker", item.title or item.show_title or "")   # 3.0.33: small line above 'Opties'
+        shown = time.time()
+        try:
+            pick = xbmcgui.Dialog().select(tr("options"), [label for _key, label in choices], preselect=pick)
+        finally:
+            home.clearProperty("masterwork.smallselect")
+            home.clearProperty("masterwork.select.kicker")
+        if pick < 0:
+            return
+        # 3.0.31: a menu that answers at once was closed by something else (Kodi closing its dialogs, a second copy):
+        # nobody chose. Without this check the menu and the keyboard kept opening and closing each other.
+        quick = quick + 1 if time.time() - shown < 0.3 else 0
+        if quick >= 2:
+            log("menu closed by something else, stopped")
+            return
+        key = choices[pick][0]
+        changed = False
+        try:
+            if key == "title":
+                changed = edit_text(item, "title", loc(EDIT_TITLE))
+            elif key == "sorttitle":
+                changed = edit_text(item, "sorttitle", loc(EDIT_SORT))
+        except _Closed:
+            log("keyboard closed by something else, stopped")
+            return
+        if key == "art":
+            changed = choose_art(item)
+        elif key == "remove":
+            if remove(item):
+                if item.show_mode:                          # the seasons of a removed series: back to the list
+                    xbmc.executebuiltin("Action(ParentDir)")
+                return
+            continue
+        elif key == "refresh":
+            if item.show_mode:                              # 3.0.31: the seasons page has no info page: refresh the series itself
+                refresh_show(item)
+            else:
+                xbmc.executebuiltin("SendClick(movieinformation,6)")   # the info page's own Refresh (control 6)
+            return
+        if changed:
+            time.sleep(0.2)
+            if item.show_mode:
+                xbmc.executebuiltin("Container.Refresh")
+            else:
+                reopen(item)
+            return
+
+
+BUSY = "masterwork.options.busy"
+
+
+if __name__ == "__main__":
+    import sys
+    # 3.0.31: one Options menu at a time. On a slow box the menu takes about 2 s to come up; pressing OK again started a
+    # second copy, and two copies sharing Kodi's one keyboard kept closing and reopening it (Kodi had to be restarted).
+    _home = xbmcgui.Window(10000)
+    _busy = _home.getProperty(BUSY)
+    if _busy and time.time() - float(_busy or 0) < 600:
+        log("already open, second press ignored")
+    else:
+        _home.setProperty(BUSY, str(time.time()))
+        try:
+            run(show=len(sys.argv) > 1 and sys.argv[1] == "show")
+        finally:
+            _home.clearProperty(BUSY)

@@ -1,0 +1,1886 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="MasterWorkWidePosterRow">
+        <param name="slot">1</param>
+        <param name="limit">$VAR[MasterWorkW1Limit]</param>
+        <param name="sortby">$VAR[MasterWorkW1Sort]</param>
+        <param name="sortorder">$VAR[MasterWorkW1Order]</param>
+        <param name="id">8101</param>
+        <param name="content">$VAR[MasterWorkW1PathPoster]</param>
+        <param name="label">$VAR[MasterWorkW1Label]</param>
+        <param name="visible">$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]</param>
+        <param name="onup">9093</param>
+        <param name="ondown">8102</param>
+        <definition>
+<control type="group">
+        <visible>$PARAM[visible]</visible>
+        <right>0</right><height>478</height>
+        <control type="label">
+            <left>0</left><top>0</top><width>1040</width><height>48</height>
+            <font>font_mainmenu_small</font><textcolor>text</textcolor>
+            <label>$PARAM[label]</label>
+        </control>
+        <control type="list" id="$PARAM[id]">
+            <onclick condition="!String.IsEmpty(ListItem.Property(person_url))">ActivateWindow(Videos,$INFO[ListItem.Property(person_url)],return)</onclick>
+            <onclick condition="Skin.HasSetting(masterwork.ok.show.page) + String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(masterwork_open))">Action(Info)</onclick>
+            <onclick condition="Skin.HasSetting(masterwork.ok.movie.page) + String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(masterwork_open))">Action(Info)</onclick>
+            <onclick condition="Skin.HasSetting(masterwork.ok.episode.page) + String.IsEqual(ListItem.DBType,episode)">Action(Info)</onclick>
+            <onclick condition="$EXP[MasterWorkSkinResume]">RunScript(special://skin/scripts/resume.py)</onclick>
+            <left>0</left>
+            <top>51</top>
+            <right>0</right>
+            <height>420</height>
+            <orientation>horizontal</orientation>
+            <preloaditems>2</preloaditems>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>SetFocus($PARAM[onup])</onup>
+            <ondown>SetFocus($PARAM[ondown])</ondown>
+            <onleft>9090</onleft>
+            <onback condition="Integer.IsGreater(Container($PARAM[id]).CurrentItem,1)">SetFocus($PARAM[id],0,absolute)</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + !String.IsEmpty(Window(home).Property(masterwork.toprow)) + !String.IsEqual(Window(home).Property(masterwork.toprow),$PARAM[id])">SetFocus($INFO[Window(home).Property(masterwork.toprow)])</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + [String.IsEmpty(Window(home).Property(masterwork.toprow)) | String.IsEqual(Window(home).Property(masterwork.toprow),$PARAM[id])]">SetFocus(9000)</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + $EXP[MasterWorkBarRight]">SetFocus(9001)</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + $EXP[MasterWorkBarBottom]">SetFocus(9002)</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + $EXP[MasterWorkBarTop]">SetFocus(9003)</onback>
+            <onfocus>SetProperty(masterwork.row,$PARAM[id],home)</onfocus><onfocus>SetProperty(masterwork.load.2,1,home)</onfocus><onfocus>SetProperty(masterwork.load.3,1,home)</onfocus>
+            <itemlayout width="292" height="420">
+                <control type="group">
+                    <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(masterwork.focus.calm) + Control.HasFocus($PARAM[id])">Conditional</animation>
+                    <left>8</left>
+    <control type="group">
+        <left>0</left>
+        <top>16</top>
+        <width>253</width>
+        <height>380</height>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <texture diffuse="mask_poster.png">default_poster.png</texture>
+            <visible>$EXP[MasterWorkPosterTile]</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
+            <visible>![ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart))]</visible>
+        </control>
+                <!-- Folder / library node poster cards without artwork (Genres, Tags, etc.): responsive centered label -->
+                <control type="textbox">
+                    <left>0</left>
+                    <right>0</right>
+                    <top>0</top>
+                    <bottom>0</bottom>
+                    <textoffsetx>20</textoffsetx>
+                    <font>font11_bold</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Property(person_pill))</visible>
+                </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <texture border="14">rr14.png</texture>
+            <colordiffuse>26000000</colordiffuse>
+            <visible>$EXP[MasterWorkPosterTile]</visible>
+        </control>
+        <!-- "Watched titles: dim" -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <texture diffuse="mask_poster.png">white.png</texture>
+            <colordiffuse>A6000000</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+        </control>
+        <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+             whole list (rows.py adds it: properties masterwork.seeall and masterwork.seeall.count) -->
+        <control type="group">
+            <visible>!String.IsEmpty(ListItem.Property(masterwork.seeall))</visible>
+            <control type="image"><width>253</width><height>380</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+            <control type="image"><width>253</width><height>380</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+            <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+            <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+            <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+            <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(masterwork.seeall.count)]</label></control>
+        </control>
+        <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(masterwork.ready)) -->
+        <control type="group">
+            <left>12</left>
+            <top>12</top>
+            <visible>!String.IsEmpty(ListItem.Property(masterwork.ready))</visible>
+            <control type="image"><width>86</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D90B1119</colordiffuse></control>
+            <control type="image"><left>11</left><top>11</top><width>8</width><height>8</height><texture>mask_circle.png</texture><colordiffuse>FF3DD68C</colordiffuse></control>
+            <control type="label"><left>24</left><width>56</width><height>30</height><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31013]</label></control>
+        </control>
+        <!-- Resume progress -->
+        <control type="progress">
+            <left>16</left>
+            <top>360</top>
+            <width>221</width>
+            <height>6</height>
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        </control>
+        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+        <control type="progress">
+            <left>16</left>
+            <top>360</top>
+            <width>221</width>
+            <height>6</height>
+            <info>ListItem.Property(WatchedProgress)</info>
+            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+        </control>
+        <!-- Percentage watched (issue #7) -->
+        <control type="group"><left>16</left><top>320</top><visible>!Skin.HasSetting(masterwork.pct.off) + !$EXP[MasterWorkBadgePoster] + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkPct]%</label></control></control>
+        <!-- Watched badge -->
+        <control type="image">
+            <left>201</left>
+            <top>12</top>
+            <width>40</width>
+            <height>40</height>
+            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+        </control>
+        <!-- 2.1.3: season premiere / finale top right (left of the watched tick when watched) and episodes left bottom
+             left (next to the percentage when that shows); finale and episodes left come from the video add-on -->
+        <control type="group">
+            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+            <control type="image"><left>88</left><top>16</top><width>118</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>88</left><top>16</top><width>118</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>108</left><top>16</top><width>98</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>108</left><top>16</top><width>98</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label><visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>40</left><top>16</top><width>118</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>40</left><top>16</top><width>118</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>60</left><top>16</top><width>98</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>60</left><top>16</top><width>98</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label><visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <!-- 2.1.16: the video add-on's "nog N" with this episode counted (masterwork.season.towatch); English "N to watch" gets a wider pill -->
+            <control type="image"><left>16</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>16</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.left)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>16</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>16</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>16</left><top>320</top><width>124</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>16</left><top>320</top><width>124</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>94</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>94</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.left)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>94</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>94</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>94</left><top>320</top><width>124</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>94</left><top>320</top><width>124</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control>
+        </control>
+        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+        <control type="image">
+            <left>96</left>
+            <top>14</top>
+            <width>112</width>
+            <height>36</height>
+            <texture border="18" colordiffuse="red">pill44.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="label">
+            <left>96</left>
+            <top>14</top>
+            <width>112</width>
+            <height>36</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>font10_bold</font>
+            <textcolor>white</textcolor>
+            <selectedcolor>white</selectedcolor>
+            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+            <visible>false</visible>
+        </control>
+    </control>
+    <control type="label">
+        <left>4</left>
+        <top>398</top>
+        <width>245</width>
+        <height>30</height>
+        <font>font10</font>
+        <textcolor>text3</textcolor>
+        <selectedcolor>text3</selectedcolor>
+        <label>$INFO[ListItem.Label]</label>
+        <visible>!ListItem.IsFolder + !Skin.HasSetting(masterwork.posterlabels.hide)</visible>
+    </control>
+                </control>
+            </itemlayout>
+            <focusedlayout width="615" height="370" condition="String.IsEqual(Skin.String(masterwork.posterfocus),expand)">
+                <control type="group">
+                    <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.focus.calm)">Focus</animation>
+                    <left>8</left>
+    <control type="group">
+        <left>0</left>
+        <top>16</top>
+        <width>587</width>
+        <height>330</height>
+        <animation effect="fade" start="0" end="100" time="300">Focus</animation>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>587</width>
+            <height>330</height>
+            <texture diffuse="mask_landscape.png">white.png</texture>
+            <colordiffuse>card</colordiffuse>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>587</width>
+            <height>330</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <texture background="true" diffuse="mask_landscape.png">$INFO[ListItem.Art(fanart)]</texture>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>587</width>
+            <height>330</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <texture background="true" diffuse="mask_landscape.png">$INFO[ListItem.Art(landscape)]</texture>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>165</top>
+            <width>587</width>
+            <height>165</height>
+            <texture diffuse="mask_landscape.png">grad_bottom.png</texture>
+            <colordiffuse>dim_strong</colordiffuse>
+        </control>
+        <control type="image">
+            <left>22</left>
+            <top>218</top>
+            <width>293</width>
+            <height>88</height>
+            <aspectratio align="left" aligny="bottom">keep</aspectratio>
+            <texture background="true">$VAR[ItemClearlogo]</texture>
+        </control>
+        <control type="label">
+            <left>22</left>
+            <top>254</top>
+            <width>543</width>
+            <height>56</height>
+            <font>font27_title</font>
+            <selectedcolor>text</selectedcolor>
+            <label>$INFO[ListItem.Label]</label>
+            <visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>587</width>
+            <height>330</height>
+            <texture border="14">rr14_edge.png</texture>
+            <colordiffuse>text</colordiffuse>
+        </control>
+    </control>
+                </control>
+            </focusedlayout>
+            <focusedlayout width="292" height="420" condition="!String.IsEqual(Skin.String(masterwork.posterfocus),expand)">
+                <control type="group">
+                    <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.focus.calm)">Focus</animation>
+                    <left>8</left>
+    <control type="group">
+        <left>0</left>
+        <top>16</top>
+        <width>253</width>
+        <height>380</height>
+        <animation effect="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.posterlabels.hide)">Focus</animation>
+        <animation effect="zoom" start="100" end="106" center="110,330" time="200" tween="cubic" easing="out" condition="!Skin.HasSetting(masterwork.posterlabels.hide)">Focus</animation>
+        <animation effect="zoom" start="106" end="100" center="auto" time="160" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.posterlabels.hide)">UnFocus</animation>
+        <animation effect="zoom" start="106" end="100" center="110,330" time="160" tween="cubic" easing="out" condition="!Skin.HasSetting(masterwork.posterlabels.hide)">UnFocus</animation>
+        <!-- 3.0.15 (#40): an own icon without a tile gets only the glowing edge, not the filled glow behind it -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <texture diffuse="mask_poster.png">default_poster.png</texture>
+            <visible>$EXP[MasterWorkPosterTile]</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <aspectratio scalediffuse="false">scale</aspectratio>
+            <texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture>
+            <visible>![ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart))]</visible>
+        </control>
+                <!-- Folder / library node poster cards without artwork (Genres, Tags, etc.): responsive centered label -->
+                <control type="textbox">
+                    <left>0</left>
+                    <right>0</right>
+                    <top>0</top>
+                    <bottom>0</bottom>
+                    <textoffsetx>20</textoffsetx>
+                    <font>font11_bold</font>
+                    <align>center</align>
+                    <aligny>center</aligny>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Property(person_pill))</visible>
+                </control>
+        <!-- "Watched titles: dim" -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>253</width>
+            <height>380</height>
+            <texture diffuse="mask_poster.png">white.png</texture>
+            <colordiffuse>A6000000</colordiffuse>
+            <visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+        </control>
+        <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+             whole list (rows.py adds it: properties masterwork.seeall and masterwork.seeall.count) -->
+        <control type="group">
+            <visible>!String.IsEmpty(ListItem.Property(masterwork.seeall))</visible>
+            <control type="image"><width>253</width><height>380</height><texture border="14">rr14.png</texture><colordiffuse>FF151C26</colordiffuse></control>
+            <control type="image"><width>253</width><height>380</height><texture border="14">rr14_edge.png</texture><colordiffuse>1FFFFFFF</colordiffuse></control>
+            <control type="image"><left>78</left><top>91</top><width>64</width><height>64</height><texture>mask_circle.png</texture><colordiffuse>FFFFFFFF</colordiffuse></control>
+            <control type="image"><left>96</left><top>109</top><width>28</width><height>28</height><texture colordiffuse="FF0B1119">icons/arrow_right.png</texture></control>
+            <control type="label"><left>12</left><top>171</top><width>196</width><height>36</height><align>center</align><aligny>center</aligny><font>font_mainmenu_small</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31029]</label></control>
+            <control type="label"><left>12</left><top>207</top><width>196</width><height>28</height><align>center</align><aligny>center</aligny><font>dlg_desc</font><textcolor>FF8A96A3</textcolor><label>$INFO[ListItem.Property(masterwork.seeall.count)]</label></control>
+        </control>
+        <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(masterwork.ready)) -->
+        <control type="group">
+            <left>12</left>
+            <top>12</top>
+            <visible>!String.IsEmpty(ListItem.Property(masterwork.ready))</visible>
+            <control type="image"><width>86</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D90B1119</colordiffuse></control>
+            <control type="image"><left>11</left><top>11</top><width>8</width><height>8</height><texture>mask_circle.png</texture><colordiffuse>FF3DD68C</colordiffuse></control>
+            <control type="label"><left>24</left><width>56</width><height>30</height><aligny>center</aligny><font>s56_klaar</font><textcolor>FFFFFFFF</textcolor><label>$LOCALIZE[31013]</label></control>
+        </control>
+        <!-- Resume progress -->
+        <control type="progress">
+            <left>16</left>
+            <top>360</top>
+            <width>221</width>
+            <height>6</height>
+            <info>ListItem.PercentPlayed</info>
+            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        </control>
+        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+        <control type="progress">
+            <left>16</left>
+            <top>360</top>
+            <width>221</width>
+            <height>6</height>
+            <info>ListItem.Property(WatchedProgress)</info>
+            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+        </control>
+        <!-- Percentage watched (issue #7) -->
+        <control type="group"><left>16</left><top>320</top><visible>!Skin.HasSetting(masterwork.pct.off) + !$EXP[MasterWorkBadgePoster] + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible><control type="image"><width>70</width><height>30</height><texture border="14">rr14.png</texture><colordiffuse>D9000000</colordiffuse></control><control type="label"><width>70</width><height>30</height><font>font_tiny</font><align>center</align><aligny>center</aligny><textcolor>FFFFFFFF</textcolor><label>$VAR[MasterWorkPct]%</label></control></control>
+        <!-- Watched badge -->
+        <control type="image">
+            <left>201</left>
+            <top>12</top>
+            <width>40</width>
+            <height>40</height>
+            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+        </control>
+        <!-- 2.1.3: season premiere / finale top right (left of the watched tick when watched) and episodes left bottom
+             left (next to the percentage when that shows); finale and episodes left come from the video add-on -->
+        <control type="group">
+            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+            <control type="image"><left>88</left><top>16</top><width>118</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>88</left><top>16</top><width>118</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>108</left><top>16</top><width>98</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>108</left><top>16</top><width>98</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label><visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>40</left><top>16</top><width>118</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>40</left><top>16</top><width>118</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label><visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>60</left><top>16</top><width>98</width><height>28</height><texture border="14" colordiffuse="D90A0C12">rr14.png</texture><visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control><control type="label"><left>60</left><top>16</top><width>98</width><height>28</height><align>center</align><aligny>center</aligny><font>font_wn_tag</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label><visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible></control>
+            <control type="image"><left>16</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>16</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.left)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>16</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>16</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>16</left><top>320</top><width>124</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>16</left><top>320</top><width>124</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>94</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>94</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.left)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>94</left><top>320</top><width>84</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>94</left><top>320</top><width>84</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control>
+            <control type="image"><left>94</left><top>320</top><width>124</width><height>30</height><texture border="14" colordiffuse="D9000000">rr14.png</texture><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control><control type="label"><left>94</left><top>320</top><width>124</width><height>30</height><align>center</align><aligny>center</aligny><font>font_tiny</font><textcolor>FFFFFFFF</textcolor><selectedcolor>FFFFFFFF</selectedcolor><label>$INFO[ListItem.Property(masterwork.season.towatch)]</label><visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShownPoster]</visible></control>
+        </control>
+        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+        <control type="image">
+            <left>96</left>
+            <top>14</top>
+            <width>112</width>
+            <height>36</height>
+            <texture border="18" colordiffuse="red">pill44.png</texture>
+            <visible>false</visible>
+        </control>
+        <control type="label">
+            <left>96</left>
+            <top>14</top>
+            <width>112</width>
+            <height>36</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <font>font10_bold</font>
+            <textcolor>white</textcolor>
+            <selectedcolor>white</selectedcolor>
+            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+            <visible>false</visible>
+        </control>
+            <control type="group">
+                <visible>Control.HasFocus($PARAM[id])</visible>
+            <control type="group"><visible>Control.HasFocus($PARAM[id])</visible>
+        <!-- Two-line person name pill overlay for Writers / Directors widgets -->
+        <control type="group">
+            <left>8</left>
+            <top>264</top>
+            <width>204</width>
+            <height>66</height>
+            <visible>!String.IsEmpty(ListItem.Property(person_pill))</visible>
+            <control type="image">
+                <left>0</left>
+                <top>0</top>
+                <width>204</width>
+                <height>66</height>
+                <texture border="14" colordiffuse="E60A0C12">rr14.png</texture>
+            </control>
+            <control type="textbox">
+                <left>0</left>
+                <right>0</right>
+                <top>0</top>
+                <bottom>0</bottom>
+                <textoffsetx>20</textoffsetx>
+                <font>font10_bold</font>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[ListItem.Label]</label>
+            </control>
+        </control>
+            <include>FocusedPosterRing</include>
+                <include>FocusedPosterGradientOverlay</include>
+            </control>
+            </control>
+    </control>
+    <control type="label">
+        <left>4</left>
+        <top>398</top>
+        <width>245</width>
+        <height>30</height>
+        <font>font10_bold</font>
+        <textcolor>text</textcolor>
+        <selectedcolor>text</selectedcolor>
+        <label>$INFO[ListItem.Label]</label>
+        <visible>!ListItem.IsFolder + !Skin.HasSetting(masterwork.posterlabels.hide)</visible>
+    </control>
+                </control>
+            </focusedlayout>
+            <content target="videos" limit="$PARAM[limit]" browse="never" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]">$PARAM[content]</content>
+        </control>
+        </control>
+        </definition>
+    </include>
+
+    <include name="MasterWorkWideLandRow">
+        <param name="slot">1</param>
+        <param name="limit">$VAR[MasterWorkW1Limit]</param>
+        <param name="sortby">$VAR[MasterWorkW1Sort]</param>
+        <param name="sortorder">$VAR[MasterWorkW1Order]</param>
+        <param name="id">8201</param>
+        <param name="content">$VAR[MasterWorkW1PathLand]</param>
+        <param name="label">$VAR[MasterWorkW1Label]</param>
+        <param name="visible">$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]</param>
+        <param name="onup">9093</param>
+        <param name="ondown">8102</param>
+        <definition>
+<control type="group">
+        <visible>$PARAM[visible]</visible>
+        <right>0</right><height>478</height>
+        <control type="label">
+            <left>0</left><top>0</top><width>1040</width><height>48</height>
+            <font>font_mainmenu_small</font><textcolor>text</textcolor>
+            <label>$PARAM[label]</label>
+        </control>
+        <control type="list" id="$PARAM[id]">
+            <onclick condition="Skin.HasSetting(masterwork.ok.show.page) + String.IsEqual(ListItem.DBType,tvshow) + String.IsEmpty(ListItem.Property(masterwork_open))">Action(Info)</onclick>
+            <onclick condition="Skin.HasSetting(masterwork.ok.movie.page) + String.IsEqual(ListItem.DBType,movie) + String.IsEmpty(ListItem.Property(masterwork_open))">Action(Info)</onclick>
+            <onclick condition="Skin.HasSetting(masterwork.ok.episode.page) + String.IsEqual(ListItem.DBType,episode)">Action(Info)</onclick>
+            <onclick condition="$EXP[MasterWorkSkinResume]">RunScript(special://skin/scripts/resume.py)</onclick>
+            <left>0</left>
+            <top>88</top>
+            <right>0</right>
+            <height>384</height>
+            <orientation>horizontal</orientation>
+            <preloaditems>2</preloaditems>
+            <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>SetFocus($PARAM[onup])</onup>
+            <ondown>SetFocus($PARAM[ondown])</ondown>
+            <onleft>9090</onleft>
+            <onright>9092</onright>
+            <onback condition="Integer.IsGreater(Container($PARAM[id]).CurrentItem,1)">SetFocus($PARAM[id],0,absolute)</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + !String.IsEmpty(Window(home).Property(masterwork.toprow)) + !String.IsEqual(Window(home).Property(masterwork.toprow),$PARAM[id])">SetFocus($INFO[Window(home).Property(masterwork.toprow)])</onback>
+            <onback condition="!Integer.IsGreater(Container($PARAM[id]).CurrentItem,1) + [String.IsEmpty(Window(home).Property(masterwork.toprow)) | String.IsEqual(Window(home).Property(masterwork.toprow),$PARAM[id])]">SetFocus(9000)</onback>
+            <onback condition="!Integer.IsGreater(Container(8101).CurrentItem,1) + $EXP[MasterWorkBarRight]">SetFocus(9001)</onback>
+            <onback condition="!Integer.IsGreater(Container(8101).CurrentItem,1) + $EXP[MasterWorkBarBottom]">SetFocus(9002)</onback>
+            <onback condition="!Integer.IsGreater(Container(8101).CurrentItem,1) + $EXP[MasterWorkBarTop]">SetFocus(9003)</onback>
+            <onfocus>SetProperty(masterwork.row,$PARAM[id],home)</onfocus>
+            <onfocus>SetProperty(masterwork.load.2,1,home)</onfocus>
+            <onfocus>SetProperty(masterwork.load.3,1,home)</onfocus>
+            <itemlayout width="581" height="374">
+                <control type="group">
+                    <animation effect="fade" start="100" end="45" time="220" condition="Skin.HasSetting(masterwork.focus.calm) + Control.HasFocus($PARAM[id])">Conditional</animation>
+                    <left>8</left>
+                    <control type="group">
+                        <left>0</left>
+                        <top>16</top>
+                        <width>556</width>
+                        <height>313</height>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">default_landscape.png</texture>
+                            <visible>$EXP[MasterWorkLandTile] + !$EXP[MasterWorkSvcCard]</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                            <visible>!$EXP[MasterWorkSvcCard] + ![ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))]</visible>
+                        </control>
+                        <!-- Folder / library node landscape cards without artwork (Tags, Genres, etc.): responsive centered label -->
+                        <control type="textbox">
+                            <left>0</left>
+                            <right>0</right>
+                            <top>0</top>
+                            <bottom>0</bottom>
+                            <textoffsetx>24</textoffsetx>
+                            <font>font13_bold</font>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Property(svclogo)) + String.IsEmpty(ListItem.Property(masterwork_open))</visible>
+                        </control>
+                        <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>FF07090C</colordiffuse>
+                            <visible>[!String.IsEmpty(ListItem.Property(svclogo)) | !String.IsEmpty(ListItem.Property(masterwork_open))] + String.IsEmpty(ListItem.Property(svchover))</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>FF07090C</colordiffuse>
+                            <visible>!String.IsEmpty(ListItem.Property(svchover))</visible>
+                        </control>
+                        <control type="image">
+                            <left>56</left>
+                            <top>56</top>
+                            <width>288</width>
+                            <height>112</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$VAR[MasterWorkSvcLogo]</texture>
+                            <visible>[!String.IsEmpty(ListItem.Property(svclogo)) | !String.IsEmpty(ListItem.Property(masterwork_open))]</visible>
+                        </control>
+                        <!-- style=icon (genres, categories, add-on folders): dark glass tile + centered ListItem.Icon -->
+                        <control type="group">
+                            <visible>String.IsEqual(Window(home).Property(masterwork.slot.$PARAM[slot].style),icon)</visible>
+                            <control type="image">
+                                <left>0</left><top>0</top><width>556</width><height>313</height>
+                                <texture border="20">rr20.png</texture>
+                                <colordiffuse>glass_strong</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>222</left><top>100</top><width>112</width><height>112</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture background="true">$INFO[ListItem.Icon]</texture>
+                            </control>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture border="14">rr14.png</texture>
+                            <colordiffuse>26000000</colordiffuse>
+                            <visible>$EXP[MasterWorkLandTile]</visible>
+                        </control>
+                        <!-- "Watched titles: dim" -->
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>A6000000</colordiffuse>
+                            <visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties masterwork.seeall and masterwork.seeall.count) -->
+                        <control type="group">
+                            <visible>!String.IsEmpty(ListItem.Property(masterwork.seeall))</visible>
+                            <control type="image">
+                                <width>556</width>
+                                <height>313</height>
+                                <texture border="14">rr14.png</texture>
+                                <colordiffuse>FF151C26</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <width>556</width>
+                                <height>313</height>
+                                <texture border="14">rr14_edge.png</texture>
+                                <colordiffuse>1FFFFFFF</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>168</left>
+                                <top>38</top>
+                                <width>64</width>
+                                <height>64</height>
+                                <texture>mask_circle.png</texture>
+                                <colordiffuse>FFFFFFFF</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>186</left>
+                                <top>56</top>
+                                <width>28</width>
+                                <height>28</height>
+                                <texture colordiffuse="FF0B1119">icons/arrow_right.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>12</left>
+                                <top>118</top>
+                                <width>376</width>
+                                <height>36</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_mainmenu_small</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$LOCALIZE[31029]</label>
+                            </control>
+                            <control type="label">
+                                <left>12</left>
+                                <top>154</top>
+                                <width>376</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>dlg_desc</font>
+                                <textcolor>FF8A96A3</textcolor>
+                                <label>$INFO[ListItem.Property(masterwork.seeall.count)]</label>
+                            </control>
+                        </control>
+                        <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(masterwork.ready)) -->
+                        <control type="group">
+                            <left>12</left>
+                            <top>12</top>
+                            <visible>!String.IsEmpty(ListItem.Property(masterwork.ready))</visible>
+                            <control type="image">
+                                <width>86</width>
+                                <height>30</height>
+                                <texture border="14">rr14.png</texture>
+                                <colordiffuse>D90B1119</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>11</left>
+                                <top>11</top>
+                                <width>8</width>
+                                <height>8</height>
+                                <texture>mask_circle.png</texture>
+                                <colordiffuse>FF3DD68C</colordiffuse>
+                            </control>
+                            <control type="label">
+                                <left>24</left>
+                                <width>56</width>
+                                <height>30</height>
+                                <aligny>center</aligny>
+                                <font>s56_klaar</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$LOCALIZE[31013]</label>
+                            </control>
+                        </control>
+                        <!-- Resume progress -->
+                        <control type="progress">
+                            <left>16</left>
+                            <top>293</top>
+                            <width>524</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+                        <control type="progress">
+                            <left>16</left>
+                            <top>293</top>
+                            <width>524</width>
+                            <height>6</height>
+                            <info>ListItem.Property(WatchedProgress)</info>
+                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+                        </control>
+                        <!-- Percentage watched (issue #7) -->
+                        <control type="group">
+                            <left>16</left>
+                            <top>253</top>
+                            <visible>!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                            <control type="image">
+                                <width>70</width>
+                                <height>30</height>
+                                <texture border="14">rr14.png</texture>
+                                <colordiffuse>D9000000</colordiffuse>
+                            </control>
+                            <control type="label">
+                                <width>70</width>
+                                <height>30</height>
+                                <font>font_tiny</font>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$VAR[MasterWorkPct]%</label>
+                            </control>
+                        </control>
+                        <!-- Watched badge -->
+                        <control type="image">
+                            <left>348</left>
+                            <top>12</top>
+                            <width>40</width>
+                            <height>40</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <!-- 2.1.3: season premiere / finale top right (left of the watched tick when watched) and episodes left bottom
+                     left (next to the percentage when that shows); finale and episodes left come from the video add-on -->
+                        <control type="group">
+                            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+                            <control type="image">
+                                <left>268</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>268</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>288</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>288</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label>
+                                <visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>220</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>220</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>240</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>240</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label>
+                                <visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.left)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.left)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                        </control>
+                        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                        <control type="image">
+                            <left>276</left>
+                            <top>14</top>
+                            <width>112</width>
+                            <height>36</height>
+                            <texture border="18" colordiffuse="red">pill44.png</texture>
+                            <visible>false</visible>
+                        </control>
+                        <control type="label">
+                            <left>276</left>
+                            <top>14</top>
+                            <width>112</width>
+                            <height>36</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                            <visible>false</visible>
+                        </control>
+                    </control>
+                    <control type="label">
+                        <left>4</left>
+                        <top>329</top>
+                        <width>548</width>
+                        <height>34</height>
+                        <font>font12</font>
+                        <textcolor>text3</textcolor>
+                        <selectedcolor>text3</selectedcolor>
+                        <label>$INFO[ListItem.TVShowTitle,,   ]$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, · E,]</label>
+                        <visible>!String.IsEmpty(ListItem.TVShowTitle) + !Skin.HasSetting(masterwork.posterlabels.hide)</visible>
+                    </control>
+                    <control type="label">
+                        <left>4</left>
+                        <top>329</top>
+                        <width>548</width>
+                        <height>34</height>
+                        <font>font12</font>
+                        <textcolor>text3</textcolor>
+                        <selectedcolor>text3</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.TVShowTitle) + !Skin.HasSetting(masterwork.posterlabels.hide)</visible>
+                    </control>
+                </control>
+            </itemlayout>
+            <focusedlayout width="581" height="374">
+                <control type="group">
+                    <animation effect="zoom" start="100" end="105" center="auto" time="220" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.focus.calm)">Focus</animation>
+                    <left>8</left>
+                    <control type="group">
+                        <left>0</left>
+                        <top>16</top>
+                        <width>556</width>
+                        <height>313</height>
+                        <animation effect="zoom" start="100" end="106" center="auto" time="200" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.posterlabels.hide)">Focus</animation>
+                        <animation effect="zoom" start="100" end="106" center="200,225" time="200" tween="cubic" easing="out" condition="!Skin.HasSetting(masterwork.posterlabels.hide)">Focus</animation>
+                        <animation effect="zoom" start="106" end="100" center="auto" time="160" tween="cubic" easing="out" condition="Skin.HasSetting(masterwork.posterlabels.hide)">UnFocus</animation>
+                        <animation effect="zoom" start="106" end="100" center="200,225" time="160" tween="cubic" easing="out" condition="!Skin.HasSetting(masterwork.posterlabels.hide)">UnFocus</animation>
+                        <!-- 3.0.15 (#40): an own icon without a tile gets only the glowing edge -->
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">default_landscape.png</texture>
+                            <visible>$EXP[MasterWorkLandTile] + !$EXP[MasterWorkSvcCard]</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <aspectratio scalediffuse="false">scale</aspectratio>
+                            <texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture>
+                            <visible>!$EXP[MasterWorkSvcCard] + ![ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape))]</visible>
+                        </control>
+                        <!-- Folder / library node landscape cards without artwork (Tags, Genres, etc.): responsive centered label -->
+                        <control type="textbox">
+                            <left>0</left>
+                            <right>0</right>
+                            <top>0</top>
+                            <bottom>0</bottom>
+                            <textoffsetx>24</textoffsetx>
+                            <font>font13_bold</font>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <textcolor>FFFFFFFF</textcolor>
+                            <label>$INFO[ListItem.Label]</label>
+                            <visible>ListItem.IsFolder + String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(fanart)) + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Property(svclogo)) + String.IsEmpty(ListItem.Property(masterwork_open))</visible>
+                        </control>
+                        <!-- a streaming service: its logo on a solid dark card (the art behind it does not show through) -->
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>FF07090C</colordiffuse>
+                            <visible>[!String.IsEmpty(ListItem.Property(svclogo)) | !String.IsEmpty(ListItem.Property(masterwork_open))] + String.IsEmpty(ListItem.Property(svchover))</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>FF07090C</colordiffuse>
+                            <visible>!String.IsEmpty(ListItem.Property(svchover))</visible>
+                        </control>
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture diffuse="mask_landscape.png">$INFO[ListItem.Property(svchover)]</texture>
+                            <visible>!String.IsEmpty(ListItem.Property(svchover)) + !Skin.HasSetting(masterwork.lite)</visible>
+                        </control>
+                        <control type="image">
+                            <left>56</left>
+                            <top>56</top>
+                            <width>288</width>
+                            <height>112</height>
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$VAR[MasterWorkSvcLogo]</texture>
+                            <visible>[!String.IsEmpty(ListItem.Property(svclogo)) | !String.IsEmpty(ListItem.Property(masterwork_open))] + [String.IsEmpty(ListItem.Property(svchover)) | Skin.HasSetting(masterwork.lite)]</visible>
+                        </control>
+                        <!-- style=icon (genres, categories, add-on folders): dark glass tile + centered ListItem.Icon -->
+                        <control type="group">
+                            <visible>String.IsEqual(Window(home).Property(masterwork.slot.$PARAM[slot].style),icon)</visible>
+                            <control type="image">
+                                <left>0</left><top>0</top><width>556</width><height>313</height>
+                                <texture border="20">rr20.png</texture>
+                                <colordiffuse>glass_strong</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>222</left><top>100</top><width>112</width><height>112</height>
+                                <aspectratio>keep</aspectratio>
+                                <texture background="true">$INFO[ListItem.Icon]</texture>
+                            </control>
+                        </control>
+                        <!-- "Watched titles: dim" -->
+                        <control type="image">
+                            <left>0</left>
+                            <top>0</top>
+                            <width>556</width>
+                            <height>313</height>
+                            <texture diffuse="mask_landscape.png">white.png</texture>
+                            <colordiffuse>A6000000</colordiffuse>
+                            <visible>String.IsEqual(Skin.String(masterwork.watched),dim) + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <!-- 3.1.3: the last card of a row, only when the source has more than the row shows: "See all" opens the
+                     whole list (rows.py adds it: properties masterwork.seeall and masterwork.seeall.count) -->
+                        <control type="group">
+                            <visible>!String.IsEmpty(ListItem.Property(masterwork.seeall))</visible>
+                            <control type="image">
+                                <width>556</width>
+                                <height>313</height>
+                                <texture border="14">rr14.png</texture>
+                                <colordiffuse>FF151C26</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <width>556</width>
+                                <height>313</height>
+                                <texture border="14">rr14_edge.png</texture>
+                                <colordiffuse>1FFFFFFF</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>168</left>
+                                <top>38</top>
+                                <width>64</width>
+                                <height>64</height>
+                                <texture>mask_circle.png</texture>
+                                <colordiffuse>FFFFFFFF</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>186</left>
+                                <top>56</top>
+                                <width>28</width>
+                                <height>28</height>
+                                <texture colordiffuse="FF0B1119">icons/arrow_right.png</texture>
+                            </control>
+                            <control type="label">
+                                <left>12</left>
+                                <top>118</top>
+                                <width>376</width>
+                                <height>36</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_mainmenu_small</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$LOCALIZE[31029]</label>
+                            </control>
+                            <control type="label">
+                                <left>12</left>
+                                <top>154</top>
+                                <width>376</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>dlg_desc</font>
+                                <textcolor>FF8A96A3</textcolor>
+                                <label>$INFO[ListItem.Property(masterwork.seeall.count)]</label>
+                            </control>
+                        </control>
+                        <!-- 3.1.0: "direct" - the video add-on has the source of this title ready (ListItem.Property(masterwork.ready)) -->
+                        <control type="group">
+                            <left>12</left>
+                            <top>12</top>
+                            <visible>!String.IsEmpty(ListItem.Property(masterwork.ready))</visible>
+                            <control type="image">
+                                <width>86</width>
+                                <height>30</height>
+                                <texture border="14">rr14.png</texture>
+                                <colordiffuse>D90B1119</colordiffuse>
+                            </control>
+                            <control type="image">
+                                <left>11</left>
+                                <top>11</top>
+                                <width>8</width>
+                                <height>8</height>
+                                <texture>mask_circle.png</texture>
+                                <colordiffuse>FF3DD68C</colordiffuse>
+                            </control>
+                            <control type="label">
+                                <left>24</left>
+                                <width>56</width>
+                                <height>30</height>
+                                <aligny>center</aligny>
+                                <font>s56_klaar</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$LOCALIZE[31013]</label>
+                            </control>
+                        </control>
+                        <!-- Resume progress -->
+                        <control type="progress">
+                            <left>16</left>
+                            <top>293</top>
+                            <width>524</width>
+                            <height>6</height>
+                            <info>ListItem.PercentPlayed</info>
+                            <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                        </control>
+                        <!-- the same bar for add-ons that only give WatchedProgress (Fen Light, Red Light: issue #7) -->
+                        <control type="progress">
+                            <left>16</left>
+                            <top>293</top>
+                            <width>524</width>
+                            <height>6</height>
+                            <info>ListItem.Property(WatchedProgress)</info>
+                            <visible>!Integer.IsGreater(ListItem.PercentPlayed,0) + Integer.IsGreater(ListItem.Property(WatchedProgress),0)</visible>
+                        </control>
+                        <!-- Percentage watched (issue #7) -->
+                        <control type="group">
+                            <left>16</left>
+                            <top>253</top>
+                            <visible>!Skin.HasSetting(masterwork.pct.off) + [Integer.IsGreater(ListItem.PercentPlayed,0) | Integer.IsGreater(ListItem.Property(WatchedProgress),0)] + Integer.IsLess(ListItem.PercentPlayed,100)</visible>
+                            <control type="image">
+                                <width>70</width>
+                                <height>30</height>
+                                <texture border="14">rr14.png</texture>
+                                <colordiffuse>D9000000</colordiffuse>
+                            </control>
+                            <control type="label">
+                                <width>70</width>
+                                <height>30</height>
+                                <font>font_tiny</font>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$VAR[MasterWorkPct]%</label>
+                            </control>
+                        </control>
+                        <!-- Watched badge -->
+                        <control type="image">
+                            <left>348</left>
+                            <top>12</top>
+                            <width>40</width>
+                            <height>40</height>
+                            <texture colordiffuse="$VAR[MasterWorkWatchedColour]">$VAR[MasterWorkWatchedTick]</texture>
+                            <animation effect="slide" end="8,-6" time="0" condition="String.IsEmpty(Skin.String(masterwork.watched.size))">Conditional</animation>
+                            <visible>Integer.IsGreater(ListItem.Playcount,0)</visible>
+                        </control>
+                        <!-- 2.1.3: season premiere / finale top right (left of the watched tick when watched) and episodes left bottom
+                     left (next to the percentage when that shows); finale and episodes left come from the video add-on -->
+                        <control type="group">
+                            <visible>String.IsEqual(ListItem.DBType,episode)</visible>
+                            <control type="image">
+                                <left>268</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>268</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>288</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>288</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label>
+                                <visible>$EXP[MasterWorkFinale] + !Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>220</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>220</left>
+                                <top>16</top>
+                                <width>118</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FF7FE3E8]•[/COLOR] $LOCALIZE[31882]</label>
+                                <visible>Integer.IsEqual(ListItem.Episode,1) + Integer.IsGreater(ListItem.Season,0) + !$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>240</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <texture border="14" colordiffuse="D90A0C12">rr14.png</texture>
+                                <visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="label">
+                                <left>240</left>
+                                <top>16</top>
+                                <width>98</width>
+                                <height>28</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_wn_tag</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>[COLOR FFE8C060]•[/COLOR] $LOCALIZE[31883]</label>
+                                <visible>$EXP[MasterWorkFinale] + Integer.IsGreater(ListItem.Playcount,0)</visible>
+                            </control>
+                            <control type="image">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.left)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>16</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + !$EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.left)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.left)) + String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>84</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + !String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="image">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <texture border="14" colordiffuse="D9000000">rr14.png</texture>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                            <control type="label">
+                                <left>94</left>
+                                <top>253</top>
+                                <width>124</width>
+                                <height>30</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font_tiny</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <selectedcolor>FFFFFFFF</selectedcolor>
+                                <label>$INFO[ListItem.Property(masterwork.season.towatch)]</label>
+                                <visible>!String.IsEmpty(ListItem.Property(masterwork.season.towatch)) + String.Contains(ListItem.Property(masterwork.season.towatch),watch) + $EXP[MasterWorkPctShown]</visible>
+                            </control>
+                        </control>
+                        <!-- masterwork-newbadge: a series you watch with episodes you have not seen yet -->
+                        <control type="image">
+                            <left>276</left>
+                            <top>14</top>
+                            <width>112</width>
+                            <height>36</height>
+                            <texture border="18" colordiffuse="red">pill44.png</texture>
+                            <visible>false</visible>
+                        </control>
+                        <control type="label">
+                            <left>276</left>
+                            <top>14</top>
+                            <width>112</width>
+                            <height>36</height>
+                            <align>center</align>
+                            <aligny>center</aligny>
+                            <font>font10_bold</font>
+                            <textcolor>white</textcolor>
+                            <selectedcolor>white</selectedcolor>
+                            <label>$INFO[ListItem.Property(UnWatchedEpisodes)] $LOCALIZE[31572]</label>
+                            <visible>false</visible>
+                        </control>
+            <control type="group"><visible>Control.HasFocus($PARAM[id])</visible>
+                        <include>FocusedLandRing</include>
+                        <include>FocusedLandGradientOverlay</include>
+            </control>
+                    </control>
+                    <control type="label">
+                        <left>4</left>
+                        <top>329</top>
+                        <width>548</width>
+                        <height>34</height>
+                        <font>font12_bold</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.TVShowTitle,,   ]$INFO[ListItem.Season,S,]$INFO[ListItem.Episode, · E,]</label>
+                        <visible>!String.IsEmpty(ListItem.TVShowTitle) + !Skin.HasSetting(masterwork.posterlabels.hide)</visible>
+                    </control>
+                    <control type="label">
+                        <left>4</left>
+                        <top>329</top>
+                        <width>548</width>
+                        <height>34</height>
+                        <font>font12_bold</font>
+                        <textcolor>text</textcolor>
+                        <selectedcolor>text</selectedcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!ListItem.IsFolder + String.IsEmpty(ListItem.TVShowTitle) + !Skin.HasSetting(masterwork.posterlabels.hide)</visible>
+                    </control>
+                </control>
+            </focusedlayout>
+            <content target="videos" limit="$PARAM[limit]" browse="never" sortby="$PARAM[sortby]" sortorder="$PARAM[sortorder]">$PARAM[content]</content>
+        </control>
+        </control>
+        </definition>
+    </include>
+
+    <include name="HomeRowsWide">
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">1</param>
+            <param name="limit">$VAR[MasterWorkW1Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW1Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW1Order]</param>
+            <param name="id">8101</param>
+            <param name="content">$VAR[MasterWorkW1PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW1Label]</param>
+            <param name="visible">$EXP[MasterWorkW1Has] + !$EXP[MasterWorkW1Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp1]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown1]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">1</param>
+            <param name="limit">$VAR[MasterWorkW1Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW1Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW1Order]</param>
+            <param name="id">8201</param>
+            <param name="content">$VAR[MasterWorkW1PathLand]</param>
+            <param name="label">$VAR[MasterWorkW1Label]</param>
+            <param name="visible">$EXP[MasterWorkW1Has] + $EXP[MasterWorkW1Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp1]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown1]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">2</param>
+            <param name="limit">$VAR[MasterWorkW2Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW2Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW2Order]</param>
+            <param name="id">8102</param>
+            <param name="content">$VAR[MasterWorkW2PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW2Label]</param>
+            <param name="visible">$EXP[MasterWorkW2Has] + !$EXP[MasterWorkW2Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp2]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown2]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">2</param>
+            <param name="limit">$VAR[MasterWorkW2Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW2Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW2Order]</param>
+            <param name="id">8202</param>
+            <param name="content">$VAR[MasterWorkW2PathLand]</param>
+            <param name="label">$VAR[MasterWorkW2Label]</param>
+            <param name="visible">$EXP[MasterWorkW2Has] + $EXP[MasterWorkW2Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp2]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown2]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">3</param>
+            <param name="limit">$VAR[MasterWorkW3Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW3Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW3Order]</param>
+            <param name="id">8103</param>
+            <param name="content">$VAR[MasterWorkW3PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW3Label]</param>
+            <param name="visible">$EXP[MasterWorkW3Has] + !$EXP[MasterWorkW3Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp3]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown3]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">3</param>
+            <param name="limit">$VAR[MasterWorkW3Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW3Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW3Order]</param>
+            <param name="id">8203</param>
+            <param name="content">$VAR[MasterWorkW3PathLand]</param>
+            <param name="label">$VAR[MasterWorkW3Label]</param>
+            <param name="visible">$EXP[MasterWorkW3Has] + $EXP[MasterWorkW3Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp3]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown3]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">4</param>
+            <param name="limit">$VAR[MasterWorkW4Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW4Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW4Order]</param>
+            <param name="id">8104</param>
+            <param name="content">$VAR[MasterWorkW4PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW4Label]</param>
+            <param name="visible">$EXP[MasterWorkW4Has] + !$EXP[MasterWorkW4Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp4]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown4]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">4</param>
+            <param name="limit">$VAR[MasterWorkW4Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW4Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW4Order]</param>
+            <param name="id">8204</param>
+            <param name="content">$VAR[MasterWorkW4PathLand]</param>
+            <param name="label">$VAR[MasterWorkW4Label]</param>
+            <param name="visible">$EXP[MasterWorkW4Has] + $EXP[MasterWorkW4Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp4]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown4]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">5</param>
+            <param name="limit">$VAR[MasterWorkW5Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW5Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW5Order]</param>
+            <param name="id">8105</param>
+            <param name="content">$VAR[MasterWorkW5PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW5Label]</param>
+            <param name="visible">$EXP[MasterWorkW5Has] + !$EXP[MasterWorkW5Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp5]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown5]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">5</param>
+            <param name="limit">$VAR[MasterWorkW5Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW5Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW5Order]</param>
+            <param name="id">8205</param>
+            <param name="content">$VAR[MasterWorkW5PathLand]</param>
+            <param name="label">$VAR[MasterWorkW5Label]</param>
+            <param name="visible">$EXP[MasterWorkW5Has] + $EXP[MasterWorkW5Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp5]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown5]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">6</param>
+            <param name="limit">$VAR[MasterWorkW6Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW6Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW6Order]</param>
+            <param name="id">8106</param>
+            <param name="content">$VAR[MasterWorkW6PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW6Label]</param>
+            <param name="visible">$EXP[MasterWorkW6Has] + !$EXP[MasterWorkW6Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp6]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown6]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">6</param>
+            <param name="limit">$VAR[MasterWorkW6Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW6Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW6Order]</param>
+            <param name="id">8206</param>
+            <param name="content">$VAR[MasterWorkW6PathLand]</param>
+            <param name="label">$VAR[MasterWorkW6Label]</param>
+            <param name="visible">$EXP[MasterWorkW6Has] + $EXP[MasterWorkW6Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp6]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown6]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">7</param>
+            <param name="limit">$VAR[MasterWorkW7Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW7Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW7Order]</param>
+            <param name="id">8107</param>
+            <param name="content">$VAR[MasterWorkW7PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW7Label]</param>
+            <param name="visible">$EXP[MasterWorkW7Has] + !$EXP[MasterWorkW7Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp7]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown7]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">7</param>
+            <param name="limit">$VAR[MasterWorkW7Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW7Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW7Order]</param>
+            <param name="id">8207</param>
+            <param name="content">$VAR[MasterWorkW7PathLand]</param>
+            <param name="label">$VAR[MasterWorkW7Label]</param>
+            <param name="visible">$EXP[MasterWorkW7Has] + $EXP[MasterWorkW7Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp7]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown7]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">8</param>
+            <param name="limit">$VAR[MasterWorkW8Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW8Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW8Order]</param>
+            <param name="id">8108</param>
+            <param name="content">$VAR[MasterWorkW8PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW8Label]</param>
+            <param name="visible">$EXP[MasterWorkW8Has] + !$EXP[MasterWorkW8Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp8]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown8]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">8</param>
+            <param name="limit">$VAR[MasterWorkW8Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW8Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW8Order]</param>
+            <param name="id">8208</param>
+            <param name="content">$VAR[MasterWorkW8PathLand]</param>
+            <param name="label">$VAR[MasterWorkW8Label]</param>
+            <param name="visible">$EXP[MasterWorkW8Has] + $EXP[MasterWorkW8Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp8]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown8]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">9</param>
+            <param name="limit">$VAR[MasterWorkW9Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW9Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW9Order]</param>
+            <param name="id">8109</param>
+            <param name="content">$VAR[MasterWorkW9PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW9Label]</param>
+            <param name="visible">$EXP[MasterWorkW9Has] + !$EXP[MasterWorkW9Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp9]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown9]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">9</param>
+            <param name="limit">$VAR[MasterWorkW9Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW9Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW9Order]</param>
+            <param name="id">8209</param>
+            <param name="content">$VAR[MasterWorkW9PathLand]</param>
+            <param name="label">$VAR[MasterWorkW9Label]</param>
+            <param name="visible">$EXP[MasterWorkW9Has] + $EXP[MasterWorkW9Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp9]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown9]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">10</param>
+            <param name="limit">$VAR[MasterWorkW10Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW10Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW10Order]</param>
+            <param name="id">8110</param>
+            <param name="content">$VAR[MasterWorkW10PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW10Label]</param>
+            <param name="visible">$EXP[MasterWorkW10Has] + !$EXP[MasterWorkW10Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp10]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown10]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">10</param>
+            <param name="limit">$VAR[MasterWorkW10Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW10Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW10Order]</param>
+            <param name="id">8210</param>
+            <param name="content">$VAR[MasterWorkW10PathLand]</param>
+            <param name="label">$VAR[MasterWorkW10Label]</param>
+            <param name="visible">$EXP[MasterWorkW10Has] + $EXP[MasterWorkW10Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp10]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown10]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">11</param>
+            <param name="limit">$VAR[MasterWorkW11Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW11Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW11Order]</param>
+            <param name="id">8111</param>
+            <param name="content">$VAR[MasterWorkW11PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW11Label]</param>
+            <param name="visible">$EXP[MasterWorkW11Has] + !$EXP[MasterWorkW11Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp11]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown11]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">11</param>
+            <param name="limit">$VAR[MasterWorkW11Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW11Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW11Order]</param>
+            <param name="id">8211</param>
+            <param name="content">$VAR[MasterWorkW11PathLand]</param>
+            <param name="label">$VAR[MasterWorkW11Label]</param>
+            <param name="visible">$EXP[MasterWorkW11Has] + $EXP[MasterWorkW11Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp11]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown11]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">12</param>
+            <param name="limit">$VAR[MasterWorkW12Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW12Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW12Order]</param>
+            <param name="id">8112</param>
+            <param name="content">$VAR[MasterWorkW12PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW12Label]</param>
+            <param name="visible">$EXP[MasterWorkW12Has] + !$EXP[MasterWorkW12Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp12]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown12]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">12</param>
+            <param name="limit">$VAR[MasterWorkW12Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW12Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW12Order]</param>
+            <param name="id">8212</param>
+            <param name="content">$VAR[MasterWorkW12PathLand]</param>
+            <param name="label">$VAR[MasterWorkW12Label]</param>
+            <param name="visible">$EXP[MasterWorkW12Has] + $EXP[MasterWorkW12Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp12]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown12]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">13</param>
+            <param name="limit">$VAR[MasterWorkW13Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW13Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW13Order]</param>
+            <param name="id">8113</param>
+            <param name="content">$VAR[MasterWorkW13PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW13Label]</param>
+            <param name="visible">$EXP[MasterWorkW13Has] + !$EXP[MasterWorkW13Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp13]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown13]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">13</param>
+            <param name="limit">$VAR[MasterWorkW13Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW13Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW13Order]</param>
+            <param name="id">8213</param>
+            <param name="content">$VAR[MasterWorkW13PathLand]</param>
+            <param name="label">$VAR[MasterWorkW13Label]</param>
+            <param name="visible">$EXP[MasterWorkW13Has] + $EXP[MasterWorkW13Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp13]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown13]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">14</param>
+            <param name="limit">$VAR[MasterWorkW14Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW14Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW14Order]</param>
+            <param name="id">8114</param>
+            <param name="content">$VAR[MasterWorkW14PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW14Label]</param>
+            <param name="visible">$EXP[MasterWorkW14Has] + !$EXP[MasterWorkW14Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp14]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown14]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">14</param>
+            <param name="limit">$VAR[MasterWorkW14Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW14Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW14Order]</param>
+            <param name="id">8214</param>
+            <param name="content">$VAR[MasterWorkW14PathLand]</param>
+            <param name="label">$VAR[MasterWorkW14Label]</param>
+            <param name="visible">$EXP[MasterWorkW14Has] + $EXP[MasterWorkW14Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp14]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown14]</param>
+        </include>
+        <include content="MasterWorkWidePosterRow">
+            <param name="slot">15</param>
+            <param name="limit">$VAR[MasterWorkW15Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW15Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW15Order]</param>
+            <param name="id">8115</param>
+            <param name="content">$VAR[MasterWorkW15PathPoster]</param>
+            <param name="label">$VAR[MasterWorkW15Label]</param>
+            <param name="visible">$EXP[MasterWorkW15Has] + !$EXP[MasterWorkW15Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp15]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown15]</param>
+        </include>
+        <include content="MasterWorkWideLandRow">
+            <param name="slot">15</param>
+            <param name="limit">$VAR[MasterWorkW15Limit]</param>
+            <param name="sortby">$VAR[MasterWorkW15Sort]</param>
+            <param name="sortorder">$VAR[MasterWorkW15Order]</param>
+            <param name="id">8215</param>
+            <param name="content">$VAR[MasterWorkW15PathLand]</param>
+            <param name="label">$VAR[MasterWorkW15Label]</param>
+            <param name="visible">$EXP[MasterWorkW15Has] + $EXP[MasterWorkW15Land]</param>
+                        <param name="onup">$VAR[MasterWorkWideUp15]</param>
+            <param name="ondown">$VAR[MasterWorkWideDown15]</param>
+        </include>
+    </include>
+</includes>

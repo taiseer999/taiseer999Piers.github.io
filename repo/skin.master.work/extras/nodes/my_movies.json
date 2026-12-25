@@ -1,0 +1,36 @@
+{
+  "name": "أفلامي",
+  "icon": "",
+  "list": [
+    {
+      "name": "قائمة المشاهدة",
+      "icon": "special://skin/extras/icons/watchlist.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_watchlist&list_name=%d9%82%d8%a7%d8%a6%d9%85%d8%a9%20%d8%a7%d9%84%d9%85%d8%b4%d8%a7%d9%87%d8%af%d8%a9&tmdb_type=movie"
+    },
+    {
+      "name": "المجموعة",
+      "icon": "special://skin/extras/icons/collection.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_collection&tmdb_type=movie"
+    },
+    {
+      "name": "المفضلة",
+      "icon": "special://skin/extras/icons/likedlist.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_favorites&list_name=Favourites&tmdb_type=movie"
+    },
+    {
+      "name": "شاهدتها مؤخرًا",
+      "icon": "special://skin/extras/icons/recentlywatched.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_history&tmdb_type=movie"
+    },
+    {
+      "name": "الأكثر مشاهدة لديك",
+      "icon": "special://skin/extras/icons/mostwatched.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_mostwatched&tmdb_type=movie"
+    },
+    {
+      "name": "مقترحة من الأكثر مشاهدة",
+      "icon": "special://skin/extras/icons/recommended.png",
+      "path": "plugin://plugin.video.themoviedb.helper/?info=trakt_becausemostwatched&tmdb_type=movie"
+    }
+  ]
+}

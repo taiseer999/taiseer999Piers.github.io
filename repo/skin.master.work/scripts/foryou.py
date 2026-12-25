@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""MasterWork: "Tonight for you" - a row on Home that fits the moment of the day.
+
+Run by the MasterWork helper (helper.py) once a minute. Every few hours, and whenever the part of
+the day changes, it looks at what you watched last on Trakt (through the video add-on's login), asks TMDB for titles like
+those, leaves out what you have seen and fills Window(home).Property(masterwork.fy.*):
+
+  morning   series            afternoon  series and films      evening / night  films
+  weekend daytime: series to binge
+
+Without Trakt it falls back to what is trending this week on TMDB. A click opens the title's own page
+(info.py open), Play there goes to the video add-on.
+"""
+import concurrent.futures
+import datetime
+import json
+import threading
+import random
+import time
+
+import xbmc
+from arabic import AR, ar
+import xbmcgui
+import xbmcvfs
+
+import info
+
+HOME = xbmcgui.Window(10000)
+P = "masterwork.fy."
+MAX = 12
+REFRESH = 3 * 3600
+_LAST_TRY = [0.0]
+CACHE = "special://profile/addon_data/skin.master.work/foryou.json"
+_NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
+TX = {
+    "morning": ("This morning for you", "Vanochtend voor jou"),
+    "afternoon": ("This afternoon for you", "Vanmiddag voor jou"),
+    "evening": ("Tonight for you", "Vanavond voor jou"),
+    "night": ("Tonight for you", "Vannacht voor jou"),
+    "weekend": ("This weekend for you", "Dit weekend voor jou"),
+    "because": ("Because you watched {0}", "Omdat je {0} keek"),
+    "trending": ("Popular this week", "Populair deze week"),
+}
+
+
+def t(key, *args):
+    text = ar(TX[key][1 if _NL else 0])
+    return text.format(*args) if args else text
+
+
+def log(text):
+    xbmc.log(f"[skin.master.work] foryou: {text}", xbmc.LOGINFO)
+
+
+def daypart(now=None):
+    now = now or datetime.datetime.now()
+    h = now.hour
+    if now.weekday() >= 5 and 9 <= h < 18:
+        return "weekend"
+    if 6 <= h < 12:
+        return "morning"
+    if 12 <= h < 18:
+        return "afternoon"
+    if 18 <= h < 24:
+        return "evening"
+    return "night"
+
+
+KINDS = {"morning": ["tv"], "afternoon": ["tv", "movie"], "evening": ["movie"], "night": ["movie"], "weekend": ["tv"]}
+
+
+def history(trakt, kind):
+    """[(tmdb id, title)] of what you watched last (newest first, unique)."""
+    path = "sync/history/movies?limit=40" if kind == "movie" else "sync/history/episodes?limit=60"
+    seen, out = set(), []
+    for entry in trakt.get(path) or []:
+        media = entry.get("movie") if kind == "movie" else entry.get("show")
+        if not media:
+            continue
+        tmdb = (media.get("ids") or {}).get("tmdb")
+        if tmdb and tmdb not in seen:
+            seen.add(tmdb)
+            out.append((tmdb, media.get("title") or ""))
+    return out
+
+
+def recommend(kinds):
+    """List of TMDB results (dicts with media_type), each with a 'because' title."""
+    lang = info.TMDB_LANG
+    trakt = None
+    try:
+        if info.trakt_available():
+            trakt = info.Trakt()
+            if not trakt.token:
+                trakt = None
+    except Exception:  # noqa: BLE001
+        trakt = None
+    picks, watched = [], set()
+    if trakt:
+        for kind in kinds:
+            try:
+                hist = history(trakt, kind)
+            except Exception as error:  # noqa: BLE001
+                log(f"history {kind}: {error}")
+                hist = []
+            watched.update((kind, h[0]) for h in hist)
+            for tmdb_id, title in hist[:4]:
+                try:
+                    results = info.tmdb(f"{kind}/{tmdb_id}/recommendations", language=lang).get("results") or []
+                except Exception as error:  # noqa: BLE001
+                    log(f"recommendations {kind} {tmdb_id}: {error}")
+                    continue
+                for r in results[:10]:
+                    r["media_type"] = kind
+                    r["because"] = title
+                    picks.append(r)
+    if len(picks) < MAX:
+        for kind in kinds:
+            try:
+                for r in info.tmdb(f"trending/{kind}/week", language=lang).get("results") or []:
+                    r["media_type"] = kind
+                    r["because"] = ""
+                    picks.append(r)
+            except Exception as error:  # noqa: BLE001
+                log(f"trending {kind}: {error}")
+    out, seen = [], set()
+    # mix the seeds: take round robin so one film does not fill the whole row
+    random.shuffle(picks)
+    picks.sort(key=lambda r: (not r.get("because"), -(r.get("vote_average") or 0) * min(r.get("vote_count") or 0, 500) / 500))
+    for r in picks:
+        key = (r["media_type"], r.get("id"))
+        if key in seen or key in watched or not r.get("poster_path"):
+            continue
+        if (r.get("vote_count") or 0) < 50:
+            continue
+        seen.add(key)
+        out.append(r)
+        if len(out) >= MAX:
+            break
+    return out
+
+
+def logo_of(kind, tmdb_id):
+    """Clear logo (title art) from TMDB: Dutch, then English, then without text language."""
+    try:
+        data = info.tmdb(f"{kind}/{tmdb_id}/images", include_image_language="ar,en,null" if AR else "nl,en,null", language="")
+    except Exception as error:  # noqa: BLE001
+        log(f"logo {kind} {tmdb_id}: {error}")
+        return ""
+    logos = [x for x in data.get("logos") or [] if x.get("file_path") and not x["file_path"].lower().endswith(".svg")]
+    for lang in (info.LANG, "en", None):
+        for logo in logos:
+            if logo.get("iso_639_1") == lang:
+                return f"{info.TMDB_IMG}w500{logo['file_path']}"
+    return f"{info.TMDB_IMG}w500{logos[0]['file_path']}" if logos else ""
+
+
+def add_logos(items):
+    def _fetch(r):
+        if "logo" not in r:
+            r["logo"] = logo_of(r["media_type"], r.get("id"))
+        return r
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        return list(pool.map(_fetch, items))
+
+
+def publish(part, items):
+    img = info.TMDB_IMG
+    for n in range(1, MAX + 1):
+        for k in ("title", "poster", "fanart", "year", "plot", "tmdb", "type", "rating", "because", "path", "logo"):
+            HOME.clearProperty(f"{P}{n}.{k}")
+    for n, r in enumerate(items, start=1):
+        movie = r["media_type"] == "movie"
+        title = r.get("title") if movie else r.get("name")
+        date = r.get("release_date") if movie else r.get("first_air_date")
+        values = {
+            "title": title or "", "poster": f"{img}w342{r['poster_path']}",
+            "fanart": f"{img}w1280{r['backdrop_path']}" if r.get("backdrop_path") else "",
+            "logo": r.get("logo") or "",
+            "year": (date or "")[:4], "plot": r.get("overview") or "", "tmdb": str(r.get("id")),
+            "type": "movie" if movie else "tv", "rating": f"{r.get('vote_average') or 0:.1f}",
+            "because": t("because", r["because"]) if r.get("because") else t("trending"),
+        }
+        for k, v in values.items():
+            HOME.setProperty(f"{P}{n}.{k}", v)
+    HOME.setProperty(P + "label", t(part))
+    HOME.setProperty(P + "count", str(len(items)))
+
+
+def save_cache(part, items):
+    try:
+        xbmcvfs.mkdirs("special://profile/addon_data/skin.master.work/")
+        with xbmcvfs.File(CACHE, "w") as fh:
+            fh.write(json.dumps({"part": part, "time": time.time(), "items": items}))
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def load_cache():
+    try:
+        with xbmcvfs.File(CACHE) as fh:
+            return json.loads(fh.read() or "{}")
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def home_tab():
+    """The number of the tab that gets this row: the Home tab; without one, the first tab that has rows."""
+    def skin(key):
+        return xbmc.getInfoLabel(f"Skin.String({key})")
+    first = "1"
+    for n in range(1, 13):
+        label, icon = skin(f"masterwork.tab{n}.label").strip().lower(), skin(f"masterwork.tab{n}.icon").lower()
+        if not label:
+            continue
+        if label in ("home", "start") or "home.png" in icon:
+            return str(n)
+        if not first and skin(f"masterwork.tab{n}.w1.path"):
+            first = str(n)
+    return first
+
+
+def update(force=False):
+    if not info.lv_open_with():                      # nobody can play these titles: no row (a general skin)
+        if HOME.getProperty(P + "count"):
+            HOME.clearProperty(P + "count")
+        return
+    part = daypart()
+    cache = load_cache()
+    if not force and cache.get("part") == part and time.time() - cache.get("time", 0) < REFRESH and cache.get("items") \
+            and all("logo" in r for r in cache["items"]):
+        if HOME.getProperty(P + "count") != str(len(cache["items"])) or HOME.getProperty(P + "label") != t(part):
+            publish(part, cache["items"])
+        return
+    if not force and time.time() - _LAST_TRY[0] < 15 * 60:
+        return                              # the last try failed (offline, TMDB down): wait a while
+    _LAST_TRY[0] = time.time()
+    if not info.tmdb_key():
+        return
+    items = recommend(KINDS[part])
+    if items:
+        publish(part, items)
+        save_cache(part, items)
+        log(f"{part}: {len(items)} titles")
+        # Fetch logos concurrently in background, then re-publish with logos
+        def _bg():
+            with_items = add_logos(items)
+            if with_items:
+                publish(part, with_items)
+        threading.Thread(target=_bg, daemon=True).start()
+
+
+
+def open_item():
+    """Click on a card: open the title's own page (Back returns to Home)."""
+    n = xbmc.getInfoLabel("Container(8091).ListItem.Property(n)")
+    HOME.setProperty("masterwork.open.tmdb", HOME.getProperty(f"{P}{n}.tmdb"))
+    HOME.setProperty("masterwork.open.type", HOME.getProperty(f"{P}{n}.type"))
+    HOME.clearProperty("masterwork.open.trakt")
+    xbmc.executebuiltin("RunScript(special://skin/scripts/info.py,open,path)")
+
+
+if __name__ == "__main__":
+    import sys
+    action = sys.argv[1] if len(sys.argv) > 1 else ""
+    if action == "open":
+        open_item()
+    elif action == "refresh":
+        update(force=True)

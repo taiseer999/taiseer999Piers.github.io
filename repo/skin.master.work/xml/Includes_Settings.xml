@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- Fold state of the skin settings sections -->
+    <variable name="MasterWorkFoldState_2201">
+        <value condition="Skin.HasSetting(masterwork.ss.open.2201)">$LOCALIZE[31401]</value>
+        <value>$LOCALIZE[31400]</value>
+    </variable>
+    <variable name="MasterWorkFoldState_2204">
+        <value condition="Skin.HasSetting(masterwork.ss.open.2204)">$LOCALIZE[31401]</value>
+        <value>$LOCALIZE[31400]</value>
+    </variable>
+    <variable name="MasterWorkFoldState_2206">
+        <value condition="Skin.HasSetting(masterwork.ss.open.2206)">$LOCALIZE[31401]</value>
+        <value>$LOCALIZE[31400]</value>
+    </variable>
+    <variable name="MasterWorkFoldState_2203">
+        <value condition="Skin.HasSetting(masterwork.ss.open.2203)">$LOCALIZE[31401]</value>
+        <value>$LOCALIZE[31400]</value>
+    </variable>
+    <!-- /fold -->
+    <!-- Explanation under the title of a Kodi settings page -->
+    <variable name="MasterWorkSettingsSub">
+        <value condition="Window.IsActive(playersettings)">$LOCALIZE[31260]</value>
+        <value condition="Window.IsActive(mediasettings)">$LOCALIZE[31267]</value>
+        <value condition="Window.IsActive(pvrsettings)">$LOCALIZE[31274]</value>
+        <value condition="Window.IsActive(interfacesettings)">$LOCALIZE[31281]</value>
+        <value condition="Window.IsActive(systemsettings)">$LOCALIZE[31287]</value>
+        <value condition="Window.IsActive(servicesettings)">$LOCALIZE[31295]</value>
+    </variable>
+    <!-- Templates Kodi clones for every setting row (ids 7-15 are fixed by Kodi) -->
+    <include name="SettingTemplates">
+        <param name="width">1180</param>
+        <param name="cpos">1090</param>
+        <definition>
+            <control type="button" id="7">
+                <width>$PARAM[width]</width>
+                <height>78</height>
+                <font>dlg_set</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <focusedcolor>FF0B1119</focusedcolor>
+                <textoffsetx>20</textoffsetx>
+                <texturefocus border="20" colordiffuse="focus">dlg32_item.png</texturefocus>
+                <texturenofocus border="4">dlg32_row.png</texturenofocus>
+                <label2></label2>
+            </control>
+            <control type="radiobutton" id="8">
+                <width>$PARAM[width]</width>
+            </control>
+            <control type="spincontrolex" id="9">
+                <width>$PARAM[width]</width>
+            </control>
+            <control type="image" id="11">
+                <width>$PARAM[width]</width>
+                <height>1</height>
+                <texture>white.png</texture>
+                <colordiffuse>12FFFFFF</colordiffuse>
+            </control>
+            <control type="edit" id="12">
+                <width>$PARAM[width]</width>
+            </control>
+            <control type="sliderex" id="13">
+                <width>$PARAM[width]</width>
+            </control>
+            <control type="label" id="14">
+                <width>$PARAM[width]</width>
+                <height>56</height>
+                <font>font_caps</font>
+                <textcolor>text4</textcolor>
+                <textoffsetx>8</textoffsetx>
+                <aligny>bottom</aligny>
+                <label></label>
+            </control>
+            <control type="colorbutton" id="15">
+                <width>$PARAM[width]</width>
+                <colorposx>$PARAM[cpos]</colorposx>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Category button template (id 10) -->
+    <include name="CategoryTemplate">
+        <param name="width">420</param>
+        <definition>
+            <control type="button" id="10">
+                <width>$PARAM[width]</width>
+                <height>68</height>
+                <font>font_label</font>
+                <textcolor>text3</textcolor>
+                <focusedcolor>on_focus</focusedcolor>
+                <selectedcolor>text</selectedcolor>
+                <textoffsetx>40</textoffsetx>
+                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                <texturenofocus colordiffuse="transparent">catsel.png</texturenofocus>
+                <alttexturefocus border="20" colordiffuse="focus">rr20.png</alttexturefocus>
+                <alttexturenofocus colordiffuse="focus">catsel.png</alttexturenofocus>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Description of the focused setting -->
+    <include name="SettingDescription">
+        <param name="left">600</param>
+        <param name="top">950</param>
+        <param name="width">1220</param>
+        <definition>
+            <control type="textbox" id="6">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>90</height>
+                <font>dlg_desc</font>
+                <textcolor>FF9AA6B2</textcolor>
+<include>TextAutoScroll</include>
+</control>
+        </definition>
+    </include>
+    <!-- ===== Add-on settings in three columns (DialogAddonSettings.xml) ===== -->
+    <include name="SettingsPanel">
+        <param name="left">0</param>
+        <param name="width">400</param>
+        <param name="top">160</param>
+        <param name="height">800</param>
+        <definition>
+            <control type="image">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <texture border="20" colordiffuse="panel_night">rr20.png</texture>
+            </control>
+            <control type="image">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>$PARAM[height]</height>
+                <texture border="20" colordiffuse="hairline">rr20_edge.png</texture>
+            </control>
+        </definition>
+    </include>
+    <include name="SettingsCategoryTiles">
+        <definition>
+        <control type="group">
+            <left>80</left>
+            <top>200</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),0) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),0)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>284</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),1) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),1)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>368</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),2) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),2)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>452</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),3) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),3)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>536</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),4) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),4)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>620</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),5) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),5)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>704</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),6) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),6)</visible>
+            </control>
+        </control>
+        <control type="group">
+            <left>80</left>
+            <top>788</top>
+            <visible>Integer.IsGreater(Window(home).Property(masterwork.as.count),7) + !Integer.IsGreater(Window(home).Property(masterwork.as.count),8)</visible>
+            <control type="group">
+                <control type="image">
+                    <width>44</width>
+                    <height>44</height>
+                    <texture border="14" colordiffuse="glass_strong">rr14.png</texture>
+                </control>
+                <control type="image">
+                    <left>10</left>
+                    <top>10</top>
+                    <width>24</width>
+                    <height>24</height>
+                    <texture colordiffuse="lavender">icons/settings.png</texture>
+                </control>
+            </control>
+            <control type="image">
+                <width>44</width>
+                <height>44</height>
+                <texture border="14" colordiffuse="bg_70">rr14.png</texture>
+                <visible>String.IsEqual(Window(home).Property(masterwork.as.cat),7)</visible>
+            </control>
+        </control>
+        </definition>
+    </include>
+    <include name="AddonCategoryTemplate">
+        <definition>
+            <control type="button" id="10">
+                <width>424</width>
+                <height>76</height>
+                <font>font_label</font>
+                <textcolor>text3</textcolor>
+                <focusedcolor>on_focus</focusedcolor>
+                <selectedcolor>on_focus</selectedcolor>
+                <textoffsetx>84</textoffsetx>
+                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                <texturenofocus colordiffuse="transparent">catsel.png</texturenofocus>
+                <alttexturefocus border="20" colordiffuse="focus">rr20.png</alttexturefocus>
+                <alttexturenofocus border="20" colordiffuse="focus">rr20.png</alttexturenofocus>
+            </control>
+        </definition>
+    </include>
+    <include name="AddonSettingTemplates">
+        <definition>
+            <control type="button" id="7">
+                <width>852</width>
+                <height>76</height>
+                <font>font_label</font>
+                <textcolor>text2</textcolor>
+                <focusedcolor>on_focus</focusedcolor>
+                <textoffsetx>32</textoffsetx>
+                <texturefocus border="20" colordiffuse="focus">rr20.png</texturefocus>
+                <texturenofocus border="20">card_soft.png</texturenofocus>
+                <label2></label2>
+            </control>
+            <control type="radiobutton" id="8">
+                <width>852</width>
+                <height>76</height>
+                <textureradioonnofocus colordiffuse="lavender">toggle_on.png</textureradioonnofocus>
+            </control>
+            <control type="spincontrolex" id="9">
+                <width>852</width>
+                <height>76</height>
+            </control>
+            <control type="image" id="11">
+                <width>852</width>
+                <height>2</height>
+                <texture>white.png</texture>
+                <colordiffuse>separator</colordiffuse>
+            </control>
+            <control type="edit" id="12">
+                <width>852</width>
+                <height>76</height>
+            </control>
+            <control type="sliderex" id="13">
+                <width>852</width>
+                <height>76</height>
+            </control>
+            <!-- group heading: bold, with room above it so every group (for example each debrid service) stands apart -->
+            <control type="label" id="14">
+                <width>852</width>
+                <height>78</height>
+                <font>font_label_bold</font>
+                <textcolor>lavender</textcolor>
+                <textoffsetx>8</textoffsetx>
+                <aligny>bottom</aligny>
+                <label></label>
+            </control>
+            <control type="colorbutton" id="15">
+                <width>852</width>
+                <colorposx>772</colorposx>
+            </control>
+        </definition>
+    </include>
+</includes>

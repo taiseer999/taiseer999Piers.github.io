@@ -1,0 +1,991 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <defaultcontrol always="true">100</defaultcontrol>
+    <onload condition="!Pvr.IsPlayingTV">SetFocus(103)</onload>
+    <onload condition="Pvr.IsPlayingTV">Skin.Reset(masterwork.livesettings)</onload>
+    <onload condition="Pvr.IsPlayingTV + String.IsEmpty(Window(Home).Property(live.sc.on))">SetFocus(460)</onload>
+    <onload condition="Pvr.IsPlayingTV + !String.IsEmpty(Window(Home).Property(live.sc.on))">SetFocus(480)</onload>
+    <onload condition="Pvr.IsPlayingTV + String.IsEmpty(Window(Home).Property(live.sc.on)) + !Control.HasFocus(460)">SetFocus(471)</onload>
+    <animation effect="fade" start="0" end="100" time="250">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="250">WindowClose</animation>
+    <controls>
+        <!-- live TV keeps its own shading -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>360</height>
+            <texture>osd_grad_top.png</texture>
+            <colordiffuse>E6000000</colordiffuse>
+            <visible>Pvr.IsPlayingTV</visible>
+        </control>
+        <control type="image">
+            <left>0</left>
+            <top>560</top>
+            <width>100%</width>
+            <height>520</height>
+            <texture>osd_grad_bottom.png</texture>
+            <colordiffuse>F2000000</colordiffuse>
+            <visible>Pvr.IsPlayingTV</visible>
+        </control>
+        <!-- 3.0.32: the player bar exactly as the example: shading top and bottom, a small line (FILM · GEPAUZEERD), the
+             title, the clock; picture and sound, time, bar with chapters and knob, chapter and end time; eight round buttons -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture>osd32_shade.png</texture>
+            <visible>!Pvr.IsPlayingTV</visible>
+        </control>
+        <control type="group">
+            <visible>!Pvr.IsPlayingTV</visible>
+            <animation effect="slide" start="0,-40" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation>
+            <control type="label">
+                <left>96</left>
+                <top>56</top>
+                <width>1300</width>
+                <height>24</height>
+                <font>osd32_kick</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>[UPPERCASE]$VAR[PlayerKicker][/UPPERCASE]</label>
+            </control>
+            <control type="label">
+                <left>96</left>
+                <top>86</top>
+                <width>1300</width>
+                <height>56</height>
+                <font>osd32_title</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>$VAR[PlayerTitle]</label>
+            </control>
+            <control type="label">
+                <left>96</left>
+                <top>146</top>
+                <width>1300</width>
+                <height>28</height>
+                <font>osd32_small</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>$VAR[PlayerSubtitle]</label>
+                <visible>VideoPlayer.Content(episodes) | !String.IsEmpty(VideoPlayer.TVShowTitle)</visible>
+            </control>
+            <control type="label">
+                <right>96</right>
+                <top>46</top>
+                <width>500</width>
+                <height>42</height>
+                <align>right</align>
+                <font>osd32_clock</font>
+                <textcolor>FFDCE2E7</textcolor>
+                <label>$INFO[System.Time]</label>
+            </control>
+        </control>
+        <control type="group">
+            <left>0</left>
+            <right>0</right>
+            <bottom>0</bottom>
+            <height>1080</height>
+            <animation effect="slide" start="0,60" end="0,0" time="320" tween="cubic" easing="out">WindowOpen</animation>
+            <animation effect="slide" start="0,0" end="0,60" time="220" tween="cubic" easing="in">WindowClose</animation>
+        <control type="group">
+            <left>96</left>
+            <top>0</top>
+            <right>96</right>
+            <visible>!Pvr.IsPlayingTV</visible>
+            <control type="label">
+                <left>0</left>
+                <top>771</top>
+                <right>0</right>
+                <height>22</height>
+                <font>osd32_tech</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>[UPPERCASE]$VAR[LiveRes]$VAR[PlayerTechHdr]$VAR[PlayerTechAudio]$VAR[PlayerTechSubs][/UPPERCASE]</label>
+                <visible>!String.IsEmpty(VideoPlayer.VideoResolution)</visible>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>814</top>
+                <width>90</width>
+                <height>29</height>
+                <aligny>center</aligny>
+                <font>osd32_time</font>
+                <textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Player.Time]</label>
+            </control>
+            <control type="label">
+                <right>0</right>
+                <top>814</top>
+                <width>200</width>
+                <height>29</height>
+                <align>right</align>
+                <aligny>center</aligny>
+                <font>osd32_rem</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>−$INFO[Player.TimeRemaining]</label>
+            </control>
+            <control type="image">
+                <left>90</left>
+                <top>824</top>
+                <right>219</right>
+                <height>8</height>
+                <texture border="3">pill6.png</texture>
+                <colordiffuse>2EFFFFFF</colordiffuse>
+            </control>
+            <control type="progress">
+                <left>90</left>
+                <top>824</top>
+                <right>219</right>
+                <height>8</height>
+                <info>Player.Progress</info>
+                <texturebg border="3" colordiffuse="transparent">pill6.png</texturebg>
+                <midtexture border="3" colordiffuse="FFFFFFFF">pill6.png</midtexture>
+            </control>
+            <control type="ranges">
+                <left>90</left>
+                <top>824</top>
+                <right>219</right>
+                <height>8</height>
+                <texturebg colordiffuse="00FFFFFF">white.png</texturebg>
+                <righttexture colordiffuse="FF0B1119">osd32_gap.png</righttexture>
+                <info>Player.Chapters</info>
+                <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
+            </control>
+            <control type="slider">
+                <left>78</left>
+                <top>816</top>
+                <right>207</right>
+                <height>24</height>
+                <info>Player.Progress</info>
+                <texturesliderbar>osd32_track.png</texturesliderbar>
+                <textureslidernib>osd32_knob.png</textureslidernib>
+                <textureslidernibfocus>osd32_knob.png</textureslidernibfocus>
+            </control>
+            <control type="label">
+                <left>0</left>
+                <top>857</top>
+                <width>1100</width>
+                <height>24</height>
+                <font>osd32_small</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>$VAR[PlayerChapter]</label>
+                <visible>Integer.IsGreater(Player.ChapterCount,1)</visible>
+            </control>
+            <control type="label">
+                <right>0</right>
+                <top>857</top>
+                <width>600</width>
+                <height>24</height>
+                <align>right</align>
+                <font>osd32_small</font>
+                <textcolor>FFB8C2CC</textcolor>
+                <label>$LOCALIZE[31957] $INFO[Player.FinishTime]</label>
+                <visible>Player.HasDuration</visible>
+            </control>
+            <!-- the progress bar: Left / Right jump 10 s back / forward, Down goes to the buttons.
+                 A Kodi slider ate Left / Right without moving the film and kept Down, so this is a button now. -->
+            <control type="button" id="87">
+                <left>90</left>
+                <top>815</top>
+                <right>219</right>
+                <height>26</height>
+                <label></label>
+                <texturefocus>slider_track26.png</texturefocus>
+                <texturenofocus>slider_track26.png</texturenofocus>
+                <onleft>Seek(-10)</onleft>
+                <onright>Seek(10)</onright>
+                <onclick>PlayerControl(Play)</onclick>
+                <ondown>100</ondown>
+                <onup>noop</onup>
+                <visible>Player.SeekEnabled</visible>
+            </control>
+        </control>
+            <!-- 2.1.42 (#32): 12 lower, so on wide films (2.39:1) the buttons sit in the black bar, not over the picture -->
+        <!-- 3.0.11 (MasterWork Video rc1.20): quick subtitle buttons. Up on the subtitle button shows them above the bar:
+             Earlier / Later (0.5 s) and Other subtitle. With the video add-on its own actions (they also handle the
+             subtitles it downloaded), else Kodi's own subtitle delay and next subtitle. -->
+        <control type="group" id="2899">
+            <left>0</left>
+            <top>812</top>
+            <width>100%</width>
+            <height>110</height>
+            <control type="image">
+                <left>0</left><top>0</top><width>100%</width><height>136</height>
+                <texture>white.png</texture>
+                <colordiffuse>FF0B0F19</colordiffuse>
+                <visible>ControlGroup(2900).HasFocus</visible>
+            </control>
+            <control type="label">
+                <left>96</left><top>0</top><width>400</width><height>100</height>
+                <font>font12_bold</font><textcolor>text3</textcolor><aligny>center</aligny>
+                <label>$LOCALIZE[31936]</label>
+                <visible>ControlGroup(2900).HasFocus</visible>
+            </control>
+            <control type="grouplist" id="2900">
+                <left>420</left>
+                <top>18</top>
+                <width>1400</width>
+                <height>64</height>
+                <orientation>horizontal</orientation>
+                <itemgap>18</itemgap>
+                <ondown>100</ondown>
+                <onup>100</onup>
+                <!-- hidden until you go up to it; allowhiddenfocus lets the focus come here while it is still hidden -->
+                <visible allowhiddenfocus="true">ControlGroup(2900).HasFocus</visible>
+            <control type="button" id="2901">
+                <width>auto</width>
+                <height>64</height>
+                <label>$LOCALIZE[31933]</label>
+                <font>font12_bold</font>
+                <textoffsetx>30</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>text</textcolor>
+                <focusedcolor>on_focus</focusedcolor>
+                <texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus>
+                <texturenofocus border="30" colordiffuse="33FFFFFF">pill64.png</texturenofocus>
+                <onclick>Action(SubtitleDelayMinus)</onclick>
+            </control>
+            <control type="button" id="2902">
+                <width>auto</width>
+                <height>64</height>
+                <label>$LOCALIZE[31934]</label>
+                <font>font12_bold</font>
+                <textoffsetx>30</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>text</textcolor>
+                <focusedcolor>on_focus</focusedcolor>
+                <texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus>
+                <texturenofocus border="30" colordiffuse="33FFFFFF">pill64.png</texturenofocus>
+                <onclick>Action(SubtitleDelayPlus)</onclick>
+            </control>
+            <control type="button" id="2903">
+                <width>auto</width>
+                <height>64</height>
+                <label>$LOCALIZE[31935]</label>
+                <font>font12_bold</font>
+                <textoffsetx>30</textoffsetx>
+                <align>center</align>
+                <aligny>center</aligny>
+                <textcolor>text</textcolor>
+                <focusedcolor>on_focus</focusedcolor>
+                <texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus>
+                <texturenofocus border="30" colordiffuse="33FFFFFF">pill64.png</texturenofocus>
+                <onclick>Action(NextSubtitle)</onclick>
+            </control>
+            </control>
+        </control>
+            <control type="grouplist" id="100">
+                <left>96</left>
+                <top>914</top>
+                <right>96</right>
+                <height>96</height>
+                <orientation>horizontal</orientation>
+                <align>center</align>
+                <itemgap>22</itemgap>
+                <onup condition="[Control.HasFocus(2011) | Control.HasFocus(2021) | Control.HasFocus(2031) | Control.HasFocus(2041) | Control.HasFocus(2051) | Control.HasFocus(2061) | Control.HasFocus(2071) | Control.HasFocus(2081)] + [VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <onup>87</onup>
+                <visible>!Pvr.IsPlayingTV</visible>
+                <usecontrolcoords>false</usecontrolcoords>
+            <control type="button" id="101">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_prev_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_prev_nf.png</texturenofocus>
+                <onclick>PlayerControl(Previous)</onclick>
+                <visible>!Skin.HasSetting(masterwork.osd.hide.prev)</visible>
+            </control>
+            <control type="button" id="102">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_rewind_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_rewind_nf.png</texturenofocus>
+                <onclick>Seek(-10)</onclick>
+                <visible>!Skin.HasSetting(masterwork.osd.hide.rewind)</visible>
+            </control>
+            <control type="button" id="116">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stop_fo.png</texturefocus>
+                <texturenofocus>buttons/stop_nf.png</texturenofocus>
+                <onclick>PlayerControl(Stop)</onclick>
+                <visible>!Skin.HasSetting(masterwork.osd.hide.stop)</visible>
+            </control>
+            <!-- one button for play and pause (two buttons that swap made the focus jump to the first button);
+                 a button cannot change its picture, so the pictures are images on top of an empty button -->
+            <control type="group" id="1031">
+                <width>96</width>
+                <height>96</height>
+                <defaultcontrol>103</defaultcontrol>
+                <control type="button" id="103">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>96</width>
+                    <height>96</height>
+                    <label></label>
+                    <texturefocus/>
+                    <texturenofocus/>
+                    <onclick>PlayerControl(Play)</onclick>
+                    <!-- inside a group the grouplist does not link it to its neighbours, so it is done here -->
+                    <onleft condition="Control.IsVisible(116)">116</onleft>
+                    <onleft condition="!Control.IsVisible(116)">102</onleft>
+                    <onright>105</onright>
+                    <onup>87</onup>
+                </control>
+                <control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_pause_fo.png</texture><visible>Control.HasFocus(103) + !$EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_pause_nf.png</texture><visible>!Control.HasFocus(103) + !$EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_play_fo.png</texture><visible>Control.HasFocus(103) + $EXP[OSDShowPlay]</visible></control><control type="image"><left>0</left><top>0</top><width>96</width><height>96</height><texture>buttons/osd32_play_nf.png</texture><visible>!Control.HasFocus(103) + $EXP[OSDShowPlay]</visible></control>
+            </control>
+            <control type="button" id="105">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_forward_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_forward_nf.png</texturenofocus>
+                <onclick>Seek(30)</onclick>
+                <visible>!Skin.HasSetting(masterwork.osd.hide.forward)</visible>
+            </control>
+            <control type="button" id="106">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_next_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_next_nf.png</texturenofocus>
+                <onclick>PlayerControl(Next)</onclick>
+                <visible>!Skin.HasSetting(masterwork.osd.hide.next)</visible>
+            </control>
+            <!-- 3.0.32: no space between the two groups of buttons, as in the example -->
+            <control type="label" id="190">
+                <width>0</width>
+                <height>76</height>
+                <label></label>
+                <visible>false</visible>
+            </control>
+            <!-- 2.1.34 (#26): the right-hand buttons in your own order (Settings > Watching > Order of the buttons).
+                 Every place (slot 1-8) holds all eight buttons; Skin.String(masterwork.osd.slotN) says which one shows there,
+                 empty means the standard order. The video add-on's own buttons stay after place 2. -->
+            <!-- slot 1 -->
+            <control type="button" id="2011">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot1),subtitles) | String.IsEmpty(Skin.String(masterwork.osd.slot1))] + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2012">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2013">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2014">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2015">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2016">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2017">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2018">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot1),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 2 -->
+            <control type="button" id="2021">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2022">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot2),subsearch) | String.IsEmpty(Skin.String(masterwork.osd.slot2))] + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2023">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2024">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2025">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2026">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2027">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2028">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot2),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 3 -->
+            <control type="button" id="2031">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2032">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2033">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot3),audio) | String.IsEmpty(Skin.String(masterwork.osd.slot3))] + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2034">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2035">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2036">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2037">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2038">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot3),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 4 -->
+            <control type="button" id="2041">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2042">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2043">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2044">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot4),video) | String.IsEmpty(Skin.String(masterwork.osd.slot4))] + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2045">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2046">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2047">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2048">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot4),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 5 -->
+            <control type="button" id="2051">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2052">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2053">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2054">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2055">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot5),bookmarks) | String.IsEmpty(Skin.String(masterwork.osd.slot5))] + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2056">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2057">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2058">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot5),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 6 -->
+            <control type="button" id="2061">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2062">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2063">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2064">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2065">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2066">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot6),stats) | String.IsEmpty(Skin.String(masterwork.osd.slot6))] + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2067">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2068">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot6),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 7 -->
+            <control type="button" id="2071">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2072">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2073">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2074">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2075">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2076">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2077">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot7),sleep) | String.IsEmpty(Skin.String(masterwork.osd.slot7))] + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2078">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot7),info) + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            <!-- slot 8 -->
+            <control type="button" id="2081">
+                <onup condition="[VideoPlayer.HasSubtitles | VideoPlayer.SubtitlesEnabled]">2900</onup>
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_subtitles_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_subtitles_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),subtitles) + [!Skin.HasSetting(masterwork.osd.hide.subtitles)]</visible>
+            </control>
+            <control type="button" id="2082">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/search_fo.png</texturefocus>
+                <texturenofocus>buttons/search_nf.png</texturenofocus>
+                <onclick>ActivateWindow(subtitlesearch)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),subsearch) + !Skin.HasSetting(masterwork.osd.hide.subsearch)</visible>
+            </control>
+            <control type="button" id="2083">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_audio_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_audio_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdaudiosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),audio) + [!Skin.HasSetting(masterwork.osd.hide.audio)]</visible>
+            </control>
+            <control type="button" id="2084">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/osd32_video_fo.png</texturefocus>
+                <texturenofocus>buttons/osd32_video_nf.png</texturenofocus>
+                <onclick>ActivateWindow(osdvideosettings)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),video) + [!Skin.HasSetting(masterwork.osd.hide.video)]</visible>
+            </control>
+            <control type="button" id="2085">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/bookmark_fo.png</texturefocus>
+                <texturenofocus>buttons/bookmark_nf.png</texturenofocus>
+                <onclick>ActivateWindow(videobookmarks)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),bookmarks) + [!Skin.HasSetting(masterwork.osd.hide.bookmarks)]</visible>
+            </control>
+            <control type="button" id="2086">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/stats_fo.png</texturefocus>
+                <texturenofocus>buttons/stats_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),stats) + [!Skin.HasSetting(masterwork.osd.hide.stats)]</visible>
+            </control>
+            <control type="button" id="2087">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/sleep_fo.png</texturefocus>
+                <texturenofocus>buttons/sleep_nf.png</texturenofocus>
+                <onclick>RunScript(special://skin/scripts/sleep.py)</onclick>
+                <visible>String.IsEqual(Skin.String(masterwork.osd.slot8),sleep) + [!Skin.HasSetting(masterwork.osd.hide.sleep)]</visible>
+            </control>
+            <control type="button" id="2088">
+                <width>76</width>
+                <height>76</height>
+                <label></label>
+                <texturefocus>buttons/info_fo.png</texturefocus>
+                <texturenofocus>buttons/info_nf.png</texturenofocus>
+                <onclick>Dialog.Close(videoosd,true)</onclick>
+                <visible>[String.IsEqual(Skin.String(masterwork.osd.slot8),info) | String.IsEmpty(Skin.String(masterwork.osd.slot8))] + [!Skin.HasSetting(masterwork.osd.hide.info)]</visible>
+                <onclick>ActivateWindow(fullscreeninfo)</onclick>
+            </control>
+            </control>
+            <!-- Focused button name (3.0.32: not in the example of the new player bar) -->
+            <control type="label">
+                <visible>false</visible>
+                <left>96</left>
+                <top>1050</top>
+                <width>1728</width>
+                <height>30</height>
+                <align>center</align>
+                <font>font10</font>
+                <textcolor>text3</textcolor>
+                <label>$VAR[OSDButtonLabel]</label>
+            </control>
+        </control>
+
+<!-- TV player: the mini guide (example 3) --><control type="group"><centerleft>50%</centerleft><bottom>60</bottom><width>1780</width><height>400</height><visible>Pvr.IsPlayingTV</visible><animation effect="slide" start="0,60" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation><animation effect="slide" start="0,0" end="0,60" time="220" tween="cubic" easing="in">WindowClose</animation><include content="GlassPanel"><param name="left">0</param><param name="top">0</param><param name="width">1780</param><param name="height">400</param></include><control type="image"><left>36</left><top>30</top><width>120</width><height>76</height><texture border="14">rr14.png</texture><colordiffuse>F2FFFFFF</colordiffuse></control><control type="image"><left>44</left><top>36</top><width>104</width><height>64</height><aspectratio>keep</aspectratio><texture background="true">$INFO[Player.Icon]</texture></control><control type="label"><left>180</left><top>28</top><width>1000</width><height>30</height><font>font_caps</font><textcolor>text3</textcolor><label>$INFO[VideoPlayer.ChannelNumberLabel,, · ]$VAR[LiveChName]</label></control><control type="label"><left>180</left><top>56</top><width>1060</width><height>56</height><font>font_heading</font><textcolor>text</textcolor><label>$INFO[VideoPlayer.Title]</label></control><control type="label"><left>1240</left><top>40</top><width>504</width><height>40</height><font>font12</font><textcolor>text3</textcolor><align>right</align><label>$INFO[Window(Home).Property(live.g.up),▲ ,]$INFO[Window(Home).Property(live.g.down),     ▼ ,]</label></control><control type="label"><left>36</left><top>140</top><width>1700</width><height>132</height><font>font12</font><textcolor>text3</textcolor><aligny>center</aligny><label>$LOCALIZE[31708]</label><visible>Integer.IsEqual(Container(460).NumItems,0)</visible></control><control type="list" id="460"><left>36</left><top>124</top><width>1708</width><height>160</height><orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">200</scrolltime><onup>460</onup><ondown condition="Skin.HasSetting(masterwork.livesettings)">400</ondown><ondown>470</ondown><itemlayout width="428" height="150"><control type="group"><left>0</left><top>8</top><control type="image"><left>0</left><top>0</top><width>420</width><height>132</height><texture border="20">rr20.png</texture><colordiffuse>F2FFFFFF</colordiffuse><visible>!String.IsEmpty(ListItem.Property(now))</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>132</height><texture border="20">rr20.png</texture><colordiffuse>1AFFFFFF</colordiffuse><visible>String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>16</top><width>376</width><height>28</height><font>font10</font><textcolor>B31A1D26</textcolor><label>$INFO[ListItem.Property(start)]$INFO[ListItem.Property(end), – ]</label><visible>!String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>46</top><width>376</width><height>44</height><font>font13_bold</font><textcolor>FF1A1D26</textcolor><label>$INFO[ListItem.Label]</label><visible>!String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>16</top><width>376</width><height>28</height><font>font10</font><textcolor>B3FFFFFF</textcolor><label>$INFO[ListItem.Property(start)]$INFO[ListItem.Property(end), – ]</label><visible>String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>46</top><width>376</width><height>44</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><visible>String.IsEmpty(ListItem.Property(now))</visible></control><control type="group"><visible>!String.IsEmpty(ListItem.Property(now))</visible><control type="image"><left>22</left><top>104</top><width>376</width><height>8</height><texture border="3">pill6.png</texture><colordiffuse>1F000000</colordiffuse></control><control type="progress"><left>22</left><top>104</top><width>376</width><height>8</height><info>PVR.EpgEventProgress</info><texturebg border="3" colordiffuse="transparent">pill6.png</texturebg><midtexture border="3" colordiffuse="red">pill6.png</midtexture></control></control></control></itemlayout><focusedlayout width="428" height="150"><control type="group"><left>0</left><top>8</top><animation effect="zoom" start="100" end="103" center="auto" time="180" tween="cubic" easing="out">Focus</animation><control type="image"><left>-22</left><top>-22</top><width>464</width><height>176</height><texture border="44">rr20_glow.png</texture><colordiffuse>glow</colordiffuse><visible>Control.HasFocus(460)</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>132</height><texture border="20">rr20.png</texture><colordiffuse>F2FFFFFF</colordiffuse><visible>!String.IsEmpty(ListItem.Property(now))</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>132</height><texture border="20">rr20.png</texture><colordiffuse>1AFFFFFF</colordiffuse><visible>String.IsEmpty(ListItem.Property(now))</visible></control><control type="image"><left>0</left><top>0</top><width>420</width><height>132</height><texture border="20">rr20_edge.png</texture><colordiffuse>focus</colordiffuse><visible>Control.HasFocus(460)</visible></control><control type="label"><left>22</left><top>16</top><width>376</width><height>28</height><font>font10</font><textcolor>B31A1D26</textcolor><label>$INFO[ListItem.Property(start)]$INFO[ListItem.Property(end), – ]</label><visible>!String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>46</top><width>376</width><height>44</height><font>font13_bold</font><textcolor>FF1A1D26</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll><visible>!String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>16</top><width>376</width><height>28</height><font>font10</font><textcolor>B3FFFFFF</textcolor><label>$INFO[ListItem.Property(start)]$INFO[ListItem.Property(end), – ]</label><visible>String.IsEmpty(ListItem.Property(now))</visible></control><control type="label"><left>22</left><top>46</top><width>376</width><height>44</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll><visible>String.IsEmpty(ListItem.Property(now))</visible></control><control type="group"><visible>!String.IsEmpty(ListItem.Property(now))</visible><control type="image"><left>22</left><top>104</top><width>376</width><height>8</height><texture border="3">pill6.png</texture><colordiffuse>1F000000</colordiffuse></control><control type="progress"><left>22</left><top>104</top><width>376</width><height>8</height><info>PVR.EpgEventProgress</info><texturebg border="3" colordiffuse="transparent">pill6.png</texturebg><midtexture border="3" colordiffuse="red">pill6.png</midtexture></control></control></control></focusedlayout><content><item><label>$INFO[Window(Home).Property(live.g.1.title)]</label><property name="bid">$INFO[Window(Home).Property(live.g.1.bid)]</property><property name="start">$INFO[Window(Home).Property(live.g.1.start)]</property><property name="end">$INFO[Window(Home).Property(live.g.1.end)]</property><property name="now">$INFO[Window(Home).Property(live.g.1.now)]</property><property name="prog">$INFO[Window(Home).Property(live.g.1.prog)]</property><property name="n">$NUMBER[1]</property><onclick condition="!String.IsEmpty(Window(Home).Property(live.g.1.now))">Dialog.Close(videoosd,true)</onclick><onclick condition="String.IsEmpty(Window(Home).Property(live.g.1.now))">RunScript(special://skin/scripts/live.py,remind,1)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.g.1.title))</visible></item><item><label>$INFO[Window(Home).Property(live.g.2.title)]</label><property name="bid">$INFO[Window(Home).Property(live.g.2.bid)]</property><property name="start">$INFO[Window(Home).Property(live.g.2.start)]</property><property name="end">$INFO[Window(Home).Property(live.g.2.end)]</property><property name="now">$INFO[Window(Home).Property(live.g.2.now)]</property><property name="prog">$INFO[Window(Home).Property(live.g.2.prog)]</property><property name="n">$NUMBER[2]</property><onclick condition="!String.IsEmpty(Window(Home).Property(live.g.2.now))">Dialog.Close(videoosd,true)</onclick><onclick condition="String.IsEmpty(Window(Home).Property(live.g.2.now))">RunScript(special://skin/scripts/live.py,remind,2)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.g.2.title))</visible></item><item><label>$INFO[Window(Home).Property(live.g.3.title)]</label><property name="bid">$INFO[Window(Home).Property(live.g.3.bid)]</property><property name="start">$INFO[Window(Home).Property(live.g.3.start)]</property><property name="end">$INFO[Window(Home).Property(live.g.3.end)]</property><property name="now">$INFO[Window(Home).Property(live.g.3.now)]</property><property name="prog">$INFO[Window(Home).Property(live.g.3.prog)]</property><property name="n">$NUMBER[3]</property><onclick condition="!String.IsEmpty(Window(Home).Property(live.g.3.now))">Dialog.Close(videoosd,true)</onclick><onclick condition="String.IsEmpty(Window(Home).Property(live.g.3.now))">RunScript(special://skin/scripts/live.py,remind,3)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.g.3.title))</visible></item><item><label>$INFO[Window(Home).Property(live.g.4.title)]</label><property name="bid">$INFO[Window(Home).Property(live.g.4.bid)]</property><property name="start">$INFO[Window(Home).Property(live.g.4.start)]</property><property name="end">$INFO[Window(Home).Property(live.g.4.end)]</property><property name="now">$INFO[Window(Home).Property(live.g.4.now)]</property><property name="prog">$INFO[Window(Home).Property(live.g.4.prog)]</property><property name="n">$NUMBER[4]</property><onclick condition="!String.IsEmpty(Window(Home).Property(live.g.4.now))">Dialog.Close(videoosd,true)</onclick><onclick condition="String.IsEmpty(Window(Home).Property(live.g.4.now))">RunScript(special://skin/scripts/live.py,remind,4)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.g.4.title))</visible></item><item><label>$INFO[Window(Home).Property(live.g.5.title)]</label><property name="bid">$INFO[Window(Home).Property(live.g.5.bid)]</property><property name="start">$INFO[Window(Home).Property(live.g.5.start)]</property><property name="end">$INFO[Window(Home).Property(live.g.5.end)]</property><property name="now">$INFO[Window(Home).Property(live.g.5.now)]</property><property name="prog">$INFO[Window(Home).Property(live.g.5.prog)]</property><property name="n">$NUMBER[5]</property><onclick condition="!String.IsEmpty(Window(Home).Property(live.g.5.now))">Dialog.Close(videoosd,true)</onclick><onclick condition="String.IsEmpty(Window(Home).Property(live.g.5.now))">RunScript(special://skin/scripts/live.py,remind,5)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.g.5.title))</visible></item><item><label>$INFO[Window(Home).Property(live.g.6.title)]</label><property name="bid">$INFO[Window(Home).Property(live.g.6.bid)]</property><property name="start">$INFO[Window(Home).Property(live.g.6.start)]</property><property name="end">$INFO[Window(Home).Property(live.g.6.end)]</property><property name="now">$INFO[Window(Home).Property(live.g.6.now)]</property><property name="prog">$INFO[Window(Home).Property(live.g.6.prog)]</property><property name="n">$NUMBER[6]</property><onclick condition="!String.IsEmpty(Window(Home).Property(live.g.6.now))">Dialog.Close(videoosd,true)</onclick><onclick condition="String.IsEmpty(Window(Home).Property(live.g.6.now))">RunScript(special://skin/scripts/live.py,remind,6)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.g.6.title))</visible></item></content></control><control type="grouplist" id="470"><left>36</left><top>304</top><width>1708</width><height>64</height><orientation>horizontal</orientation><itemgap>14</itemgap><visible>!Skin.HasSetting(masterwork.livesettings)</visible><onup>460</onup><control type="button" id="471"><width>auto</width><height>60</height><label>$LOCALIZE[31703]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>Dialog.Close(videoosd,true)</onclick><onup>460</onup></control><control type="button" id="472"><width>auto</width><height>60</height><label>$LOCALIZE[264]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/live.py,record,$INFO[Container(460).ListItem.Property(bid)])</onclick><onup>460</onup></control><control type="button" id="473"><width>auto</width><height>60</height><label>$LOCALIZE[31704]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/live.py,remind,$INFO[Container(460).ListItem.Property(n)])</onclick><onup>460</onup></control><control type="button" id="474"><width>auto</width><height>60</height><label>$LOCALIZE[31705]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(TVGuide)</onclick><onup>460</onup></control><control type="button" id="475"><width>auto</width><height>60</height><label>$LOCALIZE[31686]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>ActivateWindow(osdsubtitlesettings)</onclick><onup>460</onup></control><control type="button" id="476"><width>auto</width><height>60</height><label>$LOCALIZE[31706]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>ActivateWindow(osdaudiosettings)</onclick><onup>460</onup></control><control type="button" id="477"><width>auto</width><height>60</height><label>$LOCALIZE[31707]</label><font>font12_bold</font><textoffsetx>28</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="30" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="30" colordiffuse="1FFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/live.py,more)</onclick><onup>460</onup></control></control><control type="grouplist" id="400"><left>36</left><top>296</top><width>1708</width><height>76</height><orientation>horizontal</orientation><align>left</align><itemgap>22</itemgap><usecontrolcoords>false</usecontrolcoords><visible>Skin.HasSetting(masterwork.livesettings)</visible><onup>460</onup><control type="button" id="401"><width>72</width><height>72</height><label></label><texturefocus>buttons/prev_fo.png</texturefocus><texturenofocus>buttons/prev_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/live.py,less)</onclick><visible>true</visible></control><control type="button" id="402"><width>72</width><height>72</height><label></label><texturefocus>buttons/chdown_fo.png</texturefocus><texturenofocus>buttons/chdown_nf.png</texturenofocus><onclick>Action(ChannelDown)</onclick><visible>true</visible></control><control type="button" id="403"><width>72</width><height>72</height><label></label><texturefocus>buttons/chup_fo.png</texturefocus><texturenofocus>buttons/chup_nf.png</texturenofocus><onclick>Action(ChannelUp)</onclick><visible>true</visible></control><control type="button" id="406"><width>72</width><height>72</height><label></label><texturefocus>buttons/rewind_fo.png</texturefocus><texturenofocus>buttons/rewind_nf.png</texturenofocus><onclick>Seek(-10)</onclick><visible>Player.SeekEnabled</visible></control><control type="button" id="407"><width>72</width><height>72</height><label></label><texturefocus>buttons/forward_fo.png</texturefocus><texturenofocus>buttons/forward_nf.png</texturenofocus><onclick>Seek(30)</onclick><visible>Player.SeekEnabled</visible></control><control type="button" id="411"><width>72</width><height>72</height><label></label><texturefocus>buttons/subtitles_fo.png</texturefocus><texturenofocus>buttons/subtitles_nf.png</texturenofocus><onclick>ActivateWindow(osdsubtitlesettings)</onclick><visible>true</visible></control><control type="button" id="412"><width>72</width><height>72</height><label></label><texturefocus>buttons/audio_fo.png</texturefocus><texturenofocus>buttons/audio_nf.png</texturenofocus><onclick>ActivateWindow(osdaudiosettings)</onclick><visible>true</visible></control><control type="button" id="413"><width>72</width><height>72</height><label></label><texturefocus>buttons/videosettings_fo.png</texturefocus><texturenofocus>buttons/videosettings_nf.png</texturenofocus><onclick>ActivateWindow(osdvideosettings)</onclick><visible>true</visible></control><control type="button" id="414"><width>72</width><height>72</height><label></label><texturefocus>buttons/rec_fo.png</texturefocus><texturenofocus>buttons/rec_nf.png</texturenofocus><onclick>Action(Record)</onclick><visible>true</visible></control><control type="button" id="417"><width>72</width><height>72</height><label></label><texturefocus>buttons/stats_fo.png</texturefocus><texturenofocus>buttons/stats_nf.png</texturenofocus><onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(playerprocessinfo)</onclick><visible>true</visible></control><control type="button" id="418"><width>72</width><height>72</height><label></label><texturefocus>buttons/sleep_fo.png</texturefocus><texturenofocus>buttons/sleep_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/sleep.py)</onclick><visible>true</visible></control>
+<control type="button" id="419"><width>72</width><height>72</height><label></label><texturefocus>buttons/star_fo.png</texturefocus><texturenofocus>buttons/star_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/livefav.py)</onclick><visible>true</visible></control><control type="button" id="415"><width>72</width><height>72</height><label></label><texturefocus>buttons/info_fo.png</texturefocus><texturenofocus>buttons/info_nf.png</texturenofocus><onclick>Dialog.Close(videoosd,true)</onclick><visible>true</visible>
+<onclick>ActivateWindow(fullscreeninfo)</onclick></control><control type="button" id="416"><width>72</width><height>72</height><label></label><texturefocus>buttons/stop_fo.png</texturefocus><texturenofocus>buttons/stop_nf.png</texturenofocus><onclick>PlayerControl(Stop)</onclick><visible>true</visible></control></control></control>
+        
+        
+        
+        <!-- sport: the bar of the player menu (P1) --><control type="group"><centerleft>50%</centerleft><top>40</top><width>462</width><visible>Pvr.IsPlayingTV + !String.IsEmpty(Window(Home).Property(live.sc.on)) + String.IsEmpty(Window(Home).Property(live.sc.race))</visible><control type="image"><left>-6</left><top>4</top><width>462</width><height>66</height><texture border="20">rr20.png</texture><colordiffuse>66000000</colordiffuse></control><control type="group"><visible>![String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)]</visible><control type="image"><left>0</left><top>0</top><width>150</width><height>62</height><texture border="20">rr20.png</texture><colordiffuse>$INFO[Window(Home).Property(live.sc.hcol)]</colordiffuse></control><control type="image"><left>130</left><top>0</top><width>120</width><height>62</height><texture>white.png</texture><colordiffuse>FF111318</colordiffuse></control><control type="image"><left>230</left><top>0</top><width>150</width><height>62</height><texture border="20">rr20.png</texture><colordiffuse>$INFO[Window(Home).Property(live.sc.acol)]</colordiffuse></control><control type="image"><left>250</left><top>0</top><width>30</width><height>62</height><texture>white.png</texture><colordiffuse>$INFO[Window(Home).Property(live.sc.acol)]</colordiffuse></control><control type="image"><left>366</left><top>0</top><width>96</width><height>62</height><texture border="20">rr20.png</texture><colordiffuse>FF111318</colordiffuse></control><control type="image"><left>366</left><top>0</top><width>20</width><height>62</height><texture>white.png</texture><colordiffuse>FF111318</colordiffuse></control><control type="image"><left>14</left><top>11</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture background="true">$INFO[Window(Home).Property(live.sc.hlogo)]</texture></control><control type="label"><left>60</left><top>0</top><width>76</width><height>62</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.h)]</label></control><control type="label"><left>150</left><top>0</top><width>80</width><height>62</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.hs)] – $INFO[Window(Home).Property(live.sc.as)]</label></control><control type="label"><left>240</left><top>0</top><width>76</width><height>62</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.a)]</label></control><control type="image"><left>318</left><top>11</top><width>40</width><height>40</height><aspectratio>keep</aspectratio><texture background="true">$INFO[Window(Home).Property(live.sc.alogo)]</texture></control><control type="label"><left>380</left><top>0</top><width>76</width><height>62</height><font>font13_bold</font><textcolor>FFFF8A80</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.clock)]</label></control></control><control type="group"><visible>[String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)]</visible><control type="image"><left>0</left><top>0</top><width>150</width><height>62</height><texture border="20">rr20.png</texture><colordiffuse>$INFO[Window(Home).Property(live.sc.hcol)]</colordiffuse></control><control type="image"><left>130</left><top>0</top><width>150</width><height>62</height><texture>white.png</texture><colordiffuse>$INFO[Window(Home).Property(live.sc.acol)]</colordiffuse></control><control type="image"><left>260</left><top>0</top><width>200</width><height>62</height><texture border="20">rr20.png</texture><colordiffuse>FF111318</colordiffuse></control><control type="image"><left>260</left><top>0</top><width>20</width><height>62</height><texture>white.png</texture><colordiffuse>FF111318</colordiffuse></control><control type="label"><left>16</left><top>0</top><width>120</width><height>62</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.h)]  $INFO[Window(Home).Property(live.sc.hs)]</label></control><control type="label"><left>146</left><top>0</top><width>120</width><height>62</height><font>font13_bold</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.a)]  $INFO[Window(Home).Property(live.sc.as)]</label></control><control type="label"><left>270</left><top>0</top><width>180</width><height>62</height><font>font12_bold</font><textcolor>FFFFFFFF</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.clock)]</label></control></control></control><control type="group"><visible>Pvr.IsPlayingTV + !String.IsEmpty(Window(Home).Property(live.sc.on))</visible><animation effect="slide" start="0,60" end="0,0" time="300" tween="cubic" easing="out">WindowOpen</animation><animation effect="slide" start="0,0" end="0,60" time="220" tween="cubic" easing="in">WindowClose</animation><control type="image"><left>0</left><top>640</top><width>100%</width><height>440</height><texture>osd_grad_bottom.png</texture><colordiffuse>F2000000</colordiffuse></control><control type="image"><left>96</left><top>816</top><width>72</width><height>48</height><texture border="14">rr14.png</texture><colordiffuse>F2FFFFFF</colordiffuse></control><control type="image"><left>100</left><top>818</top><width>64</width><height>44</height><aspectratio>keep</aspectratio><texture background="true">$INFO[Player.Icon]</texture></control><control type="label"><left>184</left><top>800</top><width>1100</width><height>32</height><font>font12</font><textcolor>text2</textcolor><align>left</align><aligny>center</aligny><label>$INFO[VideoPlayer.ChannelNumberLabel,, · ]$VAR[LiveChName]$INFO[Window(Home).Property(live.sc.league), · ]</label></control><control type="label"><left>184</left><top>828</top><width>1100</width><height>60</height><font>font_heading</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.title)]</label></control><control type="label"><left>900</left><top>828</top><width>820</width><height>40</height><font>font12</font><textcolor>text2</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.hgoals)]$INFO[Window(Home).Property(live.d.agoals),     |     ,]</label><visible>![String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)] + String.IsEmpty(Window(Home).Property(live.sc.race)) + [!String.IsEmpty(Window(Home).Property(live.d.hgoals)) | !String.IsEmpty(Window(Home).Property(live.d.agoals))]</visible></control><control type="group"><visible>[String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)]</visible><control type="label"><left>1420</left><top>798</top><width>56</width><height>26</height><font>font_tiny</font><textcolor>text4</textcolor><align>center</align><aligny>center</aligny><label>Q1</label><visible>Integer.IsGreaterOrEqual(Window(Home).Property(live.d.qn),1)</visible></control><control type="label"><left>1420</left><top>824</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qh1)]</label></control><control type="label"><left>1420</left><top>850</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qa1)]</label></control><control type="label"><left>1482</left><top>798</top><width>56</width><height>26</height><font>font_tiny</font><textcolor>text4</textcolor><align>center</align><aligny>center</aligny><label>Q2</label><visible>Integer.IsGreaterOrEqual(Window(Home).Property(live.d.qn),2)</visible></control><control type="label"><left>1482</left><top>824</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qh2)]</label></control><control type="label"><left>1482</left><top>850</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qa2)]</label></control><control type="label"><left>1544</left><top>798</top><width>56</width><height>26</height><font>font_tiny</font><textcolor>text4</textcolor><align>center</align><aligny>center</aligny><label>Q3</label><visible>Integer.IsGreaterOrEqual(Window(Home).Property(live.d.qn),3)</visible></control><control type="label"><left>1544</left><top>824</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qh3)]</label></control><control type="label"><left>1544</left><top>850</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qa3)]</label></control><control type="label"><left>1606</left><top>798</top><width>56</width><height>26</height><font>font_tiny</font><textcolor>text4</textcolor><align>center</align><aligny>center</aligny><label>Q4</label><visible>Integer.IsGreaterOrEqual(Window(Home).Property(live.d.qn),4)</visible></control><control type="label"><left>1606</left><top>824</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qh4)]</label></control><control type="label"><left>1606</left><top>850</top><width>56</width><height>26</height><font>font10</font><textcolor>text2</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.qa4)]</label></control><control type="label"><left>1670</left><top>798</top><width>60</width><height>26</height><font>font_tiny</font><textcolor>text4</textcolor><align>center</align><aligny>center</aligny><label>T</label></control><control type="label"><left>1670</left><top>824</top><width>60</width><height>26</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.hs)]</label></control><control type="label"><left>1670</left><top>850</top><width>60</width><height>26</height><font>font10_bold</font><textcolor>text</textcolor><align>center</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.as)]</label></control><control type="label"><left>1340</left><top>824</top><width>76</width><height>26</height><font>font10_bold</font><textcolor>text</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.h)]</label></control><control type="label"><left>1340</left><top>850</top><width>76</width><height>26</height><font>font10_bold</font><textcolor>text</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.sc.a)]</label></control></control><control type="label"><left>96</left><top>884</top><width>70</width><height>40</height><font>font12</font><textcolor>text2</textcolor><align>left</align><aligny>center</aligny><label>$INFO[VideoPlayer.StartTime]</label></control><control type="image"><left>170</left><top>900</top><width>1580</width><height>8</height><texture border="3">pill6.png</texture><colordiffuse>33FFFFFF</colordiffuse></control><control type="progress"><left>170</left><top>900</top><width>1580</width><height>8</height><info>PVR.EpgEventProgress</info><texturebg border="3" colordiffuse="transparent">pill6.png</texturebg><midtexture border="3" colordiffuse="red">pill6.png</midtexture></control><control type="label"><left>1756</left><top>884</top><width>70</width><height>40</height><font>font12</font><textcolor>text2</textcolor><align>right</align><aligny>center</aligny><label>$INFO[VideoPlayer.EndTime]</label></control><control type="grouplist" id="480"><left>96</left><top>934</top><right>96</right><height>56</height><orientation>horizontal</orientation><itemgap>12</itemgap><control type="button" id="481"><width>58</width><height>56</height><label></label><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>PlayerControl(Play)</onclick></control><control type="button" id="482"><width>auto</width><height>56</height><label>$LOCALIZE[31709]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/sportlive.py,panel,stats)</onclick><visible>![String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)] + String.IsEmpty(Window(Home).Property(live.sc.race))</visible></control><control type="button" id="483"><width>auto</width><height>56</height><label>$LOCALIZE[31715]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/sportlive.py,panel,stats)</onclick><visible>[String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)]</visible></control><control type="button" id="484"><width>auto</width><height>56</height><label>$LOCALIZE[31717]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/sportlive.py,panel,race)</onclick><visible>!String.IsEmpty(Window(Home).Property(live.sc.race))</visible></control><control type="button" id="485"><width>auto</width><height>56</height><label>$LOCALIZE[31712]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/sportlive.py,also)</onclick></control><control type="button" id="486"><width>auto</width><height>56</height><label>$LOCALIZE[31711]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/sportlive.py,panel,table)</onclick><visible>![String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)] + String.IsEmpty(Window(Home).Property(live.sc.race))</visible></control><control type="button" id="487"><width>auto</width><height>56</height><label>$LOCALIZE[31716]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>RunScript(special://skin/scripts/sportlive.py,panel,table)</onclick><visible>[String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)]</visible></control><control type="button" id="488"><width>auto</width><height>56</height><label>$LOCALIZE[31713]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>Dialog.Close(videoosd,true)</onclick><onclick>ActivateWindow(TVGuide)</onclick></control><control type="button" id="489"><width>auto</width><height>56</height><label>&#9679; $LOCALIZE[264]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>Action(Record)</onclick></control><control type="button" id="490"><width>auto</width><height>56</height><label>$LOCALIZE[31714]</label><font>font12_bold</font><textoffsetx>24</textoffsetx><align>center</align><aligny>center</aligny><textcolor>text</textcolor><focusedcolor>on_focus</focusedcolor><texturefocus border="28" colordiffuse="focus">pill64.png</texturefocus><texturenofocus border="28" colordiffuse="2EFFFFFF">pill64.png</texturenofocus><onclick>ActivateWindow(osdsubtitlesettings)</onclick></control></control><control type="image"><left>118</left><top>948</top><width>14</width><height>28</height><texture>white.png</texture><colordiffuse>$VAR[LiveSportPauseCol]</colordiffuse><visible>!Player.Paused</visible></control><control type="image"><left>136</left><top>948</top><width>14</width><height>28</height><texture>white.png</texture><colordiffuse>$VAR[LiveSportPauseCol]</colordiffuse><visible>!Player.Paused</visible></control><control type="image"><left>118</left><top>946</top><width>32</width><height>32</height><texture>icons/play.png</texture><colordiffuse>$VAR[LiveSportPauseCol]</colordiffuse><visible>Player.Paused</visible></control><control type="label"><left>96</left><top>998</top><width>1700</width><height>34</height><font>font10</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$LOCALIZE[31719] $VAR[LiveChName]: $INFO[VideoPlayer.NextStartTime]  $INFO[VideoPlayer.NextTitle]</label><visible>!String.IsEmpty(VideoPlayer.NextTitle)</visible></control></control><control type="group"><left>60</left><top>56</top><visible>Pvr.IsPlayingTV + !String.IsEmpty(Window(Home).Property(live.sc.on)) + !String.IsEmpty(Window(Home).Property(live.sc.race)) + Integer.IsGreater(Window(Home).Property(live.f.n),0)</visible><control type="image"><left>0</left><top>0</top><width>330</width><height>470</height><texture border="20">rr20.png</texture><colordiffuse>E6101216</colordiffuse></control><control type="image"><left>0</left><top>0</top><width>330</width><height>46</height><texture border="20">rr20.png</texture><colordiffuse>FFE10600</colordiffuse></control><control type="label"><left>18</left><top>0</top><width>300</width><height>46</height><font>font10_bold</font><textcolor>FFFFFFFF</textcolor><align>left</align><aligny>center</aligny><label>$LOCALIZE[31725]</label></control><control type="label"><left>18</left><top>52</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.1pos)]</label></control><control type="image"><left>54</left><top>62</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.1name))</visible></control><control type="label"><left>68</left><top>52</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.1name)]</label></control><control type="label"><left>18</left><top>93</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.2pos)]</label></control><control type="image"><left>54</left><top>103</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.2name))</visible></control><control type="label"><left>68</left><top>93</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.2name)]</label></control><control type="label"><left>18</left><top>134</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.3pos)]</label></control><control type="image"><left>54</left><top>144</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.3name))</visible></control><control type="label"><left>68</left><top>134</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.3name)]</label></control><control type="label"><left>18</left><top>175</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.4pos)]</label></control><control type="image"><left>54</left><top>185</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.4name))</visible></control><control type="label"><left>68</left><top>175</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.4name)]</label></control><control type="label"><left>18</left><top>216</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.5pos)]</label></control><control type="image"><left>54</left><top>226</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.5name))</visible></control><control type="label"><left>68</left><top>216</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.5name)]</label></control><control type="label"><left>18</left><top>257</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.6pos)]</label></control><control type="image"><left>54</left><top>267</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.6name))</visible></control><control type="label"><left>68</left><top>257</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.6name)]</label></control><control type="label"><left>18</left><top>298</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.7pos)]</label></control><control type="image"><left>54</left><top>308</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.7name))</visible></control><control type="label"><left>68</left><top>298</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.7name)]</label></control><control type="label"><left>18</left><top>339</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.8pos)]</label></control><control type="image"><left>54</left><top>349</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.8name))</visible></control><control type="label"><left>68</left><top>339</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.8name)]</label></control><control type="label"><left>18</left><top>380</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.9pos)]</label></control><control type="image"><left>54</left><top>390</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.9name))</visible></control><control type="label"><left>68</left><top>380</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.9name)]</label></control><control type="label"><left>18</left><top>421</top><width>30</width><height>41</height><font>font10_bold</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.10pos)]</label></control><control type="image"><left>54</left><top>431</top><width>4</width><height>22</height><texture>white.png</texture><colordiffuse>FFE10600</colordiffuse><visible>!String.IsEmpty(Window(Home).Property(live.f.10name))</visible></control><control type="label"><left>68</left><top>421</top><width>250</width><height>41</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.f.10name)]</label></control></control><control type="group"><right>96</right><top>56</top><width>420</width><height>200</height><visible>Pvr.IsPlayingTV + !String.IsEmpty(Window(Home).Property(live.sc.on)) + [String.IsEqual(Window(Home).Property(live.sc.sport),basketball) | String.IsEqual(Window(Home).Property(live.sc.sport),football) | String.IsEqual(Window(Home).Property(live.sc.sport),baseball)] + !String.IsEmpty(Window(Home).Property(live.d.tp1n))</visible><control type="image"><left>0</left><top>0</top><width>420</width><height>200</height><texture border="20">rr20.png</texture><colordiffuse>E6101216</colordiffuse></control><control type="label"><left>22</left><top>12</top><width>380</width><height>30</height><font>font_tiny</font><textcolor>text3</textcolor><align>left</align><aligny>center</aligny><label>$LOCALIZE[31723]</label></control><control type="label"><left>22</left><top>46</top><width>230</width><height>34</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp1n)]</label></control><control type="label"><left>250</left><top>46</top><width>150</width><height>34</height><font>font10</font><textcolor>text2</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp1v)]</label></control><control type="label"><left>22</left><top>82</top><width>230</width><height>34</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp2n)]</label></control><control type="label"><left>250</left><top>82</top><width>150</width><height>34</height><font>font10</font><textcolor>text2</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp2v)]</label></control><control type="label"><left>22</left><top>118</top><width>230</width><height>34</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp3n)]</label></control><control type="label"><left>250</left><top>118</top><width>150</width><height>34</height><font>font10</font><textcolor>text2</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp3v)]</label></control><control type="label"><left>22</left><top>154</top><width>230</width><height>34</height><font>font10_bold</font><textcolor>text</textcolor><align>left</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp4n)]</label></control><control type="label"><left>250</left><top>154</top><width>150</width><height>34</height><font>font10</font><textcolor>text2</textcolor><align>right</align><aligny>center</aligny><label>$INFO[Window(Home).Property(live.d.tp4v)]</label></control></control><!-- sport bar end -->
+    </controls>
+</window>
