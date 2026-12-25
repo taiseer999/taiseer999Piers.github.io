@@ -532,7 +532,7 @@
                         <control type="image">
                             <width>313</width><height>313</height>
                             <aspectratio scalediffuse="false">keep</aspectratio>
-                            <texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture>
+                            <texture diffuse="mask_addon_square.png" background="true">$INFO[ListItem.Icon]</texture>
                             <visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)] + String.IsEmpty(ListItem.Property(masterwork.seeall))</visible>
                         </control>
                         <control type="textbox">
@@ -1062,7 +1062,7 @@
                         <control type="image">
                             <width>313</width><height>313</height>
                             <aspectratio scalediffuse="false">keep</aspectratio>
-                            <texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture>
+                            <texture diffuse="mask_addon_square.png" background="true">$INFO[ListItem.Icon]</texture>
                             <visible>![String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)] + String.IsEmpty(ListItem.Property(masterwork.seeall))</visible>
                         </control>
                         <control type="textbox">

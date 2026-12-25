@@ -11,6 +11,11 @@ import xbmc
 AR = (xbmc.getLanguage(xbmc.ISO_639_1) or "").lower()[:2] == "ar"
 
 TEXTS = {
+    'hardware': 'عتادي',
+    'software': 'برمجي',
+    'Decoder': 'فك الترميز',
+    'Container': 'الحاوية',
+    'Codec': 'الترميز',
     'Folder for the weekly backup (best: a USB stick)': 'مجلد النسخة الاحتياطية الأسبوعية (الأفضل: ذاكرة USB)',
     'Backup': 'نسخ احتياطي',
     'Once a week, the last 4 are kept': 'مرة أسبوعيًا مع الاحتفاظ بآخر 4 نسخ',

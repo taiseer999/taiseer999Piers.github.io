@@ -593,29 +593,6 @@
         <value condition="ListItem.IsFolder">DefaultFolder.png</value>
         <value>DefaultFile.png</value>
     </variable>
-    <!-- statistics (DialogPlayerProcessInfo.xml); the amlogic values are there on CoreELEC only -->
-    <variable name="StatsVideoCodec">
-        <value condition="!String.IsEmpty(Player.Process(videoscantype))">[UPPERCASE]$INFO[VideoPlayer.VideoCodec][/UPPERCASE]  ·  $INFO[Player.Process(videoscantype)]</value>
-        <value>[UPPERCASE]$INFO[VideoPlayer.VideoCodec][/UPPERCASE]</value>
-    </variable>
-    <variable name="StatsAudioCodec">
-        <value condition="String.Contains(VideoPlayer.AudioCodec,truehd) + String.Contains(VideoPlayer.AudioCodec,atmos)">TrueHD Atmos</value>
-        <value condition="String.StartsWith(VideoPlayer.AudioCodec,eac3) + String.Contains(VideoPlayer.AudioCodec,atmos)">Dolby Digital+ Atmos</value>
-        <value condition="String.IsEqual(VideoPlayer.AudioCodec,truehd)">Dolby TrueHD</value>
-        <value condition="String.IsEqual(VideoPlayer.AudioCodec,eac3)">Dolby Digital+</value>
-        <value condition="String.IsEqual(VideoPlayer.AudioCodec,ac3)">Dolby Digital</value>
-        <value condition="String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x)">DTS:X</value>
-        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)">DTS-HD MA</value>
-        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra)">DTS-HD HRA</value>
-        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dca)">DTS</value>
-        <value>[UPPERCASE]$INFO[VideoPlayer.AudioCodec][/UPPERCASE]</value>
-    </variable>
-    <variable name="StatsVideoBitrate"><value condition="!String.IsEmpty(VideoPlayer.VideoBitrate)">$INFO[VideoPlayer.VideoBitrate] kb/s</value><value>—</value></variable>
-    <variable name="StatsAudioBitrate"><value condition="!String.IsEmpty(VideoPlayer.AudioBitrate)">$INFO[VideoPlayer.AudioBitrate] kb/s</value><value>—</value></variable>
-    <variable name="StatsSampleRate"><value condition="!String.IsEmpty(Player.Process(audiosamplerate))">$INFO[Player.Process(audiosamplerate)] Hz</value><value>—</value></variable>
-    <variable name="StatsPixFormat"><value condition="!String.IsEmpty(Player.Process(amlogic.pixformat))">$INFO[Player.Process(amlogic.pixformat)]</value><value>$INFO[Player.Process(pixformat)]</value></variable>
-    <variable name="StatsHDR"><value condition="!String.IsEmpty(Player.Process(amlogic.eoft_gamut))">$INFO[Player.Process(amlogic.eoft_gamut)]</value><value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">Dolby Vision</value><value condition="!String.IsEmpty(VideoPlayer.HdrType)">[UPPERCASE]$INFO[VideoPlayer.HdrType][/UPPERCASE]</value><value>SDR</value></variable>
-    <variable name="StatsTemp"><value condition="!String.IsEmpty(System.CPUTemperature)">$INFO[System.CPUTemperature]</value><value>—</value></variable>
     <variable name="OSDButtonLabel">
         <value condition="Control.HasFocus(101)">$LOCALIZE[31055]</value>
         <value condition="Control.HasFocus(102)">$LOCALIZE[31097]</value>
