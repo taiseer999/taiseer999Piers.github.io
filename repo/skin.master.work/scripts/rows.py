@@ -411,6 +411,8 @@ def apply(tab, why=""):
             values["limit"] = str(len(items) + 1) if items is not None else "61"
             values["path"] = f"plugin://skin.master.work/?rows=1&id={row['id']}&rev={rev}"
             values["src"] = row["path"]
+            if row["path"].startswith("addons://"):
+                values["style"] = "square"                      # add-on icons are square, whatever shape the row was given
             values["id"] = row["id"]
             values["sub"] = sub_text(row)
             values["unwatched"] = "1" if row.get("unwatched") else ""
