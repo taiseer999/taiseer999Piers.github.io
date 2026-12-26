@@ -336,7 +336,7 @@
 					<param name="logo_w" value="675"/>
 					<param name="logo_h" value="165"/>
 					<param name="flag_w" value="80"/>
-					<param name="flag_h" value="42"/>
+					<param name="flag_h" value="42"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="10"/>
 				</include>
 			</control>
@@ -351,7 +351,7 @@
 					<param name="logo_w" value="675"/>
 					<param name="logo_h" value="165"/>
 					<param name="flag_w" value="80"/>
-					<param name="flag_h" value="42"/>
+					<param name="flag_h" value="42"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="10"/>
 				</include>
 			</control>
@@ -366,7 +366,7 @@
 					<param name="logo_w" value="675"/>
 					<param name="logo_h" value="165"/>
 					<param name="flag_w" value="80"/>
-					<param name="flag_h" value="42"/>
+					<param name="flag_h" value="42"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="10"/>
 				</include>
 			</control>
@@ -381,7 +381,7 @@
 					<param name="logo_w" value="675"/>
 					<param name="logo_h" value="165"/>
 					<param name="flag_w" value="80"/>
-					<param name="flag_h" value="42"/>
+					<param name="flag_h" value="42"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="10"/>
 				</include>
 			</control>
@@ -396,7 +396,7 @@
 					<param name="logo_w" value="520"/>
 					<param name="logo_h" value="140"/>
 					<param name="flag_w" value="60"/>
-					<param name="flag_h" value="32"/>
+					<param name="flag_h" value="32"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="8"/>
 				</include>
 			</control>
@@ -411,7 +411,7 @@
 					<param name="logo_w" value="520"/>
 					<param name="logo_h" value="140"/>
 					<param name="flag_w" value="60"/>
-					<param name="flag_h" value="32"/>
+					<param name="flag_h" value="32"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="8"/>
 				</include>
 			</control>
@@ -426,7 +426,7 @@
 					<param name="logo_w" value="520"/>
 					<param name="logo_h" value="140"/>
 					<param name="flag_w" value="60"/>
-					<param name="flag_h" value="32"/>
+					<param name="flag_h" value="32"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="8"/>
 				</include>
 			</control>
@@ -441,7 +441,7 @@
 					<param name="logo_w" value="520"/>
 					<param name="logo_h" value="140"/>
 					<param name="flag_w" value="60"/>
-					<param name="flag_h" value="32"/>
+					<param name="flag_h" value="32"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="8"/>
 				</include>
 			</control>
@@ -456,7 +456,7 @@
 					<param name="logo_w" value="380"/>
 					<param name="logo_h" value="110"/>
 					<param name="flag_w" value="48"/>
-					<param name="flag_h" value="26"/>
+					<param name="flag_h" value="26"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="6"/>
 				</include>
 			</control>
@@ -471,7 +471,7 @@
 					<param name="logo_w" value="380"/>
 					<param name="logo_h" value="110"/>
 					<param name="flag_w" value="48"/>
-					<param name="flag_h" value="26"/>
+					<param name="flag_h" value="26"/><param name="flag_abw" value="430"/><param name="flag_aba" value="right"/>
 					<param name="flag_gap" value="6"/>
 				</include>
 			</control>
@@ -1088,22 +1088,22 @@
 			<left>0</left><top>800</top><width>100%</width><height>48</height>
 			<orientation>horizontal</orientation><align>right</align><itemgap>$PARAM[flag_gap]</itemgap>
 			<visible>Control.IsVisible(591) + Integer.IsGreater(System.ScreenWidth,2100)</visible>
-			<include content="Flags_Row1_Video4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/></include>
-			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/></include>
+			<include content="Flags_Row1_Video4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/><param name="flag_abw" value="$PARAM[flag_abw]"/><param name="flag_aba" value="$PARAM[flag_aba]"/></include>
+			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/><param name="flag_abw" value="$PARAM[flag_abw]"/><param name="flag_aba" value="$PARAM[flag_aba]"/></include>
 		</control>
 		<!-- Narrow/Standard (<=2100px): Row 1 (4 Video Flags) -->
 		<control type="grouplist">
 			<left>0</left><top>795</top><width>100%</width><height>42</height>
 			<orientation>horizontal</orientation><align>right</align><itemgap>$PARAM[flag_gap]</itemgap>
 			<visible>Control.IsVisible(591) + !Integer.IsGreater(System.ScreenWidth,2100)</visible>
-			<include content="Flags_Row1_Video4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/></include>
+			<include content="Flags_Row1_Video4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/><param name="flag_abw" value="$PARAM[flag_abw]"/><param name="flag_aba" value="$PARAM[flag_aba]"/></include>
 		</control>
 		<!-- Narrow/Standard (<=2100px): Row 2 (4 Technical + Audio Flags) -->
 		<control type="grouplist">
 			<left>0</left><top>842</top><width>100%</width><height>42</height>
 			<orientation>horizontal</orientation><align>right</align><itemgap>$PARAM[flag_gap]</itemgap>
 			<visible>Control.IsVisible(591) + !Integer.IsGreater(System.ScreenWidth,2100)</visible>
-			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/></include>
+			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/><param name="flag_abw" value="$PARAM[flag_abw]"/><param name="flag_aba" value="$PARAM[flag_aba]"/></include>
 		</control>
 		<!-- Audio Tracks Line -->
 		<!-- Audio (wide) (merged scroll+static) -->
@@ -1245,51 +1245,59 @@
 	<include name="Flags_Row1_Video4">
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges))</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>flags/$VAR[FontsetFlagPath]/$VAR[FlagAspectFill]$VAR[masterwork.flag.aspect.dec].png</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture fallback="flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/unknown.png">flags/$VAR[FontsetFlagPath]/aspect/$VAR[AspectOverlayDir]/$VAR[AspectFormatPrefix]$VAR[masterwork.flag.aspect].png</texture><visible>!String.IsEmpty(ListItem.VideoAspect)</visible></control>
 		</control>
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges))</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture fallback="flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/unknown.png">flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/$VAR[masterwork.flag.res].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution)</visible></control>
 		</control>
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges))</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColHdr]</colordiffuse><texture>flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirHdr]/$VAR[masterwork.flag.hdr].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution)</visible></control>
 		</control>
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges))</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture>flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/$VAR[masterwork.flag.codec].png</texture><visible>!String.IsEmpty(ListItem.VideoCodec)</visible></control>
 		</control>
+		<!-- 0.75.9: the badge style chosen in AB Tools (scripts/badges.py), all in one row -->
+		<control type="image"><width>$PARAM[flag_abw]</width><height>$PARAM[flag_h]</height><aspectratio align="$PARAM[flag_aba]" aligny="center">keep</aspectratio><texture>$INFO[Window(home).Property(masterwork.badges.item)]</texture><visible>String.StartsWith(Window(home).Property(masterwork.badges),resource://) + [!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)] + !String.IsEmpty(Window(home).Property(masterwork.badges.item))</visible></control>
 	</include>
 	<include name="Flags_Row2_TechAudio4">
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
-			<visible>!String.IsEmpty(ListItem.VideoResolution) + !Skin.HasSetting(masterwork.flags.noprobing)</visible>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + !String.IsEmpty(ListItem.VideoResolution) + !Skin.HasSetting(masterwork.flags.noprobing)</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture fallback="flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/unknown.png">flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/$VAR[masterwork.flag.bitdepth].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution)</visible></control>
 		</control>
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
-			<visible>!String.IsEmpty(ListItem.VideoResolution) + !Skin.HasSetting(masterwork.flags.noprobing)</visible>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + !String.IsEmpty(ListItem.VideoResolution) + !Skin.HasSetting(masterwork.flags.noprobing)</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture fallback="flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/unknown.png">flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/$VAR[masterwork.flag.colorspace].png</texture><visible>!String.IsEmpty(ListItem.VideoResolution)</visible></control>
 		</control>
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges))</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture>flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/$VAR[masterwork.flag.acodec].png</texture><visible>!String.IsEmpty(ListItem.AudioCodec)</visible></control>
 		</control>
 		<control type="group">
 			<width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height>
+			<visible>String.IsEmpty(Window(home).Property(masterwork.badges))</visible>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><texture>$VAR[FlagFillBg]</texture><colordiffuse>focus</colordiffuse><visible>String.IsEqual(Skin.String(masterwork.flagstyle),all)</visible></control>
 			<control type="image"><width>$PARAM[flag_w]</width><height>$PARAM[flag_h]</height><aspectratio>keep</aspectratio><colordiffuse>$VAR[FlagFgColAll]</colordiffuse><texture>flags/$VAR[FontsetFlagPath]/$VAR[FlagStyleDirAll]/$VAR[masterwork.flag.channels].png</texture><visible>!String.IsEmpty(ListItem.AudioChannels)</visible></control>
 		</control>
 	</include>
 	<include name="Flags_All8_Items">
-		<include content="Flags_Row1_Video4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/></include>
-		<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/></include>
+		<include content="Flags_Row1_Video4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/><param name="flag_abw" value="$PARAM[flag_abw]"/><param name="flag_aba" value="$PARAM[flag_aba]"/></include>
+		<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="$PARAM[flag_w]"/><param name="flag_h" value="$PARAM[flag_h]"/><param name="flag_abw" value="$PARAM[flag_abw]"/><param name="flag_aba" value="$PARAM[flag_aba]"/></include>
 	</include>
 </includes>

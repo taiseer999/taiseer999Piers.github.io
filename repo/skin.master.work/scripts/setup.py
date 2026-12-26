@@ -129,7 +129,7 @@ def ac_welcome():
         tv["widgets"] = [
             {"label": t("Recently Added Episodes", "Onlangs Toegevoegde Afleveringen"), "path": "videodb://recentlyaddedepisodes/", "style": "land", "sort": "auto", "limit": "", "timg": "", "bg": "", "notitle": ""},
         ]
-        run("Skin.SetBool(masterwork.posterlabels.hide)")
+        run("Skin.Reset(masterwork.posterlabels.hide)")
         run("Skin.Reset(masterwork.ok.movie.page)")
         run("Skin.Reset(masterwork.ok.episode.page)")
         run("RunScript(special://skin/scripts/settings.py,selectaction_sync)")
@@ -739,7 +739,7 @@ def apply_default_preset():
     run("Skin.Reset(masterwork.lite)")
     run("Skin.SetBool(masterwork.lazy.off)")
     run("Skin.Reset(masterwork.focus.calm)")
-    run("Skin.SetBool(masterwork.posterlabels.hide)")
+    run("Skin.Reset(masterwork.posterlabels.hide)")
     run("Skin.SetBool(masterwork.discart.off)")
     run("Skin.Reset(masterwork.scores.rings)")
     run("Skin.SetBool(masterwork.season.off)")

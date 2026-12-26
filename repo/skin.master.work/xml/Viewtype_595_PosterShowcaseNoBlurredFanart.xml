@@ -9,8 +9,8 @@
 			<control type="image"><visible>Control.IsVisible(595) + String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><left>1.5%</left><top>406</top><width>47%</width><bottom>482</bottom><aspectratio align="center" aligny="center">keep</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
 			<control type="image"><visible>Control.IsVisible(595) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><left>1.5%</left><top>88</top><width>47%</width><bottom>482</bottom><aspectratio align="center" aligny="center">keep</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
 			<control type="image"><visible>Control.IsVisible(595)</visible><left>3%</left><bottom>468</bottom><width>44%</width><height>1</height><texture colordiffuse="26FFFFFF">pill6.png</texture></control>
-			<control type="group"><visible>Control.IsVisible(595) + String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><right>1.5%</right><top>406</top><width>47%</width><bottom>414</bottom><include content="Portrait_RightPanel_595_4x5"><param name="val_w" value="680"/><param name="flag_w" value="44"/><param name="flag_h" value="24"/><param name="flag_gap" value="4"/></include></control>
-			<control type="group"><visible>Control.IsVisible(595) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><right>1.5%</right><top>88</top><width>47%</width><bottom>460</bottom><include content="Portrait_RightPanel_595_Wide"><param name="val_w" value="680"/><param name="logo_w" value="360"/><param name="logo_h" value="100"/><param name="flag_w" value="44"/><param name="flag_h" value="24"/><param name="flag_gap" value="4"/></include></control>
+			<control type="group"><visible>Control.IsVisible(595) + String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><right>1.5%</right><top>406</top><width>47%</width><bottom>414</bottom><include content="Portrait_RightPanel_595_4x5"><param name="val_w" value="680"/><param name="flag_w" value="44"/><param name="flag_h" value="24"/><param name="flag_abw" value="640"/><param name="flag_aba" value="left"/><param name="flag_gap" value="4"/></include></control>
+			<control type="group"><visible>Control.IsVisible(595) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><right>1.5%</right><top>88</top><width>47%</width><bottom>460</bottom><include content="Portrait_RightPanel_595_Wide"><param name="val_w" value="680"/><param name="logo_w" value="360"/><param name="logo_h" value="100"/><param name="flag_w" value="44"/><param name="flag_h" value="24"/><param name="flag_abw" value="640"/><param name="flag_aba" value="left"/><param name="flag_gap" value="4"/></include></control>
 			<control type="image"><visible>Control.IsVisible(595) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><right>3%</right><bottom>468</bottom><width>44%</width><height>1</height><texture colordiffuse="26FFFFFF">pill6.png</texture></control>
 			<control type="image"><visible>Control.IsVisible(595) + !String.IsEqual(Window(Home).Property(masterwork.screen.ratio),4:5)</visible><right>2.5%</right><bottom>46</bottom><width>45%</width><height>410</height><aspectratio align="center" aligny="center">keep</aspectratio><texture background="true" diffuse="pst51_mask.png" fallback="DefaultVideo.png">$VAR[ItemFanart]</texture></control>
 			<!-- 4:5 ratio vertical separator -->
@@ -516,8 +516,8 @@
 		<control type="grouplist">
 			<left>0</left><bottom>150</bottom><width>100%</width><height>44</height>
 			<orientation>horizontal</orientation><align>right</align><itemgap>4</itemgap>
-			<include content="Flags_Row1_Video4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/></include>
-			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/></include>
+			<include content="Flags_Row1_Video4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/><param name="flag_abw" value="640"/><param name="flag_aba" value="left"/></include>
+			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/><param name="flag_abw" value="640"/><param name="flag_aba" value="left"/></include>
 		</control>
 		<!-- Audio Tracks Line -->
 		<!-- Audio (merged scroll+static) -->
@@ -1012,8 +1012,8 @@
 		<control type="grouplist">
 			<left>0</left><bottom>168</bottom><width>100%</width><height>44</height>
 			<orientation>horizontal</orientation><align>right</align><itemgap>4</itemgap>
-			<include content="Flags_Row1_Video4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/></include>
-			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/></include>
+			<include content="Flags_Row1_Video4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/><param name="flag_abw" value="640"/><param name="flag_aba" value="left"/></include>
+			<include content="Flags_Row2_TechAudio4"><param name="flag_w" value="72"/><param name="flag_h" value="40"/><param name="flag_abw" value="640"/><param name="flag_aba" value="left"/></include>
 		</control>
 		<!-- Audio Tracks Line -->
 		<!-- Audio (merged scroll+static) -->

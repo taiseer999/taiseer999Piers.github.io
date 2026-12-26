@@ -117,6 +117,7 @@ OSD_BUTTONS = [("prev", ("Previous episode", "Vorige aflevering")), ("rewind", (
                ("audio", ("Audio", "Audio")), ("video", ("Video settings", "Video-instellingen")),
                ("bookmarks", ("Bookmarks", "Bladwijzers")), ("stats", ("Statistics", "Statistieken")),
                ("sleep", ("Sleep timer", "Slaaptimer")), ("info", ("Info", "Info")),
+               ("substyle", ("Subtitle look", "Uiterlijk van de ondertitels")),     # 0.76.0: AB Tools
                # 3.0.16 (#41): the two buttons of the video add-on (only shown when it is installed and knows them)
                ("replay", ("What did they say?", "Wat zeiden ze?")), ("intromark", ("Mark intro", "Intro aanmelden")),
                ("creditsmark", ("Credits start here", "Aftiteling begint hier"))]
@@ -418,7 +419,7 @@ def pick_osd():
 
 
 # 2.1.34 (#26): the order of the right-hand buttons (VideoOSD.xml slots 1-8, Skin.String(masterwork.osd.slotN))
-OSD_ORDER = ["subtitles", "subsearch", "audio", "video", "bookmarks", "stats", "sleep", "info"]
+OSD_ORDER = ["info", "audio", "subtitles", "subsearch", "video", "bookmarks", "stats", "sleep"]
 CLOSE_ACTIONS = (9, 10, 92, 216, 247, 257, 275, 61467, 61448)
 
 

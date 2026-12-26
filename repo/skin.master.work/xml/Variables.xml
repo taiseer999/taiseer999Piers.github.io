@@ -298,16 +298,16 @@
         <value condition="Player.Paused">$LOCALIZE[31973]</value>
     </variable>
     <variable name="PlayerChapter">
-        <value condition="String.IsEqual(Player.Chapter,01) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 1 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,02) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 2 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,03) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 3 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,04) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 4 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,05) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 5 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,06) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 6 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,07) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 7 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,08) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 8 · $INFO[Player.ChapterName]</value>
-        <value condition="String.IsEqual(Player.Chapter,09) + !String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] 9 · $INFO[Player.ChapterName]</value>
-        <value condition="!String.IsEmpty(Player.ChapterName)">$LOCALIZE[31975] $INFO[Player.Chapter] · $INFO[Player.ChapterName]</value>
+        <value condition="String.IsEqual(Player.Chapter,01) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 1 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,02) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 2 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,03) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 3 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,04) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 4 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,05) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 5 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,06) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 6 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,07) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 7 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,08) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 8 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="String.IsEqual(Player.Chapter,09) + !String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] 9 · $INFO[Window(home).Property(masterwork.chapter)]</value>
+        <value condition="!String.IsEmpty(Window(home).Property(masterwork.chapter))">$LOCALIZE[31975] $INFO[Player.Chapter] · $INFO[Window(home).Property(masterwork.chapter)]</value>
         <value condition="String.IsEqual(Player.Chapter,01)">$LOCALIZE[31975] 1</value>
         <value condition="String.IsEqual(Player.Chapter,02)">$LOCALIZE[31975] 2</value>
         <value condition="String.IsEqual(Player.Chapter,03)">$LOCALIZE[31975] 3</value>
@@ -611,6 +611,7 @@
         <value condition="Control.HasFocus(2016) | Control.HasFocus(2026) | Control.HasFocus(2036) | Control.HasFocus(2046) | Control.HasFocus(2056) | Control.HasFocus(2066) | Control.HasFocus(2076) | Control.HasFocus(2086)">$LOCALIZE[31187]</value>
         <value condition="Control.HasFocus(2017) | Control.HasFocus(2027) | Control.HasFocus(2037) | Control.HasFocus(2047) | Control.HasFocus(2057) | Control.HasFocus(2067) | Control.HasFocus(2077) | Control.HasFocus(2087)">$LOCALIZE[31627]$INFO[Window(Home).Property(masterwork.sleep.label), · ,]</value>
         <value condition="Control.HasFocus(2018) | Control.HasFocus(2028) | Control.HasFocus(2038) | Control.HasFocus(2048) | Control.HasFocus(2058) | Control.HasFocus(2068) | Control.HasFocus(2078) | Control.HasFocus(2088)">$LOCALIZE[31056]</value>
+        <value condition="Control.HasFocus(117)">$LOCALIZE[31324]</value>
         <value condition="Control.HasFocus(116)">$LOCALIZE[31053]</value>
         <value condition="Control.HasFocus(220)">$LOCALIZE[5]</value>
         <value condition="Control.HasFocus(402)">$LOCALIZE[31243]</value>

@@ -147,8 +147,8 @@
                         <orientation>horizontal</orientation>
                         <itemgap>6</itemgap>
                         <visible>!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)</visible>
-                        <include content="Flags_Row1_Video4"><param name="flag_w" value="102"/><param name="flag_h" value="54"/></include>
-                        <include content="Flags_Row2_TechAudio4"><param name="flag_w" value="102"/><param name="flag_h" value="54"/></include>
+                        <include content="Flags_Row1_Video4"><param name="flag_w" value="102"/><param name="flag_h" value="54"/><param name="flag_abw" value="1000"/><param name="flag_aba" value="left"/></include>
+                        <include content="Flags_Row2_TechAudio4"><param name="flag_w" value="102"/><param name="flag_h" value="54"/><param name="flag_abw" value="1000"/><param name="flag_aba" value="left"/></include>
                     </control>
                 <!-- 3.0.28: the scores as rings (scripts/mediaflags.py rings), instead of the two rows of logos -->
                 <control type="grouplist">
@@ -473,8 +473,8 @@
                         <orientation>horizontal</orientation>
                         <itemgap>6</itemgap>
                         <visible>!String.IsEmpty(ListItem.VideoResolution) | !String.IsEmpty(ListItem.AudioCodec)</visible>
-                        <include content="Flags_Row1_Video4"><param name="flag_w" value="68"/><param name="flag_h" value="36"/></include>
-                        <include content="Flags_Row2_TechAudio4"><param name="flag_w" value="68"/><param name="flag_h" value="36"/></include>
+                        <include content="Flags_Row1_Video4"><param name="flag_w" value="68"/><param name="flag_h" value="36"/><param name="flag_abw" value="1000"/><param name="flag_aba" value="left"/></include>
+                        <include content="Flags_Row2_TechAudio4"><param name="flag_w" value="68"/><param name="flag_h" value="36"/><param name="flag_abw" value="1000"/><param name="flag_aba" value="left"/></include>
                     </control>
                 <!-- 3.0.28: the scores as rings (scripts/mediaflags.py rings), instead of the two rows of logos -->
                 <control type="grouplist">

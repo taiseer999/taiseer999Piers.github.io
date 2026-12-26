@@ -187,43 +187,45 @@
                     <height>51</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$VAR[MasterWorkFlagImg_res]</texture>
-                    <visible>String.IsEqual(VideoPlayer.VideoResolution,8K) | String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,1080) | String.IsEqual(VideoPlayer.VideoResolution,720) | [String.IsEqual(VideoPlayer.VideoResolution,480) | String.IsEqual(VideoPlayer.VideoResolution,540) | String.IsEqual(VideoPlayer.VideoResolution,576)]</visible>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + [String.IsEqual(VideoPlayer.VideoResolution,8K) | String.IsEqual(VideoPlayer.VideoResolution,4K) | String.IsEqual(VideoPlayer.VideoResolution,1080) | String.IsEqual(VideoPlayer.VideoResolution,720) | [String.IsEqual(VideoPlayer.VideoResolution,480) | String.IsEqual(VideoPlayer.VideoResolution,540) | String.IsEqual(VideoPlayer.VideoResolution,576)]]</visible>
                 </control>
                 <control type="image" id="7602">
                     <width>132</width>
                     <height>51</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$VAR[MasterWorkFlagImg_hdr]</texture>
-                    <visible>String.IsEqual(VideoPlayer.HdrType,dolbyvision) | String.IsEqual(VideoPlayer.HdrType,hdr10plus) | String.IsEqual(VideoPlayer.HdrType,hdr10) | String.IsEqual(VideoPlayer.HdrType,hlg)</visible>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + [String.IsEqual(VideoPlayer.HdrType,dolbyvision) | String.IsEqual(VideoPlayer.HdrType,hdr10plus) | String.IsEqual(VideoPlayer.HdrType,hdr10) | String.IsEqual(VideoPlayer.HdrType,hlg)]</visible>
                 </control>
                 <control type="image" id="7603">
                     <width>132</width>
                     <height>51</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$VAR[MasterWorkFlagImg_vcodec]</texture>
-                    <visible>String.IsEqual(VideoPlayer.VideoCodec,hevc) | String.IsEqual(VideoPlayer.VideoCodec,av1) | String.IsEqual(VideoPlayer.VideoCodec,h264) | String.IsEqual(VideoPlayer.VideoCodec,vp9)</visible>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + [String.IsEqual(VideoPlayer.VideoCodec,hevc) | String.IsEqual(VideoPlayer.VideoCodec,av1) | String.IsEqual(VideoPlayer.VideoCodec,h264) | String.IsEqual(VideoPlayer.VideoCodec,vp9)]</visible>
                 </control>
                 <control type="image" id="7604">
                     <width>132</width>
                     <height>51</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$VAR[MasterWorkFlagImg_atmos]</texture>
-                    <visible>[String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)]</visible>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + [[String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)]]</visible>
                 </control>
                 <control type="image" id="7605">
                     <width>132</width>
                     <height>51</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$VAR[MasterWorkFlagImg_acodec]</texture>
-                    <visible>String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x) | String.StartsWith(VideoPlayer.AudioCodec,truehd) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra) | String.StartsWith(VideoPlayer.AudioCodec,dts) | String.StartsWith(VideoPlayer.AudioCodec,eac3) | String.IsEqual(VideoPlayer.AudioCodec,ac3) | [String.StartsWith(VideoPlayer.AudioCodec,aac) | String.StartsWith(VideoPlayer.AudioCodec,he_aac)] | String.IsEqual(VideoPlayer.AudioCodec,flac) | String.IsEqual(VideoPlayer.AudioCodec,opus) | String.StartsWith(VideoPlayer.AudioCodec,pcm) | String.IsEqual(VideoPlayer.AudioCodec,mp3)</visible>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + [String.StartsWith(VideoPlayer.AudioCodec,dtshd_ma_x) | String.StartsWith(VideoPlayer.AudioCodec,truehd) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra) | String.StartsWith(VideoPlayer.AudioCodec,dts) | String.StartsWith(VideoPlayer.AudioCodec,eac3) | String.IsEqual(VideoPlayer.AudioCodec,ac3) | [String.StartsWith(VideoPlayer.AudioCodec,aac) | String.StartsWith(VideoPlayer.AudioCodec,he_aac)] | String.IsEqual(VideoPlayer.AudioCodec,flac) | String.IsEqual(VideoPlayer.AudioCodec,opus) | String.StartsWith(VideoPlayer.AudioCodec,pcm) | String.IsEqual(VideoPlayer.AudioCodec,mp3)]</visible>
                 </control>
                 <control type="image" id="7606">
                     <width>132</width>
                     <height>51</height>
                     <aspectratio>keep</aspectratio>
                     <texture>$VAR[MasterWorkFlagImg_ch]</texture>
-                    <visible>String.IsEqual(VideoPlayer.AudioChannels,8) | String.IsEqual(VideoPlayer.AudioChannels,7) | String.IsEqual(VideoPlayer.AudioChannels,6) | String.IsEqual(VideoPlayer.AudioChannels,2) | String.IsEqual(VideoPlayer.AudioChannels,1)</visible>
+                    <visible>String.IsEmpty(Window(home).Property(masterwork.badges)) + [String.IsEqual(VideoPlayer.AudioChannels,8) | String.IsEqual(VideoPlayer.AudioChannels,7) | String.IsEqual(VideoPlayer.AudioChannels,6) | String.IsEqual(VideoPlayer.AudioChannels,2) | String.IsEqual(VideoPlayer.AudioChannels,1)]</visible>
                 </control>
+                <!-- 0.75.9: the badge style chosen in AB Tools -->
+                <control type="image"><width>1100</width><height>42</height><aspectratio align="left" aligny="center">keep</aspectratio><texture>$INFO[Window(home).Property(masterwork.badges.player)]</texture><visible>String.StartsWith(Window(home).Property(masterwork.badges),resource://) + !String.IsEmpty(Window(home).Property(masterwork.badges.player))</visible></control>
                 </control>
             </control>
         </control>

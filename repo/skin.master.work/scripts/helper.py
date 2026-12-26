@@ -114,6 +114,8 @@ def run():
     import bestep
     import views
     import mediaflags
+    import badges
+    import chapter
     import rows
     import updater
     import scroll_delay
@@ -468,6 +470,12 @@ def run():
             if cond("Player.HasVideo"):
                 # a video plays: keep the box as quiet as possible (Dolby Vision FEL on small boxes needs all of it).
                 # Only the score in the TV player and closing the player menu; everything else waits until it stops.
+                # 0.75.9: and the badges in the chosen style on the pause screen
+                try:
+                    badges.tick()
+                except Exception as error:  # noqa: BLE001
+                    log(f"badges: {error}")
+                chapter.tick()
                 for job in quick:
                     if job.name == "live sport":
                         job.maybe(now)
@@ -502,6 +510,7 @@ def run():
                 log(f"home extra: {error}")
             # views.tick() (the view you chose, for every folder of that kind, issue #5) runs in its own quick thread
             try:
+                badges.tick()                        # the badge style chosen in AB Tools
                 mediaflags.tick()                    # flags of the title under the cursor in the lists (issue #9)
             except Exception as error:  # noqa: BLE001
                 log(f"media flags: {error}")

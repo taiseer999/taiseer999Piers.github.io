@@ -15,6 +15,7 @@ import re
 import time
 from collections import Counter
 
+import badges
 import xbmc
 import xbmcgui
 
@@ -22,7 +23,7 @@ HOME = xbmcgui.Window(10000)
 OFF = "Skin.HasSetting(masterwork.mf.off)"
 P = "masterwork.mf."
 SLOTS = 8
-PROPS = tuple(f"{k}{i}" for k in ("img", "t", "c", "k", "l", "w") for i in range(1, SLOTS + 1)) + ("alang", "slang", "most", "for", "bitdepth", "colorspace")
+PROPS = tuple(f"{k}{i}" for k in ("img", "t", "c", "k", "l", "w") for i in range(1, SLOTS + 1)) + ("alang", "slang", "most", "for", "strip", "bitdepth", "colorspace")
 STATE = {"id": "", "since": 0.0, "done": ""}
 SHOW_CACHE = {}                                   # 'tvshow:12' / 'season:12:3' -> flags, for this session
 
@@ -477,6 +478,7 @@ def fill(ident):
         HOME.clearProperty(P + p)
     if not imgs and not alang and not slang:
         return
+    badges.show(P + "strip", [badges.FILES[key] for _img_, key in imgs[:SLOTS] if key in badges.FILES])
     for i, (img, key) in enumerate(imgs[:SLOTS], 1):
         HOME.setProperty(f"{P}img{i}", img)
         if key in LOGOS:

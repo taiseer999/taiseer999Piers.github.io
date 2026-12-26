@@ -65,8 +65,8 @@
                 <control type="grouplist">
                     <top>12</top><width>1200</width><height>42</height>
                     <orientation>horizontal</orientation><itemgap>6</itemgap>
-                    <include content="Flags_Row1_Video4"><param name="flag_w" value="64"/><param name="flag_h" value="36"/></include>
-                    <include content="Flags_Row2_TechAudio4"><param name="flag_w" value="64"/><param name="flag_h" value="36"/></include>
+                    <include content="Flags_Row1_Video4"><param name="flag_w" value="64"/><param name="flag_h" value="36"/><param name="flag_abw" value="1000"/><param name="flag_aba" value="left"/></include>
+                    <include content="Flags_Row2_TechAudio4"><param name="flag_w" value="64"/><param name="flag_h" value="36"/><param name="flag_abw" value="1000"/><param name="flag_aba" value="left"/></include>
                 </control>
                 <control type="textbox"><include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include><top>20</top><width>900</width><height>96</height><font>pst51_plot</font><textcolor>FFDCE2E7</textcolor><label>$INFO[ListItem.Plot]</label><autoscroll>false</autoscroll></control>
             </control>

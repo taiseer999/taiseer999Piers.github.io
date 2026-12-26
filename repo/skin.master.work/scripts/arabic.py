@@ -829,6 +829,7 @@ TEXTS = {
     'Code, news and help: ': 'الشيفرة والأخبار والمساعدة: ',
     'Licences and credits are under Help and info > Licences.': 'التراخيص والشكر في: المساعدة والمعلومات > التراخيص.',
     'Statistics': 'الإحصاءات',
+    'Subtitle look': 'مظهر الترجمة',
     'Either': 'لا يهم',
 }
 

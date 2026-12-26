@@ -72,6 +72,19 @@ def osd_stop_stats():
         log(f"osd label: {error}")
 
 
+def osd_glass():
+    """0.76.0, once: the player bar of Arctic Fuse 3's Glass player starts its right-hand buttons with Info."""
+    if _skin("masterwork.osd.glass"):
+        return
+    xbmc.executebuiltin("Skin.Reset(masterwork.osd.hide.info)")
+    xbmc.executebuiltin("Skin.SetString(masterwork.osd.glass,1)", True)
+    try:
+        import settings
+        settings.osd_label()
+    except Exception as error:  # noqa: BLE001
+        log(f"osd label: {error}")
+
+
 def osd_example():
     if _skin("masterwork.osd.example"):
         return
@@ -133,7 +146,8 @@ def first_start():
     if not _skin("masterwork.defaults.v2"):
         xbmc.executebuiltin("Skin.SetBool(masterwork.lazy.off)")
         xbmc.executebuiltin("Skin.Reset(masterwork.focus.calm)")
-        xbmc.executebuiltin("Skin.SetBool(masterwork.posterlabels.hide)")
+        if not _skin("masterwork.menubar.corner"):
+            xbmc.executebuiltin("Skin.SetString(masterwork.menubar.corner,top)")   # 0.75.8: the bar at the top
         xbmc.executebuiltin("Skin.SetBool(masterwork.discart.off)")
         xbmc.executebuiltin("Skin.Reset(masterwork.scores.rings)")
         xbmc.executebuiltin("Skin.SetBool(masterwork.season.off)")
@@ -150,6 +164,9 @@ def first_start():
     elif not _skin("masterwork.addonw4"):
         import menu
         step("add-ons row", menu.addons_once)
+    if not _skin("masterwork.deadlists"):
+        import menu
+        step("lists that are gone", menu.dead_lists_once)
     if not _skin("masterwork.ablivetab"):
         import menu
         step("AB Live tab", menu.ablive_once)
@@ -264,6 +281,7 @@ def run():
     step("season page", season_page)
     step("player bar buttons", osd_example)
     step("stop and statistics buttons", osd_stop_stats)
+    step("glass player bar", osd_glass)
     step("fresh icons", fresh_icons)
     import keymap
     step("keymap", keymap.main)
@@ -274,6 +292,8 @@ def run():
         import sport
         step("sport tab", sport.ensure_tab)
     step("continue watching notice", cw_notice)
+    import homefocus
+    step("start focus", homefocus.start)
     import helper
     helper.run()                                     # keeps running until Kodi stops or the skin is updated
 

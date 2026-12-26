@@ -9,12 +9,15 @@
     <onload>ClearProperty(masterwork.kids.ok,home)</onload>
     <onload condition="!String.IsEmpty(Window(home).Property(masterwork.started)) + [[Skin.HasSetting(masterwork.lite) + String.IsEmpty(Skin.String(masterwork.lite.built))] | [!Skin.HasSetting(masterwork.lite) + !String.IsEmpty(Skin.String(masterwork.lite.built))]]">RunScript(special://skin/scripts/settings.py,litebuild)</onload>
     <onload condition="Skin.HasSetting(masterwork.trailer.test)">Skin.Reset(masterwork.trailer.test)</onload>   <!-- old test switch, no longer in Skin settings -->
-    <!-- 1.31.58: bigger posters without the names under them (once; switch back in Skin settings) -->
-    <onload condition="String.IsEmpty(Skin.String(masterwork.posters.big))">Skin.SetBool(masterwork.posterlabels.hide)</onload>
+    <!-- 1.31.58: bigger posters (once); 0.75.8: with the names under them -->
+    <onload condition="String.IsEmpty(Skin.String(masterwork.posters.big))">Skin.Reset(masterwork.posterlabels.hide)</onload>
     <onload condition="String.IsEmpty(Skin.String(masterwork.posters.big))">Skin.SetString(masterwork.posters.big,1)</onload>
     <!-- the one-time jobs of a new installation run one after the other in startup.py; this one stays for a video
          add-on installed later -->
-    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEmpty(Skin.String(masterwork.homepos))">Control.SetFocus(9000,$INFO[Skin.String(masterwork.homepos)])</onload>
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEmpty(Skin.String(masterwork.homepos)) + $EXP[MasterWorkBarLeft]">Control.SetFocus(9000,$INFO[Skin.String(masterwork.homepos)],absolute)</onload>
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEmpty(Skin.String(masterwork.homepos)) + $EXP[MasterWorkBarRight]">Control.SetFocus(9001,$INFO[Skin.String(masterwork.homepos)],absolute)</onload>
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEmpty(Skin.String(masterwork.homepos)) + $EXP[MasterWorkBarBottom]">Control.SetFocus(9002,$INFO[Skin.String(masterwork.homepos)],absolute)</onload>
+    <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEmpty(Skin.String(masterwork.homepos)) + $EXP[MasterWorkBarTop]">Control.SetFocus(9003,$INFO[Skin.String(masterwork.homepos)],absolute)</onload>
     <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + !String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9100)</onload>
     <onload condition="String.IsEmpty(Window(home).Property(masterwork.started)) + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true)">SetFocus(9101)</onload>
     <onload condition="!String.IsEmpty(Window(home).Property(masterwork.started)) + String.IsEqual(Window(Home).Property(masterwork.screen.portrait),true) + !$EXP[MasterWorkPanel]">SetFocus(9101)</onload>

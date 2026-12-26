@@ -1180,9 +1180,32 @@ def init():
     # select the start tab now that it is known (Home asked for this before the menu existed)
     pos = get("masterwork.homepos")
     if pos and xbmc.getCondVisibility("Window.IsActive(home)"):
-        xbmc.executebuiltin(f"Control.SetFocus(9000,{pos})", True)
+        import homefocus
+        homefocus.select_start()
         if xbmc.getCondVisibility("Control.IsVisible(9991)"):        # only when the start tab has rows already
             xbmc.executebuiltin("SetFocus(9100)")
+
+
+# MDBList lists that no longer exist: TMDb Helper gives an error for them at every start
+DEAD_LISTS = ("136092", "150970")
+
+
+def dead_lists_once():
+    """0.75.9, once: take the rows of lists that are gone out of the menu on the box."""
+    if get("masterwork.deadlists"):
+        return
+    menu = Menu()
+    if not menu.tabs:
+        return
+    gone = 0
+    for tab in menu.tabs:
+        keep = [w for w in tab["widgets"] if not any(f"list_id={i}&" in w["path"] + "&" for i in DEAD_LISTS)]
+        gone += len(tab["widgets"]) - len(keep)
+        tab["widgets"] = keep
+    if gone:
+        menu.save()
+        xbmc.log(f"[skin.master.work] menu: {gone} rows of lists that are gone removed", xbmc.LOGINFO)
+    put("masterwork.deadlists", "1")
 
 
 def ablive_once():
