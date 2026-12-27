@@ -146,6 +146,7 @@ class Trailers(xbmc.Player):
         self.film_until = 0.0      # a film or another video of someone else plays (or just stopped): hands off
         self.stopping_since = 0.0  # we asked the player to stop our trailer and it has not stopped yet
         self.played = set()        # cards whose trailer already played since Kodi started: not again
+        self.av_at = 0.0           # 0.78.2: when the picture of our trailer came (for its play time)
 
     # -- player callbacks: anything we did not start is not ours
     def onAVStarted(self):
@@ -180,6 +181,8 @@ class Trailers(xbmc.Player):
             log("trailer is playing")
             if self.focus_key:
                 self.played.add(self.focus_key)     # once per title: coming back to this card does not start it again
+        if not self.av_started:
+            self.av_at = time.time()
         self.ours = True
         self.av_started = True
         self.failures = 0
@@ -424,6 +427,17 @@ class Trailers(xbmc.Player):
         if (self.requested or self.ours) and not HOME.getProperty(PLAYING) and self.isPlayingVideo():
             # the callback was missed (it is on some boxes): a video is playing and we asked for it, so it is ours
             self.adopt()
+        # 0.78.2: a trailer on Home plays for a while (Skin settings, 25 s by default), then stops by itself
+        if self.ours and self.av_started and self.av_at:
+            try:
+                length = float(skin("masterwork.trailer.length") or 25)
+            except ValueError:
+                length = 25.0
+            if length > 0 and time.time() - self.av_at >= length:
+                log(f"played {length:.0f}s: stop")
+                self.av_at = 0.0
+                self.stop_ours()
+                return
         if busy and not self.av_started and self.spare and time.time() - self.started_at > 12:
             # YouTube is slow or stuck with this video: try the next trailer of the same title
             log(f"no picture after 12s, next trailer ({len(self.spare)} left)")
@@ -444,9 +458,9 @@ class Trailers(xbmc.Player):
             dbg("something else is playing: not starting")
             return                  # something else is playing (music, a video in the background)
         try:
-            delay = float(skin("masterwork.trailer.delay") or 2)
+            delay = float(skin("masterwork.trailer.delay") or 5)   # 0.78.2: 5 s by default
         except ValueError:
-            delay = 2.0
+            delay = 5.0
         waited = time.time() - self.focus_since
         if waited < delay:
             dbg(f"counting {waited:.0f}s of {delay:.0f}s")

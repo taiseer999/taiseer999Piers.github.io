@@ -123,9 +123,13 @@ OSD_BUTTONS = [("prev", ("Previous episode", "Vorige aflevering")), ("rewind", (
                ("creditsmark", ("Credits start here", "Aftiteling begint hier"))]
 POSTERFOCUS = [("", ("Off", "Uit")), ("window", ("Trailer window with soft edge", "Trailervenster met zachte rand")),
                ("hero", ("Hero media", "Hero-media")), ("expand", ("Expanded card", "Uitgevouwen kaart"))]
-TRAILER_DELAY = [("1", ("After 1 second", "Na 1 seconde")), ("", ("After 2 seconds", "Na 2 seconden")),
-                 ("3", ("After 3 seconds", "Na 3 seconden")), ("5", ("After 5 seconds", "Na 5 seconden")),
+# 0.78.2: the default (empty) is now 5 seconds (was 2)
+TRAILER_DELAY = [("1", ("After 1 second", "Na 1 seconde")), ("2", ("After 2 seconds", "Na 2 seconden")),
+                 ("3", ("After 3 seconds", "Na 3 seconden")), ("", ("After 5 seconds", "Na 5 seconden")),
                  ("8", ("After 8 seconds", "Na 8 seconden"))]
+# 0.78.2: how long a trailer plays on Home before it stops by itself (0.78.4: empty = 25 seconds)
+TRAILER_LENGTH = [("10", ("10 seconds", "10 seconden")), ("", ("25 seconds", "25 seconden")),
+                  ("30", ("30 seconds", "30 seconden")), ("0", ("The whole trailer", "De hele trailer"))]
 GLOW = [("off", ("Off", "Uit")), ("subtle", ("Subtle", "Subtiel")), ("", ("Balanced", "Gebalanceerd")),
         ("bold", ("Bold", "Sterk"))]
 
@@ -388,7 +392,7 @@ def sync():
     scan_flags()
     for name, options in (("masterwork.landscape", LANDSCAPE), ("masterwork.watched", WATCHED), ("masterwork.glow", GLOW),
                           ("masterwork.pauseinfo", PAUSE), ("masterwork.posterfocus", POSTERFOCUS), ("masterwork.osdclose", OSDCLOSE),
-                          ("masterwork.trailer.delay", TRAILER_DELAY), ("masterwork.header", HEADER), ("masterwork.dock.theme", DOCK_THEME)):
+                          ("masterwork.trailer.delay", TRAILER_DELAY), ("masterwork.trailer.length", TRAILER_LENGTH), ("masterwork.header", HEADER), ("masterwork.dock.theme", DOCK_THEME)):
         set_string(name + ".label", tr(dict(options).get(skin_string(name), options[0][1])))
     val = skin_string("masterwork.header")
     set_bool("masterwork.hideclock", val == "off")
@@ -494,7 +498,7 @@ def reset_all():
     if xbmcgui.Dialog().yesno(HEADING, tr(("Restore all skin settings? Your menu and widgets stay as they are.",
                                            "Alle skin-instellingen herstellen? Je menu en widgets blijven zoals ze zijn."))):
         for name in ("masterwork.accent", "masterwork.accent.label", "masterwork.landscape", "masterwork.watched", "masterwork.watched.colour", "masterwork.watched.size", "masterwork.glow",
-                     "masterwork.pauseinfo", "masterwork.posterfocus", "masterwork.trailer.delay", "masterwork.osdclose", "masterwork.header", "masterwork.header.label",
+                     "masterwork.pauseinfo", "masterwork.posterfocus", "masterwork.trailer.delay", "masterwork.trailer.length", "masterwork.osdclose", "masterwork.header", "masterwork.header.label",
                       "masterwork.dock.theme", "masterwork.dock.theme.label") + tuple(f"masterwork.osd.slot{n}" for n in range(1, 9)):
             set_string(name, "")
         set_string("masterwork.dock.solid", "")  # clear legacy bool (2.1.35)
@@ -615,6 +619,7 @@ if __name__ == "__main__":
         "flags": explain_flags,
         "posterfocus": pick_posterfocus,
         "trailerdelay": lambda: pick_option("masterwork.trailer.delay", TRAILER_DELAY, tr(("Start trailer after", "Trailer starten na"))),
+        "trailerlength": lambda: pick_option("masterwork.trailer.length", TRAILER_LENGTH, tr(("Play the trailer for", "Trailer afspelen gedurende"))),
         "header": pick_header,
         "docktheme": pick_docktheme,
         "reset": reset_all,

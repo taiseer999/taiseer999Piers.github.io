@@ -127,6 +127,39 @@ TOUCH_KEYMAP = """<keymap>
 """
 
 
+# 0.78.0: Arabic = the Home screen is mirrored (Includes_RTL.xml), so Left and Right are swapped there:
+# the arrow keys go the way they point (the first item of a row is on the right, the next one to its left).
+RTL_PATH = DIR + "masterwork-rtl.xml"
+RTL_KEYMAP = """<keymap>
+    <Home>
+        <keyboard>
+            <left>Right</left>
+            <right>Left</right>
+        </keyboard>
+        <remote>
+            <left>Right</left>
+            <right>Left</right>
+        </remote>
+    </Home>
+</keymap>
+"""
+
+
+def rtl_wanted():
+    return bool(xbmc.getCondVisibility("String.StartsWith(System.Language,Arabic) + !Skin.HasSetting(masterwork.rtl.off)"))
+
+
+def rtl():
+    """Home onload, when the language (or the switch) changed: only the Left / Right keymap."""
+    changed = sync(RTL_PATH, RTL_KEYMAP, xbmc.getSkinDir() == SKIN and rtl_wanted())
+    if changed:
+        xbmc.executebuiltin("Action(reloadkeymaps)")
+        log("right to left keys %s" % ("on" if rtl_wanted() else "off"))
+    lang = xbmc.getInfoLabel("System.Language")
+    off = "off" if xbmc.getCondVisibility("Skin.HasSetting(masterwork.rtl.off)") else "on"
+    xbmc.executebuiltin("SetProperty(masterwork.rtl.keys,%s%s,home)" % (lang, off))
+
+
 def read(path):
     if not xbmcvfs.exists(path):
         return None
@@ -148,7 +181,7 @@ def sync(path, text, wanted):
     return False
 
 
-ALL = (PATH, OK_PATH, HOME_PATH, TOUCH_PATH, CTX_PATH)
+ALL = (PATH, OK_PATH, HOME_PATH, TOUCH_PATH, CTX_PATH, RTL_PATH)
 
 
 def remove_all():
@@ -172,10 +205,15 @@ def main():
     changed = sync(HOME_PATH, HOME_KEYMAP, xbmc.getInfoLabel("Skin.String(masterwork.homekey)") != "off") or changed
     changed = sync(TOUCH_PATH, TOUCH_KEYMAP, xbmc.getInfoLabel("Skin.String(masterwork.touchswipe)") != "off") or changed
     changed = sync(CTX_PATH, CTX_KEYMAP, True) or changed
+    changed = sync(RTL_PATH, RTL_KEYMAP, rtl_wanted()) or changed
     if changed:
         xbmc.executebuiltin("Action(reloadkeymaps)")
         log("keymaps updated")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "rtl":
+        rtl()
+    else:
+        main()
