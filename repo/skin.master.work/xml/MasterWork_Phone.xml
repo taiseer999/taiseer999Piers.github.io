@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MasterWork 0.77.0: a QR code for the phone (scripts/phone.py): keys on a page, or TMDb's approval -->
+<window>
+    <defaultcontrol always="true">9</defaultcontrol>
+    <include>Anim_Dialog</include>
+    <controls>
+        <include>DialogDim</include>
+        <control type="group">
+            <centerleft>50%</centerleft><centertop>50%</centertop><width>1240</width><height>720</height>
+            <include content="GlassPanel">
+                <param name="left">0</param><param name="top">0</param><param name="width">1240</param><param name="height">720</param><param name="body">modal</param>
+            </include>
+            <control type="label">
+                <include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                <left>56</left><top>40</top><width>1128</width><height>56</height><font>dlg_head</font><textcolor>text</textcolor>
+                <label>$INFO[Window.Property(heading)]</label>
+            </control>
+            <control type="image"><left>56</left><top>112</top><width>1128</width><height>1</height><texture>white.png</texture><colordiffuse>separator</colordiffuse></control>
+            <!-- the code keeps its white edge: without it many phones do not see it -->
+            <control type="image"><left>56</left><top>144</top><width>440</width><height>440</height><texture border="20" colordiffuse="FFFFFFFF">rr20.png</texture></control>
+            <control type="image"><left>66</left><top>154</top><width>420</width><height>420</height><aspectratio>keep</aspectratio><texture background="false">$INFO[Window.Property(qr)]</texture></control>
+            <control type="textbox">
+                <include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                <left>544</left><top>144</top><width>640</width><height>220</height><font>font_body</font><textcolor>text2</textcolor>
+                <label>$INFO[Window.Property(body)]</label>
+            </control>
+            <control type="label">
+                <include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                <left>544</left><top>376</top><width>640</width><height>32</height><font>font10</font><textcolor>text4</textcolor>
+                <label>$INFO[Window.Property(or)]</label>
+            </control>
+            <control type="textbox">
+                <include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                <left>544</left><top>410</top><width>640</width><height>72</height><font>font12_bold</font><textcolor>text</textcolor>
+                <label>$INFO[Window.Property(url)]</label>
+            </control>
+            <control type="textbox">
+                <include condition="String.StartsWith(System.Language,Arabic)">ArabicText</include>
+                <left>544</left><top>500</top><width>640</width><height>76</height><font>font10</font><textcolor>text4</textcolor>
+                <label>$INFO[Window.Property(note)]</label>
+            </control>
+            <control type="label">
+                <left>56</left><top>620</top><width>860</width><height>64</height><aligny>center</aligny><font>font12_bold</font><textcolor>text3</textcolor><scroll>true</scroll>
+                <label>$INFO[Window.Property(status)]</label><visible>String.IsEmpty(Window.Property(state))</visible>
+            </control>
+            <control type="label">
+                <left>56</left><top>620</top><width>860</width><height>64</height><aligny>center</aligny><font>font12_bold</font><textcolor>FF4CC38A</textcolor><scroll>true</scroll>
+                <label>$INFO[Window.Property(status)]</label><visible>String.IsEqual(Window.Property(state),ok)</visible>
+            </control>
+            <control type="label">
+                <left>56</left><top>620</top><width>860</width><height>64</height><aligny>center</aligny><font>font12_bold</font><textcolor>FFE8A33D</textcolor><scroll>true</scroll>
+                <label>$INFO[Window.Property(status)]</label><visible>String.IsEqual(Window.Property(state),bad)</visible>
+            </control>
+            <control type="button" id="9">
+                <left>944</left><top>620</top><width>240</width><height>64</height><align>center</align>
+                <label>$INFO[Window.Property(button)]</label>
+                <onup>9</onup><ondown>9</ondown><onleft>9</onleft><onright>9</onright>
+            </control>
+        </control>
+    </controls>
+</window>

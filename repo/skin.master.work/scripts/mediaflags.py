@@ -27,7 +27,7 @@ PROPS = tuple(f"{k}{i}" for k in ("img", "t", "c", "k", "l", "w") for i in range
 STATE = {"id": "", "since": 0.0, "done": ""}
 SHOW_CACHE = {}                                   # 'tvshow:12' / 'season:12:3' -> flags, for this session
 
-RES = [("8k", "8K", "8k"), ("4k", "4K", "4k"), ("1080", "1080P", "1080"), ("720", "720P", "720"), ("sd", "SD", "sd")]
+RES = [("8k", "8K", "8k"), ("4k", "4K", "4k"), ("1080", "1080p", "1080"), ("720", "720p", "720"), ("sd", "SD", "sd")]
 HDR = {"dolbyvision": ("DV", "dolbyvision"), "hdr10plus": ("HDR10+", "hdr10plus"), "hdr10": ("HDR10", "hdr10"), "hlg": ("HLG", "hlg")}
 VCODEC = {"hevc": ("HEVC", "hevc"), "h265": ("HEVC", "hevc"), "av1": ("AV1", "av1"), "h264": ("AVC", "h264"), "avc1": ("AVC", "h264"),
           "vp9": ("VP9", "vp9")}

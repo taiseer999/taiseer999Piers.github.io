@@ -11,6 +11,7 @@ never in the skin itself. The login is renewed by itself before it runs out.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -18,6 +19,7 @@ import urllib.request
 
 import xbmc
 from arabic import AR, ar
+import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
@@ -77,10 +79,53 @@ def keep_tokens(data, answer):
     data["expires_at"] = float(answer.get("created_at") or time.time()) + float(answer.get("expires_in") or 0)
 
 
+# ----------------------------------------------------------------------------- 0.77.0: TMDb Helper's login
+HELPER_TRAKT = "script.module.tmdbhelper.sync.trakt"
+
+
+def shared():
+    """{client_id, access_token} of TMDb Helper's Trakt login while it is valid, else {}. Read each time and never renewed
+    here: a refresh token works once, so only TMDb Helper may use it. MasterWork's own login, when there is one, wins."""
+    if not xbmc.getCondVisibility(f"System.AddonIsEnabled({HELPER_TRAKT})"):
+        return {}
+    try:
+        token = json.loads(xbmcaddon.Addon(HELPER_TRAKT).getSetting("token") or "{}") or {}
+        if not token.get("access_token") or float(token.get("created_at") or 0) + float(token.get("expires_in") or 0) < time.time() + 60:
+            return {}
+        path = f"special://home/addons/{HELPER_TRAKT}/resources/lib/tmdbhelper_sync_trakt/api/keys.py"
+        with open(xbmcvfs.translatePath(path), encoding="utf-8") as fh:
+            client = re.search(r"CLIENT_ID\s*=\s*['\"]([\w-]+)", fh.read())
+        return {"client_id": client.group(1), "access_token": token["access_token"]} if client else {}
+    except Exception as error:  # noqa: BLE001 - another version of the module: MasterWork's own login still works
+        log(f"TMDb Helper's login: {type(error).__name__}")
+        return {}
+
+
+def user_name(client_id, token):
+    request = urllib.request.Request(API + "users/settings", headers={
+        "Content-Type": "application/json", "trakt-api-version": "2", "trakt-api-key": client_id,
+        "Authorization": f"Bearer {token}", "User-Agent": "skin.master.work (Kodi)"})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        user = json.loads(response.read().decode("utf-8")).get("user") or {}
+    return user.get("username") or user.get("name") or "Trakt"
+
+
+def show_shared_user():
+    login_data = shared()
+    if load().get("access_token") or not login_data:
+        return
+    try:
+        name = user_name(login_data["client_id"], login_data["access_token"])
+    except Exception as error:  # noqa: BLE001
+        log(f"user: {error}")
+        name = "Trakt"
+    xbmc.executebuiltin(f"Skin.SetString({USER},{name})")
+
+
 # ----------------------------------------------------------------------------- for the other scripts
 def has_login():
     data = load()
-    return bool(data.get("client_id") and data.get("access_token"))
+    return bool(data.get("client_id") and data.get("access_token")) or bool(shared())
 
 
 def renew(data=None):
@@ -106,7 +151,8 @@ def credentials():
     """(client id, access token) of MasterWork's own login, renewed when it runs out within a day; ("", "") without one."""
     data = load()
     if not (data.get("client_id") and data.get("access_token")):
-        return "", ""
+        other = shared()
+        return other.get("client_id", ""), other.get("access_token", "")
     try:
         soon = float(data.get("expires_at") or 0) < time.time() + 86400
     except (TypeError, ValueError):
@@ -202,12 +248,7 @@ def login():
         return False
     keep_tokens(data, answer)
     try:
-        request = urllib.request.Request(API + "users/settings", headers={
-            "Content-Type": "application/json", "trakt-api-version": "2", "trakt-api-key": data["client_id"],
-            "Authorization": f"Bearer {data['access_token']}", "User-Agent": "skin.master.work (Kodi)"})
-        with urllib.request.urlopen(request, timeout=20) as response:
-            user = json.loads(response.read().decode("utf-8")).get("user") or {}
-        data["user"] = user.get("username") or user.get("name") or "Trakt"
+        data["user"] = user_name(data["client_id"], data["access_token"])
     except Exception as error:  # noqa: BLE001
         log(f"user: {error}")
         data["user"] = "Trakt"

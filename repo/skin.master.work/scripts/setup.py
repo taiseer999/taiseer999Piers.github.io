@@ -167,7 +167,15 @@ def ac_keys():
     def enter_tmdb():
         import info
         info.set_tmdb_key()
-    actions = []
+    def by_phone():
+        import accounts
+        accounts.by_phone()
+        accounts.settle()
+    def manager():
+        import accounts
+        accounts.manager()
+    actions = [(t("Enter keys with your phone", "Sleutels invullen met je telefoon"), by_phone),
+               (t("Accounts manager", "Accountbeheer"), manager)]
     if not omdb.key():
         actions.append((t("OMDb key", "OMDb-sleutel"), enter_omdb))
     else:

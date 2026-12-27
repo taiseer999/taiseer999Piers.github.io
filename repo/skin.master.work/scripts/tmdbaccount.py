@@ -15,10 +15,18 @@ import xbmcgui
 import xbmcvfs
 
 import info
+import phone
 
 PATH = "special://profile/addon_data/skin.master.work/tmdb_account.json"
 _NL = xbmc.getLanguage(xbmc.ISO_639_1) == "nl"
 T = {
+    "how": ("Sign in at TMDb", "Inloggen bij TMDb"),
+    "phone": ("Sign in with your phone", "Inloggen met je telefoon"),
+    "typing": ("Type user name and password here", "Gebruikersnaam en wachtwoord hier typen"),
+    "steps": ("1. Scan the code with the camera of your phone.\n2. Sign in at TMDb and press Approve.\n3. Wait until the box confirms.",
+              "1. Scan de code met de camera van je telefoon.\n2. Log in bij TMDb en druk op Approve.\n3. Wacht tot de box het bevestigt."),
+    "waiting": ("Waiting for your approval…", "Wachten op je goedkeuring…"),
+    "approved": ("Approved", "Goedgekeurd"),
     "user": ("TMDb user name", "TMDb-gebruikersnaam"),
     "password": ("TMDb password (MasterWork does not keep it)", "TMDb-wachtwoord (MasterWork bewaart het niet)"),
     "busy": ("Logging in at TMDb…", "Inloggen bij TMDb…"),
@@ -72,6 +80,57 @@ def post(path, body):
 
 
 def login():
+    """0.77.0: by phone (approve MasterWork on themoviedb.org, nothing to type) or with user name and password."""
+    pick = xbmcgui.Dialog().select(tr("how"), [tr("phone"), tr("typing")])
+    if pick == 0:
+        login_phone()
+    elif pick == 1:
+        login_typing()
+
+
+def login_phone():
+    try:
+        token = info.tmdb("authentication/token/new")["request_token"]
+    except Exception as error:  # noqa: BLE001
+        log(f"token: {type(error).__name__}")
+        xbmcgui.Dialog().ok("TMDb", tr("failed"))
+        return
+    found = {}
+
+    def work(window):
+        monitor = xbmc.Monitor()
+        for _ in range(200):                                # the token is good for much longer; ten minutes is enough
+            if window.closed.wait(3) or monitor.abortRequested():
+                return
+            try:
+                session = post("authentication/session/new", {"request_token": token})["session_id"]
+            except Exception:  # noqa: BLE001 - not approved yet, or the network was away for a moment
+                continue
+            found["session"] = session
+            window.status(tr("approved"), True)
+            break
+        window.finish()
+
+    phone.show(tr("phone"), tr("steps"), f"https://www.themoviedb.org/authenticate/{token}", status=tr("waiting"), work=work)
+    if found:
+        finish(found["session"], "TMDb")
+
+
+def finish(session, user):
+    try:
+        account = info.tmdb("account", session_id=session)
+    except Exception as error:  # noqa: BLE001
+        log(f"account: {type(error).__name__}")
+        xbmcgui.Dialog().ok("TMDb", tr("failed"))
+        return
+    data = {"session": session, "account": account.get("id"), "user": account.get("username") or user}
+    save(data)
+    show_state(data)
+    log("logged in")
+    xbmcgui.Dialog().ok("TMDb", tr("ok", data["user"]))
+
+
+def login_typing():
     user = xbmcgui.Dialog().input(tr("user"))
     if not user:
         return
@@ -84,7 +143,6 @@ def login():
         token = info.tmdb("authentication/token/new")["request_token"]
         post("authentication/token/validate_with_login", {"username": user, "password": password, "request_token": token})
         session = post("authentication/session/new", {"request_token": token})["session_id"]
-        account = info.tmdb("account", session_id=session)
     except Exception as error:  # noqa: BLE001
         progress.close()
         code = getattr(error, "code", 0)
@@ -92,11 +150,7 @@ def login():
         xbmcgui.Dialog().ok("TMDb", tr("wrong") if code in (401, 403) else tr("failed"))
         return
     progress.close()
-    data = {"session": session, "account": account.get("id"), "user": account.get("username") or user}
-    save(data)
-    show_state(data)
-    log(f"logged in as {data['user']}")
-    xbmcgui.Dialog().ok("TMDb", tr("ok", data["user"]))
+    finish(session, user)
 
 
 def logout(data):
