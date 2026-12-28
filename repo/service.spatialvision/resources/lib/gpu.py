@@ -9,12 +9,18 @@ has a PC: then Eye() raises filters.Missing, and filters.Eye does it, of a small
 """
 
 import ctypes
+import glob
+import os
 from ctypes import byref, c_char_p, c_float, c_int, c_uint, c_void_p
 
 import analysis
 from filters import Missing
 
 BLOCK = 16
+# Where the driver knows no display by itself (CoreELEC 22: Mali's only takes GBM or Wayland), it is given one by GBM, as Kodi does.
+# GBM's functions are in Mali's own library there.
+GBM_NAMES, NODES, GBM_PLATFORM = ("libMali.so", "libgbm.so.1", "libgbm.so"), ("/dev/dri/renderD*", "/dev/dri/card*"), 0x31D7
+DROP_MASTER = 0x641F  # DRM_IOCTL_DROP_MASTER: the display stays Kodi's, whatever happens
 BEFORE = 54 + 4 * 256  # bytes kept free before a picture that is read back, for its colours (scopes.picture_png())
 EGL_NAMES, GLES_NAMES = ("libEGL.so.1", "libEGL.so"), ("libGLESv2.so.2", "libGLESv2.so")
 
@@ -135,6 +141,49 @@ def _columns(rows):
     return [float(rows[3 * row + column]) for column in range(3) for row in range(3)]
 
 
+def _begun(egl, display):
+    return display if display and egl.eglInitialize(display, None, None) else None
+
+
+def _by_gbm(egl):
+    """A display of the graphics chip by way of GBM, None if there is none. What it needs stays open as long as this process."""
+    found = None
+    for name in GBM_NAMES:
+        try:
+            found = ctypes.CDLL(name)
+            found.gbm_create_device.restype, found.gbm_create_device.argtypes = c_void_p, (c_int,)
+            found.gbm_device_destroy.restype, found.gbm_device_destroy.argtypes = None, (c_void_p,)
+            break
+        except (OSError, AttributeError):
+            found = None
+    if not found:
+        return None
+    egl.eglGetProcAddress.restype, egl.eglGetProcAddress.argtypes = c_void_p, (c_char_p,)
+    asked = egl.eglGetProcAddress(b"eglGetPlatformDisplayEXT")
+    ask = ctypes.CFUNCTYPE(c_void_p, c_uint, c_void_p, c_void_p)(asked) if asked else lambda _, device, __: egl.eglGetDisplay(device)
+    for node in (each for pattern in NODES for each in sorted(glob.glob(pattern))):
+        try:
+            file = os.open(node, os.O_RDWR | os.O_CLOEXEC)
+        except OSError:
+            continue
+        try:
+            import fcntl
+            fcntl.ioctl(file, DROP_MASTER)
+        except (ImportError, OSError):  # it was not this process's: as it should be
+            pass
+        device = found.gbm_create_device(file)
+        display = _begun(egl, ask(GBM_PLATFORM, device, None)) if device else None
+        if display:
+            return display
+        if device:
+            found.gbm_device_destroy(device)
+        os.close(file)
+    return None
+
+
+_display = None  # the one by GBM, once it was needed: one is enough for this process
+
+
 class _Glass:
     """The graphics chip, asked by this process, from the thread that made it."""
 
@@ -154,21 +203,30 @@ class _Glass:
                 function.restype, function.argtypes = gives, takes
         except AttributeError:
             raise Missing("another kind of graphics library")
-        display = egl.eglGetDisplay(None)
-        if not display or not egl.eglInitialize(display, None, None):
+        global _display
+        display = _display or _begun(egl, egl.eglGetDisplay(None))
+        if not display:
+            display = _display = _by_gbm(egl)
+        if not display:
             raise Missing("no graphics chip")
         wanted, one, found = (i * 11)(RENDERABLE, ES3, SURFACE, PBUFFER, RED, 8, GREEN, 8, BLUE, 8, NONE), p(), i()
-        if not egl.eglChooseConfig(display, wanted, byref(one), 1, byref(found)) or not found.value:
+        surface = None
+        if egl.eglChooseConfig(display, wanted, byref(one), 1, byref(found)) and found.value:
+            surface = egl.eglCreatePbufferSurface(display, one, (i * 5)(WIDTH, 16, HEIGHT, 16, NONE))
+        elif not _display:
             raise Missing("no OpenGL ES 3")
-        surface = egl.eglCreatePbufferSurface(display, one, (i * 5)(WIDTH, 16, HEIGHT, 16, NONE))
+        if not surface and _display:  # GBM may have none: all is drawn into textures, no surface is needed for that
+            wanted[2], wanted[3] = SURFACE, 0
+            if not egl.eglChooseConfig(display, wanted, byref(one), 1, byref(found)) or not found.value:
+                raise Missing("no OpenGL ES 3")
         context = FIRST and egl.eglCreateContext(display, one, None, (i * 5)(VERSION, 3, PRIORITY, HIGH, NONE))
         context = context or egl.eglCreateContext(display, one, None, (i * 3)(VERSION, 3, NONE))
-        if not surface or not context or not egl.eglMakeCurrent(display, surface, surface, context):
+        if not (surface or _display) or not context or not egl.eglMakeCurrent(display, surface, surface, context):
             raise Missing("the graphics chip is not to be had")
         self.gl = gl
         self.use = lambda: egl.eglMakeCurrent(display, surface, surface, context)  # again, after another of these
         # Not needed any more: all that was made with it goes, once another is used
-        self.leave = lambda: (egl.eglDestroyContext(display, context), egl.eglDestroySurface(display, surface))
+        self.leave = lambda: (egl.eglDestroyContext(display, context), surface and egl.eglDestroySurface(display, surface))
         gl.glPixelStorei(0x0CF5, 1), gl.glPixelStorei(0x0D05, 1)  # lines are as long as they are
         for more in (0x0BD0, 0x0BE2):  # neither dots to make up for few colours, nor anything mixed
             gl.glDisable(more)
