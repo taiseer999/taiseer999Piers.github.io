@@ -1,0 +1,92 @@
+"""The fonts of the window (Inter) in the skin in use.
+
+Kodi looks up the font names of an add-on window in the skin, not in the add-on. Without these the window works too, with the
+fonts of the skin. Only a skin of the user's own can be written: the system skins are read-only.
+"""
+import os
+import re
+import shutil
+import xml.etree.ElementTree as ET
+
+import xbmc
+import xbmcaddon
+import xbmcgui
+
+import look
+
+FONT_END = '<!-- /hppi-fonts -->'
+FONT_FILES = ('Inter-Regular.ttf', 'Inter-Bold.ttf')
+
+
+def install(addon_path):
+    L, skin = xbmcaddon.Addon().getLocalizedString, xbmc.getSkinDir()
+    if install_fonts(addon_path):
+        _done(L(32092) % skin)
+    else:
+        xbmcgui.Dialog().ok('Hades PPI', L(32093) % skin)
+
+
+def remove(addon_path):
+    remove_fonts()
+    _done(xbmcaddon.Addon().getLocalizedString(32094) % xbmc.getSkinDir())
+
+
+def _strip_fonts(text):
+    return re.sub(r'[ \t]*%s.*?%s\n?' % (re.escape(look.FONT_MARK), re.escape(FONT_END)), '', text, flags=re.S)
+
+
+def _write(path, text):
+    """Whole or not at all: a broken Font.xml would leave the skin without text."""
+    tmp = path + '.hppi-new'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
+def install_fonts(addon_path):
+    """The fonts with names of their own (hppi_font10...) into every fontset of the skin; True when done."""
+    fx, fd = look.skin_font_files()
+    if not fx or not os.path.exists(fx) or not os.access(os.path.dirname(fx), os.W_OK):
+        return False
+    try:
+        src = ET.parse(os.path.join(addon_path, 'resources', 'skins', 'Default', '1080i', 'Font.xml')).getroot()
+        block = look.FONT_MARK + '\n'
+        for f in src.iter('font'):
+            block += '\t\t<font><name>hppi_%s</name><filename>hppi-%s</filename><size>%s</size></font>\n' % (
+                f.findtext('name'), f.findtext('filename'), f.findtext('size'))
+        block += '\t\t' + FONT_END + '\n\t'
+        with open(fx, encoding='utf-8') as f:
+            text = _strip_fonts(f.read())
+        if '</fontset>' not in text:
+            return False
+        os.makedirs(fd, exist_ok=True)
+        for n in FONT_FILES:
+            shutil.copyfile(os.path.join(addon_path, 'resources', 'skins', 'Default', 'fonts', n), os.path.join(fd, 'hppi-' + n))
+        _write(fx, text.replace('</fontset>', block + '</fontset>'))
+        return True
+    except Exception as e:
+        xbmc.log('script.hades.ppi.ce: fonts into the skin: %r' % (e,), xbmc.LOGWARNING)
+        return False
+
+
+def remove_fonts():
+    fx, fd = look.skin_font_files()
+    if not fx:
+        return
+    try:
+        with open(fx, encoding='utf-8') as f:
+            text = f.read()
+        if look.FONT_MARK in text:
+            _write(fx, _strip_fonts(text))
+        for n in FONT_FILES:
+            p = os.path.join(fd, 'hppi-' + n)
+            if os.path.exists(p):
+                os.remove(p)
+    except Exception as e:
+        xbmc.log('script.hades.ppi.ce: fonts out of the skin: %r' % (e,), xbmc.LOGWARNING)
+
+
+def _done(text):
+    xbmcgui.Dialog().notification('Hades PPI', text, xbmcgui.NOTIFICATION_INFO, 4000)
+    if not xbmc.getCondVisibility('Player.HasVideo'):
+        xbmc.executebuiltin('ReloadSkin()')

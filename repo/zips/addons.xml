@@ -396,6 +396,26 @@
 		</assets>
 		<news>- compatibel wit Kodi 22 Piers</news>
 	</extension>
+</addon><addon id="script.hades.ppi.ce" name="Hades PPI (CoreELEC)" version="1.5.0.1" provider-name="Frodo19">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1" />
+    <import addon="script.module.sidedata" version="1.6.0" optional="true" />
+  </requires>
+  <extension point="xbmc.python.script" library="default.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.service" library="service.py" start="startup" />
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">The Hades player information panel, for CoreELEC 22</summary>
+    <description lang="en_GB">The player information window of script.hades.ppi.window by Frodo19 (panel of LibreELEC Hades), with the values read from CoreELEC 22 on Amlogic devices. The Dolby Vision metadata levels need script.module.sidedata, which comes with TinyPPI.</description>
+    <platform>all</platform>
+    <assets>
+      <icon>icon.png</icon>
+      <fanart>fanart.jpg</fanart>
+    </assets>
+    <source>https://github.com/frodo19/script.hades.ppi.window</source>
+    <license>GPL-2.0-only; fonts: SIL OFL 1.1</license>
+  </extension>
 </addon><addon id="script.image.resource.select" name="Image Resource Select Addon" version="3.0.2" provider-name="ronie">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
