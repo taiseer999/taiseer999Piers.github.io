@@ -134,7 +134,7 @@ class Ring:
         """What is there in Kodi's memory."""
         try:
             return os.pread(self._mem, count, at)
-        except OSError:  # not there any more
+        except (OSError, OverflowError):  # not there any more; or, in a Kodi of 64 bits, a number that is no address at all
             return b""
 
     def _regions(self, heap=False):
@@ -332,7 +332,7 @@ class Ring:
         try:
             copied = os.preadv(self._mem, [view[:first]], self._where + at)
             return copied + os.preadv(self._mem, [view[first:]], self._where) if copied == first < len(view) else copied
-        except OSError:  # not there any more
+        except (OSError, OverflowError):  # not there any more
             return 0
 
     def left(self, position, count):
@@ -664,6 +664,12 @@ class Follower(threading.Thread):
             self._asked = self.asks = self._reader.lacks
 
     def run(self):
+        try:
+            self._go_along()
+        except Exception as err:  # noqa: BLE001 - else nobody would know why nothing is shown
+            self._logs.append("reading Kodi's memory stopped: %s: %s" % (type(err).__name__, err))
+
+    def _go_along(self):
         told = trimmed = missed = missed_at = 0
         if isinstance(self._ring, Kept):
             _hurry()
