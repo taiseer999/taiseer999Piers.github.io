@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" class="black-room no-notches">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spatial Vision">
+<!-- The eye alone for a browser's tab, on its square for a phone's first page, where nothing may be seen through.
+     "?eye": browsers keep a page's icon by its address. Change it whenever the icon changes: they then take the new one. -->
+<link rel="manifest" href="manifest.webmanifest?eye">
+<link rel="apple-touch-icon" href="icon-180.png?eye">
+<link rel="icon" href="eye-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="eye.svg" sizes="any" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="picture.css">
+<link rel="stylesheet" href="infos.css">
+<link rel="stylesheet" href="shell.css">
+<script>try {
+  // This device's own looks, before anything is drawn: at first as <html> has them, then as chosen (app.js).
+  const look = (name, kind, when) => { const kept = localStorage.getItem("spatialvision." + name); if (kept !== null) document.documentElement.classList.toggle(kind, (kept !== "0") === when); };
+  look("black-room", "black-room", true);
+  for (const n of ["notches", "peaks"]) look(n, "no-" + n, false);
+  // the « Couleur d'accentuation » last told by Kodi, at once (app.js applyAccent())
+  const accent = localStorage.getItem("spatialvision.accent");
+  if (accent) document.documentElement.dataset.accent = accent;
+} catch (e) {}
+try {
+  // The page's language (lang.js), at once: the one chosen on this device, else English.
+  let lang = null;
+  try { lang = localStorage.getItem("spatialvision.language"); } catch (e) {}
+  if (!["en", "fr", "de", "es", "it", "hu"].includes(lang)) lang = "en";
+  document.documentElement.lang = lang;
+} catch (e) {}</script>
+<title>Spatial Vision</title>
+</head>
+<body>
+<div id="app">
+  <!-- Its views, what plays, the main display, « Modifier », the settings: written by shell.js. -->
+  <header id="bar"></header>
+  <main id="stage">
+    <!-- The modules of the view on show, each in its box (shell.js), drawn by the parts. -->
+    <div id="board"><div id="rest"></div><div id="notice" hidden></div></div>
+    <!-- The settings, beside the board. -->
+    <aside id="settings" class="side" role="dialog" aria-labelledby="settings-title" hidden>
+      <nav class="nav">
+        <h3 data-i18n="view_3d">3D view</h3>
+        <button type="button" data-open="scene" data-icon="scene"><span data-i18n="set_scene">Scene</span></button>
+        <button type="button" data-open="speakers" data-icon="speaker"><span data-i18n="set_speakers">Speakers</span></button>
+        <button type="button" data-open="binaural" data-icon="phones"><span data-i18n="set_binaural">Binaural</span></button>
+        <button type="button" data-open="heat" data-icon="flame"><span data-i18n="set_heat">Heatmap</span></button>
+        <h3 data-i18n="main_display">Main display</h3>
+        <button type="button" data-open="window" data-icon="cast"><span data-i18n="set_window">3D view</span></button>
+        <button type="button" data-open="video" data-icon="hdr"><span data-i18n="set_video">HDR analysis</span></button>
+        <button type="button" data-open="menu" data-icon="menu"><span data-i18n="set_menu">View selector</span></button>
+        <h3 data-i18n="general">General</h3>
+        <button type="button" data-open="audio" data-icon="sound"><span data-i18n="set_audio">Audio</span></button>
+        <button type="button" data-open="page" data-icon="look"><span data-i18n="set_page">Interface</span></button>
+      </nav>
+      <div class="sheet">
+        <div class="top"><h2 id="settings-title"></h2><button type="button" class="key icon" id="settings-close" data-i18n-title="close" data-i18n-label="close"></button></div>
+        <div id="pages">
+          <!-- Filled by app.js from Kodi's settings, in Kodi's words ("the settings"). -->
+          <div class="page" data-page="scene" hidden><div class="cards" data-cards="scene"></div></div>
+          <div class="page" data-page="speakers" hidden><div class="cards" data-cards="speakers"></div></div>
+          <div class="page" data-page="binaural" hidden><div class="cards" data-cards="binaural"></div></div>
+          <div class="page" data-page="heat" hidden>
+            <p class="scope" id="heat-tv-hint" data-i18n="heat_synced">Synced with the main display</p>
+            <div class="scope own" id="heat-own" hidden><span data-i18n="heat_own">Customised on this device</span>
+              <div><button type="button" class="mini hold" id="heat-tv" data-title="heat_resync_title"><span data-i18n="heat_resync">Resync</span></button>
+              <button type="button" class="mini hold" id="heat-all" data-title="heat_all_title"><span data-i18n="heat_all">Apply everywhere</span></button></div></div>
+            <div id="heat-choices">
+              <div class="card"><h3 data-i18n="style">Style</h3>
+                <div class="row choice" data-for="objects"><span class="name" data-i18n="immersive" data-i18n-now="playing">Immersive sound</span>
+                  <div class="seg"><button type="button" data-heat="objects" data-value="fog" data-i18n="fog">Fog</button><button type="button" data-heat="objects" data-value="dots" data-i18n="dots">Motion</button></div></div>
+                <div class="row choice" data-for="flat"><span class="name" data-i18n="multichannel" data-i18n-now="playing">Multichannel sound</span>
+                  <div class="seg"><button type="button" data-heat="flat" data-value="sheet" data-i18n="sheet">Floor glow</button><button type="button" data-heat="flat" data-value="balls" data-i18n="balls">Floor orbs</button></div></div>
+              </div>
+              <div class="card"><h3 data-i18n="colours">Colours</h3>
+                <div class="row"><div class="palettes">
+                  <button type="button" data-heat="colours" data-value="weather"><i></i><span data-i18n="weather">Weather</span></button>
+                  <button type="button" data-heat="colours" data-value="neon"><i></i><span data-i18n="neon">Neon</span></button>
+                  <button type="button" data-heat="colours" data-value="green"><i></i><span data-i18n="vu_meter">VU meter</span></button>
+                  <button type="button" data-heat="colours" data-value="custom"><i></i><span data-i18n="custom">Custom</span></button>
+                </div>
+                <div id="heat-custom" hidden></div></div>
+              </div>
+              <div class="card"><div class="switch live" id="heat-original" role="switch" aria-checked="false" tabindex="0" hidden><span></span><i></i></div></div>
+            </div>
+          </div>
+          <div class="page" data-page="window" hidden>
+            <div class="card"><h3 data-i18n="display">Display</h3>
+              <div class="switch live" id="remember" role="switch" aria-checked="false" tabindex="0"><span data-i18n="remember">Remember the last choice <small data-i18n="remember_under">Keeps the 3D view shown or hidden from one video to the next</small></span><i></i></div>
+            </div>
+            <div class="cards" data-cards="window"></div>
+          </div>
+          <div class="page" data-page="video" id="page-video" hidden></div>
+          <div class="page" data-page="menu" id="page-menu" hidden></div>
+          <div class="page" data-page="audio" hidden><div class="cards" data-cards="audio"></div></div>
+          <div class="page" data-page="page" hidden>
+            <div class="cards" data-cards="look"></div>
+            <!-- The page's language (lang.js): each name in its own language. -->
+            <div class="card"><h3 data-i18n="language">Language</h3>
+              <div class="row"><div class="seg languages" role="group" aria-label="Language" data-i18n-label="language"><button type="button" data-lang="en" lang="en" aria-pressed="false">English</button><button type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button><button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button><button type="button" data-lang="es" lang="es" aria-pressed="false">Español</button><button type="button" data-lang="it" lang="it" aria-pressed="false">Italiano</button><button type="button" data-lang="hu" lang="hu" aria-pressed="false">Magyar</button></div></div>
+            </div>
+            <div class="card"><h3 data-i18n="on_this_device">On this device</h3>
+              <div class="switch live black-room"><span data-i18n="black_background">Black background</span><i></i></div>
+              <div class="switch live option-play"><span data-i18n="play_bar">Playback bar <small data-i18n="play_bar_under">Pause, resume, skip forward or back</small></span><i></i></div>
+              <div class="switch live option-peaks"><span data-i18n="peaks">Equalizer peak hold <small data-i18n="peaks_under">Bright line and shadow</small></span><i></i></div>
+              <div class="switch live option-notches"><span data-i18n="notches">Equalizer scale marks <small data-i18n="notches_under">Every 10 dB</small></span><i></i></div>
+            </div>
+          </div>
+          <div class="page" data-page="versions" id="page-versions" hidden></div>
+          <button type="button" id="version" data-open="versions" data-i18n-title="set_versions"></button>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <!-- A phone's views, at the bottom. -->
+  <footer id="foot" hidden></footer>
+  <!-- Where the modules of the sound are while no view has them: they are made once (app.js). -->
+  <div id="shelf" hidden>
+    <div id="frame">
+      <canvas id="room"></canvas>
+      <div id="loading"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="loading-back"><stop offset="0.45" stop-color="#08090e" stop-opacity="0.7"/><stop offset="0.725" stop-color="#08090e" stop-opacity="0.25"/><stop offset="1" stop-color="#08090e" stop-opacity="0"/></radialGradient><radialGradient id="loading-glow"><stop offset="0" stop-color="#ffa82c" stop-opacity="0.75"/><stop offset="1" stop-color="#ffa82c" stop-opacity="0"/></radialGradient><radialGradient id="loading-ball" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffc35c"/><stop offset="1" stop-color="#b8741a"/></radialGradient></defs><ellipse cx="256" cy="256" rx="243" ry="141" fill="url(#loading-back)"/><g fill="#eceff6"><circle cx="52.0" cy="256.0" r="4.6"/><circle cx="77.5" cy="230.3" r="5.9"/><circle cx="77.5" cy="281.7" r="5.9"/><circle cx="103.0" cy="210.5" r="7.0"/><circle cx="103.0" cy="301.5" r="7.0"/><circle cx="128.5" cy="195.0" r="8.0"/><circle cx="128.5" cy="317.0" r="8.0"/><circle cx="154.0" cy="183.0" r="8.8"/><circle cx="154.0" cy="329.0" r="8.8"/><circle cx="179.5" cy="174.1" r="9.4"/><circle cx="179.5" cy="337.9" r="9.4"/><circle cx="205.0" cy="167.9" r="9.8"/><circle cx="205.0" cy="344.1" r="9.8"/><circle cx="230.5" cy="164.2" r="10.1"/><circle cx="230.5" cy="347.8" r="10.1"/><circle cx="256.0" cy="163.0" r="10.2"/><circle cx="256.0" cy="349.0" r="10.2"/><circle cx="281.5" cy="164.2" r="10.1"/><circle cx="281.5" cy="347.8" r="10.1"/><circle cx="307.0" cy="167.9" r="9.8"/><circle cx="307.0" cy="344.1" r="9.8"/><circle cx="332.5" cy="174.1" r="9.4"/><circle cx="332.5" cy="337.9" r="9.4"/><circle cx="358.0" cy="183.0" r="8.8"/><circle cx="358.0" cy="329.0" r="8.8"/><circle cx="383.5" cy="195.0" r="8.0"/><circle cx="383.5" cy="317.0" r="8.0"/><circle cx="409.0" cy="210.5" r="7.0"/><circle cx="409.0" cy="301.5" r="7.0"/><circle cx="434.5" cy="230.3" r="5.9"/><circle cx="434.5" cy="281.7" r="5.9"/><circle cx="460.0" cy="256.0" r="4.6"/></g><circle cx="256" cy="256" r="70" fill="url(#loading-glow)"/><circle cx="256" cy="256" r="32" fill="url(#loading-ball)"/><g class="ring"><circle cx="256.0" cy="184.0" r="5.6" fill="#40c4ff"/><circle cx="278.2" cy="187.5" r="5.6" fill="#40c4ff"/><circle cx="298.3" cy="197.8" r="5.6" fill="#40c4ff"/><circle cx="314.2" cy="213.7" r="5.6" fill="#40c4ff"/><circle cx="324.5" cy="233.8" r="5.6" fill="#40c4ff"/><circle cx="328.0" cy="256.0" r="5.6" fill="#40c4ff"/><circle cx="324.5" cy="278.2" r="5.6" fill="#40c4ff"/><circle cx="314.2" cy="298.3" r="5.6" fill="#40c4ff"/><circle cx="298.3" cy="314.2" r="5.6" fill="#40c4ff"/><circle cx="278.2" cy="324.5" r="5.6" fill="#40c4ff"/><circle cx="256.0" cy="328.0" r="5.6" fill="#ffa82c"/><circle cx="233.8" cy="324.5" r="5.6" fill="#ffa82c"/><circle cx="213.7" cy="314.2" r="5.6" fill="#ffa82c"/><circle cx="197.8" cy="298.3" r="5.6" fill="#ffa82c"/><circle cx="187.5" cy="278.2" r="5.6" fill="#ffa82c"/><circle cx="184.0" cy="256.0" r="5.6" fill="#ffa82c"/><circle cx="187.5" cy="233.8" r="5.6" fill="#ffa82c"/><circle cx="197.8" cy="213.7" r="5.6" fill="#ffa82c"/><circle cx="213.7" cy="197.8" r="5.6" fill="#ffa82c"/><circle cx="233.8" cy="187.5" r="5.6" fill="#ffa82c"/></g></svg></div>
+      <div id="waiting"></div>
+    </div>
+    <div id="meters"></div>
+    <div id="objects"></div>
+  </div>
+  <!-- The speaker layout window of the add-on's settings, in Kodi's words (app.js, "speaker layout"). -->
+  <div id="layout" role="dialog" aria-modal="true" aria-labelledby="layout-title" tabindex="-1" hidden>
+    <div class="layout-room">
+      <div class="layout-top">
+        <h2 id="layout-title"></h2>
+        <div class="layout-setup"><span id="layout-setup"></span><b id="layout-number"></b><span id="layout-summary"></span></div>
+      </div>
+      <div class="layout-frame"><canvas id="layout-canvas"></canvas></div>
+      <div id="layout-legend"></div>
+    </div>
+    <div class="layout-column">
+      <div id="layout-rows"></div>
+      <p id="layout-said" hidden></p>
+      <div class="layout-buttons">
+        <button type="button" id="layout-cancel" data-button="0"></button>
+        <button type="button" id="layout-save" data-button="1"></button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+</div>
+<script src="words.js"></script>
+<script src="lang.js"></script>
+<script src="page.js"></script>
+<script src="heat.js"></script>
+<script src="heatlight.js"></script>
+<script src="awake.js"></script>
+<script src="dome.js"></script>
+<script src="layers.js"></script>
+<script src="film.js"></script>
+<script src="scopes.js"></script>
+<script src="board.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+<script src="picture.js"></script>
+<script src="infos.js"></script>
+<script src="transport.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>

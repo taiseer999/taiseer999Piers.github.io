@@ -1,0 +1,319 @@
+/* What all of the page goes by, the modules of the sound, the rows of the settings, the speaker layout window. The bar, the board and
+   the panels around them are in shell.css; the other modules, in picture.css and infos.css. */
+:root {
+  --bg: #000; --bar: #090a0d; --panel: #0b0d11; --module: #0e1014; --raise: #14171d; --raise2: #1b1f27; --edge: #343944; --line: #343944; --rule: #1d2129;
+  --text: #eceff4; --ink: #eceff4; --dim: #969eac; --soft: #a3abb9; --faint: #6b7382;
+  --good: #7ee0a4; --late: #f0a040; --glass: rgba(20, 23, 29, 0.66);
+}
+html.black-room { --module: #000; --panel: #000; }
+html.black-room :is(#layout, .layout-column, .pop, #toast, .nfo-lib .n-take) { background: #000; }
+html.black-room .layout-column { box-shadow: inset 0 0 0 1px var(--edge); }
+/* « Couleur d'accentuation » (Kodi's setting accent, app.js applyAccent()): the colour of what is chosen. Indigo first. */
+:root, :root[data-accent="indigo"] {
+  --accent: #5856d6; --accent-rgb: 88, 86, 214; --accent-light: #aeacff; --accent-focus: #c0beff; --accent-pale: #e6e6ff;
+}
+:root[data-accent="graphite"] {
+  --accent: #606a7c; --accent-rgb: 96, 106, 124; --accent-light: #cfd5df; --accent-focus: #d9dee7; --accent-pale: #eef1f5;
+}
+:root[data-accent="bordeaux"] {
+  --accent: #a8243a; --accent-rgb: 168, 36, 58; --accent-light: #ff9aaa; --accent-focus: #ffb3bf; --accent-pale: #ffe6ea;
+}
+:root[data-accent="bleu-roi"] {
+  --accent: #2563eb; --accent-rgb: 37, 99, 235; --accent-light: #93b4ff; --accent-focus: #adc6ff; --accent-pale: #e3ecff;
+}
+.accents button i { background: var(--swatch); }
+.accents button[data-accent="indigo"] { --swatch: #5856d6; }
+.accents button[data-accent="graphite"] { --swatch: #606a7c; }
+.accents button[data-accent="bordeaux"] { --swatch: #a8243a; }
+.accents button[data-accent="bleu-roi"] { --swatch: #2563eb; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; font-size: 14px; line-height: 1.35;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h2, h3, p { margin: 0; }
+input { font: inherit; color: inherit; }
+svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; display: block; }
+[hidden] { display: none !important; }
+button:focus-visible, [role=switch]:focus-visible, [role=slider]:focus-visible, input:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; }
+
+/* ---- the 3D view */
+#frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: #111317; }
+html.black-room #frame { background: #000; }
+#room { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#room:active { cursor: grabbing; }
+html:not(.no-lock) #room { cursor: default; touch-action: pan-y; } /* locked: it turns with the view buttons only, and a finger scrolls the page over it */
+#waiting {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 10px 22px;
+  border-radius: 999px; background: var(--glass); font-size: 18px; white-space: nowrap; pointer-events: none;
+}
+#waiting:empty { display: none; }
+/* While the room is made (« Préparation… »), the add-on's eye over its middle, its ring turning (tools/make_loading.py);
+   app.js places it (loadingLook) and fades what is in the room in as it goes. */
+#loading {
+  position: absolute; left: 50%; top: 42%; width: 30%; transform: translate(-50%, -50%); pointer-events: none;
+  opacity: 0; visibility: hidden; transition: opacity 0.3s linear, visibility 0s 0.3s;
+}
+#loading.on { opacity: 1; visibility: visible; transition: opacity 0.3s linear; }
+#loading svg { display: block; width: 100%; height: auto; }
+#loading .ring { transform-box: view-box; transform-origin: 50% 50%; animation: loading-turn 2s linear infinite; }
+@keyframes loading-turn { to { transform: rotate(360deg); } }
+
+/* ---- the levels, and the objects heard */
+#meters { display: grid; grid-template-columns: auto repeat(12, minmax(0, 1fr)); gap: 4px; height: 100%; margin: 0 auto; padding: 8px 14px 10px 10px; }
+#meters .meter, #meters .scale { display: flex; flex-direction: column; min-width: 0; }
+/* The levels, in dB, left of the first bar: its top is 0, its foot -70 (app.js FOOT). */
+#meters .scale .ticks { flex: 1; position: relative; width: 26px; }
+#meters .scale .ticks span {
+  position: absolute; right: 6px; width: 18px; height: 1em; margin-top: -0.5em; text-align: right; font-size: 10px; line-height: 1;
+  color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* Its mark, centred on the level: on the same rows of the screen as the notch, as thick (app.js notch).
+   No shift by a transform above: it would put the mark between two rows. */
+#meters .scale .ticks span::after { content: ""; position: absolute; left: calc(100% + 2px); top: calc(0.5em - var(--mark, 1px) / 2); width: 3px; height: var(--mark, 1px); background: var(--dim); }
+#meters .meter .bar { flex: 1; position: relative; border-radius: 4px; overflow: hidden; }
+#meters .meter .cells { position: absolute; inset: 0; border-radius: 4px; background: #2a2e37; overflow: hidden; }
+#meters .meter .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; border-radius: 4px; transform-origin: bottom; transform: scaleY(0); will-change: transform; }
+/* The loudest of late (see showPeaks): a shade of its colour behind the level, and a bright line at its top. */
+#meters .meter .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform-origin: bottom; transform: scaleY(0); }
+/* As tall as the bar and moved down, its line along its top: the browser then only has to draw it elsewhere. */
+#meters .meter .peak { position: absolute; inset: 0; visibility: hidden; }
+#meters .meter .peak::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #fff; box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.75); }
+html.no-peaks .meter .peak, html.no-peaks .meter .shade { display: none !important; } /* over what showPeaks gives them */
+/* Notches across the cells, one every 10 dB, on the levels of the scale. They let through what is
+   behind the bars, whatever it is; the bright line stays whole. */
+html.no-notches #meters .meter .cells { -webkit-mask-image: none; mask-image: none; }
+/* Where they fall is worked out on the screen's own pixels (app.js notch), so that all are as wide. */
+#meters .meter .cells { -webkit-mask-image: var(--notches, none); mask-image: var(--notches, none); }
+#meters .meter .name, #meters .scale .name { font-size: 11.5px; color: var(--dim); text-align: center; margin-top: 6px; }
+/* "dB" right under the levels, in the middle of their column. */
+#meters .scale .name { width: 18px; margin-left: auto; margin-right: 6px; text-align: right; white-space: nowrap; } /* "dB" ends where the levels end */
+
+/* Drawn by plan.js: what does not move, and the objects over it. */
+#objects { position: relative; height: 100%; }
+#objects canvas { position: absolute; left: 0; top: 0; }
+html.black-room #meters .cells { background: #000; box-shadow: inset 0 0 0 1px #2a2e37; }
+
+/* ---- the settings: titles, then rows between thin lines, each a switch, a choice, a slider or colours */
+#settings h3 { padding: 18px 0 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+#settings .page > :first-child h3:first-child, #settings .page > :first-child > .card:first-child > h3:first-child { padding-top: 12px; }
+#settings .row, #settings .slide, #settings .switch { padding: 12px 0; font-size: 14px; }
+#settings .card > * + .row, #settings .card > * + .slide, #settings .card > * + .switch { border-top: 1px solid var(--rule); }
+#settings .card > h3 + *, #settings .card > .note + .switch, #settings .card > .note + .row { border-top: 0 !important; }
+#settings .name { display: block; font-weight: 600; }
+#settings .row > .name { margin-bottom: 9px; }
+#settings .under, #settings .note, #settings .scope { color: var(--faint); font-size: 12.7px; line-height: 1.4; }
+#settings .under { margin-top: 8px; }
+#settings .note { padding: 6px 0 8px; }
+#settings .scope { padding: 12px 0 0; }
+#settings .switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-weight: 600; }
+#settings .switch.off { opacity: 0.5; cursor: default; }
+#settings .switch small { display: block; margin-top: 2px; color: var(--faint); font-size: 12.7px; font-weight: 400; }
+#settings .switch small:empty { display: none; }
+/* A line that unfolds: its name, how many are on, an arrow. */
+#settings .fold { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+#settings .fold span { flex: 1; min-width: 0; font-weight: 600; }
+#settings .fold em { flex: none; color: var(--soft); font-size: 13px; font-style: normal; }
+#settings .fold svg { flex: none; width: 15px; height: 15px; color: var(--soft); transform: rotate(-90deg); transition: transform 0.15s; }
+#settings .fold[aria-expanded=true] svg { transform: none; }
+#settings .fold:focus-visible { outline: 2px solid var(--accent-focus); outline-offset: 2px; border-radius: 6px; }
+#settings .folded { padding: 0 0 6px 14px; }
+#settings .folded > .switch { padding: 10px 0; font-weight: 500; }
+#settings .folded > * + .switch { border-top: 1px solid var(--rule); }
+#settings .folded > .note + .switch { border-top: 0; }
+#settings .folded + .fold { border-top: 1px solid var(--rule); }
+/* A thin bar with a larger knob, a pixel beyond it at its end; the same in the lists of the picture's windows (picture.css). */
+#app .sw, #settings .switch > i { width: 30px; height: 12px; margin: 3px 1px; border-radius: 6px; background: #2c323e; position: relative; flex: none; transition: background 0.15s; }
+#app .sw::after, #settings .switch > i::after { content: ""; position: absolute; left: -1px; top: -3px; width: 18px; height: 18px; border-radius: 50%; background: #8a92a1; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65); transition: left 0.15s, background 0.15s; }
+#app .sw.on, #settings .switch.on > i { background: rgba(var(--accent-rgb), 0.55); }
+#app .sw.on::after, #settings .switch.on > i::after { left: 13px; background: var(--accent-light); }
+#settings .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border-radius: 9px; background: var(--raise); }
+#settings .seg.two { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+#settings .seg.languages { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#settings .seg button { min-width: 0; min-height: 30px; padding: 4px 6px; border-radius: 7px; color: var(--soft); font-size: 13px; font-weight: 500; line-height: 1.2; }
+#settings .seg button.on { background: #2c323e; color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+/* A choice shown by its pictures: a room from the side, a look of the binaural view. */
+#settings .cardlets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#settings .cardlets button { padding: 9px 6px 8px; border: 1px solid var(--edge); border-radius: 9px; color: var(--soft); font-size: 13px; font-weight: 500; line-height: 1.25; text-align: center; }
+#settings .cardlets button.on, #settings .palettes button.on { border-color: var(--accent-light); background: rgba(var(--accent-rgb), 0.2); color: var(--ink); font-weight: 600; }
+#settings .sketch { display: block; width: 62px; height: 44px; margin: 0 auto 6px; }
+#settings .sketch .walls { fill: rgba(255, 255, 255, 0.04); stroke: #596171; stroke-width: 1.5; }
+#settings .sketch rect { fill: var(--good); }
+#settings .sketch .who { fill: #c9d0dc; }
+#settings .sketch .lit { fill: none; stroke: var(--good); stroke-width: 2.4; stroke-linecap: round; }
+#settings .sketch .thin { stroke-width: 1.7; }
+#settings .sketch .spot { fill: var(--good); }
+#settings .sketch .glow { fill: var(--good); opacity: 0.45; }
+/* The style of the film now playing is marked: « en cours », "playing" (lang.js, data-i18n-now). */
+#settings .choice.now > .name::after { content: attr(data-now); margin-left: 9px; padding: 1px 8px; border-radius: 4px; font-size: 11px; vertical-align: 1px; color: var(--good); border: 1px solid #35543f; }
+/* A slider: its name, its value, the line under them. */
+#settings .slide { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; }
+#settings .slide output { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent-light) calc(8px + var(--at, 0) * (100% - 16px)), #2a303b 0); }
+input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent-light) calc(8px + var(--at, 0) * (100% - 16px)), #2a303b 0); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; border: 0; }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 0; }
+#settings .slide input, #settings .slide .under, #settings .slide .fine { grid-column: 1 / 3; }
+#settings .slide .under { margin: 0; }
+#settings .fine { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; }
+#settings .mini { height: 30px; min-width: 30px; padding: 0 11px; border-radius: 7px; border: 1px solid var(--edge); font-size: 13px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#settings .mini:disabled { opacity: 0.4; cursor: default; }
+/* Colours: all of them blended, then one round each, then the sixteen to choose from. */
+#settings .row .bar, #heat-custom .bar { display: block; height: 10px; margin-top: 12px; border-radius: 5px; }
+#settings .feet { display: flex; justify-content: space-between; margin-top: 5px; color: var(--faint); font-size: 12.3px; }
+#settings .slots { display: flex; align-items: center; gap: 9px; margin-top: 12px; }
+#settings .slots .gap { flex: 1; }
+#settings .slots .mini { width: 32px; height: 32px; font-size: 18px; padding: 0 0 2px; }
+#settings .slot { width: 32px; height: 32px; border-radius: 50%; background: var(--c); }
+#settings .slot.on { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px #fff; }
+#settings .grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 12px; padding: 9px; border-radius: 9px; background: var(--raise); }
+#settings .grid button { height: 26px; border-radius: 6px; background: var(--c); }
+#settings .grid button.on { box-shadow: 0 0 0 2px var(--raise), 0 0 0 4px #fff; }
+#settings .palettes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#settings .palettes button { padding: 10px 11px 8px; border: 1px solid var(--edge); border-radius: 9px; color: var(--soft); font-size: 13px; font-weight: 500; text-align: left; }
+#settings .palettes button:disabled { opacity: 0.45; cursor: default; }
+#settings .palettes i { display: block; height: 9px; margin-bottom: 7px; border-radius: 5px; }
+/* Where the 3D view is, on a small picture. */
+#settings .row.corner { display: grid; grid-template-columns: 1fr 172px; grid-template-rows: auto 1fr; gap: 0 14px; }
+#settings .row.corner > .name { margin: 0; }
+#settings .row.corner > .under { grid-column: 1; margin: 3px 0 0; }
+#settings .image { grid-column: 2; grid-row: 1 / 3; position: relative; height: 97px; border-radius: 8px; border: 1px solid #3a404c; background: var(--raise); }
+#settings .image button { position: absolute; width: 38%; height: 39%; border: 1px dashed #4a5160; border-radius: 5px; }
+#settings .image button.on { border: 1px solid var(--accent-light); background: rgba(var(--accent-rgb), 0.35); }
+#settings .image .br { right: 7px; bottom: 7px; } #settings .image .bl { left: 7px; bottom: 7px; } #settings .image .tr { right: 7px; top: 7px; } #settings .image .tl { left: 7px; top: 7px; }
+/* The speakers there are now, and what opens their window. */
+#settings .setup { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 14px; padding: 10px 0 14px; }
+#settings .setup b { font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#settings .setup .under { grid-column: 1; margin: 2px 0 0; }
+#settings .setup .key { grid-column: 2; grid-row: 1 / 3; }
+#settings .wide { display: block; width: 100%; height: 38px; margin: 6px 0 12px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
+#settings .scope.own { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+#settings .scope.own { color: var(--accent-light); }
+#settings .scope.own > div { display: flex; gap: 6px; }
+/* « Resynchroniser » and « Appliquer partout » act once held (app.js holdToConfirm, --hold from 0 to 1): the
+   accent colour fills them from the left, the ring before their words goes round; done, a flash that fades.
+   The ring's dot says they are to be held. Never a menu or chosen text under a finger that holds. */
+.mini.hold {
+  position: relative; overflow: hidden; isolation: isolate; gap: 6px; padding-left: 8px;
+  touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
+.mini.hold > span { position: relative; color: var(--text); }
+.mini.hold .fill { position: absolute; inset: 0; z-index: -1; background: var(--accent); transform-origin: left center; transform: scaleX(var(--hold, 0)); pointer-events: none; }
+.mini.hold .ring { position: relative; width: 15px; height: 15px; flex: none; fill: none; stroke-width: 1.7; }
+.mini.hold .ring .track { stroke: currentColor; opacity: 0.4; }
+.mini.hold .ring .arc { stroke: #fff; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--hold, 0)); transform: rotate(-90deg); transform-origin: 8px 8px; }
+.mini.hold .ring .dot { fill: var(--accent-light); }
+.mini.hold.holding, .mini.hold.done { border-color: var(--accent); }
+.mini.hold.holding .ring .dot, .mini.hold.done .ring .dot { fill: #fff; }
+.mini.hold.done .fill { animation: hold-done 0.52s ease-out forwards; }
+@keyframes hold-done { 0% { filter: brightness(1.45); opacity: 1; } 35% { filter: brightness(1.15); opacity: 1; } 100% { filter: none; opacity: 0; } }
+/* A quick tap: the ring beats once (and the toast says it is to be held). */
+.mini.hold.nudge { border-color: var(--accent); }
+.mini.hold.nudge .ring { animation: hold-nudge 0.6s ease-out; }
+@keyframes hold-nudge { 0% { transform: scale(1); } 30% { transform: scale(1.4); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .mini.hold.done .fill, .mini.hold.nudge .ring { animation: none; } }
+@media (hover: hover) {
+  #settings .seg button:not(.on):hover, #settings .mini:not(:disabled):hover, #settings .image button:not(.on):hover { background: var(--raise2); color: var(--ink); }
+  #settings .cardlets button:not(.on):hover, #settings .palettes button:not(.on):not(:disabled):hover { background: var(--raise); color: var(--ink); }
+}
+@media (pointer: coarse) { .seg button { min-height: 38px; font-size: 14px; } #settings .fold { min-height: 48px; font-size: 15px; } #settings .mini { height: 36px; } #settings .row, #settings .slide, #settings .switch { font-size: 15px; } }
+
+/* ---- The speaker layout window, as Kodi's: the room on the left with the title and the layout above
+   it, the legend below; on the right the column of rows, then Annuler and Enregistrer. Over all. */
+#layout {
+  position: fixed; inset: 0; z-index: 7; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 35vw, 540px);
+  gap: clamp(14px, 1.6vw, 30px); background: #111316; outline: none;
+  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  --name: clamp(17px, 1.25vw, 23px); --under: clamp(12px, 0.8vw, 15px); --soft: #c4cad4;
+}
+#layout[hidden] { display: none; }
+.layout-room { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.layout-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; padding: 6px 10px 0; }
+#layout h2 { margin: 0; font-size: clamp(21px, 1.9vw, 34px); font-weight: 700; color: var(--text); line-height: 1.2; }
+.layout-setup { display: grid; grid-template-columns: auto auto; align-items: baseline; justify-content: end; gap: 0 12px; margin-left: auto; text-align: right; }
+#layout-setup { font-size: var(--under); color: var(--dim); }
+#layout-number { font-size: clamp(28px, 2.6vw, 46px); line-height: 1; font-variant-numeric: tabular-nums; }
+#layout-summary { grid-column: 1 / 3; margin-top: 5px; font-size: var(--under); color: var(--soft); }
+.layout-frame { position: relative; flex: 1; min-height: 0; margin: 6px 0; }
+#layout-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#layout-legend { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 0 12px 6px; font-size: var(--under); color: var(--soft); }
+#layout-legend span { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+#layout-legend i { width: 0.95em; height: 0.95em; border-radius: 3px; flex: none; }
+.layout-column {
+  display: flex; flex-direction: column; min-height: 0; padding: 12px 10px 14px;
+  border-radius: 22px; background: rgba(27, 30, 37, 0.97);
+}
+#layout-rows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+/* A row: its name and value, its second line under them; the one chosen in blue, its arrows shown. */
+.layout-row { position: relative; padding: 9px 12px 10px 16px; border-radius: 12px; cursor: pointer; }
+.layout-row + .layout-row::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: #2c3039; }
+.layout-row.on::before, .layout-row.on + .layout-row::before { display: none; }
+.layout-row.on { background: rgba(var(--accent-rgb), 0.95); }
+.layout-line { display: flex; align-items: center; gap: 10px; font-size: var(--name); line-height: 1.25; }
+.layout-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.layout-value { display: flex; align-items: center; flex: none; color: var(--soft); white-space: nowrap; }
+.layout-row.on .layout-value { color: #fff; }
+/* A pair's value starts after its colour square, as wide as the widest of them: all start at one place. */
+.layout-text { display: inline-grid; }
+.layout-text > span { grid-area: 1 / 1; }
+.layout-text .all { visibility: hidden; height: 0; }
+.layout-value .chip { width: 0.62em; height: 0.62em; border-radius: 3px; flex: none; margin-right: 0.5em; }
+.layout-step { visibility: hidden; font-weight: 700; padding: 0 2px 0 10px; }
+.layout-step.prev { padding: 0 10px 0 2px; }
+.layout-row.on .layout-step { visibility: visible; }
+/* A row of a few values: a small square for each, the one it has now filled (layoutwindow.PAGE_LOOKS). */
+.layout-pages { display: inline-flex; flex: none; gap: 0.25em; margin: 0 0.3em 0 0.2em; }
+.layout-pages[hidden] { display: none; }
+.layout-pages i { width: 0.42em; height: 0.42em; border-radius: 0.09em; background: rgba(150, 158, 172, 0.45); }
+.layout-pages i.now { background: rgba(236, 239, 244, 0.9); }
+.layout-row.on .layout-pages i { background: rgba(255, 255, 255, 0.35); }
+.layout-row.on .layout-pages i.now { background: #fff; }
+.layout-under { margin-top: 3px; font-size: var(--under); line-height: 1.3; color: var(--dim); }
+.layout-row.on .layout-under { color: var(--accent-pale); }
+/* APPARENCE, a line after it, above the rows of the look. */
+.layout-group { display: flex; align-items: center; gap: 10px; padding: 14px 16px 4px; font-size: calc(var(--under) * 0.95); font-weight: 700; color: var(--dim); letter-spacing: 0.03em; }
+.layout-group::after { content: ""; flex: 1; height: 1px; background: #343944; }
+.layout-group + .layout-row::before { display: none; }
+.layout-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 4px 0; }
+.layout-buttons button {
+  height: clamp(44px, 3.4vw, 60px); border-radius: 999px; border: 1px solid #464c5a; background: #262a33;
+  font-size: var(--name); cursor: pointer;
+}
+.layout-buttons button.on { background: rgba(var(--accent-rgb), 0.95); border-color: transparent; }
+#layout-said { margin: 10px 8px 0; font-size: var(--under); color: var(--late); text-align: center; }
+#layout-said[hidden] { display: none; }
+
+/* A phone upright, or a narrow window: the room above, then the column, which scrolls; its buttons stay. */
+@media (max-width: 860px), (orientation: portrait) and (max-width: 1100px) {
+  #layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; --name: 16px; --under: 12px; }
+  .layout-top { padding: 2px 4px 0; }
+  #layout h2 { font-size: 20px; }
+  #layout-number { font-size: 28px; }
+  .layout-frame { flex: none; height: min(34vh, 62vw); margin: 2px 0; }
+  #layout-legend { gap: 4px 16px; padding: 0 6px 2px; }
+  .layout-column { padding: 6px 4px 10px; border-radius: 18px; }
+  .layout-row { padding: 7px 8px 8px 12px; }
+  .layout-group { padding: 10px 12px 2px; }
+  .layout-buttons { padding: 10px 6px 0; gap: 10px; }
+}
+/* A phone held sideways: side by side, all smaller. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #layout {
+    grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: none; gap: 10px; --name: 14px; --under: 11px;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+             max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  #layout h2 { font-size: 16px; }
+  #layout-number { font-size: 22px; }
+  .layout-frame { flex: 1; height: auto; }
+  .layout-column { padding: 4px 4px 8px; border-radius: 14px; }
+  .layout-row { padding: 5px 6px 6px 10px; border-radius: 9px; }
+  .layout-under { margin-top: 1px; }
+  .layout-group { padding: 7px 10px 1px; }
+  .layout-buttons button { height: 34px; }
+  .layout-buttons { padding: 8px 4px 0; gap: 8px; }
+}

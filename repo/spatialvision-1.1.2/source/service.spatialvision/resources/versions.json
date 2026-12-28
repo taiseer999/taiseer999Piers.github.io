@@ -1,0 +1,589 @@
+{
+  "versions": [
+    {
+      "version": "1.1.2",
+      "date": "2026-12-28",
+      "notes": [
+        {
+          "section": "sound",
+          "en": [
+            "Colour of the objects: by height or by volume, set separately for the 3D scene and the binaural view"
+          ],
+          "fr": [
+            "Couleur des objets : selon la hauteur ou le volume, avec un réglage séparé pour la scène 3D et le binaural"
+          ],
+          "de": [
+            "Farbe der Objekte: nach Höhe oder Lautstärke, getrennt einstellbar für die 3D-Szene und die Binauralansicht"
+          ],
+          "es": [
+            "Color de los objetos: según la altura o el volumen, con un ajuste propio para la escena 3D y la vista binaural"
+          ],
+          "it": [
+            "Colore degli oggetti: in base all'altezza o al volume, con impostazioni separate per la scena 3D e la vista binaurale"
+          ],
+          "hu": [
+            "Objektumok színe: magasság vagy hangerő szerint, külön beállítással a 3D jelenethez és a binaurális nézethez"
+          ]
+        },
+        {
+          "section": "interface",
+          "en": [
+            "Quick close: choose which views the Back button closes without stopping the video",
+            "Shorter settings: the views of the selector and the HDR tools now have lists of their own"
+          ],
+          "fr": [
+            "Fermeture rapide : choisissez les vues que la touche Retour ferme sans arrêter la vidéo",
+            "Réglages plus courts : les vues du sélecteur et les outils HDR ont chacun leur propre liste"
+          ],
+          "de": [
+            "Schnelles Schließen: Wählen Sie, welche Ansichten die Zurück-Taste schließt, ohne das Video zu stoppen",
+            "Kürzere Einstellungen: Die Ansichten der Auswahl und die HDR-Tools haben jeweils eine eigene Liste"
+          ],
+          "es": [
+            "Cierre rápido: elija qué vistas cierra el botón Atrás sin detener el vídeo",
+            "Ajustes más cortos: las vistas del selector y las herramientas HDR tienen su propia lista"
+          ],
+          "it": [
+            "Chiusura rapida: scegliete quali viste chiude il tasto Indietro senza fermare il video",
+            "Impostazioni più brevi: le viste del selettore e gli strumenti HDR hanno un elenco proprio"
+          ],
+          "hu": [
+            "Gyors bezárás: kiválasztható, mely nézeteket zárja be a Vissza gomb a videó leállítása nélkül",
+            "Rövidebb beállítások: a választó nézetei és a HDR-műszerek saját listát kaptak"
+          ]
+        },
+        {
+          "section": "web",
+          "en": [
+            "“Quick close” and “Colour by” options, and folding lists in the settings",
+            "Binaural settings in the same order as in Kodi"
+          ],
+          "fr": [
+            "Options « Fermeture rapide » et « Couleur selon », et listes repliables dans les réglages",
+            "Réglages du binaural dans le même ordre que dans Kodi"
+          ],
+          "de": [
+            "Optionen „Schnelles Schließen“ und „Farbe nach“ sowie aufklappbare Listen in den Einstellungen",
+            "Binaural-Einstellungen in derselben Reihenfolge wie in Kodi"
+          ],
+          "es": [
+            "Opciones «Cierre rápido» y «Color según», y listas plegables en los ajustes",
+            "Ajustes binaurales en el mismo orden que en Kodi"
+          ],
+          "it": [
+            "Opzioni «Chiusura rapida» e «Colore in base a», ed elenchi richiudibili nelle impostazioni",
+            "Impostazioni binaurali nello stesso ordine di Kodi"
+          ],
+          "hu": [
+            "„Gyors bezárás” és „Színezés alapja” lehetőség, valamint összecsukható listák a beállításokban",
+            "A binaurális beállítások sorrendje megegyezik a Kodiban láthatóval"
+          ]
+        },
+        {
+          "section": "fixes",
+          "en": [
+            "PM4K for Plex: the Back button closes the view shown without stopping the video",
+            "Settings: the preview of the view selector shows every view offered, “My views” included",
+            "Web interface: the word “Size” is now translated in the HDR analysis"
+          ],
+          "fr": [
+            "PM4K pour Plex : la touche Retour ferme la vue affichée sans arrêter la vidéo",
+            "Réglages : l'aperçu du sélecteur affiche toutes les vues proposées, y compris « Mes vues »",
+            "Interface web : le mot « Taille » est maintenant traduit dans l'analyse HDR"
+          ],
+          "de": [
+            "PM4K für Plex: Die Zurück-Taste schließt die angezeigte Ansicht, ohne das Video zu stoppen",
+            "Einstellungen: Die Vorschau der Ansichtsauswahl zeigt alle angebotenen Ansichten, auch „Meine Ansichten“",
+            "Weboberfläche: Das Wort „Größe“ ist in der HDR-Analyse jetzt übersetzt"
+          ],
+          "es": [
+            "PM4K para Plex: el botón Atrás cierra la vista mostrada sin detener el vídeo",
+            "Ajustes: la vista previa del selector muestra todas las vistas ofrecidas, incluida «Mis vistas»",
+            "Interfaz web: la palabra «Tamaño» ya está traducida en el análisis HDR"
+          ],
+          "it": [
+            "PM4K per Plex: il tasto Indietro chiude la vista mostrata senza fermare il video",
+            "Impostazioni: l'anteprima del selettore mostra tutte le viste proposte, comprese «Le mie viste»",
+            "Interfaccia web: la parola «Scala» è ora tradotta nell'analisi HDR"
+          ],
+          "hu": [
+            "PM4K Plexhez: a Vissza gomb a videó leállítása nélkül bezárja a látható nézetet",
+            "Beállítások: a nézetválasztó előnézete minden elérhető nézetet mutat, a „Saját nézetek” csempét is",
+            "Webes felület: a „Méret” szó már le van fordítva a HDR-elemzésben"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-27",
+      "notes": [
+        {
+          "section": "interface",
+          "en": [
+            "The Back button closes any view without stopping the video",
+            "With “Keep the last choice”, a view closed just before leaving the video comes back with the next one",
+            "Adjustable opacity for the format logo and the channel layout, in Kodi and on the web interface",
+            "Format logo placed higher on the picture",
+            "Channel layout shown in the preview of the settings",
+            "Binaural tab hidden where Kodi has no such option"
+          ],
+          "fr": [
+            "La touche Retour ferme toutes les vues sans arrêter la vidéo",
+            "Avec « Garder le dernier choix », une vue fermée juste avant de quitter la vidéo revient à la lecture suivante",
+            "Opacité réglable pour le logo du format et la disposition des canaux, dans Kodi et sur l'interface web",
+            "Logo du format placé plus haut sur l'image",
+            "Disposition des canaux visible dans l'aperçu des réglages",
+            "Onglet Binaural masqué lorsque Kodi ne propose pas cette option"
+          ],
+          "de": [
+            "Die Zurück-Taste schließt jede Ansicht, ohne das Video zu stoppen",
+            "Mit „Letzte Auswahl merken“ kehrt eine kurz vor dem Verlassen des Videos geschlossene Ansicht beim nächsten zurück",
+            "Einstellbare Deckkraft für Formatlogo und Kanalkonfiguration, in Kodi und in der Weboberfläche",
+            "Formatlogo auf dem Bild weiter oben platziert",
+            "Kanalkonfiguration in der Vorschau der Einstellungen sichtbar",
+            "Tab „Binaural“ ausgeblendet, wenn Kodi diese Option nicht bietet"
+          ],
+          "es": [
+            "El botón Atrás cierra cualquier vista sin detener el vídeo",
+            "Con «Recordar la elección», una vista cerrada justo antes de salir del vídeo vuelve con el siguiente",
+            "Opacidad ajustable del logo del formato y de la disposición de canales, en Kodi y en la interfaz web",
+            "Logo del formato situado más arriba en la imagen",
+            "Disposición de canales visible en la vista previa de los ajustes",
+            "Pestaña Binaural oculta si Kodi no ofrece esa opción"
+          ],
+          "it": [
+            "Il tasto Indietro chiude qualsiasi vista senza fermare il video",
+            "Con «Ricorda l'ultima scelta», una vista chiusa poco prima di uscire dal video ritorna con quello successivo",
+            "Opacità regolabile per il logo del formato e la disposizione dei canali, in Kodi e nell'interfaccia web",
+            "Logo del formato posizionato più in alto sull'immagine",
+            "Disposizione dei canali visibile nell'anteprima delle impostazioni",
+            "Scheda Binaurale nascosta se Kodi non offre questa opzione"
+          ],
+          "hu": [
+            "A Vissza gomb bármelyik nézetet bezárja a videó leállítása nélkül",
+            "Az „Állapot megőrzése” beállítással a videó elhagyása előtt bezárt nézet a következő videónál visszatér",
+            "Állítható opacitás a formátumlogóhoz és a csatornakiosztáshoz, a Kodiban és a webes felületen",
+            "A formátumlogó magasabban látható a képen",
+            "A csatornakiosztás a beállítások előnézetében is látható",
+            "A Binaurális lap rejtve marad, ha a Kodi nem kínálja ezt a lehetőséget"
+          ]
+        },
+        {
+          "section": "fixes",
+          "en": [
+            "View selector: no more flicker when moving between the variants of a view",
+            "Hungarian: one wording corrected"
+          ],
+          "fr": [
+            "Sélecteur de vues : plus de scintillement en parcourant les variantes d'une vue",
+            "Hongrois : un terme corrigé"
+          ],
+          "de": [
+            "Ansichtsauswahl: kein Flackern mehr beim Wechseln zwischen den Varianten einer Ansicht",
+            "Ungarisch: eine Bezeichnung korrigiert"
+          ],
+          "es": [
+            "Selector de vistas: sin parpadeo al recorrer las variantes de una vista",
+            "Húngaro: un término corregido"
+          ],
+          "it": [
+            "Selettore viste: niente più sfarfallio passando tra le varianti di una vista",
+            "Ungherese: un termine corretto"
+          ],
+          "hu": [
+            "Nézetválasztó: nincs több villódzás egy nézet változatai közötti váltáskor",
+            "Magyar: egy kifejezés javítva"
+          ]
+        },
+        {
+          "section": "libreelec",
+          "en": [
+            "HDR analysis of HDR10, HDR10+, SDR and Dolby Vision converted to HDR10",
+            "Message shown when Dolby Vision output prevents the HDR analysis",
+            "Optional extra brightness for the 3D view and playback info in HDR10 and Dolby Vision",
+            "More complete playback info: Dolby Vision and HDR10 metadata, connection, bitrate and dropped frames, where Kodi provides them",
+            "Processor cores shown on a line of their own",
+            "Fix: hardware decoding is now recognised in the playback info",
+            "Fix: data that Kodi does not provide no longer appears under its internal name"
+          ],
+          "fr": [
+            "Analyse HDR du HDR10, du HDR10+, du SDR et du Dolby Vision converti en HDR10",
+            "Message affiché lorsque la sortie Dolby Vision empêche l'analyse HDR",
+            "Luminosité supplémentaire, en option, pour la vue 3D et les infos de lecture en HDR10 et en Dolby Vision",
+            "Infos de lecture plus complètes : métadonnées Dolby Vision et HDR10, connexion, débit et images perdues, lorsque Kodi les fournit",
+            "Cœurs du processeur affichés sur une ligne dédiée",
+            "Correctif : le décodage matériel est désormais reconnu dans les infos de lecture",
+            "Correctif : les données que Kodi ne fournit pas n'apparaissent plus sous leur nom interne"
+          ],
+          "de": [
+            "HDR-Analyse für HDR10, HDR10+, SDR und in HDR10 umgewandeltes Dolby Vision",
+            "Hinweis, wenn die Ausgabe in Dolby Vision die HDR-Analyse verhindert",
+            "Optionale zusätzliche Helligkeit für 3D-Ansicht und Wiedergabeinfos in HDR10 und Dolby Vision",
+            "Ausführlichere Wiedergabeinfos: Dolby-Vision- und HDR10-Metadaten, Verbindung, Bitrate und verlorene Bilder, sofern Kodi sie liefert",
+            "Prozessorkerne in einer eigenen Zeile",
+            "Behoben: Hardware-Decodierung wird in den Wiedergabeinfos jetzt erkannt",
+            "Behoben: Daten, die Kodi nicht liefert, erscheinen nicht mehr unter ihrem internen Namen"
+          ],
+          "es": [
+            "Análisis HDR de HDR10, HDR10+, SDR y Dolby Vision convertido a HDR10",
+            "Mensaje cuando la salida en Dolby Vision impide el análisis HDR",
+            "Brillo adicional opcional para la vista 3D y la información de reproducción en HDR10 y Dolby Vision",
+            "Información de reproducción más completa: metadatos Dolby Vision y HDR10, conexión, tasa de bits y fotogramas perdidos, si Kodi los proporciona",
+            "Núcleos del procesador en una línea propia",
+            "Corrección: la información de reproducción ahora reconoce la decodificación por hardware",
+            "Corrección: los datos que Kodi no proporciona ya no aparecen con su nombre interno"
+          ],
+          "it": [
+            "Analisi HDR di HDR10, HDR10+, SDR e Dolby Vision convertito in HDR10",
+            "Messaggio quando l'uscita in Dolby Vision impedisce l'analisi HDR",
+            "Luminosità aggiuntiva opzionale per la vista 3D e le informazioni di riproduzione in HDR10 e Dolby Vision",
+            "Informazioni di riproduzione più complete: metadati Dolby Vision e HDR10, connessione, bitrate e fotogrammi persi, se Kodi li fornisce",
+            "Core del processore su una riga dedicata",
+            "Correzione: la decodifica hardware ora viene riconosciuta nelle informazioni di riproduzione",
+            "Correzione: i dati che Kodi non fornisce non appaiono più con il loro nome interno"
+          ],
+          "hu": [
+            "HDR-elemzés HDR10, HDR10+, SDR és HDR10-re alakított Dolby Vision esetén",
+            "Üzenet jelzi, ha a Dolby Vision-kimenet miatt nem lehetséges a HDR-elemzés",
+            "Választható extra fényesség a 3D nézethez és a lejátszási infóhoz HDR10 és Dolby Vision esetén",
+            "Részletesebb lejátszási infó: Dolby Vision- és HDR10-metaadatok, kapcsolat, bitráta és eldobott képkockák, ha a Kodi megadja őket",
+            "A processzormagok külön sorban láthatók",
+            "Javítás: a lejátszási infó már felismeri a hardveres dekódolást",
+            "Javítás: a Kodi által nem megadott adatok már nem a belső nevükkel jelennek meg"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-27",
+      "notes": [
+        {
+          "section": "general",
+          "en": [
+            "Compatible with LibreELEC",
+            "Languages: German, Spanish, Italian and Hungarian added, with automatic detection"
+          ],
+          "fr": [
+            "Compatibilité avec LibreELEC",
+            "Langues : ajout de l'allemand, de l'espagnol, de l'italien et du hongrois, avec détection automatique"
+          ],
+          "de": [
+            "Kompatibel mit LibreELEC",
+            "Sprachen: Deutsch, Spanisch, Italienisch und Ungarisch hinzugefügt, mit automatischer Erkennung"
+          ],
+          "es": [
+            "Compatible con LibreELEC",
+            "Idiomas: se añaden alemán, español, italiano y húngaro, con detección automática"
+          ],
+          "it": [
+            "Compatibile con LibreELEC",
+            "Lingue: aggiunti tedesco, spagnolo, italiano e ungherese, con rilevamento automatico"
+          ],
+          "hu": [
+            "LibreELEC-kompatibilitás",
+            "Nyelvek: új a német, a spanyol, az olasz és a magyar, automatikus felismeréssel"
+          ]
+        },
+        {
+          "section": "sound",
+          "en": [
+            "Automatic binaural view for headphones, with five viewing angles",
+            "Object size: a globe shows how far each object extends",
+            "Front, top and side views over the video",
+            "Options: speakers shown at rest, objects of the original mix",
+            "Redesigned speaker stands and height lines",
+            "Smoother, better synchronised 3D view, streaming included"
+          ],
+          "fr": [
+            "Vue binaurale automatique pour l'écoute au casque, avec cinq angles de vue",
+            "Taille des objets : un globe représente l'étendue de chaque objet",
+            "Vues de face, de dessus et de côté sur la vidéo",
+            "Options : enceintes au repos visibles, objets du mixage d'origine",
+            "Supports d'enceintes et repères de hauteur redessinés",
+            "Vue 3D plus fluide et mieux synchronisée, y compris en streaming"
+          ],
+          "de": [
+            "Automatische Binauralansicht für Kopfhörer, mit fünf Blickwinkeln",
+            "Objektgröße: Ein Gitterglobus zeigt die Ausdehnung jedes Objekts",
+            "Ansichten von vorne, von oben und von der Seite über dem Video",
+            "Optionen: stille Lautsprecher sichtbar, Objekte des Originalmix",
+            "Lautsprecherständer und Höhenlinien neu gestaltet",
+            "Flüssigere, besser synchronisierte 3D-Ansicht, auch beim Streaming"
+          ],
+          "es": [
+            "Vista binaural automática para auriculares, con cinco puntos de vista",
+            "Tamaño de objetos: un globo representa la extensión de cada objeto",
+            "Vistas frontal, cenital y lateral sobre el vídeo",
+            "Opciones: altavoces inactivos visibles, objetos de la mezcla original",
+            "Soportes de altavoz y líneas de altura rediseñados",
+            "Vista 3D más fluida y mejor sincronizada, también en streaming"
+          ],
+          "it": [
+            "Vista binaurale automatica per l'ascolto in cuffia, con cinque angolazioni",
+            "Dimensione oggetti: un globo rappresenta l'estensione di ogni oggetto",
+            "Viste di fronte, dall'alto e di lato sul video",
+            "Opzioni: diffusori inattivi visibili, oggetti del mix originale",
+            "Stativi dei diffusori e linee di altezza ridisegnati",
+            "Vista 3D più fluida e meglio sincronizzata, anche in streaming"
+          ],
+          "hu": [
+            "Automatikus binaurális nézet fejhallgatóhoz, öt nézőponttal",
+            "Objektumméret: gömb mutatja az egyes objektumok kiterjedését",
+            "Elöl-, felül- és oldalnézet a videón",
+            "Lehetőségek: néma hangfalak megjelenítése, az eredeti keverés objektumai",
+            "Újratervezett hangfalállványok és magasságjelző vonalak",
+            "Folyamatosabb, pontosabban szinkronizált 3D nézet, streaming esetén is"
+          ]
+        },
+        {
+          "section": "picture",
+          "en": [
+            "Real-time HDR analysis: brightness heatmap and wide gamut",
+            "Measuring tools: waveform, RGB parade, vectorscope, histogram, CIE diagram, brightness curve and spot meter",
+            "Available over the video and on the web interface"
+          ],
+          "fr": [
+            "Analyse HDR en temps réel : heatmap de luminosité et couleurs étendues",
+            "Outils de mesure : forme d'onde, parade RVB, vecteurscope, histogramme, diagramme CIE, courbe de luminosité et point de mesure",
+            "Disponible sur la vidéo et sur l'interface web"
+          ],
+          "de": [
+            "HDR-Analyse in Echtzeit: Helligkeits-Heatmap und großer Farbraum",
+            "Messwerkzeuge: Wellenform, RGB-Parade, Vektorskop, Histogramm, CIE-Diagramm, Helligkeitsverlauf und Messpunkt",
+            "Über dem Video und in der Weboberfläche verfügbar"
+          ],
+          "es": [
+            "Análisis HDR en tiempo real: heatmap de brillo y gama amplia",
+            "Herramientas de medición: forma de onda, parade RGB, vectorscopio, histograma, diagrama CIE, curva de brillo y punto de medición",
+            "Disponible sobre el vídeo y en la interfaz web"
+          ],
+          "it": [
+            "Analisi HDR in tempo reale: heatmap della luminosità e gamut esteso",
+            "Strumenti di misura: forma d'onda, parade RGB, vettorscopio, istogramma, diagramma CIE, curva di luminosità e punto di misura",
+            "Disponibile sul video e nell'interfaccia web"
+          ],
+          "hu": [
+            "Valós idejű HDR-elemzés: fényerő-hőtérkép és széles színtér",
+            "Mérőeszközök: hullámforma, RGB-parádé, vektorszkóp, hisztogram, CIE-diagram, fényerőgörbe és mérőpont",
+            "Elérhető a videón és a webes felületen"
+          ]
+        },
+        {
+          "section": "interface",
+          "en": [
+            "View selector: every view available from a single key of the remote",
+            "My views: views created and named on the web interface, shown over the video",
+            "Playback info: full panel over the video and on the web interface",
+            "New settings: full page with a live preview, or side panel over the video"
+          ],
+          "fr": [
+            "Sélecteur de vues : accès à toutes les vues depuis une seule touche de la télécommande",
+            "Mes vues : affichage sur la vidéo des vues créées et nommées sur l'interface web",
+            "Infos de lecture : panneau complet sur la vidéo et sur l'interface web",
+            "Nouveaux réglages : page complète avec aperçu en direct, ou panneau latéral sur la vidéo"
+          ],
+          "de": [
+            "Ansichtsauswahl: alle Ansichten über eine einzige Taste der Fernbedienung",
+            "Meine Ansichten: in der Weboberfläche erstellte und benannte Ansichten über dem Video anzeigen",
+            "Wiedergabeinfos: vollständiges Panel über dem Video und in der Weboberfläche",
+            "Neue Einstellungen: ganze Seite mit Live-Vorschau oder seitliches Panel über dem Video"
+          ],
+          "es": [
+            "Selector de vistas: acceso a todas las vistas con una sola tecla del mando",
+            "Mis vistas: las vistas creadas y nombradas en la interfaz web se muestran sobre el vídeo",
+            "Info de reproducción: panel completo sobre el vídeo y en la interfaz web",
+            "Nuevos ajustes: página completa con vista previa en directo, o panel lateral sobre el vídeo"
+          ],
+          "it": [
+            "Selettore viste: accesso a tutte le viste con un solo tasto del telecomando",
+            "Le mie viste: le viste create e nominate nell'interfaccia web si mostrano sul video",
+            "Info riproduzione: pannello completo sul video e nell'interfaccia web",
+            "Nuove impostazioni: pagina completa con anteprima dal vivo, o pannello laterale sul video"
+          ],
+          "hu": [
+            "Nézetválasztó: minden nézet elérhető a távirányító egyetlen gombjáról",
+            "Saját nézetek: a webes felületen létrehozott és elnevezett nézetek megjelenítése a videón",
+            "Lejátszási infó: teljes panel a videón és a webes felületen",
+            "Új beállítások: teljes oldal élő előnézettel, vagy oldalsó panel a videón"
+          ]
+        },
+        {
+          "section": "web",
+          "en": [
+            "Redesigned interface: sound, picture and playback info in one place",
+            "Custom views, with modules to move and resize",
+            "Playback bar: pause, seek and frame-by-frame stepping",
+            "Room plan: position and height of the objects in real time",
+            "Version history: details of every update, from the version number at the bottom of Settings"
+          ],
+          "fr": [
+            "Interface repensée : son, image et infos de lecture réunis au même endroit",
+            "Vues personnalisées, avec des modules à déplacer et à redimensionner",
+            "Barre de lecture : pause, avance, retour et défilement image par image",
+            "Plan de la pièce : position et hauteur des objets en temps réel",
+            "Historique des versions : mises à jour détaillées, accessibles depuis le numéro de version en bas des Paramètres"
+          ],
+          "de": [
+            "Neu gestaltete Oberfläche: Ton, Bild und Wiedergabeinfos an einem Ort",
+            "Eigene Ansichten mit Modulen, die sich verschieben und in der Größe ändern lassen",
+            "Wiedergabeleiste: Pause, Springen und Einzelbildschritte",
+            "Raumplan: Position und Höhe der Objekte in Echtzeit",
+            "Versionsverlauf: alle Updates im Detail, über die Versionsnummer unten in den Einstellungen"
+          ],
+          "es": [
+            "Interfaz rediseñada: sonido, imagen e info de reproducción en un solo lugar",
+            "Vistas personalizadas, con módulos que se pueden mover y redimensionar",
+            "Barra de control: pausa, avance, retroceso y fotograma a fotograma",
+            "Plano de la sala: posición y altura de los objetos en tiempo real",
+            "Historial de versiones: detalle de las actualizaciones, desde el número de versión al final de Ajustes"
+          ],
+          "it": [
+            "Interfaccia ridisegnata: audio, immagine e info riproduzione in un unico posto",
+            "Viste personalizzate, con moduli da spostare e ridimensionare",
+            "Barra comandi: pausa, salto avanti o indietro e avanzamento per frame",
+            "Pianta della stanza: posizione e altezza degli oggetti in tempo reale",
+            "Cronologia versioni: dettagli degli aggiornamenti, dal numero di versione in fondo alle Impostazioni"
+          ],
+          "hu": [
+            "Újratervezett felület: hang, kép és lejátszási infó egy helyen",
+            "Egyéni nézetek áthelyezhető és átméretezhető modulokkal",
+            "Lejátszósáv: szünet, ugrás és képkockánkénti léptetés",
+            "Szobaalaprajz: az objektumok helye és magassága valós időben",
+            "Verzióelőzmények: a frissítések részletei a Beállítások alján, a verziószámra kattintva"
+          ]
+        },
+        {
+          "section": "fixes",
+          "en": [
+            "The remote's shortcut now works when another add-on, such as PM4K for Plex, shows its own window over the video",
+            "The device stays on while the web interface is in full screen"
+          ],
+          "fr": [
+            "Raccourci de la télécommande pris en compte lorsqu'une autre extension, comme PM4K pour Plex, affiche sa propre fenêtre sur la vidéo",
+            "L'appareil reste allumé lorsque l'interface web est en plein écran"
+          ],
+          "de": [
+            "Die Taste der Fernbedienung funktioniert jetzt auch, wenn ein anderes Add-on wie PM4K für Plex ein eigenes Fenster über dem Video anzeigt",
+            "Das Gerät bleibt eingeschaltet, solange die Weboberfläche im Vollbild ist"
+          ],
+          "es": [
+            "El acceso directo del mando funciona ahora cuando otro add-on, como PM4K para Plex, muestra su propia ventana sobre el vídeo",
+            "El dispositivo permanece encendido mientras la interfaz web está en pantalla completa"
+          ],
+          "it": [
+            "Il tasto del telecomando ora funziona anche quando un altro add-on, come PM4K per Plex, mostra una propria finestra sul video",
+            "Il dispositivo resta acceso quando l'interfaccia web è a schermo intero"
+          ],
+          "hu": [
+            "A távirányító gyorsgombja most akkor is működik, ha egy másik kiegészítő, például a PM4K for Plex, saját ablakot jelenít meg a videón",
+            "Az eszköz bekapcsolva marad, amíg a webes felület teljes képernyőn van"
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "notes": [
+        {
+          "section": "general",
+          "en": [
+            "First public version"
+          ],
+          "fr": [
+            "Première version publique"
+          ],
+          "de": [
+            "Erste öffentliche Version"
+          ],
+          "es": [
+            "Primera versión pública"
+          ],
+          "it": [
+            "Prima versione pubblica"
+          ],
+          "hu": [
+            "Első nyilvános verzió"
+          ]
+        },
+        {
+          "section": "sound",
+          "en": [
+            "Real-time 3D scene of spatial audio over the video",
+            "Heatmaps for immersive and multichannel audio",
+            "Speaker layouts from 1.0 to 9.4.6"
+          ],
+          "fr": [
+            "Scène 3D de l'audio spatial en temps réel, superposée à la vidéo",
+            "Heatmaps pour l'audio immersif et multicanal",
+            "Configurations d'enceintes du 1.0 au 9.4.6"
+          ],
+          "de": [
+            "3D-Szene des räumlichen Tons in Echtzeit über dem Video",
+            "Heatmaps für immersiven Ton und Mehrkanalton",
+            "Lautsprecheraufstellungen von 1.0 bis 9.4.6"
+          ],
+          "es": [
+            "Escena 3D del audio espacial en tiempo real, sobre el vídeo",
+            "Heatmaps para audio inmersivo y multicanal",
+            "Disposiciones de altavoces de 1.0 a 9.4.6"
+          ],
+          "it": [
+            "Scena 3D dell'audio spaziale in tempo reale, sul video",
+            "Heatmap per l'audio immersivo e multicanale",
+            "Disposizioni dei diffusori da 1.0 a 9.4.6"
+          ],
+          "hu": [
+            "A térbeli hang valós idejű 3D jelenete a videón",
+            "Hőtérképek immerzív és többcsatornás hanghoz",
+            "Hangfalkiosztások 1.0-tól 9.4.6-ig"
+          ]
+        },
+        {
+          "section": "interface",
+          "en": [
+            "Customisable room, colours and display window"
+          ],
+          "fr": [
+            "Personnalisation de la pièce, des couleurs et de la fenêtre d'affichage"
+          ],
+          "de": [
+            "Raum, Farben und Anzeigefenster anpassbar"
+          ],
+          "es": [
+            "Sala, colores y ventana de visualización personalizables"
+          ],
+          "it": [
+            "Stanza, colori e finestra di visualizzazione personalizzabili"
+          ],
+          "hu": [
+            "Testreszabható szoba, színek és megjelenítési ablak"
+          ]
+        },
+        {
+          "section": "web",
+          "en": [
+            "Accessible from a computer, a tablet or a phone"
+          ],
+          "fr": [
+            "Accès depuis un ordinateur, une tablette ou un téléphone"
+          ],
+          "de": [
+            "Zugriff über Computer, Tablet oder Smartphone"
+          ],
+          "es": [
+            "Acceso desde un ordenador, una tablet o un teléfono"
+          ],
+          "it": [
+            "Accesso da computer, tablet o telefono"
+          ],
+          "hu": [
+            "Elérhető számítógépről, tabletről vagy telefonról"
+          ]
+        }
+      ]
+    }
+  ]
+}
