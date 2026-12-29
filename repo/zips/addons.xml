@@ -861,7 +861,7 @@ BELANGRIJK: laad eerst je hele collectie in Seren (Films &gt; Mijn films (collec
     <description lang="en_GB">Switches CoreELEC samurihl setting coreelec.amlogic.dolbyvision.vsvdb.minlum depending on whether the playing video is SDR or HDR.</description>
     <platform>all</platform>
   </extension>
-</addon><addon id="service.spatialvision" name="Spatial Vision" version="1.1.2.3" provider-name="Nestya">
+</addon><addon id="service.spatialvision" name="Spatial Vision" version="1.1.2.4" provider-name="Nestya">
   <requires>
     <import addon="xbmc.python" version="3.0.1" />
   </requires>
@@ -875,7 +875,10 @@ BELANGRIJK: laad eerst je hele collectie in Seren (Films &gt; Mijn films (collec
     <description lang="en_GB">Real-time 3D sound scene, heatmaps and HDR analysis.</description>
     <platform>linux</platform>
     <license>GPL-3.0-or-later</license>
-    <news>1.1.2.3
+    <news>1.1.2.4
+- CoreELEC 22: HDR analysis (heatmap, wide gamut, measuring tools), in HDR10 and in Dolby Vision
+
+1.1.2.3
 - Views drawn by the graphics chip on CoreELEC 22: smoother
 
 1.1.2.2

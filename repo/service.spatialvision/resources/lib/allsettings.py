@@ -186,7 +186,7 @@ class All:
         if tab == "window":
             return [(32848, of("window", "corner", "size", "edge")), (32849, of("window", "opacity", "room_opacity", "grid_opacity", *["logo_opacity"] * (self.window.logo != "none"),
                                                                                                         *["channels_opacity"] * self.window.channels, "infos_opacity")),
-                    *[(32973, of("window", "hdr_extra", "dv_extra"))] * capture.LIVE,  # by frodo19: what goes out in HDR is dimmer there
+                    *[(32973, of("window", "hdr_extra", "dv_extra"))] * capture.PC,  # by frodo19: what goes out in HDR is dimmer there
                     (32029, of("window", "rounded", "logo", "channels"))]
         if tab == "picture":
             shown = self._picture_rows("display")

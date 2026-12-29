@@ -24,7 +24,7 @@ PROCESS = (
     "video.dovi.version.major", "video.dovi.version.minor", "video.hdmi.output", "video.hdr.has.cll", "video.hdr.has.mdcv", "video.live.bit.rate", "video.queue.data.level", "video.queue.level", "video.vpmode",
     "videodecoder", "deintmethod", "videofps", "videodar", "audiodecoder", "audiochannels", "audiosamplerate", "audiobitspersample",
 )
-LIVE = capture.LIVE  # on a PC (LibreELEC): what Kodi and its window tell there, not what the video chip does. That is frodo19's work.
+LIVE = capture.PC  # on a PC (LibreELEC): what Kodi and its window tell there, not what the video chip does. That is frodo19's work.
 ELSEWHERE = (  # what Kodi calls some of them there
     "audiobedobjects", "audiobedlayout", "audiodialnorm", "audiodialoguelevel", "audiosourceformat", "videooutputhdrtype", "videolivebitrate", "audiolivebitrate",
     "videoqueuelevel", "videoqueuedatalevel", "audioqueuelevel", "audioqueuedatalevel",

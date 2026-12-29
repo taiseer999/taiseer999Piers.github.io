@@ -518,7 +518,7 @@ class WindowChoice:
         return kept
 
     def rows(self):
-        return ["corner", "size", "edge", "opacity", "room_opacity", "grid_opacity", "rounded", "logo", "logo_opacity", "channels", "channels_opacity", "infos_opacity"] + (["hdr_extra", "dv_extra"] if capture.LIVE else [])
+        return ["corner", "size", "edge", "opacity", "room_opacity", "grid_opacity", "rounded", "logo", "logo_opacity", "channels", "channels_opacity", "infos_opacity"] + (["hdr_extra", "dv_extra"] if capture.PC else [])
 
     def step(self, row, way):
         if row == "corner":

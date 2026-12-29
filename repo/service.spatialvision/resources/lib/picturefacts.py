@@ -137,7 +137,7 @@ def read(label):
     space = _space(told["video.hdr.colour.primaries"], "" if facts["curve"] != "sdr" else told["video.color.primaries"])
     low, most = _number(told["video.hdr.min.lum"]), _number(told["video.hdr.max.lum"])
     cll, fall = _number(told["video.hdr.max.cll"]), _number(told["video.hdr.max.fall"])
-    mine = window(label) if capture.LIVE else {}
+    mine = window(label) if capture.PC else {}
     if mine and not (cll or most):  # its own words for it, where they sound right: a peak between 50 and 10000 nits
         cll = _number(mine.get("CLL", mine.get("UsedHDRCLL", "")))
         if 50 <= _number(mine.get("UsedHDRMax", "")) <= 10000:
@@ -232,6 +232,8 @@ def why_not(facts, codec, decoder=""):
     not one that can be asked), "profile" (Dolby Vision 5: its colours are told in a way of its own), "dolby" (sent as Dolby Vision
     by a box where only Kodi's own picture is there to be read), or ""."""
     codec, decoder = codec.lower(), decoder.lower()
+    if capture.VDIN:  # the display's own copy of the video, whatever decoded it, Dolby Vision too
+        return ""
     if capture.LIVE:  # Kodi's own picture: any decoder gives it, but not Dolby Vision's own colours (unless the box turns it into HDR10)
         return "dolby" if facts.get("dovi") and not facts["dovi"].get("made") and not facts.get("converted") else ""
     if codec and (codec.startswith(WITHOUT) or not (decoder.startswith("am") if decoder else codec.startswith(WITH))):

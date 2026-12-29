@@ -689,7 +689,7 @@ class Viewer:
 
     def _want_infos(self, on):
         """« Infos de lecture » asked for over the video, in place of what is there, or away from it."""
-        if on and capture.LIVE:
+        if on and capture.PC:
             self._infos_settings()  # as bright as HDR10 or Dolby Vision, if that is what goes out now
         self.infos.want(on, self.player.isPlayingVideo())
         if self.infos.shown and not self.infos.own:
@@ -1183,8 +1183,8 @@ class Viewer:
     def run(self):
         try:  # the settings that only count without a video chip (LibreELEC on a PC) are shown there alone
             addon = xbmcaddon.Addon(ADDON_ID)
-            if addon.getSettingBool("live_box") != capture.LIVE:
-                addon.setSettingBool("live_box", capture.LIVE)
+            if addon.getSettingBool("live_box") != capture.PC:
+                addon.setSettingBool("live_box", capture.PC)
         except Exception as err:  # noqa: BLE001 - hidden, then
             log("live box not told: %s" % err, xbmc.LOGERROR)
         if not os.path.exists(ENGINE_DIR + "/omniphony-helper"):
@@ -1931,7 +1931,7 @@ class Viewer:
     def _lifted(self, whole=1.0):
         """What makes an opacity brighter while HDR10 or Dolby Vision goes out, where the GUI looks dimmer than in SDR: a function that adds
         « HDR10 extra brightness » or « Dolby Vision extra brightness » to it, up to `whole` (1.0, or 100 for those told in %). Nothing for 0 (hidden) or in SDR."""
-        kind = _hdr_out() if capture.LIVE else ""  # only where there is no video chip (LibreELEC on a PC)
+        kind = _hdr_out() if capture.PC else ""  # only where there is no video chip (LibreELEC on a PC)
         extra = (self.settings.dv_extra if kind == "dv" else self.settings.hdr_extra if kind else 0) * whole / 100.0
         if extra <= 0:
             return lambda opacity: opacity

@@ -70,7 +70,7 @@ class Analysis:
         self.grabber, self._told_of, self._why_told = None, None, None
         if capture.LIVE and self.available:  # Kodi's own picture, for the processes that measure it (livecapture.py)
             import livecapture
-            self.grabber = livecapture.Grabber(log)
+            self.grabber = livecapture.Vdin(log, lambda: (self.facts or {}).get("curve")) if capture.VDIN else livecapture.Grabber(log)
             self.grabber.start()
         self.look, self.say, self.language = None, None, "en"
         self._look = None  # as the settings have it: self.look is what is shown
@@ -230,7 +230,7 @@ class Analysis:
                 self.facts = picturefacts.read(xbmc.getInfoLabel)
                 if capture.LIVE and path != self._told_of:  # once for each film: what a box says of itself is to be seen in the log
                     self._told_of = path
-                    self._log("picture analysis (Kodi's own picture): facts=%s window=%s" % (self.facts, picturefacts.window(xbmc.getInfoLabel)))
+                    self._log("picture analysis (%s): facts=%s window=%s" % ("the chip's own copy" if capture.VDIN else "Kodi's own picture", self.facts, picturefacts.window(xbmc.getInfoLabel)))
 
     def timed(self):
         """Whether the windows over the video have something to show at its moment: tick() is then wanted every EACH seconds."""
@@ -282,7 +282,7 @@ class Analysis:
 
     def layered(self, page):
         """Whether it is wanted what Dolby Vision's second layer adds: the copy has the first one only."""
-        return bool(self.facts and self.facts.get("dovi", {}).get("whole") and self.facts["curve"] == "pq"
+        return bool(not capture.LIVE and self.facts and self.facts.get("dovi", {}).get("whole") and self.facts["curve"] == "pq"
                     and (self.shown and (self.overlay or self._there) or page and page.picture_pages and page.picture_light))
 
     def follow(self, *film):

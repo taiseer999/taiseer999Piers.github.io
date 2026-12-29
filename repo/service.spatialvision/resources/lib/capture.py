@@ -19,6 +19,7 @@ import atexit
 import collections
 import contextlib
 import functools
+import glob
 import json
 import math
 import os
@@ -64,7 +65,26 @@ STAYS = 0.12  # seconds without another one, at least, after which the one shown
 # Kodi leaves its own colours (IPT) in what it shows, which cannot be measured (picturefacts.why_not).
 # That is frodo19's work. SAMPLE: what the windows' made-up picture was made with, as if that chip had taken it.
 SAMPLE = MATRIX
-LIVE = sys.platform.startswith("linux") and not os.path.exists(DEVICE) and not any(os.path.exists(PARAMETER % name) for name in DECODERS)
+#
+# CoreELEC 22 (VDIN): Amlogic's chip, but no such device, and what Kodi 22 gives there is made SDR. A program of its own (resources/vdin)
+# reads the chip's loopback of the video, 10 bits a colour, and leaves it in that same folder as the video's own numbers: PQ for HDR10
+# and for Dolby Vision, whose colours it knows how to read. livecapture.Vdin has it run while its pictures are wanted.
+VDIN_TOOL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "vdin", "sv-vdin")
+
+
+def _has_vdin():
+    if not sys.platform.startswith("linux") or os.path.exists(DEVICE) or os.uname().machine != "aarch64" or not os.path.exists(VDIN_TOOL):
+        return False
+    for name in glob.glob("/sys/class/video4linux/*/name"):
+        with contextlib.suppress(OSError), open(name) as file:
+            if file.read().strip() == "vdin_video":
+                return True
+    return False
+
+
+VDIN = _has_vdin()
+PC = sys.platform.startswith("linux") and not VDIN and not os.path.exists(DEVICE) and not any(os.path.exists(PARAMETER % name) for name in DECODERS)
+LIVE = PC or VDIN  # the pictures are found in that folder
 LIVE_DIR = os.path.join("/dev/shm" if os.path.isdir("/dev/shm") else tempfile.gettempdir(), "spatialvision-live")
 if LIVE:
     MATRIX = None
@@ -72,6 +92,8 @@ if LIVE:
 
 def available():
     """Whether this box has what it takes: the device, and a decoder that can be told; or, without them, Kodi that takes pictures."""
+    if VDIN:
+        return True
     if LIVE:
         try:
             import xbmc
