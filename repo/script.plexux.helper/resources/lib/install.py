@@ -12,6 +12,8 @@ Any repository is therefore allowed while the skin is being installed, and only 
 """
 import contextlib
 import json
+import os
+import shutil
 import threading
 import time
 
@@ -29,6 +31,7 @@ SKIN, PKC, REPOSITORY = setup.SKIN, 'plugin.video.plexkodiconnect', 'repository.
 UPDATES, ANY = 'addons.updatemode', 1
 ASKED = 'setup_asked'
 CHECK = 3.0             # seconds between two looks
+LISTED = 60.0           # so long a repository that was just added may take to tell what it has
 BUILD = 90.0            # so long the skin may take for its first menus, afterwards it goes on without them
 RELOAD = 45.0           # so long it takes until the skin has loaded itself with the new menu
 FILL = 60.0             # the rows follow the first sync this often
@@ -115,6 +118,52 @@ def fetch(addon):
     return there
 
 
+def repository():
+    """PlexKConnect comes from PlexUX's own repository only. Somebody who installed this build from zip files does not have it:
+    it lies in this add-on and is put where Kodi keeps its add-ons. True when Kodi knows it."""
+    if has(REPOSITORY):
+        return True
+    source = os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon('script.plexux.helper').getAddonInfo('path')), 'resources', 'repository', REPOSITORY)
+    target = os.path.join(xbmcvfs.translatePath('special://home/addons/'), REPOSITORY)
+    try:
+        shutil.copytree(source, target, dirs_exist_ok=True)
+    except OSError as error:
+        actions.log(f'repository: {error!r}')
+        return False
+    xbmc.executebuiltin('UpdateLocalAddons')
+    monitor = xbmc.Monitor()
+    for _ in range(40):         # Kodi finds it, but switched off
+        rpc('Addons.SetAddonEnabled', addonid=REPOSITORY, enabled=True)
+        if has(REPOSITORY) or monitor.waitForAbort(0.5):
+            break
+    return has(REPOSITORY)
+
+
+def listed(addon, kind='xbmc.addon.video'):
+    """Wait until a repository offers this add-on: InstallAddon does nothing at all for one that Kodi has not heard of."""
+    monitor, end, asked = xbmc.Monitor(), time.monotonic() + LISTED, False
+    while True:
+        found = (rpc('Addons.GetAddons', installed=False, type=kind) or {}).get('addons') or []
+        if any(a.get('addonid') == addon for a in found):
+            return True
+        if not asked:
+            asked = True
+            xbmc.executebuiltin('UpdateAddonRepos')
+        if time.monotonic() > end or monitor.waitForAbort(1.0):
+            return False
+
+
+def fetch_pkc():
+    progress = xbmcgui.DialogProgressBG()
+    progress.create('PlexUX', S.get(S.LOOKING))
+    try:
+        found = repository() and listed(PKC)
+    finally:
+        progress.close()
+    actions.log(f'installation: PlexKConnect {"found" if found else "not offered by any repository"}')
+    return found and fetch(PKC)
+
+
 def skin():
     """Install the skin if it is missing and switch to it."""
     if not has(SKIN) and not fetch(SKIN):
@@ -148,8 +197,8 @@ def connect():
         text, default = f'{text}[CR]{S.get(LIBRARY)}', xbmcgui.DLG_YESNO_NO_BTN
     if not xbmcgui.Dialog().yesno('PlexUX', text, defaultbutton=default):
         return False
-    if not fetch(PKC):
-        xbmcgui.Dialog().ok('PlexUX', S.get(FAILED))
+    if not fetch_pkc():
+        xbmcgui.Dialog().ok('PlexUX', S.get(S.NO_PKC))
     return has(PKC)
 
 

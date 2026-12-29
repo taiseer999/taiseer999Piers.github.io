@@ -565,8 +565,8 @@ msgid "Switch to the PlexUX interface now? Your Arctic Fuse 3 menu and widgets a
 msgstr "أتريد التبديل إلى واجهة PlexUX الآن؟ قائمة Arctic Fuse 3 وودجاتها جاهزة فيها. خادم Plex اختياري، ويمكن ربطه لاحقًا من الإعدادات."
 
 msgctxt "#32271"
-msgid "Kodi could not install everything. Check the internet connection, then open PlexUX under Program add-ons to try again."
-msgstr "تعذّر على Kodi تثبيت كل شيء. تحقق من الاتصال بالإنترنت، ثم افتح PlexUX من إضافات البرامج للمحاولة مجددًا."
+msgid "Kodi could not install everything.[CR]Check the internet connection, then open PlexUX under Program add-ons to try again."
+msgstr "تعذّر على Kodi تثبيت كل شيء.[CR]تحقق من الاتصال بالإنترنت، ثم حاول مجددًا[CR]بفتح PlexUX من إضافات البرامج."
 
 msgctxt "#32272"
 msgid "Careful: Kodi's own video library is emptied for that. Your files are not touched, but make a backup first if you use it."
@@ -669,5 +669,13 @@ msgid "Plex libraries"
 msgstr "مكتبات Plex"
 
 msgctxt "#32305"
-msgid "Connect a Plex server? Kodi installs PlexKConnect, then you sign in to Plex and choose your libraries."
-msgstr "أتريد ربط خادم Plex؟ سيثبّت Kodi إضافة PlexKConnect، ثم تسجّل الدخول إلى Plex وتختار مكتباتك."
+msgid "Connect a Plex server?[CR][CR]The PlexUX repository and PlexKConnect are installed.[CR]Then you sign in to Plex and choose your libraries."
+msgstr "أتريد ربط خادم Plex؟[CR][CR]سيُثبَّت مستودع PlexUX وإضافة PlexKConnect.[CR]بعدها تسجّل الدخول إلى Plex وتختار مكتباتك."
+
+msgctxt "#32306"
+msgid "Looking for PlexKConnect…"
+msgstr "جارٍ البحث عن إضافة PlexKConnect…"
+
+msgctxt "#32307"
+msgid "PlexKConnect could not be installed.[CR]Check the internet connection and try again.[CR][CR]Everything else works without Plex."
+msgstr "تعذّر تثبيت إضافة PlexKConnect.[CR]تحقق من الاتصال بالإنترنت ثم أعد المحاولة.[CR][CR]كل ما عدا ذلك يعمل من دون Plex."

@@ -666,7 +666,7 @@ BELANGRIJK: laad eerst je hele collectie in Seren (Films &gt; Mijn films (collec
         <description lang="en_NZ">Nimbus Helper for the Nimbus Skin.</description>
         <description lang="en_US">Nimbus Helper for the Nimbus Skin.</description>
     </extension>
-</addon><addon id="script.plexux.helper" name="PlexUX" version="55.1.0" provider-name="PlexUX, ABUKARIM build by Taiseer">
+</addon><addon id="script.plexux.helper" name="PlexUX" version="55.1.2" provider-name="PlexUX, ABUKARIM build by Taiseer">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
     </requires>
@@ -1272,7 +1272,7 @@ v3.5.46
 		<description lang="en_NZ">Nimbus Skin</description>
 		<description lang="en_US">Nimbus Skin</description>
 	</extension>
-</addon><addon id="skin.plexux" name="PlexUX" provider-name="PlexUX, based on Arctic Fuse 3 by jurialmunkey; ABUKARIM build by Taiseer" version="55.1.0">
+</addon><addon id="skin.plexux" name="PlexUX" provider-name="PlexUX, based on Arctic Fuse 3 by jurialmunkey; ABUKARIM build by Taiseer" version="55.1.2">
     <requires>
         <import addon="xbmc.gui" version="5.18.0" />
         <import addon="script.skinvariables" version="2.3.25" />
@@ -1283,7 +1283,7 @@ v3.5.46
         <import addon="resource.images.studios.coloured" version="0.0.1" />
         <import addon="resource.images.arctic.backgrounds.surrealist" version="1.0.0" />
         <import addon="resource.font.abukarim" version="1.0.0" />
-        <import addon="script.plexux.helper" version="55.1.0" />
+        <import addon="script.plexux.helper" version="55.1.2" />
         <import addon="plugin.video.plexkodiconnect" version="3.12.6+plexux.3" optional="true" />
         <import addon="plugin.program.abukarimtools" version="5.2.88" optional="true" />
         <import addon="resource.images.af3.classicflags" version="1.0.0" optional="true" />

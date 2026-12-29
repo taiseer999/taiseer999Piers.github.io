@@ -26,6 +26,8 @@ def language():
 def apply():
     """Hands the choice on to PlexKodiConnect, which starts at once."""
     wanted = {ENGLISH: 'en', KODI: xbmc.getLanguage(xbmc.ISO_639_1)}.get(options.number('texts', SERVER), '')
+    if not xbmc.getCondVisibility(f'System.HasAddon({PKC})'):      # Kodi logs an error for an unknown add-on
+        return
     try:
         addon = xbmcaddon.Addon(PKC)
         if '+plexux' in addon.getAddonInfo('version') and addon.getSetting('textLanguage') != wanted:

@@ -69,6 +69,8 @@ def release(fd, code):
 
 
 def watch_forever():
+    if not os.path.isdir('/sys/class/input'):       # Linux only (macOS, Windows, tvOS have no such devices)
+        return
     mon = xbmc.Monitor()
     fds, down = {}, {}          # down: (fd, code) -> time the release is due
     next_scan = 0.0
