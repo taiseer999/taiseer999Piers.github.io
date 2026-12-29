@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- "Skip intro / commercials / credits" (player.py SkipCard): one slim button of dark glass, as wide as its text (onInit).
+     With the orange line it skips by itself when the line is full, without it only on OK; Back keeps watching. -->
+<window>
+    <defaultcontrol always="true">10</defaultcontrol>
+    <animation effect="fade" start="0" end="100" time="260" tween="sine" easing="out">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="200" tween="sine" easing="in">WindowClose</animation>
+    <controls>
+        <control type="group" id="30">
+            <left>1540</left><top>944</top><width>300</width><height>56</height>
+            <control type="image" id="31">
+                <width>300</width><height>56</height>
+                <texture border="28">plexux_glass.png</texture>
+            </control>
+            <control type="label">
+                <left>26</left><width>30</width><height>56</height><align>center</align><aligny>center</aligny>
+                <font>font_tiny_iconic</font><textcolor>FFFFFFFF</textcolor><label>&#xf051;</label>
+            </control>
+            <control type="label" id="32">
+                <left>70</left><width>204</width><height>56</height><aligny>center</aligny>
+                <font>font_mini</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(play)]</label>
+            </control>
+            <control type="progress" id="20">
+                <left>28</left><top>49</top><width>244</width><height>3</height>
+                <texturebg colordiffuse="33FFFFFF">plexux_white.png</texturebg>
+                <midtexture colordiffuse="FFE5A00D">plexux_white.png</midtexture>
+                <visible>!String.IsEmpty(Window.Property(auto))</visible>
+            </control>
+            <control type="button" id="10">
+                <width>300</width><height>56</height><label></label>
+                <texturefocus></texturefocus><texturenofocus></texturenofocus>
+                <onright>noop</onright><onleft>noop</onleft><onup>noop</onup><ondown>noop</ondown>
+            </control>
+        </control>
+    </controls>
+</window>

@@ -1,0 +1,30 @@
+[
+    {
+        "label": "$LOCALIZE[3]",
+        "icon": "special://skin/extras/icons/video.png",
+        "path": "library://video/",
+        "target": "videos",
+        "guid": "guid-981b3945"
+    },
+    {
+        "label": "$LOCALIZE[249]",
+        "icon": "special://skin/extras/icons/songs.png",
+        "path": "ActivateWindow(music)",
+        "target": "",
+        "guid": "guid-85e1c925"
+    },
+    {
+        "label": "$LOCALIZE[1]",
+        "icon": "special://skin/extras/icons/image.png",
+        "path": "ActivateWindow(pictures)",
+        "target": "",
+        "guid": "guid-3153ce1a"
+    },
+    {
+        "label": "$LOCALIZE[31085]",
+        "icon": "special://skin/extras/icons/livetv.png",
+        "path": "ActivateWindow(TVGuide)",
+        "target": "",
+        "guid": "guid-015cef84"
+    }
+]

@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <variable name="Label_Setting_TopMenuUpAction">
+        <value condition="Skin.String(HomeSwitcher.OnUp,options)">$LOCALIZE[33063]</value>
+        <value condition="String.IsEmpty(Skin.String(HomeSwitcher.OnUp))">$LOCALIZE[1034]</value>
+    </variable>
+
+    <variable name="Label_Setting_SideMenuLeftAction">
+        <value condition="Skin.String(HomeSwitcher.OnLeft,options)">$LOCALIZE[33063]</value>
+        <value>$LOCALIZE[1034]</value>
+    </variable>
+
+    <variable name="Home_Icon_home">
+        <value condition="!String.IsEmpty(Skin.String(HomeSwitcher.Home.Icon))">$INFO[Skin.String(HomeSwitcher.Home.Icon)]</value>
+        <value>special://skin/extras/icons/home.png</value>
+    </variable>
+    <variable name="Home_Icon_power">
+        <value condition="!String.IsEmpty(Skin.String(HomeSwitcher.Power.Icon))">$INFO[Skin.String(HomeSwitcher.Power.Icon)]</value>
+        <value>special://skin/extras/icons/power.png</value>
+    </variable>
+    <!-- Home is fixed in the menu; hub labels, icons and actions are generated from the hubs menu (home_hubs_variables.xml) -->
+    <variable name="Hub_Label_home">
+        <value>$INFO[Skin.String(HomeSwitcher.Home.Name)]</value>
+    </variable>
+    <!-- Home keeps the widget-first default focus of a hub that is not in the menu -->
+    <expression name="Exp_Hub_Enabled_Home">false</expression>
+    <variable name="Hub_Shortcut_home">
+        <value condition="!String.IsEmpty(Skin.String(HomeSwitcher.Home.Shortcut.Target))">ActivateWindow($INFO[Skin.String(HomeSwitcher.Home.Shortcut.Target)],$INFO[Skin.String(HomeSwitcher.Home.Shortcut.Path)],return)</value>
+        <value>$INFO[Skin.String(HomeSwitcher.Home.Shortcut.Path)]</value>
+    </variable>
+
+    <include name="Home_ControlList_Item">
+        <property name="enabled">true</property>
+        <definition>
+            <item>
+                <label>$PARAM[label]</label>
+                <icon>$PARAM[icon]</icon>
+                <property name="action">$PARAM[action]</property>
+                <visible>$PARAM[enabled]</visible>
+                <visible>$PARAM[mod][$PARAM[visible]]</visible>
+            </item>
+        </definition>
+    </include>
+
+    <include name="Home_ControlList_Item_MultiSearch">
+        <include content="Home_ControlList_Item">
+            <param name="label">$LOCALIZE[137]</param>
+            <param name="icon">special://skin/extras/icons/search.png</param>
+            <param name="action">SetProperty(plexux_menu,search,Home)</param>
+            <param name="enabled">[!Skin.HasSetting(HomeSwitcher.DisableSearch)]</param>
+            <param name="visible">$EXP[Exp_Hubs_Window_IsMultiSearch]</param>
+            <param name="mod">$PARAM[mod]</param>
+        </include>
+    </include>
+
+    <!-- Discover sources from TMDbHelper follow the search widgets unless they are turned off in the search hub settings -->
+    <variable name="Value_MultiSearch_Discover_Param">
+        <value condition="Skin.HasSetting(HomeSwitcher.Search.DisableDiscover)">,no_discover</value>
+    </variable>
+
+    <!-- Standard shows a results row for each content type. Combined fills source list 200 instead, with all results
+         and either each content type or each source when the selector setting is on sources -->
+    <variable name="Value_MultiSearch_Layout_Param">
+        <value condition="!Skin.HasSetting(HomeSwitcher.Search.Combined)">,mediatype_lists,no_all_list</value>
+        <value condition="Skin.HasSetting(HomeSwitcher.Search.Combined.Sources)">,source_buttons=sources</value>
+        <value>,source_buttons=content</value>
+    </variable>
+
+    <include name="Home_ControlList_Item_Home">
+        <include content="Home_ControlList_Item">
+            <param name="label">$VAR[Hub_Label_home]</param>
+            <param name="icon">$VAR[Home_Icon_home]</param>
+            <param name="action">ReplaceWindow(Home)</param>
+            <param name="enabled">true</param>
+            <param name="visible">$EXP[Exp_Hubs_Window_IsMultiSearch] | Window.IsVisible(Home)</param>
+            <param name="mod">$PARAM[mod]</param>
+        </include>
+    </include>
+
+    <include name="Home_ControlList_Items">
+        <definition>
+            <include content="Home_ControlList_Item_MultiSearch">
+                <param name="mod">$PARAM[mod]</param>
+            </include>
+            <include content="Home_ControlList_Item_Home">
+                <param name="mod">$PARAM[mod]</param>
+            </include>
+            <include content="skinvariables-hubs-controllist">
+                <param name="mod">$PARAM[mod]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Home_ControlList">
+        <control type="list" id="399">
+            <top>-2000</top>
+            <height>10</height>
+            <orientation>horizontal</orientation>
+            <itemlayout width="1" />
+            <focusedlayout width="1" />
+            <content>
+                <include content="Home_ControlList_Items">
+                    <param name="mod" />
+                </include>
+
+                <item>
+                    <property name="action">SetProperty(plexux_menu,settings,Home)</property>
+                </item>
+                <item>
+                    <property name="action">noop</property>
+                    <visible>true</visible>
+                </item>
+
+                <include content="Home_ControlList_Items">
+                    <param name="mod">!</param>
+                </include>
+            </content>
+        </control>
+    </include>
+
+    <include name="Home_Horz_Movement">
+        <onup>SetProperty(Bumper.Direction,Up,Home)</onup>
+        <onup condition="Skin.String(HomeSwitcher.OnUp,options)">ActivateWindow(1170)</onup>
+        <onup condition="String.IsEmpty(Skin.String(HomeSwitcher.OnUp))">ActivateWindow(1181)</onup>
+        <oninfo>ActivateWindow(1181)</oninfo>
+        <ondown>$VAR[Hub_Action_Down]</ondown>
+    </include>
+
+    <include name="Home_Vert_Movement">
+        <onleft>SetProperty(Bumper.Direction,Left,Home)</onleft>
+        <!-- <onleft>ActivateWindow(1180)</onleft> -->
+        <onleft condition="Skin.String(HomeSwitcher.OnLeft,options)">ActivateWindow(1170)</onleft>
+        <onleft condition="String.IsEmpty(Skin.String(HomeSwitcher.OnLeft))">ActivateWindow(1181)</onleft>
+        <oninfo>ActivateWindow(1181)</oninfo>
+
+        <!-- <onright condition="![String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">SetFocus($INFO[Window.Property(TMDBHelper.WidgetContainer)],0,absolute)</onright>
+        <onright condition="[String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Wall) | String.IsEqual(Skin.String(HomeSwitcher.$PARAM[window].Mode),Combined)]">400</onright> -->
+
+        <onright>ClearProperty(plexux_menu,Home)</onright>
+        <onright>400</onright>
+
+    </include>
+
+    <!-- Back from the multisearch menu returns to its search edit instead -->
+    <include name="Home_Movement">
+        <param name="multisearch">false</param>
+        <definition>
+            <include content="Home_Horz_Movement" condition="!Skin.HasSetting(HomeSwitcher.Vertical)">
+                <param name="window">$PARAM[window]</param>
+            </include>
+            <include content="Home_Vert_Movement" condition="Skin.HasSetting(HomeSwitcher.Vertical)">
+                <param name="window">$PARAM[window]</param>
+            </include>
+
+            <onback condition="Player.HasMedia + ![$PARAM[multisearch]]">SetProperty(FullscreenRefocus,SetFocus(300))</onback>
+            <onback condition="Player.HasMedia + ![$PARAM[multisearch]]">309</onback>
+            <onback condition="!Player.HasMedia + ![$PARAM[multisearch]]">303</onback>
+            <include content="MultiSearch_OnBack">
+                <param name="condition">$PARAM[multisearch]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Home_Control">
+        <param name="onclick_condition">true</param>
+        <param name="fade_visible">!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))</param>
+        <!-- The multisearch window opens from Home so moving to the next hub closes it through its hidden close button 109 and clicking focuses its edit -->
+        <param name="multisearch">false</param>
+        <definition>
+            <include>Home_ControlList</include>
+            <control type="button" id="300">
+                <top>-1000</top>
+                <height>10</height>
+                <texturenofocus />
+                <texturefocus />
+
+                <onleft condition="!Skin.HasSetting(HomeSwitcher.Vertical)">$INFO[Container(399).ListItem(-1).Property(action)]</onleft>
+                <onright condition="!Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]]">$INFO[Container(399).ListItem(1).Property(action)]</onright>
+                <onright condition="!Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch]">SendClick(109)</onright>
+                <onup condition="Skin.HasSetting(HomeSwitcher.Vertical) + String.IsEmpty(Window(Home).Property(plexux_menu))">$INFO[Container(399).ListItem(-1).Property(action)]</onup>
+                <onup condition="String.IsEqual(Window(Home).Property(plexux_menu),settings)">ClearProperty(plexux_menu,Home)</onup>
+                <ondown condition="String.IsEqual(Window(Home).Property(plexux_menu),search)">ClearProperty(plexux_menu,Home)</ondown>
+                <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical) + ![$PARAM[multisearch]] + String.IsEmpty(Window(Home).Property(plexux_menu))">$INFO[Container(399).ListItem(1).Property(action)]</ondown>
+                <ondown condition="Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[multisearch]">SendClick(109)</ondown>
+
+                <onfocus>SetProperty(HomeSwitcher.IsVisible,True,Home)</onfocus>
+                <onfocus condition="$PARAM[overlay]">SetProperty(InfoPanel.FullSwitch,Wall,Home)</onfocus>
+                <onfocus condition="![$PARAM[overlay]]">ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
+                <onfocus condition="$PARAM[overlay]">SetProperty(Background.ShowOverlay,True,Home)</onfocus>
+                <onfocus condition="![$PARAM[overlay]]">ClearProperty(Background.ShowOverlay,Home)</onfocus>
+                <include content="Hub_ClickActions" condition="![$PARAM[multisearch]]">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="condition">[$PARAM[onclick_condition]] + String.IsEmpty(Window(Home).Property(plexux_menu))</param>
+                </include>
+                <onclick condition="String.IsEqual(Window(Home).Property(plexux_menu),search) + System.AddonIsEnabled(plugin.video.plexkodiconnect)">NotifyAll(plexux,search)</onclick>
+                <onclick condition="String.IsEqual(Window(Home).Property(plexux_menu),search) + !System.AddonIsEnabled(plugin.video.plexkodiconnect)">RunScript(script.skinvariables,run_multisearch,tmdbhelper_container,progress_dialog$VAR[Value_MultiSearch_Layout_Param]$VAR[Value_MultiSearch_Discover_Param])</onclick>
+                <onclick condition="String.IsEqual(Window(Home).Property(plexux_menu),settings)">ActivateWindow(1170)</onclick>
+                <onfocus>ClearProperty(plexux_menu,Home)</onfocus>
+                <onclick condition="$PARAM[multisearch]">SetFocus(3001)</onclick>
+                <onclick condition="$PARAM[multisearch]">AlarmClock(reclick,Action(Select),00:00,silent)</onclick>
+
+                <include content="Home_Movement">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="multisearch">$PARAM[multisearch]</param>
+                </include>
+
+                <nested />
+            </control>
+            <control type="image">
+                <include>Home_Fade_Animation</include>
+                <visible>$PARAM[fade_visible]</visible>
+                <visible>!Skin.HasSetting(HomeSwitcher.Vertical)</visible>
+                <texture colordiffuse="main_bg_70">special://skin/extras/backgrounds/overlay/combined_topmenu.png</texture>
+                <bottom>0</bottom>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Animation">
+        <!-- <animation effect="slide" start="0,-200" end="0" time="400" delay="100" tween="cubic" easing="out">Visible</animation>
+        <animation effect="slide" end="0,-200" start="0" time="400" tween="cubic" easing="out">Hidden</animation> -->
+        <animation effect="fade" start="0" end="100" time="400" delay="200" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" end="0" start="100" time="200" tween="cubic" easing="out">Hidden</animation>
+    </include>
+    <include name="Home_Fade_Animation">
+        <animation effect="fade" start="0" end="100" time="400" tween="cubic" easing="out">Visible</animation>
+        <animation effect="fade" end="0" start="100" time="200" tween="cubic" easing="out">Hidden</animation>
+    </include>
+    <include name="Home_Slide_Animation">
+        <param name="start">0,-200</param>
+        <param name="end">0</param>
+        <param name="condition">$EXP[Exp_Hubs_SlideInfo]</param>
+        <definition>
+            <animation effect="slide" start="$PARAM[start]" end="$PARAM[end]" time="400" tween="cubic" easing="out" reversible="false" condition="$PARAM[condition]">Conditional</animation>
+            <animation effect="slide" start="$PARAM[end]" end="$PARAM[start]" delay="100" time="400" tween="cubic" easing="out" reversible="false" condition="![$PARAM[condition]]">Conditional</animation>
+        </definition>
+    </include>
+    <include name="Home_Info_Animation">
+        <animation effect="fade" start="0" end="100" time="400" delay="200" tween="cubic" easing="in">Visible</animation>
+        <!-- <animation effect="fade" end="0" start="100" time="200" tween="cubic" easing="in">Hidden</animation> -->
+    </include>
+
+    <variable name="Home_Header_Label">
+        <value condition="Skin.HasSetting(HomeSwitcher.DisableDate)">$VAR[Label_ProfileName]</value>
+        <value>$INFO[System.Date]</value>
+    </variable>
+
+    <include name="Home_Switcher_Horz">
+        <control type="image">
+            <visible>Window.IsActive(1181)</visible>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+            </include>
+            <include content="Animation_Fade_Out">
+                <param name="type">Hidden</param>
+            </include>
+            <texture colordiffuse="shadow_hard">common/white.png</texture>
+        </control>
+        <control type="group">
+            <visible>!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))</visible>
+            <include content="Animation_ConditionalFade">
+                <param name="condition">$EXP[Exp_Hubs_Window_IsMultiSearch]</param>
+            </include>
+            <include>Home_Animation</include>
+            <include content="Furniture_Header" condition="!Skin.HasSetting(HomeSwitcher.DisableHeader)">
+                <param name="label">$VAR[Home_Header_Label]</param>
+            </include>
+            <control type="group">
+                <include>Home_Group_Definition</include>
+                <control type="group">
+                    <visible>!Skin.HasSetting(HomeSwitcher.DisableSearch)</visible>
+                    <left>-20</left>
+                    <width>80</width>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture colordiffuse="main_fg_30">special://skin/extras/icons/search.png</texture>
+                        <visible>!Control.HasFocus(300)</visible>
+                    </control>
+                </control>
+                <control type="grouplist">
+                    <include>Home_Grouplist_Definition</include>
+                    <include condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">Home_Grouplist_Search_Slot</include>
+                    <include content="Home_Object">
+                        <param name="window">home</param>
+                        <param name="id">00</param>
+                        <param name="width">home_menu_item_w_home</param>
+                        <param name="item">home</param>
+                    </include>
+                    <include content="skinvariables-hubs-left">
+                        <param name="include">Home_Object</param>
+                    </include>
+                </control>
+
+                <include>Home_Switcher_Right_Buttons</include>
+            </control>
+        </control>
+    </include>
+
+    <include name="Home_Switcher_Vert">
+        <control type="image">
+            <visible>Window.IsActive(1181)</visible>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+            </include>
+            <include content="Animation_Fade_Out">
+                <param name="type">Hidden</param>
+            </include>
+            <texture colordiffuse="shadow_hard">common/white.png</texture>
+        </control>
+        <control type="group">
+            <animation effect="fade" start="100" end="0" time="200" tween="sine" easing="inout" reversible="false" condition="!String.IsEmpty(Window(Home).Property(plexux_page))">Conditional</animation>
+            <animation effect="fade" start="0" end="100" time="80" tween="sine" easing="out" reversible="false" condition="!String.IsEmpty(Window(Home).Property(plexux_page_back))">Conditional</animation>
+            <animation type="Conditional" reversible="false" condition="!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))">
+                <effect type="fade" start="0" end="100" time="400" delay="200" tween="cubic" easing="out" />
+                <effect type="slide" tween="cubic" start="0" end="100" time="400" />
+            </animation>
+            <animation type="Conditional" reversible="false" condition="String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible))">
+                <effect type="fade" end="0" start="100" time="200" tween="cubic" easing="out" />
+                <effect type="slide" tween="cubic" start="100" end="0" time="400" />
+            </animation>
+            <control type="group">
+                <control type="grouplist">
+                    <include>Home_Vert_Grouplist_Definition</include>
+                    <centerleft>0</centerleft>
+                    <width>80</width>
+                    <include content="Home_Object_VertIcon" condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">
+                        <param name="icon">special://skin/extras/icons/search.png</param>
+                        <param name="background">false</param>
+                        <param name="window">plexux-search.xml</param>
+                        <param name="label">$LOCALIZE[137]</param>
+                        <param name="entry">search</param>
+                    </include>
+                    <include content="Home_Object_VertIcon">
+                        <param name="icon">$VAR[Home_Icon_home]</param>
+                        <param name="window">home</param>
+                        <param name="label">$VAR[Hub_Label_home]</param>
+                    </include>
+                    <include content="skinvariables-hubs-all">
+                        <param name="include">Home_Object_VertIcon</param>
+                    </include>
+                    <include content="Home_Object_VertIcon">
+                        <param name="icon">special://skin/extras/icons/gear.png</param>
+                        <param name="label">$LOCALIZE[5]</param>
+                        <param name="entry">settings</param>
+                        <param name="window">1170</param>
+                        <param name="is_power">true</param>
+                    </include>
+                </control>
+            </control>
+        </control>
+    </include>
+
+    <!-- background: false only when icon is always shipped with the skin. Home icons can be chosen by the user -->
+    <include name="Home_Object_VertIcon">
+        <param name="background">true</param>
+        <param name="visible">True</param>
+        <param name="is_power">false</param>
+        <param name="label" />
+        <param name="entry">none</param>
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <height>80</height>
+                <width>80</width>
+                <control type="group">
+                    <visible>[[Window.IsVisible($PARAM[window]) + String.IsEmpty(Window(Home).Property(plexux_menu))] | String.IsEqual(Window(Home).Property(plexux_menu),$PARAM[entry])]</visible>
+                    <control type="image">
+                        <include>Texture_Circle_Highlight_H</include>
+                    </control>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="$PARAM[background]" colordiffuse="$VAR[ColorSelected]">$PARAM[icon]</texture>
+                    </control>
+                </control>
+                <control type="image">
+                    <visible>![[Window.IsVisible($PARAM[window]) + String.IsEmpty(Window(Home).Property(plexux_menu))] | String.IsEqual(Window(Home).Property(plexux_menu),$PARAM[entry])]</visible>
+                    <include>Home_Grouplist_Icon_Definition</include>
+                    <texture background="$PARAM[background]" colordiffuse="main_fg_50">$PARAM[icon]</texture>
+                </control>
+                <control type="label">
+                    <left>100</left><width>330</width><height>80</height><aligny>center</aligny>
+                    <font>font_main_bold</font><textcolor>main_fg_100</textcolor>
+                    <visible>[[Window.IsVisible($PARAM[window]) + String.IsEmpty(Window(Home).Property(plexux_menu))] | String.IsEqual(Window(Home).Property(plexux_menu),$PARAM[entry])]</visible>
+                    <label>$PARAM[label]</label>
+                </control>
+                <control type="label">
+                    <left>100</left><width>330</width><height>80</height><aligny>center</aligny>
+                    <font>font_main</font><textcolor>main_fg_50</textcolor>
+                    <visible>![[Window.IsVisible($PARAM[window]) + String.IsEmpty(Window(Home).Property(plexux_menu))] | String.IsEqual(Window(Home).Property(plexux_menu),$PARAM[entry])]</visible>
+                    <label>$PARAM[label]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Switcher_Right_Buttons">
+        <control type="grouplist">
+            <include>Home_Right_Group_Definition</include>
+            <height>80</height>
+            <centertop>50%</centertop>
+            <include content="skinvariables-hubs-right">
+                <param name="include">Home_Settings_Button</param>
+                <param name="id_prefix">31</param>
+            </include>
+            <include condition="$EXP[Exp_Hubs_Power_IsEnabled]">Home_Settings_Button</include>
+            <control type="group">
+                <width>0</width>
+            </control>
+        </control>
+    </include>
+
+    <include name="Home_Settings_Button">
+        <param name="icon">$VAR[Home_Icon_power]</param>
+        <param name="window">1170</param>
+        <param name="id">3170</param>
+        <param name="visible">true</param>
+        <definition>
+            <control type="group">
+                <width>80</width>
+                <height>80</height>
+                <visible>$PARAM[visible]</visible>
+                <include content="Home_Grouplist_Icon">
+                    <param name="id">$PARAM[id]</param>
+                    <param name="icon">$PARAM[icon]</param>
+                    <param name="window">$PARAM[window]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Keeps the bottom edge of a side submenu dialog of up to 6 rows in place by sliding it down by the rows it leaves empty -->
+    <include name="Home_Submenu_Panel_VertReposition">
+        <animation effect="slide" start="0" end="0,80" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,5)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,160" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,4)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,240" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,3)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,320" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,2)">Conditional</animation>
+        <animation effect="slide" start="0" end="0,400" condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,1)">Conditional</animation>
+    </include>
+
+    <!-- Submenu panel showing up to rows (9 or 6) list items before it scrolls -->
+    <include name="Home_Submenu_Panel">
+        <param name="right_side">false</param>
+        <param name="left">0</param>
+        <param name="top">130</param>
+        <param name="rows">9</param>
+        <definition>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <top>$PARAM[top]</top>
+                <width>560</width>
+                <include>Home_Submenu_Panel_Height_$PARAM[rows]</include>
+                <control type="group">
+                    <visible>Window.IsVisible($PARAM[window])</visible>
+                    <include>Animation_SlideIn_Dialog</include>
+                    <control type="group">
+                        <top>40</top>
+                        <include content="Home_Submenu_Panel_Rows_$PARAM[rows]">
+                            <param name="list">80$PARAM[id]</param>
+                        </include>
+                        <!-- Tooltip arrow on the top edge of the dialog, pointing up at the menu item 10 above it -->
+                        <control type="group">
+                            <include content="Dimension_Padding">
+                                <param name="pad">40</param>
+                            </include>
+                            <include content="Part_Background_Arrow" condition="!Skin.HasSetting(HomeSwitcher.Vertical) + !$PARAM[right_side]">
+                                <param name="arrow">top-left</param>
+                            </include>
+                            <include content="Part_Background_Arrow" condition="!Skin.HasSetting(HomeSwitcher.Vertical) + $PARAM[right_side]">
+                                <param name="arrow">top-right</param>
+                            </include>
+                        </control>
+                        <include content="Part_Scrollbar">
+                            <param name="id">61$PARAM[id]</param>
+                            <include content="Object_CenterRight" condition="!$PARAM[right_side]">
+                                <param name="centerright">40</param>
+                            </include>
+                            <include content="Object_CenterLeft" condition="$PARAM[right_side]">
+                                <param name="centerleft">40</param>
+                            </include>
+                            <top>60</top>
+                            <bottom>60</bottom>
+                            <onleft condition="!$PARAM[right_side]">80$PARAM[id]</onleft>
+                            <onright condition="!$PARAM[right_side]">PreviousMenu</onright>
+                            <onleft condition="$PARAM[right_side]">PreviousMenu</onleft>
+                            <onright condition="$PARAM[right_side]">80$PARAM[id]</onright>
+                        </include>
+                    </control>
+                    <include content="List_DialogSelect">
+                        <param name="id">80$PARAM[id]</param>
+                        <param name="itemlayout_include">Layout_MenuList</param>
+                        <top>100</top>
+                        <bottom>60</bottom>
+                        <left>60</left>
+                        <right>60</right>
+                        <oninfo>PreviousMenu</oninfo>
+                        <onup condition="!Skin.HasSetting(HomeSwitcher.Vertical)">PreviousMenu</onup>
+                        <ondown condition="!Skin.HasSetting(HomeSwitcher.Vertical)">noop</ondown>
+                        <onleft condition="!$PARAM[right_side]">PreviousMenu</onleft>
+                        <onright condition="!$PARAM[right_side]">61$PARAM[id]</onright>
+                        <onleft condition="$PARAM[right_side]">61$PARAM[id]</onleft>
+                        <onright condition="$PARAM[right_side]">PreviousMenu</onright>
+                        <orientation>vertical</orientation>
+                        <pagecontrol>61$PARAM[id]</pagecontrol>
+                        <content>
+                            <include>skinvariables-$PARAM[window]submenu-staticitems</include>
+                        </content>
+                    </include>
+
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Submenu_Panel_Height_9">
+        <height>880</height>
+    </include>
+
+    <include name="Home_Submenu_Panel_Height_6">
+        <height>640</height>
+    </include>
+
+    <!-- Dialog backing for each submenu item count, shortened by the rows left empty -->
+    <include name="Home_Submenu_Panel_Rows_9">
+        <definition>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsGreater(Container($PARAM[list]).NumItems,8)</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,8)</param>
+                <param name="bottom">80</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,7)</param>
+                <param name="bottom">160</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,6)</param>
+                <param name="bottom">240</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,5)</param>
+                <param name="bottom">320</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,4)</param>
+                <param name="bottom">400</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,3)</param>
+                <param name="bottom">480</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,2)</param>
+                <param name="bottom">560</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,1)</param>
+                <param name="bottom">640</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Home_Submenu_Panel_Rows_6">
+        <definition>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsGreater(Container($PARAM[list]).NumItems,5)</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,5)</param>
+                <param name="bottom">80</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,4)</param>
+                <param name="bottom">160</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,3)</param>
+                <param name="bottom">240</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,2)</param>
+                <param name="bottom">320</param>
+            </include>
+            <include content="Home_Submenu_Panel_Backing">
+                <param name="visible">Integer.IsEqual(Container($PARAM[list]).NumItems,1)</param>
+                <param name="bottom">400</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Home_Submenu_Panel_Backing">
+        <param name="bottom">0</param>
+        <definition>
+            <control type="group">
+                <include>Part_Background_Panel</include>
+                <visible>$PARAM[visible]</visible>
+                <bottom>$PARAM[bottom]</bottom>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Horizontal menu item in a slot of its generated home_menu_item_w width, with its dim label or icon and the highlight of the open hub -->
+    <!-- ABUKARIM: expanded hub - with icons and "Show the name of the open hub", the open hub's slot widens
+         to its home_menu_item_xw width and shows a pill with the icon and the full name -->
+    <include name="Home_Object">
+        <param name="use_icons">Skin.HasSetting(HomeSwitcher.EnableIcons)</param>
+        <param name="item">home</param>
+        <definition>
+            <control type="group">
+                <width>$PARAM[width]</width>
+                <visible>![Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])]</visible>
+                <control type="group">
+                    <include>Home_Object_Definition</include>
+                    <control type="label">
+                        <font>font_main_bold</font>
+                        <textcolor>main_fg_30</textcolor>
+                        <label>$VAR[Hub_Label_$PARAM[window]]</label>
+                        <left>30</left>
+                        <visible>![$PARAM[use_icons]]</visible>
+                    </control>
+                    <control type="group">
+                        <left>10</left>
+                        <width>80</width>
+                        <visible>$PARAM[use_icons]</visible>
+                        <control type="image">
+                            <include>Home_Grouplist_Icon_Definition</include>
+                            <texture background="true" colordiffuse="main_fg_30">$VAR[Home_Icon_$PARAM[window]]</texture>
+                        </control>
+                    </control>
+                </control>
+                <include content="Home_Object_Highlight">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="use_icons">$PARAM[use_icons]</param>
+                </include>
+            </control>
+            <include content="Home_Object_Expanded">
+                <param name="window">$PARAM[window]</param>
+                <param name="item">$PARAM[item]</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- ABUKARIM: expanded hub - the open hub as a pill of its icon and full name -->
+    <include name="Home_Object_Expanded">
+        <definition>
+            <control type="group">
+                <width>home_menu_item_xw_$PARAM[item]</width>
+                <visible>Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])</visible>
+                <include content="Home_Object_Expanded_Highlight">
+                    <param name="window">$PARAM[window]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Object_Expanded_Highlight">
+        <definition>
+            <control type="group">
+                <include>Home_Object_Definition</include>
+                <left>10</left>
+                <right>10</right>
+                <control type="image">
+                    <include>Texture_Menu_Highlight_H</include>
+                </control>
+                <control type="group">
+                    <width>80</width>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="true" colordiffuse="$VAR[ColorSelected]">$VAR[Home_Icon_$PARAM[window]]</texture>
+                    </control>
+                </control>
+                <control type="label">
+                    <left>70</left>
+                    <font>font_main_bold</font>
+                    <textcolor>$VAR[ColorSelected]</textcolor>
+                    <label>$VAR[Hub_Label_$PARAM[window]]</label>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Highlight filling the menu item slot while its hub is open -->
+    <include name="Home_Object_Highlight">
+        <param name="use_icons">Skin.HasSetting(HomeSwitcher.EnableIcons)</param>
+        <definition>
+            <control type="group">
+                <include>Home_Object_Definition</include>
+                <visible>Window.IsVisible($PARAM[window])</visible>
+                <control type="group">
+                    <visible>![$PARAM[use_icons]]</visible>
+                    <control type="image">
+                        <include>Texture_Menu_Highlight_H</include>
+                    </control>
+                    <control type="label">
+                        <font>font_main_bold</font>
+                        <textcolor>$VAR[ColorSelected]</textcolor>
+                        <label>$VAR[Hub_Label_$PARAM[window]]</label>
+                        <left>30</left>
+                    </control>
+                </control>
+                <control type="group">
+                    <left>10</left>
+                    <width>80</width>
+                    <visible>$PARAM[use_icons]</visible>
+                    <control type="image">
+                        <include>Texture_Circle_Highlight_H</include>
+                    </control>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="true" colordiffuse="$VAR[ColorSelected]">$VAR[Home_Icon_$PARAM[window]]</texture>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Object_Definition">
+        <top>100</top>
+        <height>80</height>
+    </include>
+
+    <!-- Submenu slot matching its menu item slot, with the panel hanging from it and the item highlight shown above the dialog shadow.
+         The generated home_submenu_left offset centres the arrow of the panel under the menu item -->
+    <include name="Home_Submenu_Slot">
+        <definition>
+            <control type="group">
+                <width>$PARAM[width]</width>
+                <visible>![Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])]</visible>  <!-- ABUKARIM: expanded hub -->
+                <include content="Home_Submenu_Panel">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                    <param name="left">home_submenu_left_$PARAM[item]</param>
+                </include>
+                <include content="Home_Object_Highlight">
+                    <param name="window">$PARAM[window]</param>
+                </include>
+            </control>
+            <control type="group">  <!-- ABUKARIM: expanded hub - same slot at its full name width -->
+                <width>home_menu_item_xw_$PARAM[item]</width>
+                <visible>Skin.HasSetting(HomeSwitcher.EnableIcons) + Skin.HasSetting(HomeSwitcher.ExpandHubLabel) + Window.IsVisible($PARAM[window])</visible>
+                <include content="Home_Submenu_Panel">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                    <param name="left">home_submenu_xleft_$PARAM[item]</param>
+                </include>
+                <include content="Home_Object_Expanded_Highlight">
+                    <param name="window">$PARAM[window]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- An empty submenu bumps in the direction its menu was left -->
+    <include name="Home_Submenu_Start">
+        <param name="direction">Up</param>
+        <definition>
+            <control type="button" id="70$PARAM[id]">
+                <texturefocus />
+                <texturenofocus />
+                <onfocus condition="!Integer.IsEqual(Container(80$PARAM[id]).NumItems,0)">SetFocus(80$PARAM[id],0,absolute)</onfocus>
+                <onfocus condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,0)">PreviousMenu</onfocus>
+                <onfocus condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,0)">SetProperty(Bumper.Direction,$PARAM[direction],Home)</onfocus>
+                <onfocus condition="Integer.IsEqual(Container(80$PARAM[id]).NumItems,0)">ActivateWindow(1180)</onfocus>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Horz_Submenu">
+        <definition>
+            <include content="Home_Submenu_Start"><param name="id">00</param></include>
+            <include content="Home_Submenu_Start"><param name="id">01</param></include>
+            <include content="Home_Submenu_Start"><param name="id">02</param></include>
+            <include content="Home_Submenu_Start"><param name="id">03</param></include>
+            <include content="Home_Submenu_Start"><param name="id">04</param></include>
+            <include content="Home_Submenu_Start"><param name="id">06</param></include>
+            <include content="Home_Submenu_Start"><param name="id">07</param></include>
+            <include content="Home_Submenu_Start"><param name="id">08</param></include>
+            <include content="Home_Submenu_Start"><param name="id">09</param></include>
+            <control type="group">
+                <include>Home_Group_Definition</include>
+                <include content="Home_Submenu_Overhang">
+                    <control type="grouplist">
+                        <include>Home_Grouplist_Definition</include>
+                        <include>Home_Submenu_Overhang_Slot</include>
+                        <include condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">Home_Grouplist_Search_Slot</include>
+                        <include content="Home_Submenu_Slot">
+                            <param name="window">home</param>
+                            <param name="id">00</param>
+                            <param name="width">home_menu_item_w_home</param>
+                            <param name="item">home</param>
+                        </include>
+                        <include content="skinvariables-hubs-left">
+                            <param name="include">Home_Submenu_Slot</param>
+                        </include>
+                    </control>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Side submenu slots in a full screen grouplist laid out like the side menu, so each slot lines up with its menu item -->
+    <include name="Home_Vert_Submenu">
+        <definition>
+            <include content="Home_Submenu_Start"><param name="id">00</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">01</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">02</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">03</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">04</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">06</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">07</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">08</param><param name="direction">Left</param></include>
+            <include content="Home_Submenu_Start"><param name="id">09</param><param name="direction">Left</param></include>
+            <control type="grouplist">
+                <include>Home_Vert_Grouplist_Definition</include>
+                <include condition="!Skin.HasSetting(HomeSwitcher.DisableSearch)">Home_Vert_Grouplist_Slot</include>
+                <include content="Home_Submenu_Vert_Slot">
+                    <param name="window">home</param>
+                    <param name="id">00</param>
+                </include>
+                <include content="skinvariables-hubs-all">
+                    <param name="include">Home_Submenu_Vert_Slot</param>
+                </include>
+                <include condition="$EXP[Exp_Hubs_Power_IsEnabled]">Home_Vert_Grouplist_Slot</include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Side menu items are 80 high, 20 apart and centred on the screen -->
+    <include name="Home_Vert_Grouplist_Definition">
+        <orientation>vertical</orientation>
+        <itemgap>20</itemgap>
+        <align>center</align>
+    </include>
+
+    <!-- Side menu slot of an item without a submenu -->
+    <include name="Home_Vert_Grouplist_Slot">
+        <control type="group">
+            <height>80</height>
+        </control>
+    </include>
+
+    <!-- Side submenu slot matching its menu item slot. In the top half of the menu the dialog hangs down from the item,
+         in the bottom half it rises from it, so its arrow points at the item from 60 inside the top or bottom of the dialog's left edge -->
+    <include name="Home_Submenu_Vert_Slot">
+        <definition>
+            <control type="group">
+                <height>80</height>
+                <include content="Home_Submenu_Vert_Hang" condition="$EXP[Exp_Home_Submenu_Arrow_Top_$PARAM[window]]">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                </include>
+                <include content="Home_Submenu_Vert_Rise" condition="![$EXP[Exp_Home_Submenu_Arrow_Top_$PARAM[window]]]">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Dialog top 20 above the slot, so the arrow 60 below it meets the middle of the item -->
+    <include name="Home_Submenu_Vert_Hang">
+        <definition>
+            <include content="Home_Submenu_Panel">
+                <param name="window">$PARAM[window]</param>
+                <param name="id">$PARAM[id]</param>
+                <param name="left">130</param>
+                <param name="top">-100</param>
+                <param name="rows">6</param>
+            </include>
+            <include content="Home_Submenu_Vert_Arrow">
+                <param name="window">$PARAM[window]</param>
+                <param name="arrow">left-top</param>
+                <top>-20</top>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Dialog bottom 20 below the slot, so the arrow 60 above it meets the middle of the item -->
+    <include name="Home_Submenu_Vert_Rise">
+        <definition>
+            <control type="group">
+                <include content="Home_Submenu_Panel_VertReposition">
+                    <param name="id">$PARAM[id]</param>
+                </include>
+                <include content="Home_Submenu_Panel">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                    <param name="left">130</param>
+                    <param name="top">-500</param>
+                    <param name="rows">6</param>
+                </include>
+            </control>
+            <include content="Home_Submenu_Vert_Arrow">
+                <param name="window">$PARAM[window]</param>
+                <param name="arrow">left-bottom</param>
+                <bottom>-20</bottom>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Arrow on the left edge of a side submenu dialog, 10 right of the menu item, in a group as tall as its square standing on the dialog's top or bottom edge.
+         It stays with the item rather than the dialog, which slides by its item count when it rises -->
+    <include name="Home_Submenu_Vert_Arrow">
+        <definition>
+            <control type="group">
+                <left>170</left>
+                <height>480</height>
+                <visible>Window.IsVisible($PARAM[window])</visible>
+                <include>Animation_SlideIn_Dialog</include>
+                <include content="Part_Background_Arrow">
+                    <param name="arrow">$PARAM[arrow]</param>
+                    <param name="edge">left</param>
+                </include>
+                <nested />
+            </control>
+        </definition>
+    </include>
+
+    <!-- The menu row moves up into the place of the header when it is hidden -->
+    <include name="Home_Group_Definition">
+        <left>view_pad</left>
+        <right>view_pad</right>
+        <include content="Object_CenterTop" condition="Skin.HasSetting(HomeSwitcher.DisableHeader)">
+            <param name="centertop">100</param>
+        </include>
+        <centertop>170</centertop>
+        <height>80</height>
+    </include>
+
+    <include name="Home_Grouplist_Icon">
+        <definition>
+            <control type="group">
+                <width>80</width>
+                <height>80</height>
+                <centertop>50%</centertop>
+                <control type="button" id="$PARAM[id]">
+                    <onclick condition="!Window.IsVisible($PARAM[window])">ReplaceWindow($PARAM[window])</onclick>
+                    <include content="Hub_ClickActions" condition="!String.IsEqual($PARAM[window],1170)">
+                        <param name="window">$PARAM[window]</param>
+                        <param name="condition">Window.IsVisible($PARAM[window])</param>
+                    </include>
+                    <include>Texture_Circle_Highlight_Focus_H</include>
+                    <texturenofocus />
+                </control>
+                <control type="group">
+                    <visible>![Window.IsVisible($PARAM[window]) + Integer.IsEqual(System.CurrentControlID,300)]</visible>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="true" colordiffuse="main_fg_30">$PARAM[icon]</texture>
+                        <visible>!Control.HasFocus($PARAM[id])</visible>
+                    </control>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="true" colordiffuse="$VAR[ColorSelected]">$PARAM[icon]</texture>
+                        <visible>Control.HasFocus($PARAM[id])</visible>
+                    </control>
+                </control>
+                <control type="group">
+                    <visible>Window.IsVisible($PARAM[window]) + Integer.IsEqual(System.CurrentControlID,300)</visible>
+                    <control type="image">
+                        <include>Texture_Circle_Highlight_H</include>
+                    </control>
+                    <control type="image">
+                        <include>Home_Grouplist_Icon_Definition</include>
+                        <texture background="true" colordiffuse="$VAR[ColorSelected]">$PARAM[icon]</texture>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Horizontal menu items and their submenu slots share one grouplist of the generated home_menu_item_w widths,
+         so each submenu slot lines up under its item. Without the search slot the items start 10 further left -->
+    <include name="Home_Grouplist_Definition">
+        <top>-100</top>
+        <include content="Object_Left" condition="Skin.HasSetting(HomeSwitcher.DisableSearch) + Skin.HasSetting(HomeSwitcher.EnableIcons)">
+            <param name="left">-20</param>
+        </include>
+        <include content="Object_Left" condition="Skin.HasSetting(HomeSwitcher.DisableSearch)">
+            <param name="left">-30</param>
+        </include>
+        <include content="Object_Left" condition="Skin.HasSetting(HomeSwitcher.EnableIcons)">
+            <param name="left">-10</param>
+        </include>
+        <left>-20</left>
+        <orientation>horizontal</orientation>
+        <height>1080</height>
+    </include>
+
+    <!-- The menu grouplists start with the 80 wide slot of the search icon -->
+    <include name="Home_Grouplist_Search_Slot">
+        <control type="group">
+            <width>80</width>
+        </control>
+    </include>
+
+    <!-- Grouplists clip to their area, so the submenu grouplists reach 160 past both sides of the menu row
+         for the submenu dialogs and their shadows to overhang the outer items. An overhang slot at the outer end keeps the items in line with the menu -->
+    <include name="Home_Submenu_Overhang">
+        <definition>
+            <control type="group">
+                <left>-160</left>
+                <right>-160</right>
+                <nested />
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Submenu_Overhang_Slot">
+        <control type="group">
+            <width>160</width>
+        </control>
+    </include>
+
+    <include name="Home_Grouplist_Icon_Definition">
+        <centerleft>50%</centerleft>
+        <centertop>50%</centertop>
+        <width>40</width>
+        <height>40</height>
+        <bordersize>icon_home_bordersize</bordersize>
+    </include>
+    <include name="Home_Right_Group_Definition">
+        <param name="width">500</param>
+        <definition>
+            <right>-40</right>
+            <align>right</align>
+            <width>$PARAM[width]</width>
+            <orientation>horizontal</orientation>
+            <itemgap>20</itemgap>
+        </definition>
+    </include>
+
+    <include name="Home_Right_Submenu_Item">
+        <definition>
+            <control type="group">
+                <width>80</width>
+                <height>1080</height>
+                <include content="Home_Submenu_Panel">
+                    <param name="window">$PARAM[window]</param>
+                    <param name="id">$PARAM[id]</param>
+                    <param name="right_side">true</param>
+                    <param name="left">-380</param>
+                </include>
+                <control type="group">
+                    <top>100</top>
+                    <width>80</width>
+                    <height>80</height>
+                    <visible>Window.IsVisible($PARAM[window])</visible>
+                    <include content="Home_Object_VertIcon">
+                        <param name="window">$PARAM[window]</param>
+                        <param name="icon">$VAR[Home_Icon_$PARAM[window]]</param>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Home_Right_Submenu">
+        <definition>
+            <control type="group">
+                <include>Home_Group_Definition</include>
+                <include content="Home_Submenu_Overhang">
+                    <control type="grouplist">
+                        <include content="Home_Right_Group_Definition">
+                            <param name="width">1220</param>
+                        </include>
+                        <top>-100</top>
+                        <height>1080</height>
+                        <include content="skinvariables-hubs-right">
+                            <param name="include">Home_Right_Submenu_Item</param>
+                        </include>
+                        <control type="group">
+                            <width>80</width>
+                            <height>1080</height>
+                            <visible>$EXP[Exp_Hubs_Power_IsEnabled]</visible>
+                        </control>
+                        <include>Home_Submenu_Overhang_Slot</include>
+                    </control>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+</includes>

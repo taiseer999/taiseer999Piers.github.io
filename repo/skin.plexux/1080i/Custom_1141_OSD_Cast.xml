@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1141">
+    <zorder>0</zorder>
+    <defaultcontrol always="true">6500</defaultcontrol>
+    <onload>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onload>
+    <onload>SetFocus(6500,0,absolute)</onload>
+    <include>Animation_OSD_Dialog_WindowChange</include>
+    <controls>
+        <control type="group">
+            <include>Animation_OSD_HideForInfoDialog</include>
+
+            <control type="group">
+                <include>OSD_Info_Dimensions</include>
+
+                <!-- Cast / Crew Selector -->
+                <control type="group">
+                    <top>-140</top>
+                    <height>40</height>
+                    <control type="group">
+                        <left>view_pad</left>
+                        <include>View_Line_Divider</include>
+                    </control>
+                    <include content="Categories_Selector">
+                        <param name="id">6500</param>
+                        <param name="altfocusid">6500</param>
+                        <centertop>0</centertop>
+                        <height>80</height>
+                        <left>40</left>
+                        <onup>PreviousMenu</onup>
+                        <ondown>6501</ondown>
+                        <content>
+                            <item>
+                                <label>$LOCALIZE[206]</label>
+                                <property name="info">cast</property>
+                            </item>
+                            <item>
+                                <label>$LOCALIZE[31050]</label>
+                                <property name="info">crew</property>
+                            </item>
+                        </content>
+                    </include>
+                </control>
+
+                <!-- Cast Icon -->
+                <include content="OSD_Info_Tray">
+                    <param name="icon">$INFO[Container(6501).ListItem.Icon]</param>
+                    <param name="role">$INFO[Container(6501).ListItem.Label]</param>
+                    <param name="name">$VAR[Label_OSD_CastMember_Appearances]</param>
+                    <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.Plot)]</param>
+                </include>
+
+                <!-- Cast List -->
+                <include content="List_Poster_Row">
+                    <param name="orientation">horizontal</param>
+                    <param name="control">fixedlist</param>
+                    <param name="id">6501</param>
+                    <param name="detailed">true</param>
+                    <content>$VAR[Path_OSD_Cast]</content>
+                    <include>OSD_List_Dimensions</include>
+
+                    <onfocus>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onfocus>
+
+                    <onup>6500</onup>
+
+                    <include>Animation_OSD_Dialog_VisibleChange</include>
+
+                    <include content="Animation_Busy_Fade">
+                        <param name="end">0</param>
+                        <param name="id">6501</param>
+                    </include>
+
+                    <onclick>SetProperty(VideoOSD.InfoDialog.Path,plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=person&amp;tmdb_id=$INFO[Container(6501).ListItem.Property(TMDb_ID)],Home)</onclick>
+                    <onclick>ActivateWindow(1193)</onclick>
+                </include>
+            </control>
+
+            <control type="group">
+                <left>view_pad</left>
+                <include>OSD_List_Dimensions</include>
+                <control type="group">
+                    <top>-80</top>
+                    <include content="Widget_Busy">
+                        <param name="label">$LOCALIZE[206]...</param>
+                        <param name="visible">Container(6501).IsUpdating</param>
+                        <param name="include">List_Poster_Row</param>
+                        <visible>Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),6501)</visible>
+                    </include>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

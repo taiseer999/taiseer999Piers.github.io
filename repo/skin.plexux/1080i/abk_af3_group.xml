@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AB Tools 5.1.0: a group of the AB Tools page as Arctic Fuse 3 opens a skin-settings group
+     (script-skinvariables-skinsettings-dialog.xml): a row per setting with its value or check mark,
+     the description of the focused row at the bottom. Lives in AF3's 1080i only (patcher);
+     resources/lib/settings_engine.py (GroupDialog) fills list 9200. -->
+<window>
+    <defaultcontrol always="true">9200</defaultcontrol>
+
+    <controls>
+
+        <include content="Settings_GroupDialog">
+            <param name="header">$INFO[Window.Property(group.title)]</param>
+            <include content="Settings_GroupDialog_Body">
+                <control type="group">
+                    <include>Size_Group_Body</include>
+                    <control type="group">
+                        <bottom>80</bottom>
+                        <control type="list" id="9200">
+                            <include>Size_Grouplist_Pad</include>
+                            <orientation>vertical</orientation>
+                            <onup>9200</onup>
+                            <ondown>9200</ondown>
+                            <onright>60</onright>
+                            <pagecontrol>60</pagecontrol>
+                            <scrolltime tween="quadratic">200</scrolltime>
+                            <itemlayout height="85">
+                                <control type="image">
+                                    <height>80</height>
+                                    <texture colordiffuse="dialog_fg_06" border="40">common/menu.png</texture>
+                                </control>
+                                <control type="group">
+                                    <left>40</left>
+                                    <right>40</right>
+                                    <height>80</height>
+                                    <control type="label">
+                                        <right>300</right>
+                                        <aligny>center</aligny>
+                                        <font>font_main</font>
+                                        <textcolor>dialog_fg_70</textcolor>
+                                        <label>$INFO[ListItem.Label]</label>
+                                    </control>
+                                    <include content="Object_ListItem_SettingValue">
+                                        <param name="textcolor">dialog_fg</param>
+                                    </include>
+                                </control>
+                            </itemlayout>
+                            <focusedlayout height="85">
+                                <control type="image">
+                                    <height>80</height>
+                                    <texture colordiffuse="dialog_fg_06" border="40">common/menu.png</texture>
+                                </control>
+                                <control type="image">
+                                    <height>80</height>
+                                    <include content="Texture_FocusStyle" />
+                                    <visible>Control.HasFocus(9200)</visible>
+                                </control>
+                                <control type="group">
+                                    <left>40</left>
+                                    <right>40</right>
+                                    <height>80</height>
+                                    <control type="label">
+                                        <right>300</right>
+                                        <aligny>center</aligny>
+                                        <font>font_main</font>
+                                        <textcolor>$VAR[ColorSelected]</textcolor>
+                                        <scroll>true</scroll>
+                                        <label>$INFO[ListItem.Label]</label>
+                                        <visible>Control.HasFocus(9200)</visible>
+                                    </control>
+                                    <control type="label">
+                                        <right>300</right>
+                                        <aligny>center</aligny>
+                                        <font>font_main</font>
+                                        <textcolor>dialog_fg_70</textcolor>
+                                        <label>$INFO[ListItem.Label]</label>
+                                        <visible>!Control.HasFocus(9200)</visible>
+                                    </control>
+                                    <control type="group">
+                                        <visible>Control.HasFocus(9200)</visible>
+                                        <include content="Object_ListItem_SettingValue">
+                                            <param name="selected">true</param>
+                                            <param name="textcolor">dialog_fg</param>
+                                        </include>
+                                    </control>
+                                    <control type="group">
+                                        <visible>!Control.HasFocus(9200)</visible>
+                                        <include content="Object_ListItem_SettingValue">
+                                            <param name="textcolor">dialog_fg</param>
+                                        </include>
+                                    </control>
+                                </control>
+                            </focusedlayout>
+                        </control>
+                        <include content="Part_Scrollbar_Max">
+                            <param name="id">60</param>
+                            <onleft>9200</onleft>
+                        </include>
+                    </control>
+                    <include content="Part_InfoText">
+                        <param name="id">6</param>
+                        <param name="label">$INFO[Container(9200).ListItem.Property(desc)]</param>
+                        <param name="left">0</param>
+                        <param name="right">0</param>
+                    </include>
+                </control>
+            </include>
+        </include>
+
+    </controls>
+
+</window>

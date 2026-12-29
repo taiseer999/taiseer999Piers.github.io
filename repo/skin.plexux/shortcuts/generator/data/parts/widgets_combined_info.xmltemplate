@@ -1,0 +1,4 @@
+<include content="Hub_Combined_Info">
+    <param name="abk_rise">[Control.HasFocus({widget_id}) + Control.IsVisible(602) + [{abk_stack_parents} false]]</param>  <!-- ABUKARIM: stacked rows -->
+    <param name="id">{widget_id}</param>
+</include>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+	<!-- ABUKARIM: only the TinyPPI OSD button is kept from the U3k mods (AB Tools patches it here) and the info-line Pillbox style -->
+	<include name="PPI_Button">
+		<!-- Button 9 -->
+		<!-- ABK_LP_STATS -->
+		<control type="button" id="6013">
+			<include>Defs_OSD_Button</include>
+			<visible>Skin.HasSetting(abk.lucentplayer)</visible>
+			<onclick>CancelAlarm(osd_timeout,true)</onclick>
+			<onclick>RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/lucent_playerinfo.py,open)</onclick>
+		</control>
+		<include content="OSD_Button_Icon_Overlay" condition="Skin.HasSetting(abk.lucentplayer)">
+			<param name="icon">abk_lp/af3/stats.png</param>
+			<param name="id">6013</param>
+			<param name="groupid">6113</param>
+			<param name="itemgap">osd_itemgap</param>
+		</include>
+		<!-- ABK_HADES -->
+		<control type="button" id="6017">
+			<include>Defs_OSD_Button</include>
+			<visible>Skin.HasSetting(abk.lucentplayer) + System.AddonIsEnabled(script.hades.ppi.ce)</visible>
+			<onclick>CancelAlarm(osd_timeout,true)</onclick>
+			<onclick>RunScript(script.hades.ppi.ce)</onclick>
+			<onclick>Close</onclick>
+		</control>
+		<include content="OSD_Button_Icon_Overlay" condition="Skin.HasSetting(abk.lucentplayer) + System.AddonIsEnabled(script.hades.ppi.ce)">
+			<param name="icon">abk_lp/af3/hades.png</param>
+			<param name="id">6017</param>
+			<param name="groupid">6117</param>
+			<param name="itemgap">osd_itemgap</param>
+		</include>
+		<control type="button" id="6009">
+			<include>Defs_OSD_Button</include>
+			<onclick>CancelAlarm(osd_timeout,true)</onclick>
+			<!-- ABK_AEON_STATS -->
+			<onclick condition="Skin.HasSetting(abk.stats.aeon) + !Skin.HasSetting(abk.lucentplayer)">RunScript(special://home/addons/plugin.program.abukarimtools/resources/lib/aeon_stats.py)</onclick>
+			<onclick condition="!Skin.HasSetting(abk.stats.aeon) | Skin.HasSetting(abk.lucentplayer)">RunScript(script.tinyppi,dialog)</onclick>
+		</control>
+		<include content="OSD_Button_Icon_Overlay">
+			<param name="icon">$VAR[ABK_LucentIcon_ppi]</param>
+			<param name="id">6009</param>
+			<param name="groupid">6109</param>
+			<param name="itemgap">osd_itemgap</param>
+		</include>
+	</include>
+	<variable name="Label_Setting_InfoLineStyle">
+		<value condition="Skin.HasSetting(Info.EnablePillboxStyle)">$LOCALIZE[31209]</value>
+		<value>$LOCALIZE[31329]</value>
+	</variable>
+
+    <include name="Info_Line_Label_Pillbox_U3k">
+        <param name="visible">true</param>
+        <param name="haspath">false</param>
+        <definition>
+            <control type="button">
+                <label fallback="$PARAM[label_fallback]">$PARAM[label]</label>
+                <texturefocus colordiffuse="main_fg_30" border="8">flags/blank-bordered.png</texturefocus>
+                <texturenofocus colordiffuse="main_fg_30" border="8">flags/blank-bordered.png</texturenofocus>
+                <haspath>$PARAM[haspath]</haspath>
+                <width>auto</width>
+                <textoffsetx>10</textoffsetx>
+                <textoffsety>0</textoffsety>
+                <aligny>center</aligny>
+                <font>font_tiny_bold</font>
+                <textcolor>main_fg_90</textcolor>
+                <focusedcolor>main_fg_90</focusedcolor>
+                <include>Dimension_Info_Line_Pillbox</include>
+                <shadowcolor>main_bg_12</shadowcolor>
+                <visible>$PARAM[visible] + Skin.HasSetting(Info.EnablePillboxStyle)</visible>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Info_StarRating_Pillbox_U3k">
+        <param name="visible">true</param>
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <visible>Skin.HasSetting(Info.EnablePillboxStyle)</visible>
+                <width>155</width>
+                <include>Dimension_Info_Line_Pillbox</include>
+                <control type="image">
+                    <texture colordiffuse="main_fg_30" border="8">flags/blank-bordered.png</texture>
+                </control>
+                <include content="Info_StarRating">
+                    <param name="colordiffuse">$PARAM[colordiffuse]_90</param>
+                    <param name="rating">$PARAM[rating]</param>
+                    <itemgap>-16</itemgap>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- ABUKARIM: dim backdrops behind the playback info (left) and the stream lists (right),
+         so the text stays readable over bright scenes. Fade in and out with their panels. -->
+    <!-- ABUKARIM: OSD panel background (AB Tools "AF3: OSD Panel Background") -->
+    <variable name="ABK_OSDPanel_Colour">
+        <value condition="!String.IsEmpty(Skin.String(abk.osdpanel.colour))">$INFO[Skin.String(abk.osdpanel.colour)]</value>
+        <value>99000000</value>
+    </variable>
+    <variable name="ABK_OSDSpeed_Colour">
+        <value condition="!String.IsEmpty(Skin.String(abk.osdspeed.colour))">$INFO[Skin.String(abk.osdspeed.colour)]</value>
+        <value>99000000</value>
+    </variable>
+    <!-- Behind an OSD_Stream_Row list: heading (top 120) + one 80px row per item + 20px margins,
+         sliding with the list (OSD_Stream_ListSlide) when it has fewer than five rows -->
+    <include name="ABK_OSD_StreamPanelBg">
+        <definition>
+            <control type="group">
+                <visible>Skin.HasSetting(abk.osdpanel)</visible>
+                <include content="OSD_Stream_ListSlide">
+                    <param name="id">$PARAM[id]</param>
+                </include>
+                <control type="image">
+                    <right>-72</right>
+                    <width>832</width>
+                    <top>100</top>
+                    <height>180</height>
+                    <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">abk_osd/panel_round.png</texture>
+                    <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,1)</visible>
+                </control>
+                <control type="image">
+                    <right>-72</right>
+                    <width>832</width>
+                    <top>100</top>
+                    <height>260</height>
+                    <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">abk_osd/panel_round.png</texture>
+                    <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,2)</visible>
+                </control>
+                <control type="image">
+                    <right>-72</right>
+                    <width>832</width>
+                    <top>100</top>
+                    <height>340</height>
+                    <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">abk_osd/panel_round.png</texture>
+                    <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,3)</visible>
+                </control>
+                <control type="image">
+                    <right>-72</right>
+                    <width>832</width>
+                    <top>100</top>
+                    <height>420</height>
+                    <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">abk_osd/panel_round.png</texture>
+                    <visible>Integer.IsEqual(Container($PARAM[id]).NumItems,4)</visible>
+                </control>
+                <control type="image">
+                    <right>-72</right>
+                    <width>832</width>
+                    <top>100</top>
+                    <height>500</height>
+                    <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">abk_osd/panel_round.png</texture>
+                    <visible>Integer.IsGreater(Container($PARAM[id]).NumItems,4)</visible>
+                </control>
+            </control>
+        </definition>
+    </include>
+    <!-- Behind a DialogSlider ruler (DialogSlider_RulerGroup: 720 x 200, baseline at 140) -->
+    <include name="ABK_OSD_SpeedBg">
+        <control type="image">
+            <left>-60</left>
+            <right>-60</right>
+            <top>40</top>
+            <height>150</height>
+            <texture border="28" colordiffuse="$VAR[ABK_OSDSpeed_Colour]">abk_osd/panel_round.png</texture>
+            <visible>Skin.HasSetting(abk.osdspeedbg)</visible>
+        </control>
+    </include>
+
+    <!-- ABUKARIM: OSD settings panel + button opacity (4.12.109) -->
+    <variable name="ABK_OSDButton_Colour">
+        <value condition="!String.IsEmpty(Skin.String(abk.osdbutton.colour))">$INFO[Skin.String(abk.osdbutton.colour)]</value>
+        <value condition="Skin.HasSetting(abk.lucent)">26FFFFFF</value>
+        <value>00FFFFFF</value>
+    </variable>
+    <include name="ABK_OSD_ButtonBack">
+        <texturenofocus colordiffuse="$VAR[ABK_OSDButton_Colour]">common/circle.png</texturenofocus>
+    </include>
+    <!-- Behind DialogSettings_OSD: heading (top 120) + five 80px rows (grouplist 5) + margins -->
+    <include name="ABK_OSD_SettingsPanelBg">
+        <control type="image">
+            <right>-72</right>
+            <width>832</width>
+            <top>100</top>
+            <height>500</height>
+            <texture border="28" colordiffuse="$VAR[ABK_OSDPanel_Colour]">abk_osd/panel_round.png</texture>
+            <visible>Skin.HasSetting(abk.osdpanel)</visible>
+        </control>
+    </include>
+
+    <include name="ABK_OSD_DimLeft">
+        <param name="width">1300</param>
+        <param name="top">0</param>
+        <param name="edge">0</param>
+        <definition>
+            <control type="image">
+                <left>$PARAM[edge]</left>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>1400</height>
+                <texture>abk_osd/grad_left.png</texture>
+                <colordiffuse>d9000000</colordiffuse>
+                <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+            </control>
+        </definition>
+    </include>
+
+    <include name="ABK_OSD_DimRight">
+        <param name="width">1150</param>
+        <param name="top">0</param>
+        <param name="edge">0</param>
+        <definition>
+            <control type="image">
+                <right>$PARAM[edge]</right>
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <height>1400</height>
+                <texture>abk_osd/grad_right.png</texture>
+                <colordiffuse>d9000000</colordiffuse>
+                <animation effect="fade" start="0" end="100" time="300">WindowOpen</animation>
+                <animation effect="fade" start="0" end="100" time="300">Visible</animation>
+                <animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+            </control>
+        </definition>
+    </include>
+
+</includes>

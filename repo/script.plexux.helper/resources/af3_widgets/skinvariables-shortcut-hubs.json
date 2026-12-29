@@ -1,0 +1,91 @@
+[
+    {
+        "label": "أفلام",
+        "icon": "special://skin/extras/icons/film.png",
+        "path": "",
+        "target": "",
+        "window": "1101",
+        "slot": "01",
+        "disabled": "",
+        "guid": "guid-085af3fc"
+    },
+    {
+        "label": "مسلسلات",
+        "icon": "special://skin/extras/icons/tv.png",
+        "path": "",
+        "target": "",
+        "window": "1102",
+        "slot": "02",
+        "disabled": "",
+        "guid": "guid-c7309d10"
+    },
+    {
+        "label": "كوري",
+        "icon": "special://skin/extras/icons/kdr.png",
+        "path": "",
+        "target": "",
+        "window": "1103",
+        "slot": "03",
+        "disabled": "",
+        "guid": "guid-4bd371ab"
+    },
+    {
+        "label": "القسم العربي",
+        "icon": "special://skin/extras/icons/world.png",
+        "path": "",
+        "target": "",
+        "window": "1109",
+        "slot": "09",
+        "disabled": "",
+        "guid": "guid-cce76171"
+    },
+    {
+        "label": "مخصص",
+        "icon": "special://skin/extras/icons/fel7.png",
+        "path": "plugin://plugin.video.aiostreams",
+        "target": "videos",
+        "window": "1104",
+        "slot": "04",
+        "disabled": "",
+        "guid": "guid-624a9205"
+    },
+    {
+        "label": "البثّ التالي",
+        "icon": "special://skin/extras/icons/calendar.png",
+        "path": "",
+        "target": "",
+        "window": "1106",
+        "slot": "06",
+        "disabled": "True",
+        "guid": "guid-52e883de"
+    },
+    {
+        "label": "البث المباشر / PVR",
+        "icon": "special://skin/extras/icons/livetv.png",
+        "path": "",
+        "target": "",
+        "window": "1107",
+        "slot": "07",
+        "disabled": "True",
+        "guid": "guid-4bf6c8f2"
+    },
+    {
+        "label": "يوتيوب",
+        "icon": "special://skin/extras/icons/youtube.png",
+        "path": "RunScript(plugin.video.youtube)",
+        "target": "",
+        "window": "1975",
+        "slot": "75",
+        "disabled": ""
+    },
+    {
+        "label": "الإضافات",
+        "icon": "special://skin/extras/icons/addon.png",
+        "path": "",
+        "target": "",
+        "window": "1108",
+        "slot": "08",
+        "disabled": "",
+        "guid": "guid-ac647ea7"
+    }
+]

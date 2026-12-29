@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- "Up Next" over the credits (resources/lib/player.py). The show's poster, not a picture of the next episode: that
+     could give something away. The next episode starts when the orange line is full or on OK;
+     "Skip credits" jumps over the credits; Back keeps watching them. -->
+<window>
+    <defaultcontrol always="true">10</defaultcontrol>
+    <animation effect="fade" start="0" end="100" time="350" tween="sine" easing="out">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="220" tween="sine" easing="in">WindowClose</animation>
+    <controls>
+        <control type="image">
+            <left>720</left><top>405</top><width>1200</width><height>675</height>
+            <texture>plexux_shade_corner.png</texture>
+        </control>
+        <!-- bright credits: the same shade once more, closer to the card -->
+        <control type="image">
+            <left>860</left><top>560</top><width>1060</width><height>520</height>
+            <texture>plexux_shade_corner.png</texture>
+        </control>
+        <control type="group">
+            <right>80</right><bottom>70</bottom><width>820</width><height>240</height>
+            <animation effect="slide" start="0,40" end="0,0" time="420" tween="cubic" easing="out">WindowOpen</animation>
+            <control type="image">
+                <left>0</left><top>0</top><width>160</width><height>240</height>
+                <aspectratio scalediffuse="false">scale</aspectratio>
+                <texture diffuse="plexux_mask_poster.png">$INFO[Window.Property(poster)]</texture>
+            </control>
+            <control type="label">
+                <left>196</left><top>8</top><width>624</width><height>34</height><aligny>center</aligny>
+                <font>font_tiny_bold</font><textcolor>E6FFFFFF</textcolor><label>$INFO[Window.Property(heading)]$INFO[Window.Property(left),  ·  , s]</label>
+            </control>
+            <control type="label">
+                <left>196</left><top>46</top><width>624</width><height>52</height><aligny>center</aligny>
+                <font>font_head_bold</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(title)]</label>
+            </control>
+            <control type="label">
+                <left>196</left><top>100</top><width>624</width><height>40</height><aligny>center</aligny>
+                <font>font_mini</font><textcolor>B3FFFFFF</textcolor><label>$INFO[Window.Property(sub)]</label>
+            </control>
+
+            <!-- the time left: a thin line, so the buttons stay calm -->
+            <control type="progress" id="20">
+                <left>196</left><top>156</top><width>560</width><height>3</height>
+                <texturebg colordiffuse="33FFFFFF">plexux_white.png</texturebg>
+                <midtexture colordiffuse="FFE5A00D">plexux_white.png</midtexture>
+                <visible>!String.IsEmpty(Window.Property(auto))</visible>
+            </control>
+            <control type="grouplist" id="9">
+                <left>196</left><top>184</top><width>624</width><height>56</height>
+                <orientation>horizontal</orientation><itemgap>14</itemgap>
+                <control type="button" id="10">
+                    <width max="420">auto</width><height>56</height>
+                    <font>font_mini</font><align>left</align><aligny>center</aligny><textoffsetx>30</textoffsetx>
+                    <textcolor>FFFFFFFF</textcolor><focusedcolor>FF14141C</focusedcolor>
+                    <texturefocus border="28">plexux_pill.png</texturefocus>
+                    <texturenofocus border="28">plexux_glass.png</texturenofocus>
+                    <label>$INFO[Window.Property(play)]</label>
+                    <onleft>noop</onleft><onright>11</onright><onup>noop</onup><ondown>noop</ondown>
+                </control>
+                <control type="button" id="11">
+                    <width max="420">auto</width><height>56</height>
+                    <font>font_mini</font><align>left</align><aligny>center</aligny><textoffsetx>30</textoffsetx>
+                    <textcolor>FFFFFFFF</textcolor><focusedcolor>FF14141C</focusedcolor>
+                    <texturefocus border="28">plexux_pill.png</texturefocus>
+                    <texturenofocus border="28">plexux_glass.png</texturenofocus>
+                    <label>$INFO[Window.Property(skip)]</label>
+                    <onleft>10</onleft><onright>noop</onright><onup>noop</onup><ondown>noop</ondown>
+                </control>
+            </control>
+        </control>
+    </controls>
+</window>

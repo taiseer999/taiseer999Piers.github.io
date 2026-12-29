@@ -1,0 +1,89 @@
+[
+    {
+        "icon": "flags/monochrome/ratings/imdb.png",
+        "label": "IMDb",
+        "path": "IMDb_Rating",
+        "target": "",
+        "guid": "guid-069cdd1f"
+    },
+    {
+        "icon": "flags/monochrome/ratings/trakt.png",
+        "label": "Trakt",
+        "path": "Trakt_Rating",
+        "target": "",
+        "guid": "guid-41ec26e2"
+    },
+    {
+        "icon": "flags/monochrome/ratings/metacritic.png",
+        "label": "Metacritic",
+        "path": "MetaCritic_Rating",
+        "target": "",
+        "guid": "guid-4636fb71"
+    },
+    {
+        "icon": "flags/monochrome/ratings/oscars.png",
+        "label": "$LOCALIZE[31064]",
+        "path": "Oscar_Wins",
+        "target": "",
+        "guid": "guid-4c4adca8"
+    },
+    {
+        "icon": "flags/monochrome/ratings/tmdb.png",
+        "label": "TMDb",
+        "path": "TMDb_Rating",
+        "target": "",
+        "guid": "guid-40ae3aeb",
+        "disabled": ""
+    },
+    {
+        "icon": "flags/monochrome/ratings/rtfresh.png",
+        "label": "Rotten Tomatoes $LOCALIZE[31030]",
+        "path": "RottenTomatoes_Rating",
+        "target": "",
+        "guid": "guid-bc8ecce3",
+        "disabled": ""
+    },
+    {
+        "icon": "flags/monochrome/ratings/popcorn.png",
+        "label": "Rotten Tomatoes $LOCALIZE[31813]",
+        "path": "RottenTomatoes_UserMeter",
+        "target": "",
+        "guid": "guid-fd7e489a",
+        "disabled": ""
+    },
+    {
+        "icon": "flags/monochrome/ratings/mdblist.png",
+        "label": "MDBList",
+        "path": "MDBList_Rating",
+        "target": "",
+        "guid": "guid-75846e7f"
+    },
+    {
+        "icon": "flags/monochrome/ratings/letterboxd.png",
+        "label": "Letterboxd",
+        "path": "Letterboxd_Rating",
+        "target": "",
+        "guid": "guid-12888781"
+    },
+    {
+        "icon": "flags/monochrome/ratings/mal.png",
+        "label": "MyAnimeList",
+        "path": "MyAnimeList_Rating",
+        "target": "",
+        "guid": "guid-46c64acd"
+    },
+    {
+        "icon": "flags/monochrome/ratings/kodi.png",
+        "label": "Kodi",
+        "path": "Rating",
+        "target": "infolabel",
+        "guid": "guid-8ddbe498"
+    },
+    {
+        "icon": "flags/monochrome/ratings/user.png",
+        "label": "$LOCALIZE[31061]",
+        "path": "UserRating",
+        "target": "infolabel",
+        "guid": "guid-467e9378"
+    }
+]

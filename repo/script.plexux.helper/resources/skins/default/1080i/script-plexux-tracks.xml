@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plex-like track picker over the playback controls (resources/lib/tracks.py): one short list of the audio or
+     subtitle tracks, the current one ticked, OK switches. Python places the group above its button and sizes it. -->
+<window>
+    <defaultcontrol always="true">50</defaultcontrol>
+    <animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="120">WindowClose</animation>
+    <controls>
+        <control type="group" id="100">
+            <left>1280</left><top>500</top><width>544</width><height>420</height>
+            <control type="image" id="101">
+                <width>544</width><height>420</height>
+                <texture border="32" colordiffuse="F2141414">plexux_round.png</texture>
+            </control>
+            <control type="label">
+                <left>28</left><top>16</top><width>488</width><height>44</height><aligny>center</aligny>
+                <font>font_tiny_bold</font><textcolor>FFE5A00D</textcolor><label>$INFO[Window.Property(heading)]</label>
+            </control>
+            <control type="list" id="50">
+                <left>12</left><top>66</top><width>520</width><height>340</height>
+                <orientation>vertical</orientation><scrolltime>150</scrolltime>
+                <onleft>noop</onleft><onright>noop</onright>
+                <itemlayout width="520" height="60">
+                    <control type="label">
+                        <left>16</left><top>0</top><width>40</width><height>60</height><aligny>center</aligny>
+                        <font>font_tiny_iconic</font><textcolor>FFE5A00D</textcolor><label>&#xf00c;</label>
+                        <visible>ListItem.Property(active)</visible>
+                    </control>
+                    <control type="label">
+                        <left>60</left><top>0</top><width>260</width><height>60</height><aligny>center</aligny>
+                        <font>font_mini</font><textcolor>E6FFFFFF</textcolor><label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <right>16</right><top>0</top><width>200</width><height>60</height><aligny>center</aligny><align>right</align>
+                        <font>font_tiny</font><textcolor>99FFFFFF</textcolor><label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="520" height="60">
+                    <control type="image">
+                        <texture border="24" colordiffuse="FFFFFFFF">plexux_round.png</texture>
+                        <visible>Control.HasFocus(50)</visible>
+                    </control>
+                    <control type="label">
+                        <left>16</left><top>0</top><width>40</width><height>60</height><aligny>center</aligny>
+                        <font>font_tiny_iconic</font><textcolor>FF000000</textcolor><label>&#xf00c;</label>
+                        <visible>ListItem.Property(active)</visible>
+                    </control>
+                    <control type="label">
+                        <left>60</left><top>0</top><width>260</width><height>60</height><aligny>center</aligny>
+                        <font>font_mini_bold</font><textcolor>FF000000</textcolor><label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <right>16</right><top>0</top><width>200</width><height>60</height><aligny>center</aligny><align>right</align>
+                        <font>font_tiny</font><textcolor>B3000000</textcolor><label>$INFO[ListItem.Label2]</label>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

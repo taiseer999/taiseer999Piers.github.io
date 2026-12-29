@@ -1,0 +1,45 @@
+[
+    {
+        "label": "إعدادات المظهر",
+        "path": "ActivateWindow(skinsettings)",
+        "icon": "special://skin/extras/icons/paintbrush.png",
+        "target": "",
+        "guid": "guid-aebceaab",
+        "disabled": ""
+    },
+    {
+        "label": "$LOCALIZE[31364]",
+        "path": "ReloadSkin",
+        "icon": "special://skin/extras/icons/rotate.png",
+        "target": "",
+        "guid": "guid-a23154b0"
+    },
+    {
+        "label": "$LOCALIZE[7]",
+        "path": "ActivateWindow(filemanager)",
+        "icon": "special://skin/extras/icons/filebox.png",
+        "target": "",
+        "guid": "guid-4a37b1d3"
+    },
+    {
+        "label": "$LOCALIZE[1036]",
+        "icon": "special://skin/extras/icons/favourites.png",
+        "path": "ActivateWindow(1160)",
+        "target": "",
+        "guid": "guid-37a73973"
+    },
+    {
+        "label": "$LOCALIZE[10507] TMDb Helper",
+        "path": "RunPlugin(plugin://plugin.video.themoviedb.helper/?info=dir_settings)",
+        "icon": "special://skin/extras/icons/tmdb.png",
+        "target": "",
+        "guid": "guid-f7767dcf"
+    },
+    {
+        "label": "تحديث جميع الإضافات إجبارياً",
+        "path": "RunPlugin(plugin://plugin.program.ABUKARIMwizard/?url=&mode=225&name=%5BB%5D%5BCOLOR+snow%5D%D9%81%D8%B1%D8%B6+%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB+%D8%AC%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%5B%2FCOLOR%5D%5B%2FB%5D&icon=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.ABUKARIMwizard%2Fresources%2Ficon.png&fanart=special%3A%2F%2Fhome%2Faddons%2Fplugin.program.ABUKARIMwizard%2Fresources%2Ffanart.jpg&description=%5BCOLOR+snow%5D%5BB%5D%5BCOLOR+snow%5D%D9%81%D8%B1%D8%B6+%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB+%D8%AC%D9%85%D9%8A%D8%B9+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%5B%2FCOLOR%5D%5B%2FB%5D%5B%2FCOLOR%5D&name2=&version=&kodi=)",
+        "icon": "special://skin/extras/icons/addon.png",
+        "target": "",
+        "guid": "guid-ad1eda0d"
+    }
+]

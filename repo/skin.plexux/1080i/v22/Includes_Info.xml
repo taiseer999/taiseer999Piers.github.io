@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <!-- ABUKARIM: Info_Line_Caption_MPAA lives in v22/Includes_Maps_MPAA.xml (USA rating with its age on every region) -->
+    <include name="Info_Plot_TextBox">
+        <param name="aligny">top</param>
+        <param name="plotfont">font_main_plot</param>  <!-- ABUKARIM: plot font (default) -->
+        <definition>
+            <control type="textbox">
+                <top>$PARAM[top]</top>
+                <width>$PARAM[width]</width>
+                <textcolor>$PARAM[colordiffuse]_70</textcolor>
+                <label>$PARAM[label]</label>
+                <height>$PARAM[height]</height>
+                <left>40</left>
+                <font>$PARAM[plotfont]</font>  <!-- ABUKARIM: plot font (textbox) -->
+                <nested />
+            </control>
+        </definition>
+    </include>
+
+</includes>

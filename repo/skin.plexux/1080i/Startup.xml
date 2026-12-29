@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <previouswindow>Home</previouswindow>
+    <onload condition="!Skin.HasSetting(PlexUX.AB.Defaults)">Skin.SetBool(abk.lucentplayer)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.AB.Defaults)">Skin.Reset(abk.moonriseplayer)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.AB.Defaults)">Skin.Reset(abk.defaultosd)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.AB.Defaults)">Skin.Reset(OSD.AutoOnPause)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.AB.Defaults)">Skin.SetBool(PlexUX.AB.Defaults)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1975.Type))">Skin.SetString(HomeSwitcher.1975.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1975.Mode))">Skin.SetString(HomeSwitcher.1975.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(Startup.Scene))">SetProperty(Startup.Scene,$VAR[Value_StartUp_InitialScene],Home)</onload>
+    <onload>Skin.SetString(Startup.LastScene,$INFO[Window(Home).Property(Startup.Scene)])</onload>
+    <onload condition="Skin.HasSetting(SkinUserLogin.StartupLoginScreen) + !Skin.HasSetting(SkinUserLogin.Disabled) + String.IsEmpty(Window(Home).Property(StartupReplaceWindow))">SetProperty(StartupReplaceWindow,1195,Home)</onload>
+    <onload>SetProperty(SplashIsVisible,True,1198)</onload>
+    <onload>AlarmClock(SplashTimeOut,noop,00:59,silent)</onload>
+    <onload>SetProperty(InitStatus,$LOCALIZE[31145],1198)</onload>
+    <onload condition="$EXP[Exp_SkinUser_AutoLoginPending] + String.IsEmpty(Window(Home).Property(StartupReplaceWindow))">SetProperty(StartupReplaceWindow,1195,Home)</onload>
+    <onload condition="$EXP[Exp_SkinUser_AutoLoginPending] + String.IsEmpty(Window(Home).Property(StartupReplaceWindow))">SetProperty(SkinUserLogin.AutoLogin,True,Home)</onload>
+
+    <include>Action_ButtonMenu_Onload</include>
+
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(HomeSwitcher.Vertical)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(HomeSwitcher.DisableFirstWidgetFocus)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(Header.DisableWeather)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(Background.DisableVideo)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(TMDbHelper.EnableBlur)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(TMDbHelper.EnableCrop)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(TMDbHelper.EnableData)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(Widgets.DisableNoResultsItem)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetString(Background.DialogImage,Adaptive)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetString(Background.Image,special://skin/extras/backgrounds/blur/purple_blur.jpg)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(SkinUserLogin.Disabled)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(Hub.Home.DisableSubmenu)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(Options.DisableBottomTray)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetString(Skin.FlixArt.Size,ExtraLarge)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetString(Generic.Style,orbit)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetString(OSD_Timeout,5)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(DefaultConfig.InitDone)</onload>
+    <onload condition="!Skin.HasSetting(PlexUX.Defaults) + !Skin.HasSetting(DefaultConfig.InitDone)">Skin.SetBool(PlexUX.Defaults)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Home.Type))">Skin.SetString(HomeSwitcher.Home.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Home.Name))">Skin.SetString(HomeSwitcher.Home.Name,$LOCALIZE[10000])</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1101.Type))">Skin.SetString(HomeSwitcher.1101.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1102.Type))">Skin.SetString(HomeSwitcher.1102.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1103.Type))">Skin.SetString(HomeSwitcher.1103.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1104.Type))">Skin.SetString(HomeSwitcher.1104.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1106.Type))">Skin.SetString(HomeSwitcher.1106.Type,NextAired)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1107.Type))">Skin.SetString(HomeSwitcher.1107.Type,LiveTV)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1108.Type))">Skin.SetString(HomeSwitcher.1108.Type,Addons)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1109.Type))">Skin.SetString(HomeSwitcher.1109.Type,Custom)</onload>
+    <onload condition="String.IsEmpty(Skin.String(Generic.Style))">Skin.SetString(Generic.Style,orbit)</onload>
+    <onload>Skin.SetBool(TMDbHelper.UseLocalWidgetContainer)</onload>
+    <onload>Skin.SetBool(TMDbHelper.DisableExtendedProperties)</onload>
+    <onload>Skin.SetBool(TMDbHelper.EnableCurrentWindowImages)</onload>
+    <onload>Skin.SetBool(TMDbHelper.DirectCallAuto)</onload>
+    <onload>Skin.Reset(TMDbHelper.MonitorContainer)</onload>
+    <onload>Skin.Reset(TMDbHelper.DisableArtwork)</onload>
+    <onload>Skin.SetString(TMDbHelper.Corner.Radius,20)</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.00,$NUMBER[0])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.01,$NUMBER[1])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.02,$NUMBER[2])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.03,$NUMBER[3])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.04,$NUMBER[4])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.05,$NUMBER[5])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.06,$NUMBER[6])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.07,$NUMBER[7])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.08,$NUMBER[8])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.09,$NUMBER[9])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.10,$NUMBER[10])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.11,$NUMBER[11])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.12,$NUMBER[12])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.13,$NUMBER[13])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.14,$NUMBER[14])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.15,$NUMBER[15])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.16,$NUMBER[16])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.17,$NUMBER[17])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.18,$NUMBER[18])</onload>
+    <onload>Skin.SetString(SkinConstant.Numeric.19,$NUMBER[19])</onload>
+    <onload condition="String.IsEmpty(Skin.String(Navigation.OnBack))">Skin.SetString(Navigation.OnBack,Parent)</onload>
+    <onload condition="String.IsEmpty(Skin.String(DialogInfo.Movies.Item01))">Skin.SetString(DialogInfo.Movies.Item01,Trailer)</onload>
+    <onload condition="String.IsEmpty(Skin.String(DialogInfo.Movies.Item02))">Skin.SetString(DialogInfo.Movies.Item02,Trakt)</onload>
+    <onload condition="String.IsEmpty(Skin.String(DialogInfo.Movies.Item03))">Skin.SetString(DialogInfo.Movies.Item03,Wikipedia)</onload>
+    <onload condition="String.IsEmpty(Skin.String(DialogInfo.Others.Item01))">Skin.SetString(DialogInfo.Others.Item01,Trailer)</onload>
+    <onload condition="String.IsEmpty(Skin.String(DialogInfo.Others.Item02))">Skin.SetString(DialogInfo.Others.Item02,Trakt)</onload>
+    <onload condition="String.IsEmpty(Skin.String(DialogInfo.Others.Item03))">Skin.SetString(DialogInfo.Others.Item03,Wikipedia)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Home.Mode))">Skin.SetString(HomeSwitcher.Home.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1101.Mode))">Skin.SetString(HomeSwitcher.1101.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1102.Mode))">Skin.SetString(HomeSwitcher.1102.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1103.Mode))">Skin.SetString(HomeSwitcher.1103.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1104.Mode))">Skin.SetString(HomeSwitcher.1104.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1106.Mode))">Skin.SetString(HomeSwitcher.1106.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1107.Mode))">Skin.SetString(HomeSwitcher.1107.Mode,Wall)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1108.Mode))">Skin.SetString(HomeSwitcher.1108.Mode,Wall)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.1109.Mode))">Skin.SetString(HomeSwitcher.1109.Mode,Standard)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Movie))">Skin.SetString(HomeSwitcher.Search.Style.Movie,Poster)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Set))">Skin.SetString(HomeSwitcher.Search.Style.Set,Poster)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.TVShow))">Skin.SetString(HomeSwitcher.Search.Style.TVShow,Poster)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Season))">Skin.SetString(HomeSwitcher.Search.Style.Season,Poster)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Episode))">Skin.SetString(HomeSwitcher.Search.Style.Episode,Landscape)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.MusicVideo))">Skin.SetString(HomeSwitcher.Search.Style.MusicVideo,Landscape)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Artist))">Skin.SetString(HomeSwitcher.Search.Style.Artist,Square)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Album))">Skin.SetString(HomeSwitcher.Search.Style.Album,Square)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Song))">Skin.SetString(HomeSwitcher.Search.Style.Song,Square)</onload>
+    <onload condition="String.IsEmpty(Skin.String(HomeSwitcher.Search.Style.Default))">Skin.SetString(HomeSwitcher.Search.Style.Default,Square)</onload>
+    <onload condition="Skin.HasSetting(TMDbHelper.Service)">Skin.SetBool(TMDbHelper.EnableData)</onload>
+    <onload>SetProperty(ReloadDone,1,Home)</onload>
+    <onload>AlarmClock(SplashTimeOut,noop,00:12,silent)</onload>
+    <onload condition="Skin.HasSetting(Gradient.Enabled)">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-gradient.json,use_rules=True,startup=true)</onload>
+    <onload condition="[[Skin.HasSetting(SkinUserLogin.StartupLoginScreen) + !Skin.HasSetting(SkinUserLogin.Disabled)] | $EXP[Exp_SkinUser_AutoLoginPending]]">ReplaceWindow(1195)</onload>
+    <onload condition="![[Skin.HasSetting(SkinUserLogin.StartupLoginScreen) + !Skin.HasSetting(SkinUserLogin.Disabled)] | $EXP[Exp_SkinUser_AutoLoginPending]] + !Window.IsVisible(LoginScreen.xml)">ReplaceWindow($INFO[System.StartupWindow])</onload>
+
+    <onunload>ClearProperty(StartupReplaceWindow,Home)</onunload>
+</window>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The episode that runs and the ones after it, over the running video (resources/lib/upcoming.py).
+     OK starts one, Back returns to the video, Up to the controls. -->
+<window>
+    <defaultcontrol always="true">50</defaultcontrol>
+    <animation effect="fade" start="0" end="100" time="250" tween="sine" easing="out">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="200" tween="sine" easing="in">WindowClose</animation>
+    <controls>
+        <control type="image">
+            <left>0</left><top>400</top><width>1920</width><height>680</height>
+            <texture colordiffuse="F2000000">plexux_shade_v.png</texture>
+        </control>
+        <control type="image">
+            <left>0</left><top>520</top><width>1920</width><height>560</height>
+            <texture colordiffuse="CC000000">plexux_shade_v.png</texture>
+        </control>
+        <control type="group">
+            <animation effect="slide" start="0,60" end="0,0" time="380" tween="cubic" easing="out">WindowOpen</animation>
+            <control type="grouplist">
+                <left>94</left><top>668</top><width>1732</width><height>56</height>
+                <orientation>horizontal</orientation><itemgap>28</itemgap>
+                <control type="label">
+                    <width>auto</width><height>56</height><aligny>center</aligny>
+                    <font>font_head_bold</font><textcolor>FFFFFFFF</textcolor><label>$INFO[Window.Property(heading)]</label>
+                </control>
+                <control type="label">
+                    <width max="1200">auto</width><height>56</height><aligny>center</aligny>
+                    <font>font_mini</font><textcolor>B3FFFFFF</textcolor><label>$INFO[Window.Property(left)]</label>
+                </control>
+            </control>
+            <control type="list" id="50">
+                <left>80</left><top>740</top><width>1840</width><height>290</height>
+                <orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">260</scrolltime>
+                <onup>noop</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>
+                <itemlayout width="360" height="290">
+                    <control type="image">
+                        <left>10</left><top>10</top><width>340</width><height>190</height>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <texture background="true" diffuse="plexux_mask_wide.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <control type="group">
+                        <left>300</left><top>20</top><width>38</width><height>38</height>
+                        <visible>!String.IsEmpty(ListItem.Property(watched))</visible>
+                        <control type="image"><texture colordiffuse="B3000000">plexux_circle.png</texture></control>
+                        <control type="label">
+                            <width>38</width><height>38</height><align>center</align><aligny>center</aligny>
+                            <font>font_itsy_iconic</font><textcolor>FFFFFFFF</textcolor><label>&#xf00c;</label>
+                        </control>
+                    </control>
+                    <control type="progress">
+                        <left>24</left><top>180</top><width>312</width><height>6</height>
+                        <texturebg border="3,0,3,0" colordiffuse="66FFFFFF">plexux_bar.png</texturebg>
+                        <midtexture border="3,0,3,0" colordiffuse="FFE5A00D">plexux_bar.png</midtexture>
+                        <info>ListItem.PercentPlayed</info>
+                        <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                    </control>
+                    <control type="label">
+                        <left>14</left><top>210</top><width>332</width><height>36</height><aligny>center</aligny>
+                        <font>font_mini</font><textcolor>CCFFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                    </control>
+                    <control type="label">
+                        <left>14</left><top>244</top><width>332</width><height>32</height><aligny>center</aligny>
+                        <font>font_tiny</font><textcolor>FFE5A00D</textcolor><label>$INFO[ListItem.Property(meta)]</label>
+                        <visible>!String.IsEmpty(ListItem.Property(now))</visible>
+                    </control>
+                    <control type="label">
+                        <left>14</left><top>244</top><width>332</width><height>32</height><aligny>center</aligny>
+                        <font>font_tiny</font><textcolor>99FFFFFF</textcolor><label>$INFO[ListItem.Property(meta)]</label>
+                        <visible>String.IsEmpty(ListItem.Property(now))</visible>
+                    </control>
+                </itemlayout>
+                <focusedlayout width="360" height="290">
+                    <control type="image">
+                        <left>6</left><top>6</top><width>348</width><height>198</height>
+                        <aspectratio>stretch</aspectratio>
+                        <texture colordiffuse="FFE5A00D" border="20">plexux_round.png</texture>
+                    </control>
+                    <control type="image">
+                        <left>10</left><top>10</top><width>340</width><height>190</height>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <texture background="true" diffuse="plexux_mask_wide.png">$INFO[ListItem.Art(thumb)]</texture>
+                    </control>
+                    <control type="group">
+                        <left>300</left><top>20</top><width>38</width><height>38</height>
+                        <visible>!String.IsEmpty(ListItem.Property(watched))</visible>
+                        <control type="image"><texture colordiffuse="B3000000">plexux_circle.png</texture></control>
+                        <control type="label">
+                            <width>38</width><height>38</height><align>center</align><aligny>center</aligny>
+                            <font>font_itsy_iconic</font><textcolor>FFFFFFFF</textcolor><label>&#xf00c;</label>
+                        </control>
+                    </control>
+                    <control type="progress">
+                        <left>24</left><top>180</top><width>312</width><height>6</height>
+                        <texturebg border="3,0,3,0" colordiffuse="66FFFFFF">plexux_bar.png</texturebg>
+                        <midtexture border="3,0,3,0" colordiffuse="FFE5A00D">plexux_bar.png</midtexture>
+                        <info>ListItem.PercentPlayed</info>
+                        <visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+                    </control>
+                    <control type="label">
+                        <left>14</left><top>210</top><width>332</width><height>36</height><aligny>center</aligny>
+                        <font>font_mini_bold</font><textcolor>FFFFFFFF</textcolor>
+                        <label>$INFO[ListItem.Label]</label><scroll>true</scroll>
+                    </control>
+                    <control type="label">
+                        <left>14</left><top>244</top><width>332</width><height>32</height><aligny>center</aligny>
+                        <font>font_tiny</font><textcolor>FFE5A00D</textcolor><label>$INFO[ListItem.Property(meta)]</label>
+                        <visible>!String.IsEmpty(ListItem.Property(now))</visible>
+                    </control>
+                    <control type="label">
+                        <left>14</left><top>244</top><width>332</width><height>32</height><aligny>center</aligny>
+                        <font>font_tiny</font><textcolor>99FFFFFF</textcolor><label>$INFO[ListItem.Property(meta)]</label>
+                        <visible>String.IsEmpty(ListItem.Property(now))</visible>
+                    </control>
+                </focusedlayout>
+            </control>
+        </control>
+    </controls>
+</window>

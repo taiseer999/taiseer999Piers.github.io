@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- abk-tabs hub window -->
+<window type="window" id="1976">
+    <include>skinvariables-1976widgets-standard-onunload</include>
+    <include content="Hub_Onload">
+        <param name="window_id">1976</param>
+    </include>
+    <controls>
+        <include>Info_Meta_Ratings_Counters</include>
+        <include content="Hub_Configurable_Window">
+            <param name="window">1976</param>
+        </include>
+    </controls>
+</window>

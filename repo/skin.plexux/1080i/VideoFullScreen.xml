@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+    <include condition="Skin.HasSetting(abk.moonriseplayer)">ABK_MR_FullScreen_Window</include>
+    <onload>ClearProperty(OSDRelaunchFullscreen,Home)</onload>
+    <controls>
+        <include condition="Skin.HasSetting(abk.moonriseplayer)">ABK_MR_FullScreen</include>  <!-- ABK_MR_PRELOAD -->
+        <include condition="Skin.HasSetting(abk.lucentplayer)">ABK_LP_FullScreen</include>  <!-- ABK_LP -->
+        <control type="grouplist" id="0">
+            <orientation>vertical</orientation>
+            <centertop>100</centertop>
+            <height>120</height>
+            <left>80</left>
+            <include content="Overlay_InfoLabel">
+                <param name="id">10</param>
+                <textcolor>main_fg_100</textcolor>
+                <textoffsetx>10</textoffsetx>
+                <font>font_mini</font>
+            </include>
+            <include content="Overlay_InfoLabel">
+                <param name="id">11</param>
+                <textcolor>main_fg_100</textcolor>
+                <textoffsetx>10</textoffsetx>
+                <font>font_mini</font>
+            </include>
+            <include content="Overlay_InfoLabel">
+                <param name="id">12</param>
+                <textcolor>main_fg_100</textcolor>
+                <textoffsetx>10</textoffsetx>
+                <font>font_mini</font>
+            </include>
+        </control>
+    </controls>
+</window>

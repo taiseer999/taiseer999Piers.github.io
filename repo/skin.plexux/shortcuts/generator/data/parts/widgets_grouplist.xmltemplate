@@ -1,0 +1,7 @@
+<include content="Hub_Widgets_Grouplist">
+    <param name="abk_stackrise">[{abk_stack_parents} false]</param>  <!-- ABUKARIM: stacked rows -->
+    <param name="widgetconstants_affix">{grouplist_constants_affix}</param>
+    {top_widgets}
+    {all_widgets}
+    {end_widgets}
+</include>
