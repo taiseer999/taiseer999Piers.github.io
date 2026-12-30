@@ -12,6 +12,7 @@ import re
 
 import capture
 import picturefacts
+import sidedata22
 import tongues
 from picturefacts import _number
 from scopes import Words
@@ -29,7 +30,8 @@ ELSEWHERE = (  # what Kodi calls some of them there
     "audiobedobjects", "audiobedlayout", "audiodialnorm", "audiodialoguelevel", "audiosourceformat", "videooutputhdrtype", "videolivebitrate", "audiolivebitrate",
     "videoqueuelevel", "videoqueuedatalevel", "audioqueuelevel", "audioqueuedatalevel",
 )
-NAMES = tuple("Player.Process(%s)" % name for name in dict.fromkeys(picturefacts.FIXED + PROCESS + (ELSEWHERE if LIVE else ()))) + (
+CE22 = (sidedata22.NAME, "videolivebitrate", "audiolivebitrate", "videoqueuelevel", "videoqueuedatalevel", "audioqueuelevel", "audioqueuedatalevel")  # CoreELEC 22 (sidedata22.py)
+NAMES = tuple("Player.Process(%s)" % name for name in dict.fromkeys(picturefacts.FIXED + PROCESS + (ELSEWHERE if LIVE else CE22))) + (
     "System.CPUTemperature", "System.CpuUsage", "System.Memory(used.percent)", "System.ScreenResolution", "Player.CacheLevel", "Player.Time(hh:mm:ss)", "Player.Duration(hh:mm:ss)",
     "VideoPlayer.VideoCodec", "VideoPlayer.HdrType", "VideoPlayer.VideoBitrate", "VideoPlayer.AudioCodec", "VideoPlayer.AudioChannels", "VideoPlayer.AudioLanguage", "VideoPlayer.AudioBitrate", "VideoPlayer.SubtitlesLanguage",
 )
@@ -97,6 +99,10 @@ def read(told, sure=True):
     label = lambda name: (told.get(name) or "").strip()  # noqa: E731
     # A Kodi without such a label gives its own text back: nothing told
     p = lambda name: "" if label("Player.Process(%s)" % name) == "Player.Process(%s)" % name else label("Player.Process(%s)" % name)  # noqa: E731
+    if not LIVE:  # CoreELEC 22 tells some of it another way: what the labels themselves do not
+        there = p
+        extra = dict(sidedata22.rates({name: there(name) for name in ("videolivebitrate", "audiolivebitrate")}), **sidedata22.words(there(sidedata22.NAME)))
+        p = lambda name: there(name) or extra.get(name, "")  # noqa: E731
     light = picturefacts.read(label)
     dovi = light.get("dovi")
     name, _, also = light["name"].partition(" · ")

@@ -11,6 +11,7 @@ import collections
 import re
 
 import capture
+import sidedata22
 from analysis import from_pq
 
 NAMES = {"pq": "HDR10", "hlg": "HLG", "sdr": "SDR"}
@@ -40,7 +41,12 @@ def labels(names, label):
     """{name: what Kodi says}; `label` is xbmc.getInfoLabel."""
     told = {name: (label("Player.Process(%s)" % name) or "").strip() for name in names}
     # Kodi without such a label gives the label's own text back.
-    return {name: "" if text == "Player.Process(%s)" % name else text for name, text in told.items()}
+    told = {name: "" if text == "Player.Process(%s)" % name else text for name, text in told.items()}
+    if not any(told[name] for name in names if name.startswith(("video.dovi.", "video.source."))):  # CoreELEC 22 tells them its own way
+        for name, text in sidedata22.words((label(sidedata22.LABEL) or "").strip()).items():
+            if not told.get(name, "-"):
+                told[name] = text
+    return told
 
 
 def _number(text):
