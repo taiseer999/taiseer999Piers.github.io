@@ -44,6 +44,7 @@ from online import online, streamed
 from overlay import Overlay
 from panel import View
 from stageoverlay import BesideOverlay, DomeOverlay, HeatStageOverlay, StageOverlay
+import scene
 from scene import (
     FRAMES, LOUDNESS_MADE, ROOMS, SEAT_KINDS, STANDS, VIEWS, Layout, Scene, room_told, set_ball_colours, set_speaker_colours,
     room_tall, use_room,
@@ -1545,6 +1546,11 @@ class Viewer:
                 log("settings kept as they were: %s" % " ".join(kept))
         except Exception as err:  # noqa: BLE001 - as this version begins, rather than no service
             log("the settings of before cannot be read: %s" % err, xbmc.LOGERROR)
+        try:
+            if scene.first_layout(addon):
+                log("speakers: a 7.1.4 room, until another is chosen")
+        except Exception as err:  # noqa: BLE001 - the speakers as they are
+            log("the first speaker layout is not set: %s" % err, xbmc.LOGERROR)
 
     def _speak(self):
         """« Language » is Kodi's own until another is chosen (words.follow()), and Kodi's window « Configure » speaks it too."""

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<window>
-
-    <controls>
-        <include condition="![Player.HasVideo | Window.IsActive(osdvideosettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)]">DialogSettings</include>
-        <include condition="[Player.HasVideo | Window.IsActive(osdvideosettings) | Window.IsActive(osdaudiosettings) | Window.IsActive(osdsubtitlesettings)]">DialogSettings_Player</include>
-    </controls>
-</window>

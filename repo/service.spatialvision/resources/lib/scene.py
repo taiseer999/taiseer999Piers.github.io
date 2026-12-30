@@ -1043,6 +1043,21 @@ def _aim(name):
 STANDARD = ("Lrs", "Ls", "L", "Rrs", "Rs", "R", "C", "Ltr", "Ltf", "Rtr", "Rtf", "Sfr")
 
 
+def first_layout(addon):
+    """On CoreELEC 22's build: a 7.1.4 room, once, in place of the lone centre speaker the settings begin with; a room
+    chosen by hand is kept, also that one, chosen later. Whether it was put there."""
+    if addon.getSettingBool("layout_given"):
+        return False
+    alone = (addon.getSettingInt("floor"), addon.getSettingInt("subwoofers"), addon.getSettingString("heights") or "") == (1, 0, "")
+    if alone:
+        room = Layout.chosen()
+        addon.setSettingInt("floor", room.floor)
+        addon.setSettingInt("subwoofers", room.subwoofers)
+        addon.setSettingString("heights", room.written())
+    addon.setSettingBool("layout_given", True)
+    return alone
+
+
 def project(x, y, z):
     """Room point -> (panel x, panel y, scale); scale is about 1 at the classic room's centre, less in a
     room drawn smaller (the high one): what is drawn that much smaller.

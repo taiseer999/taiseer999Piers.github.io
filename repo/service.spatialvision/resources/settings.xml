@@ -140,6 +140,12 @@
           <default>1</default>
           <control type="edit" format="integer"/>
         </setting>
+        <setting id="layout_given" type="boolean" label="32200">
+          <level>4</level>
+          <default>false</default>
+          <visible>false</visible>
+          <control type="toggle"/>
+        </setting>
         <setting id="surrounds_behind" type="boolean" label="32448">
           <level>4</level>
           <default>false</default>
