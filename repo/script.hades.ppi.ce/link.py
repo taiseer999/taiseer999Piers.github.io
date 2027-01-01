@@ -28,14 +28,22 @@ class Link:
     def __init__(self):
         self.seen = collections.deque()
         self.now = self.top = 0.0
-        self.least = self.least_at = self.calm = self.last = None
+        self.least = self.least_at = self.calm = self.last = self.ahead = None
+        self.full = False
 
-    def take(self, now, count, film, level, moving):
-        """count: received(); film: where it is; level: of the cache, in percent, or None; moving: it jumps, waits or stands."""
+    def take(self, now, count, film, level, moving, ahead=None):
+        """count: received(); film: where it is; level: of the cache, in percent, or None; moving: it jumps, waits or stands;
+        ahead: the seconds of the film that are here already."""
         jumped = self.last is not None and not -0.5 <= film - self.last[1] <= now - self.last[0] + 2.0
         self.last = (now, film)
         if self.calm is None or jumped or moving:
             self.calm = now
+            self.full = False
+        # (after a start or a jump the cache is empty, which says nothing: it counts once it has been filled, or after a minute)
+        self.full = self.full or level is not None and level >= 60 or now - self.calm >= 60
+        if ahead is not None and self.full and now - self.calm >= SETTLE and (self.least is None or ahead < self.least):
+            self.least, self.least_at = ahead, film
+        self.ahead = ahead
         if count is None:
             return
         if self.seen and (count < self.seen[-1][1] or now - self.seen[-1][0] > 5.0):  # the card began again, or nobody looked
@@ -47,11 +55,10 @@ class Link:
         if passed >= OVER / 2:
             self.now = (count - self.seen[0][1]) * 8 / passed / 1e6
             self.top = max(self.top, self.now)
-        if level is not None and now - self.calm >= SETTLE and (self.least is None or level < self.least):
-            self.least, self.least_at = level, film
 
     def report(self):
-        return {'now': round(self.now, 1), 'top': round(self.top, 1), 'least': self.least,
+        return {'now': round(self.now, 1), 'top': round(self.top, 1), 'least': None if self.least is None else int(self.least),
+                'ahead': None if self.ahead is None else int(self.ahead),
                 'at': round(self.least_at) if self.least_at is not None else 0}
 
 

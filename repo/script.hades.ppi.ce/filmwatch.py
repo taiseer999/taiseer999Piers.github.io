@@ -319,10 +319,10 @@ def clock(seconds):
 TEXT = {
     'en': {'lost': 'Pictures lost: %s', 'wait': 'Waited for data', 'shape': 'The picture changes to %s',
            'output': 'Goes out as %s', 'in': '%d in %s', 's': '%d s', 'min': '%d min',
-           'early': 'At the start or after a jump: %d', 'disc': '%s disc', 'time': '1 time', 'times': '%d times'},
+           'early': 'At the start or after a jump: %d', 'disc': '%s disc', 'time': '1 time', 'times': '%d times', 'never': 'Never'},
     'hu': {'lost': 'Elveszett képek: %s', 'wait': 'Adatra várt', 'shape': 'A kép erre vált: %s',
            'output': 'Kimenet: %s', 'in': '%d / %s', 's': '%d mp', 'min': '%d perc',
-           'early': 'Induláskor vagy ugrás után: %d', 'disc': '%s lemez', 'time': '1 alkalom', 'times': '%d alkalom'},
+           'early': 'Induláskor vagy ugrás után: %d', 'disc': '%s lemez', 'time': '1 alkalom', 'times': '%d alkalom', 'never': 'Soha'},
 }
 OUTPUT = {'dv': 'Dolby Vision', 'pq': 'HDR10', 'hdr10plus': 'HDR10+', 'hlg': 'HLG', 'sdr': 'SDR', 'hdrgamma': 'HDR'}
 
@@ -337,6 +337,8 @@ def properties(report, lang, counted=True):
             p['ev.lostearly'] = t['early'] % report['early']
     if report['waits']:
         p['conn.out'] = t['time'] if report['waits'] == 1 else t['times'] % report['waits']
+    elif report['played'] >= 5:
+        p['conn.out'] = t['never']
     for i, (kind, film, what) in enumerate(report['events'][:8], 1):
         text = t['wait'] if kind == 'wait' else t[kind] % (
             '%.2f:1' % what if kind == 'shape' else OUTPUT.get(what, what))

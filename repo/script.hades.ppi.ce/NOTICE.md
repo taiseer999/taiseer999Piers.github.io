@@ -51,3 +51,7 @@ with levels made up for it: they do not show what sounds.
 
 **1.7.0.0** (January 2027): `link.py` and `output.py` are new, written for CoreELEC. The template has the
 places of the speakers while the room turns, worked out with the camera of `HadesSoundRoom*.h/.cpp`.
+
+**1.8.0.0** (January 2027): `picture.py` is new, written for CoreELEC; its curve of brightness is the one of
+`xbmc/utils/AMLCaptureConvert.cpp` of CoreELEC's Kodi (GPL-2.0-or-later), gone back. `resources/media/turn/screen.*` say
+where the television stands in the pictures of the room, and the lines in `resources/media/room/*_n.png` are drawn anew.

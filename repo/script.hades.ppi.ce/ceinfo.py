@@ -226,6 +226,17 @@ def playing_file():
         return ''
 
 
+def ahead(length):
+    """The seconds of the film that are in the cache before the place that is shown, or None. (The labels of Kodi have whole
+    percents, and one of a film is more than a minute.)"""
+    got = ask.call([('Player.GetProperties', {'playerid': 1, 'properties': ['percentage', 'cachepercentage']})])[0]
+    try:
+        more = got['cachepercentage'] - got['percentage']
+    except (TypeError, KeyError):
+        return None
+    return more / 100.0 * length if more > 0 and length > 0 else None
+
+
 def film_key(path):
     """Tells one film from another without putting its address on a property."""
     return hashlib.sha256(path.encode('utf-8', 'replace')).hexdigest()[:16] if path else ''
@@ -283,7 +294,7 @@ class Recorder:
                 w.shapes.take(now, film, w.shape.ratio)
         level = number(info('Player.CacheLevel'))
         if self.far:
-            self.link.take(now, link.received(read('/proc/net/dev')), film, level, not steady)
+            self.link.take(now, link.received(read('/proc/net/dev')), film, level, not steady, ahead(player.getTotalTime()))
             text = json.dumps(dict(self.link.report(), key=key))
             if self.ticks % 2 and text != self.sent:
                 self.sent = text
@@ -745,7 +756,11 @@ class Provider:
             most = max(now, need)
             p['conn.arrivingbar'], p['conn.takesbar'] = round(100 * now / most), round(100 * need / most)
         if seen['least'] is not None:
-            p['conn.least'] = '%d%% (%s)' % (seen['least'], filmwatch.clock(seen['at']))
+            p['conn.least'] = ('%s / %s' if self.lang == 'hu' else '%s at %s') % (filmwatch.clock(seen['least']), filmwatch.clock(seen['at']))
+        else:
+            p.pop('conn.least', None)
+        if seen.get('ahead') is not None:
+            p['conn.ahead'] = filmwatch.clock(seen['ahead'])
 
     def _last_ten(self, p, now, dropped):
         """Pictures decoded and lost in the last ten seconds, where the driver counts both."""
