@@ -9,6 +9,7 @@ A value that cannot be read stays empty, and the panel hides its row or says "no
 """
 import base64
 import glob
+import hashlib
 import json
 import platform
 import re
@@ -19,12 +20,14 @@ import xbmc
 import xbmcvfs
 
 import edid
+import filmwatch
 
 try:
     from sidedata import parse_sidedata  # script.module.sidedata (optional): the RPU and HDR10+ payloads
 except Exception:  # not installed, or its native library does not load
     parse_sidedata = None
 
+WATCH = 'hppi.watch'  # what the service has seen of this film since it began (JSON, see filmwatch.py)
 HDMI = '/sys/class/amhdmitx/amhdmitx0/'
 MEDIA = '/sys/module/aml_media/parameters/'
 VDEC = '/sys/class/vdec/vdec_status'
@@ -216,6 +219,71 @@ def speaker_property(names):
     return ''.join(';%s;' % n for n in names)
 
 
+def playing_file():
+    """The address that is really played: for a film of an add-on, not the plugin:// one."""
+    try:
+        return xbmc.Player().getPlayingFile() or ''
+    except RuntimeError:  # nothing plays any more
+        return ''
+
+
+def film_key(path):
+    """Tells one film from another without putting its address on a property."""
+    return hashlib.sha256(path.encode('utf-8', 'replace')).hexdigest()[:16] if path else ''
+
+
+def drop_count():
+    m = re.search(r'drop count\s*:\s*(\d+)', read(VDEC))
+    return int(m.group(1)) if m else None
+
+
+def tell_shape(shape, side, w, h):
+    l5 = side['rpu'].get('l5') or {}
+    shape.told([l5.get(k) for k in ('left', 'right', 'top', 'bottom')] if l5 else None, w, h,
+               number(info('Player.Process(videodar)')) or 0.0)
+
+
+class Recorder:
+    """Follows the film from its start, once a second, whether the window is open or not (service.py)."""
+
+    def __init__(self, home):
+        self.home, self.watch, self.shown, self.ticks = home, None, '', 0
+
+    def tick(self):
+        if not xbmc.getCondVisibility('Player.HasVideo'):
+            self.clear()
+            return
+        try:
+            player = xbmc.Player()
+            path, film = player.getPlayingFile(), player.getTime()
+        except RuntimeError:  # it is starting or ending
+            return
+        key, now = film_key(path), time.monotonic()
+        if self.watch is None or self.watch.key != key:
+            self.watch, self.ticks = filmwatch.Watch(key), 0
+        w = self.watch
+        waiting = xbmc.getCondVisibility('Player.Caching') and not xbmc.getCondVisibility('Player.Seeking')
+        steady = not xbmc.getCondVisibility(
+            'Player.Paused | Player.Caching | Player.Seeking | Player.Forwarding | Player.Rewinding')
+        w.ledger.take(now, film, steady, waiting, drop_count(), signal_of(hdmi_config().get('eotf', '')))
+        if self.ticks % 2 == 0:  # a shape has to stay for eight seconds: every other second is enough
+            raw = info('Player.Process(video.sidedata)')
+            if raw:
+                tell_shape(w.shape, decode_sidedata(raw), whole(info('Player.Process(videowidth)')),
+                           whole(info('Player.Process(videoheight)')))
+                w.shapes.take(now, film, w.shape.ratio)
+        self.ticks += 1
+        text = json.dumps(w.report())
+        if text != self.shown:
+            self.shown = text
+            self.home.setProperty(WATCH, text)
+
+    def clear(self):
+        if self.watch is not None or self.shown:
+            self.watch, self.shown = None, ''
+            self.home.clearProperty(WATCH)
+
+
 class Provider:
     """Works the properties out and puts them on the Home window; tick() is called about twice a second."""
 
@@ -226,6 +294,7 @@ class Provider:
         self.slow, self.slow_at = {}, 0.0
         self.edid_raw, self.tv = None, {}
         self.path, self.average = '', ''
+        self.file, self.key, self.shape, self.lang = '', '', filmwatch.Shape(), 'en'
         self.least = None
         self.drops, self.unsteady = [], 0.0
         self.source_dm = {}
@@ -241,11 +310,14 @@ class Provider:
             path = info('Player.FilenameAndPath')
             if path != self.path:
                 self._new_title(path)
+            played = playing_file()
+            if played != self.file:  # an add-on can go to the next file under the same address
+                self.file, self.key, self.shape = played, film_key(played), filmwatch.Shape()
             if now - self.slow_at > 3.0:
                 self.slow_at = now
                 self.slow = self._collect(self._system, self._display, self._settings)
             props.update({k: v for k, v in self.slow.items() if not k.startswith('_')})
-            for part in (self._video, self._output, self._dolby, self._sound, self._playback, self._summary):
+            for part in (self._video, self._output, self._dolby, self._sound, self._playback, self._film, self._summary):
                 try:
                     part(props)
                 except Exception as e:  # one unreadable source must not empty the panel
@@ -291,6 +363,7 @@ class Provider:
 
     def _new_title(self, path):
         self.path, self.average, self.least = path, '', None
+        self.file, self.shape = '', filmwatch.Shape()
         self.drops, self.unsteady, self.source_dm = [], time.monotonic(), {}
         # an average needs the size of the file: asked once, off this thread (a share may answer slowly)
         if path and re.match(r'(?:/|nfs://|smb://)', path):
@@ -384,12 +457,11 @@ class Provider:
         w, h = whole(info('Player.Process(videowidth)')), whole(info('Player.Process(videoheight)'))
         if w and h:
             p['video.size'] = '%dx%d' % (w, h)
-        l5 = s['rpu'].get('l5') or {}
-        off = [l5.get(k) for k in ('left', 'right', 'top', 'bottom')]
-        if w and h and all(isinstance(v, int) for v in off):
-            aw, ah = w - off[0] - off[1], h - off[2] - off[3]
-            if aw > 0 and ah > 0:
-                p['video.area'] = '%dx%d (%.2f:1)' % (aw, ah, aw / ah)
+        seen = self._watched()
+        self.shape.tells = self.shape.tells or bool(seen and seen['tells'])
+        tell_shape(self.shape, s, w, h)
+        if self.shape.ratio:
+            p['video.area'], p['video.areafrom'] = self.shape.text(), 'film'
         rate = number(info('Player.Process(videolivebitrate)'))
         if rate:
             p['video.bitrate'] = '%.1f' % rate
@@ -549,9 +621,8 @@ class Provider:
         now = time.monotonic()
         if xbmc.getCondVisibility('Player.Paused | Player.Caching | Player.Seeking | Player.Forwarding | Player.Rewinding'):
             self.unsteady = now
-        m = re.search(r'drop count\s*:\s*(\d+)', read(VDEC))
-        if m:
-            total = int(m.group(1))
+        total = drop_count()
+        if total is not None:
             p['play.dropped'] = p['ev.lost'] = total
             # what is lost right after a start or a jump is normal and not counted in the note
             if now - self.unsteady < 5 or (self.drops and total < self.drops[-1][1]):
@@ -578,6 +649,27 @@ class Provider:
         needs = [t for t in (self.average and self.average + ' on average',
                              p.get('video.bitrate') and p['video.bitrate'] + ' Mb/s now') if t]
         p['conn.takes'] = ' \u00b7 '.join(needs)
+
+    def _watched(self):
+        """What the service has seen of this film, or None."""
+        try:
+            seen = json.loads(self.home.getProperty(WATCH) or 'null')
+        except ValueError:
+            return None
+        return seen if seen and seen['key'] == self.key else None
+
+    def _film(self, p):
+        """Where the file comes from, and what happened since the film began."""
+        if not xbmc.getCondVisibility('Player.HasVideo'):
+            return
+        source = filmwatch.origin(self.file, whole(info('Player.Process(videowidth)')),
+                                  whole(info('Player.Process(videoheight)')), info('VideoPlayer.VideoCodec').lower())
+        if source.endswith(' disc'):
+            source = filmwatch.TEXT[self.lang]['disc'] % source[:-5]
+        p['file.source'] = source
+        seen = self._watched()
+        if seen:
+            p.update(filmwatch.properties(seen, self.lang, 'play.dropped' in p))
 
     def _summary(self, p):
         """The line at the top: what goes out, and whether anything is worth a note."""

@@ -185,6 +185,7 @@ def show(path):
         look.generate(path)
         VARS = hvars.Vars(look.includes_file(path))
         VALUES = ceinfo.Provider(_home())
+        VALUES.lang = look.language()
         VALUES.tick()  # the values first; the variables are worked out from them
         VARS.publish(_home())
         _aspect(_home())

@@ -452,7 +452,7 @@
 		<value>nem ismert</value>
 	</variable>
 	<variable name="WndHadesPathHealthVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.play.dropped))">$INFO[Window(Home).Property(hades.play.dropped),Eldobva: ]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.ev.lost))">Elveszett képek: $INFO[Window(Home).Property(hades.ev.lost)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Az utolsó 10 mp: $INFO[Window(Home).Property(hades.dv.shown),, képkockák]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , sikertelen]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.play.dropped))">Eldobva $INFO[Window(Home).Property(hades.play.dropped)], Kihagyva $INFO[Window(Home).Property(hades.play.skipped)]</value>
 	</variable>
@@ -619,6 +619,7 @@
 	</variable>
 	<variable name="WndHadesTermVar">
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),help)">Menj végig a sorokon: itt mindegyik magyarázatot kap</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area) + String.IsEqual(Window(Home).Property(hades.video.areafrom),film)">A képernyő képet tartalmazó része, a fekete sávok nélkül. A film metaadatai szerint.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area)">A képernyő képet tartalmazó része, a fekete sávok nélkül.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),mastering)">A képernyő, amelyen a filmet befejezték, nitben: a legsötétebb és a legfényesebb pontja.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),light)">MaxCLL: a film legfényesebb pontja. MaxFALL: a legfényesebb képének átlaga.</value>

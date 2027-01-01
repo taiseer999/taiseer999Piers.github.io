@@ -35,3 +35,7 @@ video analyser and the other parts that need the Hades core are left out. GPL-2.
 
 `resources/media/shapes/*.png` and the texts written out in the window files are from LibreELEC Hades
 (https://github.com/hadesdevls/LibreELEC-Hades), under the licences named there (GPL-2.0-only, artwork CC BY-SA 4.0).
+
+**1.5.0.2** (January 2027): `filmwatch.py` is new: where the file comes from, the real shape of the film and what happened
+while it played follow the rules of LibreELEC Hades 3.1 (`FileOrigin.h`, `FilmShape.h`, `PlaybackLedger.h`;
+GPL-2.0-or-later), written again in Python. Several texts are those of Hades 3.1.

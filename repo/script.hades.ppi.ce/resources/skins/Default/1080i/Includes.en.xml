@@ -452,7 +452,7 @@
 		<value>not known</value>
 	</variable>
 	<variable name="WndHadesPathHealthVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.play.dropped))">$INFO[Window(Home).Property(hades.play.dropped),Dropped ]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.ev.lost))">Pictures lost: $INFO[Window(Home).Property(hades.ev.lost)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Last 10 s: $INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , failed]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.play.dropped))">Dropped $INFO[Window(Home).Property(hades.play.dropped)], Skipped $INFO[Window(Home).Property(hades.play.skipped)]</value>
 	</variable>
@@ -503,7 +503,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),vs10_sdr)">SDR, converted from HDR</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),vs10_hdr10)">HDR10, converted by VS10</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),vs10_dv)">Dolby Vision, converted by VS10</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv)">Dolby Vision, as your TV expects it</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv)">Dolby Vision output</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv_hdr10)">HDR10, not Dolby Vision</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv_sdr)">SDR, not Dolby Vision</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus)">HDR10+, as the film was made</value>
@@ -519,7 +519,7 @@
 	</variable>
 	<variable name="WndHadesSumSubVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),converted)">The Dolby Vision engine of the box (VS10) converts this video to another format.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),ok)">Everything is working as intended.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),ok)">No playback alerts.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),dv_not_native)">Not sent as Dolby Vision: $VAR[WndHadesDVReasonVar].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_to_sdr)">Dolby Vision is mapped to SDR for this display.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_not_sent)">The TV is not told this video is HDR: $VAR[WndHadesHdrWhyVar].</value>
@@ -533,7 +533,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),fel_resync)">This frame shows the base picture without the extra detail from FEL.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),rate_mismatch)">Motion may be uneven: the display refresh rate does not match the video.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),audio_decoded)">Sound is decoded to PCM: $VAR[WndHadesAudioWhyVar].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),unknown_output)">What the TV receives could not be read from the graphics driver.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),unknown_output)">Video output unconfirmed.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),slow)">Back to 2D: the processor did not decode both views of this 3D video in time.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),dvipt)">Dolby Vision 3D (profile 20): one view is shown in 2D, rebuilt with its metadata.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),draw)">The graphics card does not draw all the pictures of this 3D video in time. Both views are shown.</value>
@@ -619,6 +619,7 @@
 	</variable>
 	<variable name="WndHadesTermVar">
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),help)">Go through the rows: each one is explained here</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area) + String.IsEqual(Window(Home).Property(hades.video.areafrom),film)">The part of the screen with picture, without the black bars. The metadata of the film say it.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area)">The part of the screen with picture, without the black bars.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),mastering)">The screen on which the film was finished, in nits: its darkest and its brightest point.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),light)">MaxCLL: the brightest point of the film. MaxFALL: the average of its brightest picture.</value>

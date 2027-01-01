@@ -84,6 +84,7 @@ def main():
         lib.ADDON.setSetting('atmos_heights', '4' if old == 'true' else 'off')
     home = xbmcgui.Window(10000)
     values = None
+    film = ceinfo.Recorder(home)
     while not mon.waitForAbort(1.0):
         try:
             if lib.ADDON.getSetting('cpu_props') != 'false':
@@ -92,6 +93,13 @@ def main():
                 clear_cpu(home)
         except Exception as e:
             lib.log('cpu property error: %s' % e, xbmc.LOGWARNING)
+        try:
+            if lib.ADDON.getSetting('follow_film') != 'false':
+                film.tick()
+            else:
+                film.clear()
+        except Exception as e:
+            lib.log('film: %r' % (e,), xbmc.LOGWARNING)
         # the mobile app needs the values too; the window works them out itself while it is open
         want = (lib.ADDON.getSetting('web_enabled') == 'true' and xbmc.getCondVisibility('Player.HasVideo')
                 and not home.getProperty('hades_ppi_window.open'))
@@ -112,6 +120,7 @@ def main():
                 lib.log('web apply error: %s' % e, xbmc.LOGWARNING)
     WEB.stop()
     clear_cpu(home)
+    film.clear()
     if values is not None:
         values.clear()
 

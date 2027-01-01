@@ -16930,6 +16930,22 @@
 							<selectedcolor>FFFFB70F</selectedcolor>
 							<scrollspeed>40</scrollspeed>
 						</control>
+						<control type="label">
+							<left>24</left>
+							<top>84</top>
+							<width>520</width>
+							<height>32</height>
+							<aligny>center</aligny>
+							<font>@@fn_font10@@</font>
+							<textcolor>@@t_value@@</textcolor>
+							<label>$INFO[Window(Home).Property(hades.file.source)]</label>
+							<scroll>true</scroll>
+							<visible>String.IsEmpty(Window(Home).Property(hades.conn.state)) + String.IsEmpty(Window(Home).Property(hades.conn.note)) + !String.IsEmpty(Window(Home).Property(hades.file.source))</visible>
+							<align>left</align>
+							<disabledcolor>40FFFFFF</disabledcolor>
+							<selectedcolor>FFFFB70F</selectedcolor>
+							<scrollspeed>40</scrollspeed>
+						</control>
 						<control type="textbox">
 							<left>24</left>
 							<top>82</top>
@@ -17882,6 +17898,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.1.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5970</onup>
 								<ondown>5972</ondown>
 								<onleft>5762</onleft>
@@ -17952,6 +17969,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.2.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5971</onup>
 								<ondown>5973</ondown>
 								<onleft>5762</onleft>
@@ -18022,6 +18040,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.3.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5972</onup>
 								<ondown>5974</ondown>
 								<onleft>5762</onleft>
@@ -18092,6 +18111,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.4.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5973</onup>
 								<ondown>5975</ondown>
 								<onleft>5762</onleft>
@@ -18162,6 +18182,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.5.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5974</onup>
 								<ondown>5976</ondown>
 								<onleft>5762</onleft>
@@ -18232,6 +18253,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.6.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5975</onup>
 								<ondown>5977</ondown>
 								<onleft>5762</onleft>
@@ -18302,6 +18324,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.7.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5976</onup>
 								<ondown>5978</ondown>
 								<onleft>5762</onleft>
@@ -18372,6 +18395,7 @@
 								<texturefocus border="14" colordiffuse="@@bg_sel@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
+								<onfocus condition="String.IsEqual(Window(Home).Property(hades.ev.8.kind),shape)">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 								<onup>5977</onup>
 								<ondown>5600</ondown>
 								<onleft>5762</onleft>
