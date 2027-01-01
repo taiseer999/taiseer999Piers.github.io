@@ -6,10 +6,11 @@ resources/skins/Default/1080i/PlayerInfo.xml from it each time the window opens 
 """
 import os
 import re
+import time
 
 import xbmc
 import xbmcaddon
-import xbmcvfs
+import xbmcgui
 
 ID = 'script.hades.ppi.ce'
 MEDIA = 'special://home/addons/%s/resources/media/' % ID
@@ -122,8 +123,38 @@ def fonts_installed():
         return False
 
 
+LOADED = 'hppi.fonts'  # of the Home window: the skin whose fonts Kodi has read since they are in it
+
+
+def _started():
+    """When Kodi was started (seconds), or None where that cannot be read."""
+    try:
+        with open('/proc/self/stat') as f:
+            ticks = int(f.read().rsplit(')', 1)[1].split()[19])
+        with open('/proc/uptime') as f:
+            up = float(f.read().split()[0])
+        return time.time() - up + ticks / os.sysconf('SC_CLK_TCK')
+    except Exception:
+        return None
+
+
+def fonts_loaded():
+    """They are in the skin, and Kodi has read the skin since: a font that it does not know is drawn with another one."""
+    if not fonts_installed():
+        return False
+    home = xbmcgui.Window(10000)
+    mark = xbmc.getSkinDir() + FONT_MARK
+    if home.getProperty(LOADED) == mark:
+        return True
+    start = _started()
+    if start is not None and os.stat(skin_font_files()[0]).st_mtime > start - 1:
+        return False
+    home.setProperty(LOADED, mark)
+    return True
+
+
 def font_map():
-    on = fonts_installed()
+    on = fonts_loaded()
     return {'fn_' + n: ('hppi_' + n if on else other) for n, other in FONTS.items()}
 
 

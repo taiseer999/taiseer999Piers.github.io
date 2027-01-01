@@ -44,3 +44,7 @@ GPL-2.0-or-later), written again in Python. Several texts are those of Hades 3.1
 `HadesIncludes.xml` of LibreELEC Hades 3.1 (GPL-2.0-only), changed for CoreELEC. `resources/media/room/*.png` are drawn with
 its room of the speakers (`room.glsl`, `HadesSoundRoom*.h/.cpp`; GPL-2.0-or-later), a picture for each speaker. `graph.py`
 draws the brightness of the film on the scale that Hades has.
+
+**1.6.1.0** (January 2027): `resources/media/turn/*/*.jpg` are pictures of the same room while it turns and while light goes
+over its floor, drawn with the unchanged `room.glsl` and `HadesSoundRoom*.h/.cpp` of LibreELEC Hades 3.1 (GPL-2.0-or-later),
+with levels made up for it: they do not show what sounds.

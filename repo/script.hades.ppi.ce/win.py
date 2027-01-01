@@ -11,6 +11,7 @@ import ceinfo
 import graph
 import hvars
 import look
+import skinfile
 
 ACTION_PREVIOUS_MENU = 10
 ACTION_NAV_BACK = 92
@@ -39,7 +40,10 @@ def _home():
 
 
 class Win(xbmcgui.WindowXMLDialog):
+    there = False  # its controls are
+
     def onInit(self):
+        self.there = True
         _home().setProperty(PROP, 'true')
 
     def onAction(self, action):
@@ -139,6 +143,80 @@ def _room(home, spk):
         _put(home, 'hppi.room.' + s, shown.get(s, ''))
     _put(home, 'hppi.room.five', '1' if five else '')
     _put(home, 'hppi.room.light', light + 'FFFFFF')
+    _put(home, 'hppi.room.set', _moving(shown))
+
+
+# the speakers that resources/media/turn has the moving room of
+TURNS = {'1.0': 'FC', '2.0': 'FL FR', '2.1': 'FL FR LFE', '5.0': 'FL FR FC SL5 SR5', '5.1': 'FL FR FC LFE SL5 SR5', '6.1': 'FL FR FC LFE SL5 SR5 BC',
+         '7.1': 'FL FR FC LFE SL7 SR7 BL BR', '5.1.2': 'FL FR FC LFE SL5 SR5 TFL TFR', '5.1.4': 'FL FR FC LFE SL5 SR5 TFL TFR TBL TBR',
+         '7.1.2': 'FL FR FC LFE SL7 SR7 BL BR TFL TFR', '7.1.4': 'FL FR FC LFE SL7 SR7 BL BR TFL TFR TBL TBR'}
+# ('b': a pair behind is declared, and those at the side stand where 7.1 has them)
+TURNS.update({k + 'b': TURNS[k].replace('SL5 SR5', 'SL7 SR7') for k in ('5.1', '5.1.2', '5.1.4')})
+TURNS = {frozenset(v.split()): k for k, v in TURNS.items()}
+
+
+def _moving(shown):
+    """Which of the moving rooms is this one; '' where there is none (the room stands still then)."""
+    addon = xbmcaddon.Addon(look.ID)
+    if addon.getSetting('room_moves') == 'false' or addon.getSetting('theme') == 'own':  # (they are on the colour of Hades)
+        return ''
+    return TURNS.get(frozenset(s for s, state in shown.items() if state == 'on'), '')
+
+
+class Moves:
+    """The room turns when its page opens, its speakers come in one by one, and light goes over its floor.
+
+    CoreELEC has nothing that draws it, as Hades does, so these are pictures of it: FIRST of the turn, then those that go
+    round and round. Kodi does not tell how loud each speaker is: the light is the same whatever sounds.
+    """
+    RATE, FIRST, ROUND = 15, 75, 48
+    NAMED = 2.6  # seconds: it is nearly still then, and the names can be where they belong
+    PAGE = '5558'
+
+    def __init__(self, w, path):
+        self.w, self.folder = w, os.path.join(path, 'resources', 'media', 'turn')
+        self.shown, self.at, self.last = None, 0.0, None
+
+    @classmethod
+    def frame(cls, seconds):
+        k = int(seconds * cls.RATE)
+        return k if k < cls.FIRST else cls.FIRST + (k - cls.FIRST) % cls.ROUND
+
+    def step(self, home, now, paused):
+        """One look at it; how long until the next."""
+        gone, self.last = now - self.last if self.last is not None else 0.0, now
+        which = home.getProperty('hppi.room.set')
+        if not which:
+            self.at, self.shown = 0.0, None
+            _put(home, 'hppi.room.film', '')
+            return 0.2
+        seen = home.getProperty('HadesPlayerInfoPage') == self.PAGE
+        if not seen:
+            self.at = 0.0
+        elif not paused:
+            self.at += max(0.0, min(gone, 0.25))  # (what took long is not jumped over)
+        want = (which, self.frame(self.at))
+        if want != self.shown:
+            self.w.getControl(5990).setImage(os.path.join(self.folder, which, '%03d.jpg' % want[1]))
+            self.shown = want
+        _put(home, 'hppi.room.film', 'turn' if self.at < self.NAMED else 'on')
+        return 1.0 / self.RATE if seen else 0.05
+
+    def run(self):
+        mon, home = xbmc.Monitor(), _home()
+        try:
+            while CURRENT is self.w and not self.w.there:
+                if mon.waitForAbort(0.02):
+                    return
+            while CURRENT is self.w:
+                start = time.monotonic()
+                wait = self.step(home, start, xbmc.getCondVisibility('Player.Paused'))
+                if mon.waitForAbort(max(0.01, wait - (time.monotonic() - start))):
+                    return
+        except Exception as e:  # the window is gone, or the picture cannot be set: the room that stands still
+            if CURRENT is self.w:
+                xbmc.log('script.hades.ppi.ce: the room: %r' % (e,), xbmc.LOGWARNING)
+            home.clearProperty('hppi.room.film')
 
 
 def _languages(home):
@@ -268,6 +346,7 @@ def show(path):
     xbmc.log('script.hades.ppi.ce: window opened', xbmc.LOGINFO)
     w, picture = None, Graph()
     try:
+        skinfile.ready(path)
         look.generate(path)
         VARS = hvars.Vars(look.includes_file(path))
         VALUES = ceinfo.Provider(_home())
@@ -283,6 +362,7 @@ def show(path):
         CURRENT = w
         _home().setProperty(SHOW, 'true')
         threading.Thread(target=_watch, args=(w,), daemon=True).start()
+        threading.Thread(target=Moves(w, path).run, daemon=True).start()
         threading.Thread(target=_values_loop, args=(w, picture), daemon=True).start()
         w.doModal()
     finally:
@@ -293,6 +373,6 @@ def show(path):
             VARS.clear(_home())
         picture.clear(_home())
         for name in (PROP, SHOW, STARTING, CLOSE, 'hppi.aspdiff', 'hppi.spk', 'hppi.audiolang', 'hppi.sublang', 'hppi.title', 'hppi.title.under', 'hppi.title.other', 'hppi.room.five',
-                     'hppi.room.light') + tuple('hppi.room.' + s for s in ROOM):
+                     'hppi.room.light', 'hppi.room.set', 'hppi.room.film') + tuple('hppi.room.' + s for s in ROOM):
             _home().clearProperty(name)
         del w

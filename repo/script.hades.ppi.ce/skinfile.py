@@ -89,6 +89,30 @@ def keep_fonts(addon_path):
     return install_fonts(addon_path)
 
 
+def reload_skin():
+    """Kodi reads the skin again, with the fonts in it."""
+    xbmcgui.Window(10000).setProperty(look.LOADED, xbmc.getSkinDir() + look.FONT_MARK)
+    xbmc.executebuiltin('ReloadSkin()')
+
+
+def ready(addon_path):
+    """Before the window opens: its fonts, if the service found no quiet moment for them. Once; the video stops for a moment."""
+    if xbmcaddon.Addon(look.ID).getSetting('keep_fonts') == 'false' or look.fonts_loaded():
+        return
+    if not look.fonts_installed():
+        keep_fonts(addon_path)
+    if not look.fonts_installed():  # a skin that cannot be written: the fonts that it has
+        return
+    xbmc.log('script.hades.ppi.ce: the skin is read again for the fonts of the window', xbmc.LOGINFO)
+    mon = xbmc.Monitor()
+    reload_skin()
+    mon.waitForAbort(0.7)
+    for _ in range(60):  # until the video is back
+        if xbmc.getCondVisibility('Window.IsActive(fullscreenvideo) | !Player.HasVideo') or mon.waitForAbort(0.1):
+            break
+    mon.waitForAbort(0.3)
+
+
 def remove_fonts():
     fx, fd = look.skin_font_files()
     if not fx:
@@ -105,5 +129,9 @@ def remove_fonts():
 
 def _done(text):
     xbmcgui.Dialog().notification('Hades PPI', text, xbmcgui.NOTIFICATION_INFO, 4000)
+    xbmcgui.Window(10000).clearProperty(look.LOADED)
     if not xbmc.getCondVisibility('Player.HasVideo'):
-        xbmc.executebuiltin('ReloadSkin()')
+        if look.fonts_installed():
+            reload_skin()
+        else:
+            xbmc.executebuiltin('ReloadSkin()')

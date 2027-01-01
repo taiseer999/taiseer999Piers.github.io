@@ -102,15 +102,22 @@ def main():
     values = None
     film = ceinfo.Recorder(home)
     skin = None  # the one whose fonts were looked at
+    fresh = False  # they were put into it, and Kodi has not read them
     while not mon.waitForAbort(1.0):
         try:
             now = (xbmc.getSkinDir(), skin_mark())
-            if now != skin and xbmc.getCondVisibility(QUIET):
+            if now != skin:
                 skin = now
                 if lib.ADDON.getSetting('keep_fonts') != 'false' and skinfile.keep_fonts(lib.ADDON.getAddonInfo('path')):
                     lib.log('the fonts of the window are in the skin %s now' % now[0])
+                    home.clearProperty(look.LOADED)
                     skin = (now[0], skin_mark())
-                    xbmc.executebuiltin('ReloadSkin()')
+                    fresh = True
+            # (read at a quiet moment; if none comes before the window is opened, it is done then: skinfile.ready)
+            if fresh and xbmc.getCondVisibility(QUIET):
+                fresh = False
+                if look.fonts_installed() and not look.fonts_loaded():
+                    skinfile.reload_skin()
         except Exception as e:
             lib.log('fonts: %r' % (e,), xbmc.LOGWARNING)
         try:
