@@ -1,6 +1,7 @@
 """The colours and the shape of the window: the settings of the add-on go into PlayerInfo.xml.
 
-resources/template/PlayerInfo.tpl.xml has @@tokens@@ where a colour or a rounded texture goes; this makes
+resources/template/PlayerInfo.tpl.xml has @@token:AARRGGBB@@ where a colour goes, with the one of LibreELEC Hades 3.1; that
+one is used unless the setting "Look" says "My colours". This makes
 resources/skins/Default/1080i/PlayerInfo.xml from it each time the window opens (only when it changed).
 """
 import os
@@ -12,6 +13,13 @@ import xbmcvfs
 
 ID = 'script.hades.ppi.ce'
 MEDIA = 'special://home/addons/%s/resources/media/' % ID
+
+HADES_PANEL = ('<control type="image"><left>0</left><top>0</top><width>1824</width><height>796</height>'
+               '<texture border="37" colordiffuse="F2111217">' + MEDIA + 'shapes/r37.png</texture><aspectratio>stretch</aspectratio></control>')
+OWN_PANEL = ('<control type="image"><left>-1</left><top>-1</top><width>1826</width><height>798</height>'
+             '<texture@@rb@@ colordiffuse="@@bg_border@@">@@rtex@@</texture><aspectratio>stretch</aspectratio></control>\n'
+             '<control type="image"><left>0</left><top>0</top><width>1824</width><height>796</height>'
+             '<texture@@pb@@ colordiffuse="@@bg_main@@">@@ptex@@</texture><aspectratio>stretch</aspectratio></control>')
 
 TEXT = {
     't_main': 'EEF1F6', 't_label': '8C93A1', 't_value': 'B6BDC9', 't_section': 'A9B6CC',
@@ -86,8 +94,10 @@ def includes_file(path):
                         'Includes.en.xml' if language() == 'en' else 'Includes.xml')
 
 
-FONTS = ('font10', 'font12', 'font20_title', 'font32', 'font37', 'font_flag')
-FONT_MARK = '<!-- hppi-fonts -->'
+# the fonts of the window, and what the skin gives in their place where they could not be put into it
+FONTS = {'HadesPanel': 'font10', 'HadesPanelValue': 'font10', 'HadesPanelHead': 'font12', 'HadesPanelSmall': 'font10', 'HadesHeading': 'font32',
+         'HadesScopeSecond': 'font32', 'HadesScopeTab': 'font10', 'HadesScopeUnit': 'font10', 'HadesScopeLabel': 'font10', 'HadesScopeTick': 'font10'}
+FONT_MARK = '<!-- hppi-fonts 3.1 -->'
 
 
 def skin_font_files():
@@ -107,14 +117,14 @@ def fonts_installed():
     fx, fd = skin_font_files()
     try:
         with open(fx, encoding='utf-8') as f:
-            return FONT_MARK in f.read() and os.path.exists(os.path.join(fd, 'hppi-Inter-Regular.ttf'))
+            return FONT_MARK in f.read() and os.path.exists(os.path.join(fd, 'hppi-HadesSans-Regular.ttf'))
     except Exception:
         return False
 
 
 def font_map():
     on = fonts_installed()
-    return {'fn_' + n: ('hppi_' + n if on else n) for n in FONTS}
+    return {'fn_' + n: ('hppi_' + n if on else other) for n, other in FONTS.items()}
 
 
 def generate(path):
@@ -124,6 +134,11 @@ def generate(path):
     m.update(font_map())
     with open(os.path.join(path, 'resources', 'template', 'PlayerInfo.tpl.en.xml' if language(addon) == 'en' else 'PlayerInfo.tpl.xml'), encoding='utf-8') as f:
         text = f.read()
+    own = addon.getSetting('theme') == 'own'
+    m['frame'] = 'false' if addon.getSetting('show_title') == 'false' or addon.getSetting('dock_bottom') == 'true' else 'true'
+    m['panel'] = OWN_PANEL if own else HADES_PANEL
+    text = text.replace('@@panel@@', m['panel'])
+    text = re.sub(r'@@(\w+):([0-9A-F]{8})@@', lambda g: m.get(g.group(1)) or g.group(2) if own else g.group(2), text)
     text = re.sub(r'@@(\w+)@@', lambda g: m.get(g.group(1), ''), text)
     out = os.path.join(path, 'resources', 'skins', 'Default', '1080i', 'PlayerInfo.xml')
     try:

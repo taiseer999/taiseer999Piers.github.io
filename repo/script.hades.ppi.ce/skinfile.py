@@ -1,7 +1,8 @@
-"""The fonts of the window (Inter) in the skin in use.
+"""The fonts of the window (Hades Sans) in the skin in use.
 
 Kodi looks up the font names of an add-on window in the skin, not in the add-on. Without these the window works too, with the
 fonts of the skin. Only a skin of the user's own can be written: the system skins are read-only.
+The service puts them there by itself (service.py), and again after an update of the skin.
 """
 import os
 import re
@@ -15,7 +16,8 @@ import xbmcgui
 import look
 
 FONT_END = '<!-- /hppi-fonts -->'
-FONT_FILES = ('Inter-Regular.ttf', 'Inter-Bold.ttf')
+FONT_FILES = ('HadesSans-Regular.ttf', 'HadesSans-Medium.ttf')
+OLD_FILES = ('Inter-Regular.ttf', 'Inter-Bold.ttf')  # of the versions before 1.6
 
 
 def install(addon_path):
@@ -27,12 +29,13 @@ def install(addon_path):
 
 
 def remove(addon_path):
+    xbmcaddon.Addon().setSetting('keep_fonts', 'false')  # or the service would put them back
     remove_fonts()
     _done(xbmcaddon.Addon().getLocalizedString(32094) % xbmc.getSkinDir())
 
 
 def _strip_fonts(text):
-    return re.sub(r'[ \t]*%s.*?%s\n?' % (re.escape(look.FONT_MARK), re.escape(FONT_END)), '', text, flags=re.S)
+    return re.sub(r'[ \t]*%s.*?%s\n?' % (r'<!-- hppi-fonts[^>]*-->', re.escape(FONT_END)), '', text, flags=re.S)
 
 
 def _write(path, text):
@@ -52,8 +55,9 @@ def install_fonts(addon_path):
         src = ET.parse(os.path.join(addon_path, 'resources', 'skins', 'Default', '1080i', 'Font.xml')).getroot()
         block = look.FONT_MARK + '\n'
         for f in src.iter('font'):
-            block += '\t\t<font><name>hppi_%s</name><filename>hppi-%s</filename><size>%s</size></font>\n' % (
-                f.findtext('name'), f.findtext('filename'), f.findtext('size'))
+            block += '\t\t<font><name>hppi_%s</name><filename>hppi-%s</filename><size>%s</size>%s</font>\n' % (
+                f.findtext('name'), f.findtext('filename'), f.findtext('size'),
+                '<linespacing>%s</linespacing>' % f.findtext('linespacing') if f.findtext('linespacing') else '')
         block += '\t\t' + FONT_END + '\n\t'
         with open(fx, encoding='utf-8') as f:
             text = _strip_fonts(f.read())
@@ -63,10 +67,26 @@ def install_fonts(addon_path):
         for n in FONT_FILES:
             shutil.copyfile(os.path.join(addon_path, 'resources', 'skins', 'Default', 'fonts', n), os.path.join(fd, 'hppi-' + n))
         _write(fx, text.replace('</fontset>', block + '</fontset>'))
+        _drop(fd, OLD_FILES)
         return True
     except Exception as e:
         xbmc.log('script.hades.ppi.ce: fonts into the skin: %r' % (e,), xbmc.LOGWARNING)
         return False
+
+
+def _drop(folder, names):
+    for n in names:
+        p = os.path.join(folder, 'hppi-' + n)
+        if os.path.exists(p):
+            os.remove(p)
+
+
+def keep_fonts(addon_path):
+    """For the service: the fonts into the skin in use where they are not. True when the skin has to be read again."""
+    fx, _ = look.skin_font_files()
+    if not fx or look.fonts_installed() or not os.access(fx, os.W_OK):
+        return False
+    return install_fonts(addon_path)
 
 
 def remove_fonts():
@@ -76,12 +96,9 @@ def remove_fonts():
     try:
         with open(fx, encoding='utf-8') as f:
             text = f.read()
-        if look.FONT_MARK in text:
+        if FONT_END in text:
             _write(fx, _strip_fonts(text))
-        for n in FONT_FILES:
-            p = os.path.join(fd, 'hppi-' + n)
-            if os.path.exists(p):
-                os.remove(p)
+        _drop(fd, FONT_FILES + OLD_FILES)
     except Exception as e:
         xbmc.log('script.hades.ppi.ce: fonts out of the skin: %r' % (e,), xbmc.LOGWARNING)
 

@@ -1,10 +1,14 @@
-import glob
+import json
+import os
 import threading
+import time
 
 import xbmc
 import xbmcaddon
 import xbmcgui
+import xbmcvfs
 import ceinfo
+import graph
 import hvars
 import look
 
@@ -94,10 +98,123 @@ def _speakers(home):
         for ch in ('TFL', 'TFR', 'TBL', 'TBR')[:n]:
             if ';%s;' % ch not in spk:
                 spk = spk.rstrip(';') + ';%s;' % ch
-    if spk:
-        home.setProperty('hppi.spk', spk)
+    _put(home, 'hppi.spk', spk)
+    _room(home, spk)
+
+
+def _put(home, name, value):
+    if home.getProperty(name) != value:
+        if value:
+            home.setProperty(name, value)
+        else:
+            home.clearProperty(name)
+
+
+# the speakers that the room has pictures of (resources/media/room); SL and SR stand elsewhere when there is a pair behind
+ROOM = ('FL', 'FLOC', 'FC', 'FROC', 'FR', 'LFE', 'SL5', 'SL7', 'SR5', 'SR7', 'BL', 'BC', 'BR', 'TFL', 'TFC', 'TFR', 'TC',
+        'TSL', 'TSR', 'TBL', 'TBC', 'TBR', 'WL', 'WR')
+
+
+def room(playing, declared):
+    """(name of each picture -> 'on' or 'd', whether nobody is behind, how strong each light is)"""
+    here = {s: 'd' for s in declared}
+    here.update({s: 'on' for s in playing})
+    four = 'SL' in here and 'BL' in here
+    out = {}
+    for s, state in here.items():
+        if s in ('BL', 'BR') and not four:  # the only pair behind stands where 5.1 has it
+            s = 'S' + s[1]
+        if s in ('SL', 'SR'):
+            s += '7' if four else '5'
+        if s in ROOM and out.get(s) != 'on':
+            out[s] = state
+    n = sum(v == 'on' for v in out.values())
+    return out, not four, 'FF' if n <= 3 else 'E6' if n <= 6 else 'BF' if n <= 8 else '8C'
+
+
+def _room(home, spk):
+    names = lambda text: [s for s in text.split(';') if s]
+    shown, five, light = room(names(spk), names(home.getProperty('hades.audio.spkdecl')) + names(home.getProperty('hades.audio.spkobj')))
+    for s in ROOM:
+        _put(home, 'hppi.room.' + s, shown.get(s, ''))
+    _put(home, 'hppi.room.five', '1' if five else '')
+    _put(home, 'hppi.room.light', light + 'FFFFFF')
+
+
+def _languages(home):
+    # CoreELEC gives the code of a language ("eng"): its name
+    for name, label in (('hppi.audiolang', 'VideoPlayer.AudioLanguage'), ('hppi.sublang', 'VideoPlayer.SubtitlesLanguage')):
+        code = ceinfo.info(label)
+        text = '' if code == 'und' else code
+        if text and len(code) <= 3:
+            try:
+                text = xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code
+            except Exception:  # a code that Kodi does not know
+                pass
+        _put(home, name, text)
+
+
+def _title(home):
+    get = ceinfo.info
+    show, title, year = get('VideoPlayer.TVShowTitle'), get('VideoPlayer.Title') or get('Player.Title') or get('Player.Filename'), get('VideoPlayer.Year')
+    if show:
+        s, e = get('VideoPlayer.Season'), get('VideoPlayer.Episode')
+        under = ('%sx%s  ' % (s, e.zfill(2)) if s and e else '') + title
+        head = show
     else:
-        home.clearProperty('hppi.spk')
+        head, under = title + (' (%s)' % year if year and year not in title else ''), get('VideoPlayer.Genre')
+    _put(home, 'hppi.title', head)
+    _put(home, 'hppi.title.under', under)
+    # the letters of the window are Latin, Greek and Cyrillic: for the others, the font of the skin
+    _put(home, 'hppi.title.other', '1' if any(ord(c) > 0x058F and not 0x1E00 <= ord(c) <= 0x2BFF for c in head + under) else '')
+
+
+class Graph:
+    """The graph of the brightness: a file of its own each time, because Kodi keeps a picture by its name."""
+
+    def __init__(self):
+        self.seen, self.file, self.n = '', '', 0
+        # (not special://temp: Kodi shows no picture from there)
+        self.folder = xbmcvfs.translatePath('special://profile/addon_data/%s/' % look.ID)
+        os.makedirs(self.folder, exist_ok=True)
+        for name in os.listdir(self.folder):  # of a window that ended badly
+            if name.startswith('light_') and name.endswith('.png'):
+                self._drop(os.path.join(self.folder, name))
+
+    def show(self, home):
+        text = home.getProperty(ceinfo.LIGHT)
+        if text == self.seen:
+            return
+        self.seen = text
+        old, self.file = self.file, ''
+        try:
+            d = json.loads(text) if text else None
+            rows = graph.unpack(d['rows']) if d else None
+            if rows and d['key'] == ceinfo.film_key(ceinfo.playing_file()):
+                self.n += 1
+                self.file = os.path.join(self.folder, 'light_%d_%d.png' % (int(time.time()), self.n))
+                with open(self.file, 'wb') as f:
+                    f.write(graph.png(rows[0], rows[1], d['step']))
+                _put(home, 'hades.l1graph.peak', '%g' % d['peak'])
+                _put(home, 'hades.l1graph.mean', '%g' % d['mean'])
+        except (ValueError, KeyError, OSError) as e:
+            self.file = ''
+            xbmc.log('script.hades.ppi.ce: the graph: %r' % (e,), xbmc.LOGWARNING)
+        _put(home, 'hades.l1graph', self.file)
+        self._drop(old)
+
+    def _drop(self, path):
+        if path:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+
+    def clear(self, home):
+        for name in ('hades.l1graph', 'hades.l1graph.peak', 'hades.l1graph.mean'):
+            home.clearProperty(name)
+        self._drop(self.file)
+        self.file = self.seen = ''
 
 
 def _watch(w):
@@ -112,6 +229,8 @@ def _watch(w):
             # the core opens it on left/right: it only goes away, nothing is seeked
             xbmc.executebuiltin('Dialog.Close(seekbar,true)')
         if n % 16 == 0 and VARS is not None:
+            _languages(_home())
+            _title(_home())
             VARS.publish(_home())  # the variables of the window, twice a second
             _aspect(_home())
             _speakers(_home())
@@ -123,47 +242,14 @@ def _watch(w):
             return
 
 
-def _cpu_mhz():
-    # the average clock of the cores, from cpufreq
-    v = []
-    for f in glob.glob('/sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_cur_freq'):
-        t = ceinfo.read(f)
-        if t.isdigit():
-            v.append(int(t) // 1000)
-    return str(round(sum(v) / len(v))) if v else ''
-
-
-def _gpu_mhz():
-    # Mali: mpgpu of Amlogic, or devfreq; the unit (Hz, kHz or MHz) differs between the drivers
-    for f in ['/sys/class/mpgpu/cur_freq'] + glob.glob('/sys/class/devfreq/*mali*/cur_freq'):
-        t = ceinfo.read(f)
-        if t.isdigit() and int(t):
-            v = int(t)
-            return str(v // 1000000 if v >= 10000000 else v // 1000 if v >= 10000 else v)
-    return ''
-
-
-def _ram_used(home):
-    # "1918 / 7574" -> "1918"
-    t = home.getProperty('hades.sys.memory')
-    return t.split('/')[0].strip() if t else ''
-
-
-EXTRA = ('hppi.cpumhz', 'hppi.gpumhz', 'hppi.ramused')
-
-
-def _values_loop(w):
+def _values_loop(w, picture):
     mon = xbmc.Monitor()
     home = _home()
     n = 0
     while CURRENT is w:
         VALUES.tick()
         if n % 4 == 0:
-            for name, val in zip(EXTRA, (_cpu_mhz(), _gpu_mhz(), _ram_used(home))):
-                if val:
-                    home.setProperty(name, val)
-                else:
-                    home.clearProperty(name)
+            picture.show(home)
         n += 1
         if mon.waitForAbort(0.5):
             return
@@ -180,21 +266,24 @@ def show(path):
         return
     _home().setProperty(STARTING, 'true')
     xbmc.log('script.hades.ppi.ce: window opened', xbmc.LOGINFO)
-    w = None
+    w, picture = None, Graph()
     try:
         look.generate(path)
         VARS = hvars.Vars(look.includes_file(path))
         VALUES = ceinfo.Provider(_home())
         VALUES.lang = look.language()
         VALUES.tick()  # the values first; the variables are worked out from them
+        _languages(_home())
+        _title(_home())
         VARS.publish(_home())
         _aspect(_home())
         _speakers(_home())
+        picture.show(_home())
         w = Win('PlayerInfo.xml', path, 'Default', '1080i')
         CURRENT = w
         _home().setProperty(SHOW, 'true')
         threading.Thread(target=_watch, args=(w,), daemon=True).start()
-        threading.Thread(target=_values_loop, args=(w,), daemon=True).start()
+        threading.Thread(target=_values_loop, args=(w, picture), daemon=True).start()
         w.doModal()
     finally:
         CURRENT = None
@@ -202,6 +291,8 @@ def show(path):
             VALUES.stop()
         if VARS is not None:
             VARS.clear(_home())
-        for name in (PROP, SHOW, STARTING, CLOSE, 'hppi.aspdiff', 'hppi.spk') + EXTRA:
+        picture.clear(_home())
+        for name in (PROP, SHOW, STARTING, CLOSE, 'hppi.aspdiff', 'hppi.spk', 'hppi.audiolang', 'hppi.sublang', 'hppi.title', 'hppi.title.under', 'hppi.title.other', 'hppi.room.five',
+                     'hppi.room.light') + tuple('hppi.room.' + s for s in ROOM):
             _home().clearProperty(name)
         del w

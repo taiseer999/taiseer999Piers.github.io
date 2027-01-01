@@ -21,6 +21,7 @@ import xbmcvfs
 
 import edid
 import filmwatch
+import graph
 
 try:
     from sidedata import parse_sidedata  # script.module.sidedata (optional): the RPU and HDR10+ payloads
@@ -28,6 +29,7 @@ except Exception:  # not installed, or its native library does not load
     parse_sidedata = None
 
 WATCH = 'hppi.watch'  # what the service has seen of this film since it began (JSON, see filmwatch.py)
+LIGHT = 'hppi.light'  # ... and its brightness, for the graph (JSON, see graph.py)
 HDMI = '/sys/class/amhdmitx/amhdmitx0/'
 MEDIA = '/sys/module/aml_media/parameters/'
 VDEC = '/sys/class/vdec/vdec_status'
@@ -189,7 +191,7 @@ def mode_of(vic, label):
     shown = number(label.split(' ', 1)[1]) if ' ' in label else None
     if shown and 0.998 < shown / rate < 1.0005:
         rate = shown
-    return '%s%s %g Hz' % (m.group(1), m.group(2).lower(), rate), rate
+    return '%s%s @ %g Hz' % (m.group(1), 'i' if m.group(2).lower() == 'i' else '', rate), rate
 
 
 def rate_fits(out, fps):
@@ -248,6 +250,7 @@ class Recorder:
 
     def __init__(self, home):
         self.home, self.watch, self.shown, self.ticks = home, None, '', 0
+        self.light = None
 
     def tick(self):
         if not xbmc.getCondVisibility('Player.HasVideo'):
@@ -261,6 +264,8 @@ class Recorder:
         key, now = film_key(path), time.monotonic()
         if self.watch is None or self.watch.key != key:
             self.watch, self.ticks = filmwatch.Watch(key), 0
+            self.light = graph.Light()
+            self.home.clearProperty(LIGHT)
         w = self.watch
         waiting = xbmc.getCondVisibility('Player.Caching') and not xbmc.getCondVisibility('Player.Seeking')
         steady = not xbmc.getCondVisibility(
@@ -269,9 +274,16 @@ class Recorder:
         if self.ticks % 2 == 0:  # a shape has to stay for eight seconds: every other second is enough
             raw = info('Player.Process(video.sidedata)')
             if raw:
-                tell_shape(w.shape, decode_sidedata(raw), whole(info('Player.Process(videowidth)')),
+                side = decode_sidedata(raw)
+                if side['rpu'].get('l1'):
+                    self.light.take(film, player.getTotalTime(), side['rpu']['l1'])
+                tell_shape(w.shape, side, whole(info('Player.Process(videowidth)')),
                            whole(info('Player.Process(videoheight)')))
                 w.shapes.take(now, film, w.shape.ratio)
+        if self.ticks % 10 == 4:
+            seen = self.light.report()
+            if seen:
+                self.home.setProperty(LIGHT, json.dumps(dict(seen, key=key)))
         self.ticks += 1
         text = json.dumps(w.report())
         if text != self.shown:
@@ -280,8 +292,9 @@ class Recorder:
 
     def clear(self):
         if self.watch is not None or self.shown:
-            self.watch, self.shown = None, ''
+            self.watch, self.light, self.shown = None, None, ''
             self.home.clearProperty(WATCH)
+            self.home.clearProperty(LIGHT)
 
 
 class Provider:
@@ -480,7 +493,7 @@ class Provider:
         if (s['config'] or s.get('has_rpu')) and kind != 'dolbyvision':
             kind = 'dolbyvision'
         p['src.hdrtype'] = kind
-        p['src.mastering'] = join((lum(s['mdcv'], 'min_luminance'), lum(s['mdcv'], 'max_luminance')), ' - ')
+        p['src.mastering'] = join((lum(s['mdcv'], 'min_luminance'), lum(s['mdcv'], 'max_luminance')), ' / ')
         if s['cll']:
             cll, fall = s['cll'].get('max_cll'), s['cll'].get('max_fall')
             p['src.cll'] = '%s / %s nits' % (cll, fall) if cll or fall else 'none'
@@ -555,7 +568,7 @@ class Provider:
         self.source_dm = rpu.get('source') or self.source_dm
         src = self.source_dm
         p['dv.sourcepeak'], p['dv.sourceblack'] = lum(src, 'max_nits'), lum(src, 'min_nits')
-        p['dv.source'] = join((p['dv.sourceblack'], p['dv.sourcepeak']), ' - ')
+        p['dv.source'] = join((p['dv.sourceblack'], p['dv.sourcepeak']), ' / ')
         l1 = rpu.get('l1') or {}
         lo, avg, hi = (lum(l1, k) for k in ('min_nits', 'avg_nits', 'max_nits'))
         p['dv.l1'], p['dv.l1black'], p['dv.l1average'], p['dv.l1peak'] = join((lo, avg, hi)), lo, avg, hi

@@ -1,4 +1,5 @@
 import math
+import os
 import re
 import time
 
@@ -8,6 +9,8 @@ import xbmcgui
 
 import ceinfo
 import lib
+import look
+import skinfile
 import web
 
 WEB = web.Web()
@@ -74,6 +77,19 @@ class Mon(xbmc.Monitor):
         self.pending = time.time()
 
 
+# when the skin can be read again without anybody noticing: the first page, nothing plays and nothing is open
+QUIET = 'Window.IsActive(home) + !Player.HasMedia + !System.HasModalDialog + !System.HasActiveModalDialog'
+
+
+def skin_mark():
+    """Changes with every update of the skin in use."""
+    fx, _ = look.skin_font_files()
+    try:
+        return os.stat(fx).st_mtime_ns if fx else 0
+    except OSError:
+        return 0
+
+
 def main():
     mon = Mon()
     lib.ADDON = xbmcaddon.Addon(lib.ID)
@@ -85,7 +101,18 @@ def main():
     home = xbmcgui.Window(10000)
     values = None
     film = ceinfo.Recorder(home)
+    skin = None  # the one whose fonts were looked at
     while not mon.waitForAbort(1.0):
+        try:
+            now = (xbmc.getSkinDir(), skin_mark())
+            if now != skin and xbmc.getCondVisibility(QUIET):
+                skin = now
+                if lib.ADDON.getSetting('keep_fonts') != 'false' and skinfile.keep_fonts(lib.ADDON.getAddonInfo('path')):
+                    lib.log('the fonts of the window are in the skin %s now' % now[0])
+                    skin = (now[0], skin_mark())
+                    xbmc.executebuiltin('ReloadSkin()')
+        except Exception as e:
+            lib.log('fonts: %r' % (e,), xbmc.LOGWARNING)
         try:
             if lib.ADDON.getSetting('cpu_props') != 'false':
                 publish_cpu(home)

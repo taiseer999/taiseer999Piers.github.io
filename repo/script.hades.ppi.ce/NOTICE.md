@@ -12,11 +12,11 @@ This project is not affiliated with or endorsed by Hades, LibreELEC or Team Kodi
 `icons-menumarks-tick.png`): copies of Estuary artwork by phil65 / Team Kodi, licensed under CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/); these files remain under that licence.
 
-**Fonts**: Inter (Regular, Bold), Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), SIL Open
-Font License 1.1. Bundled unmodified. The licence text is included next to the
-fonts: `resources/skins/Default/fonts/LICENSE.txt`.
-When the user presses the skin install button, the two Inter files are copied unmodified into the fonts folder of the
-skin in use (as `hppi-Inter-*.ttf`) and the "remove" button deletes them again; the licence applies to these copies too.
+**Fonts**: Hades Sans (Regular, Medium), made by LibreELEC Hades out of Jost (Copyright 2020 The Jost Project Authors) and
+Noto Sans (Copyright 2015 Google Inc.), SIL Open Font License 1.1. Bundled unmodified, with the licence text beside them:
+`resources/skins/Default/fonts/HadesSans-OFL.txt`.
+The service (or the button in the settings) copies the two files unmodified into the fonts folder of the
+skin in use (as `hppi-HadesSans-*.ttf`) and the "remove" button deletes them again; the licence applies to these copies too.
 
 **Mobile-app server** (`web.py`, `media.py`): an independent implementation of the HTTP/JSON interface of the TinyPPI
 Mobile app (https://github.com/CE-Repo/tinyppi-mobile: `/api/hello`, `/api/state`, `/api/stream`, `/api/history`).
@@ -39,3 +39,8 @@ video analyser and the other parts that need the Hades core are left out. GPL-2.
 **1.5.0.2** (January 2027): `filmwatch.py` is new: where the file comes from, the real shape of the film and what happened
 while it played follow the rules of LibreELEC Hades 3.1 (`FileOrigin.h`, `FilmShape.h`, `PlaybackLedger.h`;
 GPL-2.0-or-later), written again in Python. Several texts are those of Hades 3.1.
+
+**1.6.0.1** (January 2027): the window files are made again from `system/hades/DialogHadesPlayerInfo.xml` and
+`HadesIncludes.xml` of LibreELEC Hades 3.1 (GPL-2.0-only), changed for CoreELEC. `resources/media/room/*.png` are drawn with
+its room of the speakers (`room.glsl`, `HadesSoundRoom*.h/.cpp`; GPL-2.0-or-later), a picture for each speaker. `graph.py`
+draws the brightness of the film on the scale that Hades has.
