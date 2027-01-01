@@ -13,6 +13,7 @@ import ceinfo
 import graph
 import hvars
 import look
+import output
 import skinfile
 
 ACTION_PREVIOUS_MENU = 10
@@ -37,12 +38,13 @@ VALUES = None  # ceinfo.Provider: the hades.* properties
 _logged = 0
 
 
-WISH = {'heights': '', 'moves': True}  # the settings of the add-on that are needed while it is open
+WISH = {'line': '', 'heights': '', 'moves': True}  # the settings of the add-on that are needed while it is open
 NAMES = {}  # of the languages, by their code
 
 
 def _wishes():
     addon = xbmcaddon.Addon(look.ID)
+    WISH['line'] = output.words()['on' if addon.getSetting('info_line') == 'true' else 'no']
     WISH['heights'] = addon.getSetting('atmos_heights')
     # (the pictures of the moving room are on the colour of Hades)
     WISH['moves'] = addon.getSetting('room_moves') != 'false' and addon.getSetting('theme') != 'own'
@@ -184,7 +186,7 @@ class Moves:
     round and round. Kodi does not tell how loud each speaker is: the light is the same whatever sounds.
     """
     RATE, FIRST, ROUND = 15, 75, 48
-    NAMED = 2.6  # seconds: it is nearly still then, and the names can be where they belong
+    NAMED = 0.35  # seconds: then the names come, and go along with the room (animations in the template, as long as the turn)
     PAGE = '5558'
 
     def __init__(self, w, path):
@@ -208,7 +210,7 @@ class Moves:
         seen = home.getProperty('HadesPlayerInfoPage') == self.PAGE
         if not seen:
             self.at = 0.0
-        elif not self._paused():
+        elif self.at < self.FIRST / self.RATE or not self._paused():  # (it turns in a film that stands still too)
             self.at += max(0.0, min(gone, 0.25))  # (what took long is not jumped over)
         want = (which, self.frame(self.at))
         if want != self.shown:
@@ -359,6 +361,20 @@ def _watch(w):
             return
 
 
+def _mark(w):
+    """The two bars of the speed, and the line in the graph of the brightness, to the pixel (Kodi has whole percents only)."""
+    try:
+        if w.there:
+            for number, name in ((5992, 'hades.conn.arrivingbar'), (5993, 'hades.conn.takesbar')):
+                w.getControl(number).setPercent(float(VALUES.shown.get(name) or 0))
+        player = xbmc.Player()
+        length = player.getTotalTime()
+        if w.there and length > 0:
+            w.getControl(5991).setPosition(18 + int(1024 * min(1.0, max(0.0, player.getTime() / length))), 34)
+    except Exception:  # the video has ended, or the window has gone
+        pass
+
+
 def _values_loop(w, picture):
     mon = xbmc.Monitor()
     home = _home()
@@ -367,6 +383,7 @@ def _values_loop(w, picture):
         refresh(home)
         if n % 4 == 0:
             picture.show(home)
+        _mark(w)
         n += 1
         if mon.waitForAbort(0.5):
             return
@@ -392,6 +409,7 @@ def show(path):
         skinfile.ready(path)
         _wishes()
         look.generate(path)
+        _put(_home(), 'hppi.line', WISH['line'])
         VARS = hvars.Vars(look.includes_file(path))
         VALUES = ceinfo.Provider(_home())
         VALUES.lang = look.language()
@@ -411,7 +429,7 @@ def show(path):
         if VARS is not None:
             VARS.clear(_home())
         picture.clear(_home())
-        for name in [PROP, SHOW, STARTING, CLOSE] + [n for n, text in SET.items() if text]:
+        for name in [PROP, SHOW, STARTING, CLOSE] + [n for n, text in SET.items() if text] + ['hppi.line']:
             _home().clearProperty(name)
         sys.setswitchinterval(patience)
         del w

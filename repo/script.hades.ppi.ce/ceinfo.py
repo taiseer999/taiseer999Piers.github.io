@@ -23,6 +23,8 @@ import ask
 import edid
 import filmwatch
 import graph
+import link
+import output
 from ask import label as info, yes
 
 try:
@@ -31,6 +33,8 @@ except Exception:  # not installed, or its native library does not load
     parse_sidedata = None
 
 WATCH = 'hppi.watch'  # what the service has seen of this film since it began (JSON, see filmwatch.py)
+LINK = 'hppi.link'  # how fast the film arrives (link.Link)
+FOLDER = 'special://profile/addon_data/script.hades.ppi.ce/'
 LIGHT = 'hppi.light'  # ... and its brightness, for the graph (JSON, see graph.py)
 HDMI = '/sys/class/amhdmitx/amhdmitx0/'
 MEDIA = '/sys/module/aml_media/parameters/'
@@ -244,6 +248,7 @@ class Recorder:
     def __init__(self, home):
         self.home, self.watch, self.shown, self.ticks = home, None, '', 0
         self.light = None
+        self.link, self.kept, self.brief = None, None, None
 
     def tick(self):
         if not yes('Player.HasVideo'):
@@ -259,6 +264,9 @@ class Recorder:
             self.watch, self.ticks = filmwatch.Watch(key), 0
             self.light = graph.Light()
             self.home.clearProperty(LIGHT)
+            self.home.clearProperty(LINK)
+            self.link, self.kept, self.brief, self.sent = link.Link(), None, None, ''
+            self.far = link.remote(path) or link.remote(info('Player.FilenameAndPath'))
         w = self.watch
         waiting = yes('Player.Caching') and not yes('Player.Seeking')
         steady = not yes(
@@ -273,6 +281,21 @@ class Recorder:
                 tell_shape(w.shape, side, whole(info('Player.Process(videowidth)')),
                            whole(info('Player.Process(videoheight)')))
                 w.shapes.take(now, film, w.shape.ratio)
+        level = number(info('Player.CacheLevel'))
+        if self.far:
+            self.link.take(now, link.received(read('/proc/net/dev')), film, level, not steady)
+            text = json.dumps(dict(self.link.report(), key=key))
+            if self.ticks % 2 and text != self.sent:
+                self.sent = text
+                self.home.setProperty(LINK, text)
+        if self.ticks == 5:  # (its title is there by now) what an earlier evening has seen of it
+            self.kept = graph.Kept(xbmcvfs.translatePath(FOLDER), info, player.getTotalTime())
+            self.kept.load(self.light)
+        elif self.kept is not None and self.ticks % 60 == 0:
+            self.kept.save(self.light)
+        rate = number(info('Player.Process(videolivebitrate)').replace(',', '').replace(' ', ''))
+        self.brief = (filmwatch.OUTPUT.get(signal_of(hdmi_config().get('eotf', '')), ''), '%.1f Mb/s' % (rate / 1000) if rate else '',
+                      'dropped %d' % w.ledger.lost, 'cache %d%%' % level if level is not None and self.far else '')
         if self.ticks % 10 == 4:
             seen = self.light.report()
             if seen:
@@ -285,6 +308,10 @@ class Recorder:
 
     def clear(self):
         if self.watch is not None or self.shown:
+            if self.kept is not None:
+                self.kept.save(self.light)
+            self.brief = self.kept = None
+            self.home.clearProperty(LINK)
             self.watch, self.light, self.shown = None, None, ''
             self.home.clearProperty(WATCH)
             self.home.clearProperty(LIGHT)
@@ -294,11 +321,17 @@ class Recorder:
 LABELS = ['Player.Process(%s)' % k for k in (
     'video.sidedata', 'videowidth', 'videoheight', 'videolivebitrate', 'videofps', 'videodar', 'amlogic.displaymode', 'audiosamplerate',
     'audiobitspersample', 'audiolivebitrate', 'audiochannelssink', 'audiochannels')] + [
-    'Player.FilenameAndPath', 'Player.Progress', 'Player.ProgressCache', 'VideoPlayer.HdrType', 'VideoPlayer.AudioCodec', 'VideoPlayer.AudioChannels',
+    'Player.FilenameAndPath', 'Player.CacheLevel', 'VideoPlayer.VideoBitrate', 'Player.Progress', 'Player.ProgressCache', 'VideoPlayer.HdrType', 'VideoPlayer.HdrDetail', 'VideoPlayer.AudioCodec', 'VideoPlayer.AudioChannels',
     'VideoPlayer.VideoCodec']
 SLOW_LABELS = ['System.CpuUsage', 'System.Memory(used.percent)', 'System.Memory(used)', 'System.Memory(total)', 'System.BuildVersion', 'System.linuxver']
 MOVING = 'Player.Paused | Player.Caching | Player.Seeking | Player.Forwarding | Player.Rewinding'
 CONDITIONS = ['Player.HasVideo', 'Player.Process(videohwdecoder)', 'Player.Passthrough', MOVING]
+
+
+VIEWS = {'normal': 'Normal', 'zoom': 'Zoom', 'stretch4x3': '4:3', 'widezoom': 'Wide zoom', 'stretch16x9': '16:9', 'original': '1:1',
+         'stretch16x9nonlin': '16:9 (nonlinear)', 'zoom120width': 'Zoom 120%', 'zoom110width': 'Zoom 110%'}
+VERDICT = ({'plenty': 'More than enough', 'enough': 'Enough', 'tight': 'Barely enough', 'short': 'Not enough'},
+           {'plenty': 'Bőven elég', 'enough': 'Elég', 'tight': 'Éppen elég', 'short': 'Nem elég'})
 
 
 class Provider:
@@ -335,7 +368,7 @@ class Provider:
                 self.slow_at = now
                 self.slow = self._collect(self._system, self._display, self._settings)
             props.update({k: v for k, v in self.slow.items() if not k.startswith('_')})
-            for part in (self._video, self._output, self._dolby, self._sound, self._playback, self._film, self._summary):
+            for part in (self._video, self._output, self._dolby, self._colour, self._sound, self._playback, self._film, self._summary):
                 try:
                     part(props)
                 except Exception as e:  # one unreadable source must not empty the panel
@@ -457,6 +490,8 @@ class Provider:
             p['tv.path'] = 'direct' if tv['address'].endswith('.0.0.0') else 'through'
         p['dv.display'] = {'std': 'standard', 'stdll': 'standard', 'll': 'lowlatency', 'unread': 'invalid'}.get(tv['dv'], 'none')
         p['audio.spkdecl'] = speaker_property(tv['speakers'])
+        p['audio.decl'] = p['audio.declpositions'] = ' '.join(tv['speakers'])
+        p['audio.declby'] = tv['name'] if tv['speakers'] else ''
 
     def _settings(self, p):
         names = {c[2] for c in CORE}
@@ -464,6 +499,11 @@ class Provider:
         p['_passthrough'], p['_sync'] = got['audiooutput.passthrough'], got['videoplayer.usedisplayasclock']
         p['_adjust'] = got['videoplayer.adjustrefreshrate']
         p.update({'_' + n: got[n] for n in names})
+        has = settings(output.ALL)
+        p['_out'] = has
+        view = (ask.call([('Player.GetViewMode', {})])[0] or {}).get('viewmode', '')
+        p['video.upscalerscope'] = 'Picture settings' if self.lang != 'hu' else 'Képbeállítások'
+        p['video.upscaler'] = VIEWS.get(view, view) or '...'
         p['_dvenable'] = read(MEDIA + 'dolby_vision_enable')
         p['_dvpolicy'] = read(MEDIA + 'dolby_vision_policy')
 
@@ -484,7 +524,9 @@ class Provider:
         rate = number(info('Player.Process(videolivebitrate)'))
         if rate:
             p['video.bitrate'] = '%.1f' % rate
-        p['video.avgbitrate'] = self.average
+        kbit = whole(info('VideoPlayer.VideoBitrate'))  # what the file says of its picture, or the size by the length
+        self.takes = kbit / 1000.0 if kbit > 100 else number(self.average)
+        p['video.avgbitrate'] = '%.1f' % self.takes if self.takes else ''
         if yes('Player.HasVideo'):
             hw = yes('Player.Process(videohwdecoder)')
             p['video.decoding'] = 'hw' if hw else 'sw'
@@ -605,6 +647,18 @@ class Provider:
                 p['dv.lvfile.%d' % n] = 'L%d' % n if n in there else '-'
             p['dv.blocks'] = p['dv.lvfile'] + (' (%s)' % p['dv.cm'] if p.get('dv.cm') else '')
 
+    def _colour(self, p):
+        """What each kind of HDR is by definition: CoreELEC does not tell the colours of the film."""
+        kind, codec = p.get('src.hdrtype') or '', info('VideoPlayer.VideoCodec').lower()
+        p['out.choice'] = output.choice_text(info('VideoPlayer.HdrType'), self.slow.get('_out') or {}, self.lang)
+        p['dv.profile'] = info('VideoPlayer.HdrDetail') if kind == 'dolbyvision' else ''
+        if p['dv.profile'].startswith('5') or kind == 'dolbyvision' and self.side['config'].get('profile') == 5:
+            p['video.color'], p['video.colorkind'] = 'IPT-PQ-c2', 'iptpqc2'
+        elif kind:
+            p['video.color'], p['video.matrix'] = 'BT.2020, HLG' if kind == 'hlg' else 'BT.2020, PQ', 'BT.2020 NCL'
+        if kind and re.match('hevc|hvc1|hev1|dvh|av1|av01|vp9|h265', codec):  # all that HDR comes in
+            p['video.pix'] = '4:2:0, 10-bit'
+
     def _sound(self, p):
         codec = info('VideoPlayer.AudioCodec').lower()
         if not codec:
@@ -643,6 +697,7 @@ class Provider:
         total = drop_count()
         if total is not None:
             p['play.dropped'] = p['ev.lost'] = total
+            self._last_ten(p, now, total)
             # what is lost right after a start or a jump is normal and not counted in the note
             if now - self.unsteady < 5 or (self.drops and total < self.drops[-1][1]):
                 self.drops = []
@@ -665,9 +720,50 @@ class Provider:
                 ahead = (cached - seen) / 100.0 * total
                 self.least = ahead if self.least is None else min(self.least, ahead)
                 p['conn.ahead'], p['conn.least'] = ('%d:%02d' % divmod(int(v), 60) for v in (ahead, self.least))
-        needs = [t for t in (self.average and self.average + ' on average',
+        self._arrives(p)
+        needs = [] if p.get('conn.arriving') else [t for t in (self.average and self.average + ' on average',
                              p.get('video.bitrate') and p['video.bitrate'] + ' Mb/s now') if t]
-        p['conn.takes'] = ' \u00b7 '.join(needs)
+        p['conn.takes'] = p.get('conn.takes') or ' / '.join(needs)
+
+    def _arrives(self, p):
+        """How fast the film comes, and whether that is enough."""
+        try:
+            seen = json.loads(self.home.getProperty(LINK) or 'null')
+        except ValueError:
+            return
+        if not seen or seen['key'] != self.key:
+            return
+        need, now, top = self.takes, seen['now'], seen['top']
+        code = link.verdict(need, now, top, number(info('Player.CacheLevel')))
+        p['conn.state'] = VERDICT[self.lang == 'hu'].get(code, '')
+        p['conn.code'] = code if code in ('tight', 'short') else ''
+        if top:
+            p['conn.fastest'] = '%.1f Mb/s' % top
+            p['conn.arriving'] = '%.1f Mb/s' % now
+        if need:
+            p['conn.takes'] = '%.1f Mb/s' % need
+            most = max(now, need)
+            p['conn.arrivingbar'], p['conn.takesbar'] = round(100 * now / most), round(100 * need / most)
+        if seen['least'] is not None:
+            p['conn.least'] = '%d%% (%s)' % (seen['least'], filmwatch.clock(seen['at']))
+
+    def _last_ten(self, p, now, dropped):
+        """Pictures decoded and lost in the last ten seconds, where the driver counts both."""
+        m = re.search(r'frame count\s*:\s*(\d+)', read(VDEC))
+        fps = number(info('Player.Process(videofps)'))
+        if not m or dropped is None or not fps:
+            self.frames = ()
+            return
+        seen = (now, int(m.group(1)), dropped)
+        old = [f for f in self.frames if now - f[0] <= 10.1]
+        if old and (seen[1] < old[-1][1] or dropped < old[-1][2] or now - self.unsteady < 1):
+            old = []
+        self.frames = tuple(old) + (seen,)
+        first = self.frames[0]
+        passed, count = now - first[0], seen[1] - first[1]
+        # (a driver that counts something else is not believed)
+        if passed >= 9 and 0.8 <= count / (passed * fps) <= 1.2:
+            p['dv.shown'], p['dv.notshown'] = count, dropped - first[2]
 
     def _watched(self):
         """What the service has seen of this film, or None."""
@@ -733,4 +829,6 @@ class Provider:
         p['sum.state'], p['sum.code'], p['sum.arg'], p['sum.todo'] = first
         p['sum.more'] = max(0, len(notes) - 1)
 
+    takes = None  # Mb/s
+    frames = ()
     rate, lost, stopped = None, 0, False

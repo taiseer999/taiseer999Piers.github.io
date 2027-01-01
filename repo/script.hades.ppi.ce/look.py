@@ -153,6 +153,18 @@ def fonts_loaded():
     return True
 
 
+def value_row():
+    """How much lower a value has to be for its text to stay beside the name of its row, where the fonts of the skin are
+    made smaller or larger (AB Tools does that)."""
+    try:
+        with open(skin_font_files()[0], encoding='utf-8') as f:
+            m = re.search(r'<name>hppi_HadesPanelValue</name>.*?<size>(\d+)</size>', f.read(), re.S)
+        less = 25 - int(m.group(1)) if fonts_loaded() else 0
+    except (OSError, AttributeError, ValueError, TypeError):
+        less = 0
+    return '%g' % (-0.5 + (round(0.72 * less + 0.8) if less > 0 else round(0.72 * less) if less else 0))
+
+
 def font_map():
     on = fonts_loaded()
     return {'fn_' + n: ('hppi_' + n if on else other) for n, other in FONTS.items()}
@@ -168,7 +180,7 @@ def generate(path):
     own = addon.getSetting('theme') == 'own'
     m['frame'] = 'false' if addon.getSetting('show_title') == 'false' or addon.getSetting('dock_bottom') == 'true' else 'true'
     m['panel'] = OWN_PANEL if own else HADES_PANEL
-    text = text.replace('@@panel@@', m['panel'])
+    text = text.replace('@@panel@@', m['panel']).replace('@@vtop@@', value_row())
     text = re.sub(r'@@(\w+):([0-9A-F]{8})@@', lambda g: m.get(g.group(1)) or g.group(2) if own else g.group(2), text)
     text = re.sub(r'@@(\w+)@@', lambda g: m.get(g.group(1), ''), text)
     out = os.path.join(path, 'resources', 'skins', 'Default', '1080i', 'PlayerInfo.xml')

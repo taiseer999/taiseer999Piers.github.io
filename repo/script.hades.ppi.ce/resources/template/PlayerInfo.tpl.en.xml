@@ -261,7 +261,7 @@
 				<label>Change it here</label>
 				<texturefocus border="22" colordiffuse="@@bg_sel:FFF7F6F2@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturefocus>
 				<texturenofocus border="22" colordiffuse="@@bg_btn:FF26282D@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturenofocus>
-				<ondown condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)">5761</ondown>
+				<ondown condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)">5701</ondown>
 				<ondown condition="Control.IsVisible(5562)">5562</ondown>
 				<ondown condition="Control.IsVisible(5563)">5563</ondown>
 				<ondown condition="Control.IsVisible(5565)">5565</ondown>
@@ -1127,7 +1127,7 @@
 						</control>
 						<control type="textbox">
 							<left>110</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>450</width>
 							<height min="1" max="207">auto</height>
 							<align>right</align>
@@ -1262,7 +1262,7 @@
 						</control>
 						<control type="textbox">
 							<left>215</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>345</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -1643,7 +1643,7 @@
 						</control>
 						<control type="textbox">
 							<left>145</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>415</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -1778,7 +1778,7 @@
 						</control>
 						<control type="textbox">
 							<left>170</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>390</width>
 							<height min="1" max="135">auto</height>
 							<align>right</align>
@@ -1789,7 +1789,7 @@
 						</control>
 						<control type="textbox">
 							<left>170</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>390</width>
 							<height min="1" max="135">auto</height>
 							<align>right</align>
@@ -2261,7 +2261,7 @@
 						</control>
 						<control type="textbox">
 							<left>95</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>465</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -2272,7 +2272,7 @@
 						</control>
 						<control type="textbox">
 							<left>95</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>465</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -2376,7 +2376,7 @@
 					<control type="group">
 						<width>560</width>
 						<height>36</height>
-						<visible>!String.IsEmpty(Player.Process(pixformat)) + !String.IsEqual(Player.Process(pixformat),unknown)</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(hades.video.pix))</visible>
 						<control type="label">
 							<left>0</left>
 							<top>0</top>
@@ -2401,7 +2401,7 @@
 							<aligny>center</aligny>
 							<font>@@fn_HadesPanelValue@@</font>
 							<textcolor>@@t_main:FFF7F6F2@@</textcolor>
-							<label>$INFO[Player.Process(pixformat)]</label>
+							<label>$INFO[Window(Home).Property(hades.video.pix)]</label>
 							<scroll>true</scroll>
 							<disabledcolor>40FFFFFF</disabledcolor>
 							<selectedcolor>FFFFB70F</selectedcolor>
@@ -2490,7 +2490,7 @@
 						</control>
 						<control type="textbox">
 							<left>155</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>405</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -2765,7 +2765,7 @@
 							<aligny>center</aligny>
 							<font>@@fn_HadesPanelValue@@</font>
 							<textcolor>@@t_main:FFF7F6F2@@</textcolor>
-							<label>$LOCALIZE[107]</label>
+							<label>Yes</label>
 							<scroll>true</scroll>
 							<disabledcolor>40FFFFFF</disabledcolor>
 							<selectedcolor>FFFFB70F</selectedcolor>
@@ -3490,7 +3490,7 @@
 						</control>
 						<control type="textbox">
 							<left>220</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>340</width>
 							<height min="1" max="167">auto</height>
 							<align>right</align>
@@ -3501,7 +3501,7 @@
 						</control>
 						<control type="textbox">
 							<left>220</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>340</width>
 							<height min="1" max="167">auto</height>
 							<align>right</align>
@@ -3548,7 +3548,7 @@
 							<aligny>center</aligny>
 							<font>@@fn_HadesPanelValue@@</font>
 							<textcolor>@@t_main:FFF7F6F2@@</textcolor>
-							<label>$INFO[Window(Home).Property(hades.video.sdrwhite),, cd/m²]$INFO[Window(Home).Property(hades.video.sdrgamma),$COMMA $LOCALIZE[466] ,]</label>
+							<label>$INFO[Window(Home).Property(hades.video.sdrwhite),, cd/m²]$INFO[Window(Home).Property(hades.video.sdrgamma),$COMMA Gamma ,]</label>
 							<scroll>true</scroll>
 							<disabledcolor>40FFFFFF</disabledcolor>
 							<selectedcolor>FFFFB70F</selectedcolor>
@@ -3888,7 +3888,7 @@
 						</control>
 						<control type="textbox">
 							<left>50</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>510</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -4228,7 +4228,7 @@
 						</control>
 						<control type="textbox">
 							<left>195</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>365</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -4298,7 +4298,7 @@
 						</control>
 						<control type="textbox">
 							<left>215</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>345</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -5062,7 +5062,7 @@
 						</control>
 						<control type="textbox">
 							<left>110</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>450</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -5262,7 +5262,7 @@
 						</control>
 						<control type="textbox">
 							<left>280</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>280</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -5397,7 +5397,7 @@
 						</control>
 						<control type="textbox">
 							<left>130</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>430</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -5467,7 +5467,7 @@
 						</control>
 						<control type="textbox">
 							<left>85</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>475</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -6089,20 +6089,7 @@
 							<aspectratio>stretch</aspectratio>
 							<texture background="true">$INFO[Window(Home).Property(hades.l1graph)]</texture>
 						</control>
-						<control type="slider">
-							<left>18</left>
-							<top>34</top>
-							<width>1036</width>
-							<height>122</height>
-							<enable>false</enable>
-							<texturesliderbar colordiffuse="00FFFFFF">special://home/addons/script.hades.ppi.ce/resources/media/shapes/place.png</texturesliderbar>
-							<texturesliderbardisabled colordiffuse="00FFFFFF">special://home/addons/script.hades.ppi.ce/resources/media/shapes/place.png</texturesliderbardisabled>
-							<textureslidernib colordiffuse="FFFFDEB3">special://home/addons/script.hades.ppi.ce/resources/media/shapes/place.png</textureslidernib>
-							<textureslidernibfocus colordiffuse="FFFFDEB3">special://home/addons/script.hades.ppi.ce/resources/media/shapes/place.png</textureslidernibfocus>
-							<textureslidernibdisabled colordiffuse="FFFFDEB3">special://home/addons/script.hades.ppi.ce/resources/media/shapes/place.png</textureslidernibdisabled>
-							<info>Player.Progress</info>
-							<orientation>horizontal</orientation>
-						</control>
+						<control type="image" id="5991"><left>18</left><top>34</top><width>12</width><height>122</height><texture colordiffuse="FFFFDEB3">special://home/addons/script.hades.ppi.ce/resources/media/shapes/place.png</texture><aspectratio>stretch</aspectratio></control>
 						<control type="label">
 							<left>1056</left>
 							<top>39</top>
@@ -8094,7 +8081,7 @@
 							<aligny>center</aligny>
 							<font>@@fn_HadesPanelValue@@</font>
 							<textcolor>@@t_main:FFF7F6F2@@</textcolor>
-							<label>$INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , failed]</label>
+							<label>$INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , dropped]</label>
 							<scroll>true</scroll>
 							<disabledcolor>40FFFFFF</disabledcolor>
 							<selectedcolor>FFFFB70F</selectedcolor>
@@ -8313,7 +8300,7 @@
 						</control>
 						<control type="textbox">
 							<left>240</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>320</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -8972,7 +8959,7 @@
 						</control>
 						<control type="textbox">
 							<left>195</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>365</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -9042,7 +9029,7 @@
 						</control>
 						<control type="textbox">
 							<left>240</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>320</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -9053,7 +9040,7 @@
 						</control>
 						<control type="textbox">
 							<left>240</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>320</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -9189,7 +9176,7 @@
 						</control>
 						<control type="textbox">
 							<left>190</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>370</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -9200,7 +9187,7 @@
 						</control>
 						<control type="textbox">
 							<left>190</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>370</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -10716,7 +10703,7 @@
 						</control>
 						<control type="textbox">
 							<left>110</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>450</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -10727,7 +10714,7 @@
 						</control>
 						<control type="textbox">
 							<left>110</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>450</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -10798,7 +10785,7 @@
 						</control>
 						<control type="textbox">
 							<left>170</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>390</width>
 							<height min="1" max="147">auto</height>
 							<align>right</align>
@@ -10809,7 +10796,7 @@
 						</control>
 						<control type="textbox">
 							<left>170</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>390</width>
 							<height min="1" max="147">auto</height>
 							<align>right</align>
@@ -11010,7 +10997,7 @@
 						</control>
 						<control type="textbox">
 							<left>330</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>230</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -11080,7 +11067,7 @@
 						</control>
 						<control type="textbox">
 							<left>150</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>410</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -11215,7 +11202,7 @@
 						</control>
 						<control type="textbox">
 							<left>250</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>310</width>
 							<height min="1" max="135">auto</height>
 							<align>right</align>
@@ -11226,7 +11213,7 @@
 						</control>
 						<control type="textbox">
 							<left>250</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>310</width>
 							<height min="1" max="135">auto</height>
 							<align>right</align>
@@ -11297,7 +11284,7 @@
 						</control>
 						<control type="textbox">
 							<left>122</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>438</width>
 							<height min="1" max="135">auto</height>
 							<align>right</align>
@@ -11308,7 +11295,7 @@
 						</control>
 						<control type="textbox">
 							<left>122</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>438</width>
 							<height min="1" max="135">auto</height>
 							<align>right</align>
@@ -11497,110 +11484,158 @@
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture colordiffuse="$INFO[Window(Home).Property(hppi.room.light)]">special://home/addons/script.hades.ppi.ce/resources/media/room/WL_l.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.WL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture colordiffuse="$INFO[Window(Home).Property(hppi.room.light)]">special://home/addons/script.hades.ppi.ce/resources/media/room/WR_l.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.WR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
 <control type="image" id="5990"><left>0</left><top>0</top><width>548</width><height>442</height><texture diffuse="special://home/addons/script.hades.ppi.ce/resources/media/room/corners.png"></texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>282</left><top>86</top><width>22</width><height>34</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FROC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.FROC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6043"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-46,10" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>282</left><top>86</top><width>22</width><height>34</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FROC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FROC),d)</visible></control></control>
 <control type="image"><left>34</left><top>8</top><width>490</width><height>398</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FROC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FROC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>206</left><top>94</top><width>64</width><height>32</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.FC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6042"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-34,20" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>206</left><top>94</top><width>64</width><height>32</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FC),d)</visible></control></control>
 <control type="image"><left>16</left><top>0</top><width>512</width><height>432</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>170</left><top>94</top><width>26</width><height>36</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FLOC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.FLOC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6041"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-22,31" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>170</left><top>94</top><width>26</width><height>36</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FLOC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FLOC),d)</visible></control></control>
 <control type="image"><left>34</left><top>2</top><width>504</width><height>430</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FLOC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FLOC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>332</left><top>38</top><width>38</width><height>104</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FR_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.FR),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6044"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-56,0" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>332</left><top>38</top><width>38</width><height>104</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FR_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FR),d)</visible></control></control>
 <control type="image"><left>16</left><top>0</top><width>528</width><height>400</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FR_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>100</left><top>58</top><width>48</width><height>102</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FL_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.FL),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6040"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-8,44" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>100</left><top>58</top><width>48</width><height>102</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FL_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FL),d)</visible></control></control>
 <control type="image"><left>12</left><top>0</top><width>536</width><height>406</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FL_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.FL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>148</left><top>120</top><width>58</width><height>70</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/LFE_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.LFE),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6045"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-6,25" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>148</left><top>120</top><width>58</width><height>70</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/LFE_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.LFE),d)</visible></control></control>
 <control type="image"><left>148</left><top>22</top><width>398</width><height>384</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/LFE_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.LFE),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>388</left><top>86</top><width>42</width><height>96</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WR_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.WR),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6063"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-55,-17" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>388</left><top>86</top><width>42</width><height>96</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WR_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.WR),d)</visible></control></control>
 <control type="image"><left>34</left><top>0</top><width>502</width><height>408</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WR_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.WR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>54</left><top>114</top><width>46</width><height>96</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WL_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.WL),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6062"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="23,48" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>54</left><top>114</top><width>46</width><height>96</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WL_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.WL),d)</visible></control></control>
 <control type="image"><left>54</left><top>4</top><width>488</width><height>402</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WL_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.WL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>420</left><top>160</top><width>42</width><height>94</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SR7_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.SR7),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6049"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-35,-40" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>420</left><top>160</top><width>42</width><height>94</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SR7_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SR7),d)</visible></control></control>
 <control type="image"><left>40</left><top>26</top><width>508</width><height>362</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SR7_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SR7),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>224</left><top>52</top><width>38</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TFC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6054"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-13,24" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>224</left><top>52</top><width>38</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TFC),d)</visible></control></control>
 <control type="image"><left>92</left><top>0</top><width>450</width><height>432</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TFC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>46</left><top>194</top><width>42</width><height>94</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SL7_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.SL7),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6047"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="61,35" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>46</left><top>194</top><width>42</width><height>94</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SL7_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SL7),d)</visible></control></control>
 <control type="image"><left>34</left><top>2</top><width>514</width><height>406</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SL7_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SL7),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>352</left><top>72</top><width>40</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFR_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TFR),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6055"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-34,-6" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>352</left><top>72</top><width>40</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFR_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TFR),d)</visible></control></control>
 <control type="image"><left>16</left><top>0</top><width>528</width><height>432</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFR_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TFR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>104</left><top>92</top><width>36</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFL_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TFL),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6053"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="28,41" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>104</left><top>92</top><width>36</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFL_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TFL),d)</visible></control></control>
 <control type="image"><left>36</left><top>12</top><width>502</width><height>270</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TFL_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TFL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>230</left><top>90</top><width>38</width><height>128</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6056"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="2,15" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>230</left><top>90</top><width>38</width><height>128</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TC),d)</visible></control></control>
 <control type="image"><left>230</left><top>12</top><width>318</width><height>376</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>422</left><top>218</top><width>42</width><height>98</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SR5_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.SR5),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6048"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-14,-56" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>422</left><top>218</top><width>42</width><height>98</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SR5_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SR5),d)</visible></control></control>
 <control type="image"><left>12</left><top>0</top><width>532</width><height>316</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SR5_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SR5),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>58</left><top>252</top><width>50</width><height>98</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SL5_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.SL5),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6046"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="84,18" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>58</left><top>252</top><width>50</width><height>98</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SL5_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SL5),d)</visible></control></control>
 <control type="image"><left>34</left><top>2</top><width>514</width><height>400</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/SL5_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.SL5),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>366</left><top>122</top><width>40</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TSR_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TSR),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6058"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-17,-20" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>366</left><top>122</top><width>40</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TSR_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TSR),d)</visible></control></control>
 <control type="image"><left>16</left><top>0</top><width>532</width><height>432</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TSR_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TSR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>104</left><top>144</top><width>38</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TSL_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TSL),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6057"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="52,30" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>104</left><top>144</top><width>38</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TSL_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TSL),d)</visible></control></control>
 <control type="image"><left>36</left><top>24</top><width>496</width><height>402</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TSL_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TSL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>370</left><top>280</top><width>46</width><height>100</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BR_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.BR),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6052"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="23,-61" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>370</left><top>280</top><width>46</width><height>100</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BR_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.BR),d)</visible></control></control>
 <control type="image"><left>40</left><top>52</top><width>506</width><height>354</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BR_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.BR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>128</left><top>304</top><width>48</width><height>100</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BL_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.BL),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6050"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="92,-12" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>128</left><top>304</top><width>48</width><height>100</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BL_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.BL),d)</visible></control></control>
 <control type="image"><left>40</left><top>4</top><width>506</width><height>426</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BL_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.BL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>258</left><top>302</top><width>34</width><height>94</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.BC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6051"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="61,-39" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>258</left><top>302</top><width>34</width><height>94</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.BC),d)</visible></control></control>
 <control type="image"><left>34</left><top>10</top><width>508</width><height>398</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/BC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.BC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>380</left><top>176</top><width>42</width><height>128</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBR_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6061"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="1,-36" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>380</left><top>176</top><width>42</width><height>128</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBR_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),d)</visible></control></control>
 <control type="image"><left>16</left><top>0</top><width>532</width><height>408</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBR_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>106</left><top>200</top><width>40</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBL_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6059"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="77,16" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>106</left><top>200</top><width>40</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBL_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),d)</visible></control></control>
 <control type="image"><left>36</left><top>18</top><width>512</width><height>370</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBL_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="image"><left>244</left><top>192</top><width>42</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBC_d.png</texture><aspectratio>stretch</aspectratio><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>String.IsEqual(Window(Home).Property(hppi.room.TBC),d) + !String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible></control>
+<control type="group" id="6060"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="42,-13" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible><control type="image"><left>244</left><top>192</top><width>42</width><height>126</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBC_d.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TBC),d)</visible></control></control>
 <control type="image"><left>40</left><top>30</top><width>504</width><height>400</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TBC_on.png</texture><aspectratio>stretch</aspectratio><visible>String.IsEqual(Window(Home).Property(hppi.room.TBC),on) + String.IsEmpty(Window(Home).Property(hppi.room.film))</visible></control>
-<control type="group"><animation effect="fade" start="0" end="100" time="450">Visible</animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
+<control type="group">
+<control type="group" id="6000"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-8,44" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>63</left><top>29</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>L</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FL),on)</visible></control>
 <control type="label"><left>63</left><top>29</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>L</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FL),d)</visible></control>
+</control>
+<control type="group" id="6001"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-22,31" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FLOC_n.png</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(Window(Home).Property(hppi.room.FLOC))</visible></control>
 <control type="label"><left>188</left><top>143</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>LC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FLOC),on)</visible></control>
 <control type="label"><left>188</left><top>143</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>LC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FLOC),d)</visible></control>
+</control>
+<control type="group" id="6002"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-34,20" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FC_n.png</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(Window(Home).Property(hppi.room.FC))</visible></control>
 <control type="label"><left>231</left><top>138</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>C</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FC),on)</visible></control>
 <control type="label"><left>231</left><top>138</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>C</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FC),d)</visible></control>
+</control>
+<control type="group" id="6003"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-46,10" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/FROC_n.png</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(Window(Home).Property(hppi.room.FROC))</visible></control>
 <control type="label"><left>264</left><top>133</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>RC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FROC),on)</visible></control>
 <control type="label"><left>264</left><top>133</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>RC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FROC),d)</visible></control>
+</control>
+<control type="group" id="6004"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-56,0" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>330</left><top>11</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>R</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FR),on)</visible></control>
 <control type="label"><left>330</left><top>11</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>R</label><visible>String.IsEqual(Window(Home).Property(hppi.room.FR),d)</visible></control>
+</control>
+<control type="group" id="6005"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-6,25" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>193</left><top>169</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>SUB</label><visible>String.IsEqual(Window(Home).Property(hppi.room.LFE),on)</visible></control>
 <control type="label"><left>193</left><top>169</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>SUB</label><visible>String.IsEqual(Window(Home).Property(hppi.room.LFE),d)</visible></control>
+</control>
+<control type="group" id="6006"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="84,18" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>27</left><top>223</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>SL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SL5),on)</visible></control>
 <control type="label"><left>27</left><top>223</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>SL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SL5),d)</visible></control>
+</control>
+<control type="group" id="6007"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="61,35" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>23</left><top>167</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>SL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SL7),on)</visible></control>
 <control type="label"><left>23</left><top>167</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>SL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SL7),d)</visible></control>
+</control>
+<control type="group" id="6008"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-14,-56" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>444</left><top>190</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>SR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SR5),on)</visible></control>
 <control type="label"><left>444</left><top>190</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>SR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SR5),d)</visible></control>
+</control>
+<control type="group" id="6009"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-35,-40" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>425</left><top>133</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>SR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SR7),on)</visible></control>
 <control type="label"><left>425</left><top>133</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>SR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.SR7),d)</visible></control>
+</control>
+<control type="group" id="6010"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="92,-12" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>68</left><top>294</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>BL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.BL),on)</visible></control>
 <control type="label"><left>68</left><top>294</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>BL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.BL),d)</visible></control>
+</control>
+<control type="group" id="6011"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="61,-39" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>271</left><top>291</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>BC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.BC),on)</visible></control>
 <control type="label"><left>271</left><top>291</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>BC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.BC),d)</visible></control>
+</control>
+<control type="group" id="6012"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="23,-61" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>396</left><top>270</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>BR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.BR),on)</visible></control>
 <control type="label"><left>396</left><top>270</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>BR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.BR),d)</visible></control>
+</control>
+<control type="group" id="6013"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="28,41" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>38</left><top>86</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TFL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TFL),on)</visible></control>
 <control type="label"><left>38</left><top>86</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TFL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TFL),d)</visible></control>
+</control>
+<control type="group" id="6014"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-13,24" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
+</control>
+<control type="group" id="6015"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-34,-6" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>377</left><top>45</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TFR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TFR),on)</visible></control>
 <control type="label"><left>377</left><top>45</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TFR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TFR),d)</visible></control>
+</control>
+<control type="group" id="6016"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="2,15" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/TC_n.png</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(Window(Home).Property(hppi.room.TC))</visible></control>
 <control type="label"><left>297</left><top>169</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TC),on)</visible></control>
 <control type="label"><left>297</left><top>169</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TC),d)</visible></control>
+</control>
+<control type="group" id="6017"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="52,30" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>40</left><top>129</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TSL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TSL),on)</visible></control>
 <control type="label"><left>40</left><top>129</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TSL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TSL),d)</visible></control>
+</control>
+<control type="group" id="6018"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-17,-20" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>392</left><top>106</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TSR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TSR),on)</visible></control>
 <control type="label"><left>392</left><top>106</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TSR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TSR),d)</visible></control>
+</control>
+<control type="group" id="6019"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="77,16" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>60</left><top>173</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TBL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),on) + !String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
 <control type="label"><left>60</left><top>173</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TBL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),d) + !String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
 <control type="label"><left>74</left><top>173</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TBL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),on) + String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
 <control type="label"><left>74</left><top>173</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TBL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBL),d) + String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
+</control>
+<control type="group" id="6020"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="42,-13" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>225</left><top>165</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TBC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBC),on)</visible></control>
 <control type="label"><left>225</left><top>165</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TBC</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBC),d)</visible></control>
+</control>
+<control type="group" id="6021"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="1,-36" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>373</left><top>148</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TBR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),on) + !String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
 <control type="label"><left>373</left><top>148</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TBR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),d) + !String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
 <control type="label"><left>348</left><top>148</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>TBR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),on) + String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
 <control type="label"><left>348</left><top>148</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>TBR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.TBR),d) + String.IsEmpty(Window(Home).Property(hppi.room.five))</visible></control>
+</control>
+<control type="group" id="6022"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="23,48" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="image"><left>0</left><top>0</top><width>548</width><height>442</height><texture>special://home/addons/script.hades.ppi.ce/resources/media/room/WL_n.png</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(Window(Home).Property(hppi.room.WL))</visible></control>
 <control type="label"><left>-19</left><top>72</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>WL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.WL),on)</visible></control>
 <control type="label"><left>-19</left><top>72</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>WL</label><visible>String.IsEqual(Window(Home).Property(hppi.room.WL),d)</visible></control>
+</control>
+<control type="group" id="6023"><left>0</left><top>0</top><width>548</width><height>442</height><animation type="Visible" condition="!String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /><effect type="slide" start="-55,-17" end="0,0" time="4650" tween="cubic" easing="out" /></animation><animation type="Visible" condition="String.IsEmpty(Window(Home).Property(hppi.room.film))"><effect type="fade" start="0" end="100" time="450" /></animation><visible>!String.IsEqual(Window(Home).Property(hppi.room.film),turn)</visible>
 <control type="label"><left>410</left><top>74</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_main:FFF7F6F2@@</textcolor><label>WR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.WR),on)</visible></control>
 <control type="label"><left>410</left><top>74</top><width>80</width><height>28</height><align>center</align><aligny>center</aligny><font>@@fn_HadesPanelSmall@@</font><textcolor>@@t_label:FFA3A8B2@@</textcolor><label>WR</label><visible>String.IsEqual(Window(Home).Property(hppi.room.WR),d)</visible></control>
+</control>
 </control>
 </control>
 						
@@ -11908,7 +11943,7 @@
 						</control>
 						<control type="textbox">
 							<left>305</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>255</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -11919,7 +11954,7 @@
 						</control>
 						<control type="textbox">
 							<left>305</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>255</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -12120,7 +12155,7 @@
 						</control>
 						<control type="textbox">
 							<left>261</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>299</width>
 							<height min="1" max="147">auto</height>
 							<align>right</align>
@@ -12131,7 +12166,7 @@
 						</control>
 						<control type="textbox">
 							<left>261</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>299</width>
 							<height min="1" max="147">auto</height>
 							<align>right</align>
@@ -12202,7 +12237,7 @@
 						</control>
 						<control type="textbox">
 							<left>264</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>296</width>
 							<height min="1" max="105">auto</height>
 							<align>right</align>
@@ -12518,7 +12553,7 @@
 						</control>
 						<control type="textbox">
 							<left>236</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>324</width>
 							<height min="1" max="105">auto</height>
 							<align>right</align>
@@ -12588,7 +12623,7 @@
 						</control>
 						<control type="textbox">
 							<left>85</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>475</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -12658,7 +12693,7 @@
 						</control>
 						<control type="textbox">
 							<left>270</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>290</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -12728,7 +12763,7 @@
 						</control>
 						<control type="textbox">
 							<left>270</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>290</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -12798,7 +12833,7 @@
 						</control>
 						<control type="textbox">
 							<left>210</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>350</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -12896,7 +12931,7 @@
 						</control>
 						<control type="textbox">
 							<left>165</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>395</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -12966,7 +13001,7 @@
 						</control>
 						<control type="textbox">
 							<left>170</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>390</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13036,7 +13071,7 @@
 						</control>
 						<control type="textbox">
 							<left>280</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>280</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13106,7 +13141,7 @@
 						</control>
 						<control type="textbox">
 							<left>255</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>305</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13292,7 +13327,7 @@
 						</control>
 						<control type="textbox">
 							<left>230</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>330</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13362,7 +13397,7 @@
 						</control>
 						<control type="textbox">
 							<left>160</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>400</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13432,7 +13467,7 @@
 						</control>
 						<control type="textbox">
 							<left>170</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>390</width>
 							<height min="1" max="76">auto</height>
 							<align>right</align>
@@ -13502,7 +13537,7 @@
 						</control>
 						<control type="textbox">
 							<left>270</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>290</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13572,7 +13607,7 @@
 						</control>
 						<control type="textbox">
 							<left>95</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>465</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13642,7 +13677,7 @@
 						</control>
 						<control type="textbox">
 							<left>137</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>423</width>
 							<height min="1" max="78">auto</height>
 							<align>right</align>
@@ -13712,7 +13747,7 @@
 						</control>
 						<control type="textbox">
 							<left>118</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>442</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -13723,7 +13758,7 @@
 						</control>
 						<control type="textbox">
 							<left>118</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>442</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -13794,7 +13829,7 @@
 						</control>
 						<control type="textbox">
 							<left>118</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>442</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -13805,7 +13840,7 @@
 						</control>
 						<control type="textbox">
 							<left>118</left>
-							<top>-0.5</top>
+							<top>@@vtop@@</top>
 							<width>442</width>
 							<height min="1" max="111">auto</height>
 							<align>right</align>
@@ -14571,12 +14606,12 @@
 							<selectedcolor>FFFFB70F</selectedcolor>
 							<scrollspeed>40</scrollspeed>
 						</control>
-						<control type="progress">
+						<control type="progress" id="5992">
 							<left>24</left>
 							<top>88</top>
 							<width>512</width>
 							<height>8</height>
-							<info>Window(Home).Property(hades.conn.arrivingbar)</info>
+							
 							<texturebg border="4" colordiffuse="20FFFFFF">special://home/addons/script.hades.ppi.ce/resources/media/shapes/bar.png</texturebg>
 							<midtexture border="4" colordiffuse="$INFO[Window(Home).Property(hppi.WndHadesConnColorVar)]">special://home/addons/script.hades.ppi.ce/resources/media/shapes/bar.png</midtexture>
 							<lefttexture />
@@ -14598,12 +14633,12 @@
 							<selectedcolor>FFFFB70F</selectedcolor>
 							<scrollspeed>40</scrollspeed>
 						</control>
-						<control type="progress">
+						<control type="progress" id="5993">
 							<left>24</left>
 							<top>132</top>
 							<width>512</width>
 							<height>8</height>
-							<info>Window(Home).Property(hades.conn.takesbar)</info>
+							
 							<texturebg border="4" colordiffuse="20FFFFFF">special://home/addons/script.hades.ppi.ce/resources/media/shapes/bar.png</texturebg>
 							<midtexture border="4" colordiffuse="FFA3A8B2">special://home/addons/script.hades.ppi.ce/resources/media/shapes/bar.png</midtexture>
 							<lefttexture />
@@ -14715,10 +14750,64 @@
 					</control>
 					<align>left</align>
 				</control>
+				<control type="button" id="5701">
+					<left>632</left>
+					<top>290</top>
+					<width>560</width>
+					<height>44</height>
+					<font>@@fn_HadesPanel@@</font>
+					<textoffsetx>24</textoffsetx>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textcolor>@@t_main:FFF7F6F2@@</textcolor>
+					<focusedcolor>FF0B0B0D</focusedcolor>
+					<label>On-screen info line</label>
+					<label2>$INFO[Window(Home).Property(hppi.line)]</label2>
+					<texturefocus border="22" colordiffuse="@@bg_sel:FFF7F6F2@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturefocus>
+					<texturenofocus border="22" colordiffuse="@@bg_btn:FF26282D@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturenofocus>
+					<onup condition="Control.IsVisible(5564)">5564</onup>
+					<onup condition="!Control.IsVisible(5564)">5554</onup>
+					<ondown>5702</ondown>
+					<onclick>RunScript(script.hades.ppi.ce,line)</onclick>
+					<onfocus>ClearProperty(HadesPanelTerm,Home)</onfocus>
+					<visible>String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)</visible>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<pulseonselect>no</pulseonselect>
+				</control>
 				
-				
-				
-				
+				<control type="button" id="5702">
+					<left>632</left>
+					<top>342</top>
+					<width>560</width>
+					<height>44</height>
+					<font>@@fn_HadesPanel@@</font>
+					<textoffsetx>24</textoffsetx>
+					<align>left</align>
+					<aligny>center</aligny>
+					<textcolor>@@t_main:FFF7F6F2@@</textcolor>
+					<focusedcolor>FF0B0B0D</focusedcolor>
+					<label>Playback report</label>
+					<texturefocus border="22" colordiffuse="@@bg_sel:FFF7F6F2@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturefocus>
+					<texturenofocus border="22" colordiffuse="@@bg_btn:FF26282D@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturenofocus>
+					<onup>5701</onup>
+					<ondown condition="Control.IsVisible(5561)">5561</ondown>
+					<ondown condition="!Control.IsVisible(5561)">5600</ondown>
+					<onclick>RunScript(script.hades.ppi.ce,report)</onclick>
+					<onfocus>ClearProperty(HadesPanelTerm,Home)</onfocus>
+					<visible>String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)</visible>
+					<disabledcolor>40FFFFFF</disabledcolor>
+					<pulseonselect>no</pulseonselect>
+				</control>
+				<control type="textbox">
+					<left>656</left>
+					<top>394</top>
+					<width>528</width>
+					<height>76</height>
+					<font>@@fn_HadesPanel@@</font>
+					<textcolor>@@t_label:FFA3A8B2@@</textcolor>
+					<label>Does not include the title, its address or anything about you</label>
+					<align>left</align>
+				</control>
 				
 				
 				<control type="grouplist" id="5763">
@@ -14827,7 +14916,7 @@
 							<aligny>center</aligny>
 							<font>@@fn_HadesPanel@@</font>
 							<textcolor>@@t_value:FFC6C9D0@@</textcolor>
-							<label>Last 10 s: $INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , failed]</label>
+							<label>Last 10 s: $INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , dropped]</label>
 							<scroll>true</scroll>
 							<visible>!String.IsEmpty(Window(Home).Property(hades.dv.shown))</visible>
 							<align>left</align>
@@ -14921,7 +15010,7 @@
 								<aligny>center</aligny>
 								<font>@@fn_HadesPanel@@</font>
 								<textcolor>@@t_label:FFA3A8B2@@</textcolor>
-								<label>$LOCALIZE[19030]</label>
+								<label>Now</label>
 								<scroll>true</scroll>
 								<align>left</align>
 								<disabledcolor>40FFFFFF</disabledcolor>
@@ -14939,7 +15028,7 @@
 								<aligny>center</aligny>
 								<textcolor>00FFFFFF</textcolor>
 								<focusedcolor>FF0B0B0D</focusedcolor>
-								<label>$LOCALIZE[19030]</label>
+								<label>Now</label>
 								<texturefocus border="14" colordiffuse="@@bg_sel:FFF7F6F2@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r14.png</texturefocus>
 								<texturenofocus />
 								<onfocus>SetProperty(HadesPanelTerm,lost,Home)</onfocus>
@@ -15913,7 +16002,7 @@
 			<control type="group">
 				<left>926</left>
 				<top>738</top>
-				<visible>!String.IsEmpty(Player.Process(videodvoutputchoice))</visible>
+				<visible>!String.IsEmpty(Window(Home).Property(hades.out.choice))</visible>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -15950,7 +16039,7 @@
 				<textcolor>@@t_main:FFF7F6F2@@</textcolor>
 				<focusedcolor>FF0B0B0D</focusedcolor>
 				<label>Output of this video</label>
-				<label2>$INFO[Player.Process(videodvoutputchoice)]</label2>
+				<label2>$INFO[Window(Home).Property(hades.out.choice)]</label2>
 				<texturefocus border="22" colordiffuse="@@bg_sel:FFF7F6F2@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturefocus>
 				<texturenofocus border="22" colordiffuse="@@bg_btn:FF26282D@@">special://home/addons/script.hades.ppi.ce/resources/media/shapes/r22.png</texturenofocus>
 				<ondown>Close</ondown>
@@ -15958,7 +16047,7 @@
 				<onup condition="Control.IsVisible(5563)">5563</onup>
 				<onup condition="Control.IsVisible(5565)">5565</onup>
 				<onup condition="Control.IsVisible(5562)">5562</onup>
-				<onup condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)">5761</onup>
+				<onup condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)">5702</onup>
 				<onup condition="Control.IsVisible(5564) + !Control.IsVisible(5562) + !Control.IsVisible(5563) + !Control.IsVisible(5565) + !String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554)">5564</onup>
 				<onup condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5556) + !Control.IsVisible(5562) + !Control.IsVisible(5563) + !Control.IsVisible(5565) + !String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554) + !Control.IsVisible(5564)">5556</onup>
 				<onup condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5551) + !Control.IsVisible(5562) + !Control.IsVisible(5563) + !Control.IsVisible(5565) + !String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554) + !Control.IsVisible(5564)">5551</onup>
@@ -15969,7 +16058,7 @@
 				<onup condition="String.IsEmpty(Window(Home).Property(HadesPlayerInfoPage))">5550</onup>
 				<onright>5600</onright>
 				<onfocus>ClearProperty(HadesPanelTerm,Home)</onfocus>
-				<visible>!String.IsEmpty(Player.Process(videodvoutputchoice))</visible>
+				<visible>!String.IsEmpty(Window(Home).Property(hades.out.choice))</visible>
 				<disabledcolor>40FFFFFF</disabledcolor>
 				<pulseonselect>no</pulseonselect>
 			</control>
@@ -16249,7 +16338,7 @@
 				<itemgap>2</itemgap>
 				<onup>Close</onup>
 				<ondown condition="Control.IsVisible(5564)">5564</ondown>
-				<ondown condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554) + !Control.IsVisible(5564)">5761</ondown>
+				<ondown condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5554) + !Control.IsVisible(5564)">5701</ondown>
 				<ondown condition="Control.IsVisible(5562) + !Control.IsVisible(5564)">5562</ondown>
 				<ondown condition="Control.IsVisible(5563) + !Control.IsVisible(5564)">5563</ondown>
 				<ondown condition="Control.IsVisible(5565) + !Control.IsVisible(5564)">5565</ondown>
@@ -16273,7 +16362,7 @@
 					<visible>Player.HasVideo</visible>
 					<onfocus>SetProperty(HadesPlayerInfoPage,5556,Home)</onfocus>
 					<onfocus>ClearProperty(HadesPanelTerm,Home)</onfocus>
-					<onclick condition="!String.IsEmpty(Player.Process(videodvoutputchoice))">RunScript(script.hades.ppi.ce,dvoutput)</onclick>
+					<onclick condition="!String.IsEmpty(Window(Home).Property(hades.out.choice))">RunScript(script.hades.ppi.ce,dvoutput)</onclick>
 					<disabledcolor>40FFFFFF</disabledcolor>
 					<pulseonselect>no</pulseonselect>
 				</control>
@@ -16317,7 +16406,7 @@
 					<visible>String.IsEqual(Window(Home).Property(hades.src.hdrtype),dolbyvision) | String.IsEqual(Window(Home).Property(hades.out.signal),dv)</visible>
 					<onfocus>SetProperty(HadesPlayerInfoPage,5555,Home)</onfocus>
 					<onfocus>ClearProperty(HadesPanelTerm,Home)</onfocus>
-					<onclick condition="!String.IsEmpty(Player.Process(videodvoutputchoice))">RunScript(script.hades.ppi.ce,dvoutput)</onclick>
+					<onclick condition="!String.IsEmpty(Window(Home).Property(hades.out.choice))">RunScript(script.hades.ppi.ce,dvoutput)</onclick>
 					<disabledcolor>40FFFFFF</disabledcolor>
 					<pulseonselect>no</pulseonselect>
 				</control>

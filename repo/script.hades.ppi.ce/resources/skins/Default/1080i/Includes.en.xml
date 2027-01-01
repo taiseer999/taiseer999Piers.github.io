@@ -68,7 +68,7 @@
 	<variable name="WndHadesAudioOutVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">Binaural PCM</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),none)">no audio output</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">PCM, decoded ($LOCALIZE[13510]: $LOCALIZE[305])</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">PCM, decoded (Sync playback to display: Enabled)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),passthroughoff)">PCM, decoded (Passthrough is turned off in the audio settings)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),codecoff)">PCM, decoded (Passthrough of this format is turned off in the audio settings)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),notdeclared)">PCM, decoded (The TV or receiver does not declare support for this format)</value>
@@ -96,9 +96,9 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),early)">picture early$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 	</variable>
 	<variable name="WndHadesBarCpuVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">$INFO[Window(Home).Property(hades.sys.cpu),,%]$INFO[System.CPUTemperature,$COMMA ,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) + !String.IsEqual(System.CPUTemperature,Not available)">$INFO[Window(Home).Property(hades.sys.cpu),,%]$INFO[System.CPUTemperature,$COMMA ,]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu))">$INFO[Window(Home).Property(hades.sys.cpu),,%]</value>
-		<value condition="!String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">$INFO[System.CPUTemperature]</value>
+		<value condition="!String.IsEqual(System.CPUTemperature,Not available)">$INFO[System.CPUTemperature]</value>
 	</variable>
 	<variable name="WndHadesConnArrivingVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.conn.room))">Arriving now, with room to spare</value>
@@ -114,8 +114,8 @@
 		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesDVAheadVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),yes)">$LOCALIZE[107]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),no)">$LOCALIZE[106]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),yes)">Yes</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),no)">No</value>
 	</variable>
 	<variable name="WndHadesDVCardLayersVar">
 		<value condition="[String.IsEqual(Window(Home).Property(hades.dv.state),native) | String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) | String.IsEqual(Window(Home).Property(hades.dv.state),sdr)] + !String.IsEmpty(Window(Home).Property(hades.dv.layers))">$VAR[WndHadesDVLayersShortVar]</value>
@@ -289,8 +289,8 @@
 		<value>$INFO[Window(Home).Property(hades.audio.srcrate),, kHz]</value>
 	</variable>
 	<variable name="WndHadesLiveBitrateVar">
-		<value condition="Player.HasVideo">$INFO[Player.Process(videolivebitrate),$LOCALIZE[291] ]$INFO[Player.Process(audiolivebitrate),  $LOCALIZE[292] ]</value>
-		<value>$INFO[Player.Process(audiolivebitrate),$LOCALIZE[292] ]</value>
+		<value condition="Player.HasVideo">$INFO[Player.Process(videolivebitrate),Video ]$INFO[Player.Process(audiolivebitrate),  Audio ]</value>
+		<value>$INFO[Player.Process(audiolivebitrate),Audio ]</value>
 	</variable>
 	<variable name="WndHadesOutAdaptVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),brighter)">Yes: brighter than the display$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
@@ -470,7 +470,7 @@
 	</variable>
 	<variable name="WndHadesOvSubtitlesVar">
 		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitleLanguageEx) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">$INFO[VideoPlayer.SubtitleLanguageEx]$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
-		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">$LOCALIZE[305]$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
+		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">Enabled$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
 		<value>Off</value>
 	</variable>
 	<variable name="WndHadesPanelValuesVar">
@@ -483,7 +483,7 @@
 		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesPathHealthVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Last 10 s: $INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , failed]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Last 10 s: $INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , dropped]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.ev.lost))">Dropped frames: $INFO[Window(Home).Property(hades.ev.lost)]</value>
 	</variable>
 	<variable name="WndHadesPathPictureVar">
@@ -514,7 +514,7 @@
 		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesSoundWhyVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">$LOCALIZE[13510]: $LOCALIZE[305]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">Sync playback to display: Enabled</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),passthroughoff)">Passthrough is turned off in the audio settings</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),codecoff)">Passthrough of this format is turned off in the audio settings</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),notdeclared)">The TV or receiver does not declare support for this format</value>

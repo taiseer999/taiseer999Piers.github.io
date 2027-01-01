@@ -10,6 +10,7 @@ import xbmcgui
 import ceinfo
 import lib
 import look
+import output
 import skinfile
 import web
 
@@ -101,6 +102,7 @@ def main():
     home = xbmcgui.Window(10000)
     values = None
     film = ceinfo.Recorder(home)
+    line = output.Line()
     skin = None  # the one whose fonts were looked at
     fresh = False  # they were put into it, and Kodi has not read them
     while not mon.waitForAbort(1.0):
@@ -130,8 +132,13 @@ def main():
         try:
             if lib.ADDON.getSetting('follow_film') != 'false':
                 film.tick()
+                if lib.ADDON.getSetting('info_line') == 'true':
+                    line.show(film.brief)
+                else:
+                    line.clear()
             else:
                 film.clear()
+                line.clear()
         except Exception as e:
             lib.log('film: %r' % (e,), xbmc.LOGWARNING)
         # the mobile app needs the values too; the window works them out itself while it is open
@@ -155,6 +162,7 @@ def main():
     WEB.stop()
     clear_cpu(home)
     film.clear()
+    line.clear()
     if values is not None:
         values.clear()
 
