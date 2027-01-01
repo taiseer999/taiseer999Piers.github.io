@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import threading
 import time
 
@@ -7,6 +8,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
+import ask
 import ceinfo
 import graph
 import hvars
@@ -33,6 +35,17 @@ CURRENT = None
 VARS = None
 VALUES = None  # ceinfo.Provider: the hades.* properties
 _logged = 0
+
+
+WISH = {'heights': '', 'moves': True}  # the settings of the add-on that are needed while it is open
+NAMES = {}  # of the languages, by their code
+
+
+def _wishes():
+    addon = xbmcaddon.Addon(look.ID)
+    WISH['heights'] = addon.getSetting('atmos_heights')
+    # (the pictures of the moving room are on the colour of Hades)
+    WISH['moves'] = addon.getSetting('room_moves') != 'false' and addon.getSetting('theme') != 'own'
 
 
 def _home():
@@ -80,22 +93,19 @@ def _aspect(home):
         except ValueError:
             return None
     a, b = num('Player.Process(videodar)'), num('VideoPlayer.VideoAspect')
-    if b is not None and a != b:
-        home.setProperty('hppi.aspdiff', '1')
-    else:
-        home.clearProperty('hppi.aspdiff')
+    _put(home, 'hppi.aspdiff', '1' if b is not None and a != b else '')
 
 
 def _heights():
     # 0 (off), 2 or 4 height channels; the old on/off setting ('true') meant four
-    v = xbmcaddon.Addon(look.ID).getSetting('atmos_heights')
+    v = WISH['heights']
     return {'2': 2, '4': 4, 'true': 4}.get(v, 0)
 
 
 def _speakers(home):
     # hppi.spk is hades.audio.spk; for Atmos / DTS:X (objects, passthrough) the height channels are added, if the setting says so:
     # two (7.1.2 / 5.1.2: the front pair) or four (7.1.4 / 5.1.4)
-    spk = home.getProperty('hades.audio.spk')
+    spk = VALUES.shown.get('hades.audio.spk', '')
     codec = ceinfo.info('VideoPlayer.AudioCodec')
     n = _heights()
     if spk and n and (codec in ('truehd_atmos', 'eac3_ddp_atmos') or codec.startswith('dtshd_ma_x')):
@@ -106,8 +116,12 @@ def _speakers(home):
     _room(home, spk)
 
 
+SET = {}  # the properties of this window that have a text, and which
+
+
 def _put(home, name, value):
-    if home.getProperty(name) != value:
+    if SET.get(name, '') != value:
+        SET[name] = value
         if value:
             home.setProperty(name, value)
         else:
@@ -138,7 +152,8 @@ def room(playing, declared):
 
 def _room(home, spk):
     names = lambda text: [s for s in text.split(';') if s]
-    shown, five, light = room(names(spk), names(home.getProperty('hades.audio.spkdecl')) + names(home.getProperty('hades.audio.spkobj')))
+    get = VALUES.shown.get
+    shown, five, light = room(names(spk), names(get('hades.audio.spkdecl', '')) + names(get('hades.audio.spkobj', '')))
     for s in ROOM:
         _put(home, 'hppi.room.' + s, shown.get(s, ''))
     _put(home, 'hppi.room.five', '1' if five else '')
@@ -157,8 +172,7 @@ TURNS = {frozenset(v.split()): k for k, v in TURNS.items()}
 
 def _moving(shown):
     """Which of the moving rooms is this one; '' where there is none (the room stands still then)."""
-    addon = xbmcaddon.Addon(look.ID)
-    if addon.getSetting('room_moves') == 'false' or addon.getSetting('theme') == 'own':  # (they are on the colour of Hades)
+    if not WISH['moves']:
         return ''
     return TURNS.get(frozenset(s for s, state in shown.items() if state == 'on'), '')
 
@@ -176,16 +190,17 @@ class Moves:
     def __init__(self, w, path):
         self.w, self.folder = w, os.path.join(path, 'resources', 'media', 'turn')
         self.shown, self.at, self.last = None, 0.0, None
+        self.looks, self.rests = 0, False
 
     @classmethod
     def frame(cls, seconds):
         k = int(seconds * cls.RATE)
         return k if k < cls.FIRST else cls.FIRST + (k - cls.FIRST) % cls.ROUND
 
-    def step(self, home, now, paused):
+    def step(self, home, now):
         """One look at it; how long until the next."""
         gone, self.last = now - self.last if self.last is not None else 0.0, now
-        which = home.getProperty('hppi.room.set')
+        which = SET.get('hppi.room.set', '')
         if not which:
             self.at, self.shown = 0.0, None
             _put(home, 'hppi.room.film', '')
@@ -193,14 +208,20 @@ class Moves:
         seen = home.getProperty('HadesPlayerInfoPage') == self.PAGE
         if not seen:
             self.at = 0.0
-        elif not paused:
+        elif not self._paused():
             self.at += max(0.0, min(gone, 0.25))  # (what took long is not jumped over)
         want = (which, self.frame(self.at))
         if want != self.shown:
             self.w.getControl(5990).setImage(os.path.join(self.folder, which, '%03d.jpg' % want[1]))
             self.shown = want
         _put(home, 'hppi.room.film', 'turn' if self.at < self.NAMED else 'on')
-        return 1.0 / self.RATE if seen else 0.05
+        return 1.0 / self.RATE if seen else 0.07
+
+    def _paused(self):
+        self.looks += 1
+        if self.looks % 5 == 1:
+            self.rests = xbmc.getCondVisibility('Player.Paused')
+        return self.rests
 
     def run(self):
         mon, home = xbmc.Monitor(), _home()
@@ -210,13 +231,13 @@ class Moves:
                     return
             while CURRENT is self.w:
                 start = time.monotonic()
-                wait = self.step(home, start, xbmc.getCondVisibility('Player.Paused'))
+                wait = self.step(home, start)
                 if mon.waitForAbort(max(0.01, wait - (time.monotonic() - start))):
                     return
         except Exception as e:  # the window is gone, or the picture cannot be set: the room that stands still
             if CURRENT is self.w:
                 xbmc.log('script.hades.ppi.ce: the room: %r' % (e,), xbmc.LOGWARNING)
-            home.clearProperty('hppi.room.film')
+            _put(home, 'hppi.room.film', '')
 
 
 def _languages(home):
@@ -225,10 +246,12 @@ def _languages(home):
         code = ceinfo.info(label)
         text = '' if code == 'und' else code
         if text and len(code) <= 3:
-            try:
-                text = xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code
-            except Exception:  # a code that Kodi does not know
-                pass
+            if code not in NAMES:
+                try:
+                    NAMES[code] = xbmc.convertLanguage(code, xbmc.ENGLISH_NAME) or code
+                except Exception:  # a code that Kodi does not know
+                    NAMES[code] = code
+            text = NAMES[code]
         _put(home, name, text)
 
 
@@ -244,7 +267,28 @@ def _title(home):
     _put(home, 'hppi.title', head)
     _put(home, 'hppi.title.under', under)
     # the letters of the window are Latin, Greek and Cyrillic: for the others, the font of the skin
-    _put(home, 'hppi.title.other', '1' if any(ord(c) > 0x058F and not 0x1E00 <= ord(c) <= 0x2BFF for c in head + under) else '')
+    _put(home, 'hppi.title.other', '1' if _other(head + under) else '')
+    _put(home, 'hppi.time.other', '1' if _other(get('System.Time')) else '')  # ("\u0635" for AM, in Arabic)
+
+
+def _other(text):
+    return any(ord(c) > 0x058F and not 0x1E00 <= ord(c) <= 0x2BFF for c in text)
+
+
+# what _title, _languages, _aspect and _speakers ask for, besides what the values do
+LABELS = ['VideoPlayer.' + k for k in ('TVShowTitle', 'Title', 'Year', 'Season', 'Episode', 'Genre', 'AudioLanguage', 'SubtitlesLanguage', 'VideoAspect')] + [
+    'Player.Title', 'Player.Filename', 'System.Time']
+
+
+def refresh(home):
+    """Everything that the window shows, read and worked out once."""
+    with ask.of(ceinfo.LABELS + ceinfo.SLOW_LABELS + LABELS, ceinfo.CONDITIONS):
+        VALUES.tick()
+        _languages(home)
+        _title(home)
+        _aspect(home)
+        _speakers(home)
+    VARS.publish(home)
 
 
 class Graph:
@@ -298,20 +342,15 @@ class Graph:
 def _watch(w):
     # the window goes when the video ends
     mon = xbmc.Monitor()
-    n = 0
-    while not mon.waitForAbort(0.03):
+    while not mon.waitForAbort(0.05):
         if CURRENT is not w:
             return
-        n += 1
+        # (one question, because nearly always there is nothing)
+        if not xbmc.getCondVisibility('Window.IsActive(seekbar) | !Player.HasVideo | !String.IsEmpty(Window(Home).Property(%s))' % CLOSE):
+            continue
         if xbmc.getCondVisibility('Window.IsActive(seekbar)'):
             # the core opens it on left/right: it only goes away, nothing is seeked
             xbmc.executebuiltin('Dialog.Close(seekbar,true)')
-        if n % 16 == 0 and VARS is not None:
-            _languages(_home())
-            _title(_home())
-            VARS.publish(_home())  # the variables of the window, twice a second
-            _aspect(_home())
-            _speakers(_home())
         if _home().getProperty(CLOSE):
             close_current()
             return
@@ -325,7 +364,7 @@ def _values_loop(w, picture):
     home = _home()
     n = 0
     while CURRENT is w:
-        VALUES.tick()
+        refresh(home)
         if n % 4 == 0:
             picture.show(home)
         n += 1
@@ -345,18 +384,18 @@ def show(path):
     _home().setProperty(STARTING, 'true')
     xbmc.log('script.hades.ppi.ce: window opened', xbmc.LOGINFO)
     w, picture = None, Graph()
+    SET.clear()
+    # Every call of Kodi waits for the lock that all add-ons share: for so long at the most while this window is open (ask.py)
+    patience = sys.getswitchinterval()
     try:
+        sys.setswitchinterval(0.0005)
         skinfile.ready(path)
+        _wishes()
         look.generate(path)
         VARS = hvars.Vars(look.includes_file(path))
         VALUES = ceinfo.Provider(_home())
         VALUES.lang = look.language()
-        VALUES.tick()  # the values first; the variables are worked out from them
-        _languages(_home())
-        _title(_home())
-        VARS.publish(_home())
-        _aspect(_home())
-        _speakers(_home())
+        refresh(_home())
         picture.show(_home())
         w = Win('PlayerInfo.xml', path, 'Default', '1080i')
         CURRENT = w
@@ -372,7 +411,7 @@ def show(path):
         if VARS is not None:
             VARS.clear(_home())
         picture.clear(_home())
-        for name in (PROP, SHOW, STARTING, CLOSE, 'hppi.aspdiff', 'hppi.spk', 'hppi.audiolang', 'hppi.sublang', 'hppi.title', 'hppi.title.under', 'hppi.title.other', 'hppi.room.five',
-                     'hppi.room.light', 'hppi.room.set', 'hppi.room.film') + tuple('hppi.room.' + s for s in ROOM):
+        for name in [PROP, SHOW, STARTING, CLOSE] + [n for n, text in SET.items() if text]:
             _home().clearProperty(name)
+        sys.setswitchinterval(patience)
         del w

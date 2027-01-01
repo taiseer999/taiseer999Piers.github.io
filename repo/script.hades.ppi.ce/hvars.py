@@ -4,10 +4,13 @@ Kodi reads the variables ($VAR) of a window only from the skin that is on, not f
 Includes.xml. So the add-on works each one out itself (the same conditions, the same texts) and puts the
 result in a property of the Home window, which PlayerInfo.xml reads. No file of the skin is needed.
 """
+import re
 import xml.etree.ElementTree as ET
+
 import xbmc
 
-from ceinfo import info
+import ask
+from ask import label as info, yes
 
 PREFIX = 'hppi.'
 
@@ -52,7 +55,19 @@ class Vars:
                 self.vars[el.get('name')] = [(v.get('condition'), v.text or '') for v in el.findall('value')]
             elif el.tag == 'map':
                 self.maps[el.get('name')] = (el.get('ref'), {e.get('key'): e.text or '' for e in el.findall('entry')})
-        self.cache = {}
+        self.cache, self.shown = {}, {}
+        self.labels, self.conditions = set(), set()  # all that they can ask for
+        for values in self.vars.values():
+            for cond, text in values:
+                self._gather(text)
+                if cond:
+                    self.conditions.add(cond)
+
+    def _gather(self, s):
+        for m in re.finditer(r'\$(INFO|MAP)\[', s):
+            args = _split(s[m.end():_close(s, m.end() - 1)])
+            if m.group(1) == 'INFO' or len(args) > 1:
+                self.labels.add(args[m.group(1) == 'MAP'].strip())
 
     def _map(self, name, key):
         while name in self.maps:
@@ -107,7 +122,7 @@ class Vars:
         self.cache[name] = ''  # a loop would end here
         res = ''
         for cond, text in self.vars.get(name, []):
-            if not cond or xbmc.getCondVisibility(cond):
+            if not cond or yes(cond):
                 res = self.expand(text)
                 break
         self.cache[name] = res
@@ -115,11 +130,15 @@ class Vars:
 
     def publish(self, home):
         self.cache = {}
-        for name in self.vars:
-            val = self.value(name)
-            if home.getProperty(PREFIX + name) != val:
+        with ask.of(self.labels, self.conditions):
+            new = {name: self.value(name) for name in self.vars}
+        for name, val in new.items():
+            if self.shown.get(name, '') != val:
                 home.setProperty(PREFIX + name, val)
+        self.shown = new
 
     def clear(self, home):
-        for name in self.vars:
-            home.clearProperty(PREFIX + name)
+        for name, val in self.shown.items():
+            if val:
+                home.clearProperty(PREFIX + name)
+        self.shown = {}

@@ -19,9 +19,11 @@ import time
 import xbmc
 import xbmcvfs
 
+import ask
 import edid
 import filmwatch
 import graph
+from ask import label as info, yes
 
 try:
     from sidedata import parse_sidedata  # script.module.sidedata (optional): the RPU and HDR10+ payloads
@@ -43,12 +45,6 @@ NUM = re.compile(r'-?\d+(?:\.\d+)?')
 
 def log(msg, level=xbmc.LOGINFO):
     xbmc.log('script.hades.ppi.ce: ' + msg, level)
-
-
-def info(label):
-    """An info label; '' for one this Kodi does not know (xbmc.getInfoLabel gives the text back then)."""
-    val = (xbmc.getInfoLabel(label) or '').strip()
-    return '' if val.lower() == label.strip().lower() else val
 
 
 def read(path):
@@ -87,13 +83,10 @@ def num(block, key):
     return ('%g' % v) if isinstance(v, (int, float)) else str(v)
 
 
-def setting(name):
-    try:
-        r = json.loads(xbmc.executeJSONRPC(json.dumps(
-            {'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.GetSettingValue', 'params': {'setting': name}})))
-        return r['result']['value']
-    except (ValueError, KeyError, TypeError):
-        return None
+def settings(names):
+    """The settings of Kodi of these names; None for one that it does not have."""
+    got = ask.call([('Settings.GetSettingValue', {'setting': n}) for n in names])
+    return {n: (g or {}).get('value') for n, g in zip(names, got)}
 
 
 # ---------------------------------------------------------------- side data ---
@@ -253,7 +246,7 @@ class Recorder:
         self.light = None
 
     def tick(self):
-        if not xbmc.getCondVisibility('Player.HasVideo'):
+        if not yes('Player.HasVideo'):
             self.clear()
             return
         try:
@@ -267,8 +260,8 @@ class Recorder:
             self.light = graph.Light()
             self.home.clearProperty(LIGHT)
         w = self.watch
-        waiting = xbmc.getCondVisibility('Player.Caching') and not xbmc.getCondVisibility('Player.Seeking')
-        steady = not xbmc.getCondVisibility(
+        waiting = yes('Player.Caching') and not yes('Player.Seeking')
+        steady = not yes(
             'Player.Paused | Player.Caching | Player.Seeking | Player.Forwarding | Player.Rewinding')
         w.ledger.take(now, film, steady, waiting, drop_count(), signal_of(hdmi_config().get('eotf', '')))
         if self.ticks % 2 == 0:  # a shape has to stay for eight seconds: every other second is enough
@@ -297,6 +290,17 @@ class Recorder:
             self.home.clearProperty(LIGHT)
 
 
+# what a look at everything asks Kodi for (ask.of: all at once; what is missing here is only slower)
+LABELS = ['Player.Process(%s)' % k for k in (
+    'video.sidedata', 'videowidth', 'videoheight', 'videolivebitrate', 'videofps', 'videodar', 'amlogic.displaymode', 'audiosamplerate',
+    'audiobitspersample', 'audiolivebitrate', 'audiochannelssink', 'audiochannels')] + [
+    'Player.FilenameAndPath', 'Player.Progress', 'Player.ProgressCache', 'VideoPlayer.HdrType', 'VideoPlayer.AudioCodec', 'VideoPlayer.AudioChannels',
+    'VideoPlayer.VideoCodec']
+SLOW_LABELS = ['System.CpuUsage', 'System.Memory(used.percent)', 'System.Memory(used)', 'System.Memory(total)', 'System.BuildVersion', 'System.linuxver']
+MOVING = 'Player.Paused | Player.Caching | Player.Seeking | Player.Forwarding | Player.Rewinding'
+CONDITIONS = ['Player.HasVideo', 'Player.Process(videohwdecoder)', 'Player.Passthrough', MOVING]
+
+
 class Provider:
     """Works the properties out and puts them on the Home window; tick() is called about twice a second."""
 
@@ -316,7 +320,8 @@ class Provider:
     # ------------------------------------------------------------ publishing
     def tick(self):
         """Read everything once and publish the differences. Never raises."""
-        with self.lock:
+        due = time.monotonic() - self.slow_at > 3.0
+        with self.lock, ask.of(LABELS + (SLOW_LABELS if due else []), CONDITIONS):
             if self.stopped:
                 return
             now, props = time.monotonic(), {}
@@ -410,8 +415,9 @@ class Provider:
         if used and total:
             p['sys.memory'] = '%d / %d' % (used, total)
         rel = dict(re.findall(r'^(\w+)="?([^"\n]*)', read('/etc/os-release'), re.M))
-        p['sys.hades'] = rel.get('PRETTY_NAME', '')
-        p['sys.build'] = info('System.BuildVersion')
+        # (the row says CoreELEC already; of a revision the first letters are enough)
+        p['sys.hades'] = re.sub(r'^CoreELEC\b(?: \([^)]*\))?:? *', '', rel.get('PRETTY_NAME', '')) or rel.get('VERSION', '')
+        p['sys.build'] = re.sub(r'(Git:[0-9a-f]{10})[0-9a-f]+', r'\1', info('System.BuildVersion'))
         p['sys.kernel'] = info('System.linuxver') or platform.release()
         load, temp = number(read('/sys/class/mpgpu/utilization')), ''
         for z in glob.glob('/sys/class/thermal/thermal_zone*'):
@@ -453,11 +459,11 @@ class Provider:
         p['audio.spkdecl'] = speaker_property(tv['speakers'])
 
     def _settings(self, p):
-        p['_passthrough'] = setting('audiooutput.passthrough')
-        p['_sync'] = setting('videoplayer.usedisplayasclock')
-        p['_adjust'] = setting('videoplayer.adjustrefreshrate')
-        for _, _, name, _, _ in CORE:
-            p.setdefault('_' + name, setting(name))
+        names = {c[2] for c in CORE}
+        got = settings(['audiooutput.passthrough', 'videoplayer.usedisplayasclock', 'videoplayer.adjustrefreshrate'] + sorted(names))
+        p['_passthrough'], p['_sync'] = got['audiooutput.passthrough'], got['videoplayer.usedisplayasclock']
+        p['_adjust'] = got['videoplayer.adjustrefreshrate']
+        p.update({'_' + n: got[n] for n in names})
         p['_dvenable'] = read(MEDIA + 'dolby_vision_enable')
         p['_dvpolicy'] = read(MEDIA + 'dolby_vision_policy')
 
@@ -479,8 +485,8 @@ class Provider:
         if rate:
             p['video.bitrate'] = '%.1f' % rate
         p['video.avgbitrate'] = self.average
-        if xbmc.getCondVisibility('Player.HasVideo'):
-            hw = xbmc.getCondVisibility('Player.Process(videohwdecoder)')
+        if yes('Player.HasVideo'):
+            hw = yes('Player.Process(videohwdecoder)')
             p['video.decoding'] = 'hw' if hw else 'sw'
             p['video.api'] = 'Amlogic' if hw else ''
         kind = info('VideoPlayer.HdrType')
@@ -603,7 +609,7 @@ class Provider:
         codec = info('VideoPlayer.AudioCodec').lower()
         if not codec:
             return
-        raw = xbmc.getCondVisibility('Player.Passthrough')
+        raw = yes('Player.Passthrough')
         rate, bits = whole(info('Player.Process(audiosamplerate)')), whole(info('Player.Process(audiobitspersample)'))
         khz = '%g' % (rate / 1000.0) if rate else ''
         p['audio.srcrate'], p['audio.srcbits'] = khz, bits or ''
@@ -632,7 +638,7 @@ class Provider:
 
     def _playback(self, p):
         now = time.monotonic()
-        if xbmc.getCondVisibility('Player.Paused | Player.Caching | Player.Seeking | Player.Forwarding | Player.Rewinding'):
+        if yes(MOVING):
             self.unsteady = now
         total = drop_count()
         if total is not None:
@@ -673,7 +679,7 @@ class Provider:
 
     def _film(self, p):
         """Where the file comes from, and what happened since the film began."""
-        if not xbmc.getCondVisibility('Player.HasVideo'):
+        if not yes('Player.HasVideo'):
             return
         source = filmwatch.origin(self.file, whole(info('Player.Process(videowidth)')),
                                   whole(info('Player.Process(videoheight)')), info('VideoPlayer.VideoCodec').lower())
@@ -686,7 +692,7 @@ class Provider:
 
     def _summary(self, p):
         """The line at the top: what goes out, and whether anything is worth a note."""
-        if not xbmc.getCondVisibility('Player.HasVideo'):
+        if not yes('Player.HasVideo'):
             return
         kind, sig = p.get('src.hdrtype') or 'sdr', p.get('out.signal', '')
         notes = []  # (state, code, arg, todo)
