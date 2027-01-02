@@ -9,6 +9,7 @@ app typed in earlier keeps being used (with its Client Secret, only for an older
 code that you enter on trakt.tv/activate. Keys and login stay on this box (addon_data/skin.master.work/trakt.json); they are
 never in the skin itself. The login is renewed by itself before it runs out.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import os
 import re

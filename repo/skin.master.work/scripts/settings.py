@@ -12,6 +12,7 @@ RunScript(special://skin/scripts/settings.py,<what>)
   pauseinfo   pause screen delay      flags       own picture / sound logos
   reset       restore all skin settings
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import sys
 

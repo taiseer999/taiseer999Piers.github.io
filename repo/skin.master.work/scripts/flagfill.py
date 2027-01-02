@@ -1,3 +1,4 @@
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import xbmc, xbmcgui
 from arabic import ar
 MODES = [("", "Gradient"), ("solid", "Solid")]

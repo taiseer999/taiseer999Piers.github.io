@@ -9,6 +9,7 @@ to Skin.String(masterwork.posterfocus): window | hero | expand.
 Safety: it only ever stops a video it started itself, and only while you are still
 on the Home screen; as soon as something else plays, it lets go.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import threading
 import time
 import urllib.parse

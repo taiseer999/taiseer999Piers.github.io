@@ -1,3 +1,4 @@
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json, xbmc, xbmcgui
 from arabic import ar
 # the fonts of ABUKARIM Fonts have Arabic and Latin letters; the ones after them have Latin letters only

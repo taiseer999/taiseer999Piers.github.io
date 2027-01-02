@@ -1,3 +1,4 @@
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import xbmc, xbmcgui
 from arabic import ar
 MODES = [("dec", "Decimal (1.85, 2.35, 2.39)"), ("rat", "Ratio Fractions (16:9, 4:3, 21:9)")]

@@ -7,6 +7,7 @@
 The page has an address nobody can guess (it is in the QR code), is only reachable in the home network and never shows a
 key that is already there, only its last four characters. Standard library only.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import html
 import os
 import secrets

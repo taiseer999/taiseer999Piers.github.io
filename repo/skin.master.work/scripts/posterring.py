@@ -6,6 +6,7 @@ Reads Skin.String(PosterRingMode) and lets the user pick:
   1 – accent: single-accent-color ring
   2 – off: disable the poster ring
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import xbmc
 import xbmcgui
 

@@ -8,6 +8,7 @@ aborts, and opens a filtered smart playlist on selection.
 
     RunScript(special://skin/scripts/composers.py [movies|tvshows])
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import os
 import re

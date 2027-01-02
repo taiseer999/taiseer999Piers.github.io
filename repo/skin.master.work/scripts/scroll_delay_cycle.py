@@ -1,3 +1,4 @@
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import xbmc, xbmcgui
 from arabic import ar
 DELAYS = [(3, "3 Seconds"), (5, "5 Seconds"), (7, "7 Seconds"), (10, "10 Seconds")]

@@ -7,6 +7,7 @@ Log in with your TMDb user name and password (TMDb's own login for apps: a reque
 then a session). MasterWork keeps only the session, never the password. With it, Home can show your TMDb watchlist,
 rated titles and favourites as rows (plugin://skin.master.work/?list=tmdbacct&what=watchlist/movies, scripts/plugin.py).
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 
 import xbmc

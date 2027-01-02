@@ -10,6 +10,7 @@ The helper calls tick() several times a second. Fills Window(home).Property(mast
   l1..l7 / w1..w7  the white logo of a flag (media/flaglogos) and its width class s/m/l/x; empty = the text badge
   most        '1' when it is what most episodes have          for  the title the flags belong to
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import re
 import time

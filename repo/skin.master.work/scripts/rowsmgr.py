@@ -7,6 +7,7 @@ RunScript(special://skin/scripts/rowsmgr.py[,<tab number>])     or menu.py -> ru
 The rows themselves stay in the skin strings of menu.py (masterwork.tab<T>.w<N>.*); what is new in 3.1.0 (time rule, extra
 sources, hidden, only not seen, statistics) is in rows.json of rows.py.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import sys
 import time
 

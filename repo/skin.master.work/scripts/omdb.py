@@ -10,6 +10,7 @@ info.py calls load(item) when the info page opens. The answer per title is kept 
 Which scores show: Skin.HasSetting(masterwork.rate.hide.<imdb|rt|mc|tmdb|trakt>) hides one, masterwork.rate.votes adds the
 number of IMDb votes.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import concurrent.futures
 import json
 import os

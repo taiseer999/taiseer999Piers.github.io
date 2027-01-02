@@ -6,6 +6,7 @@
 The reviews come from the info page (scripts/info.py load_reviews, Window(home).Property(masterwork.info.rev.json)), so
 nothing is asked again. TMDB / Trakt switch the source, Without spoilers hides the comments Trakt marks as spoilers.
 OK on a review shows the whole text; a spoiler is first only named, OK shows it."""
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import sys
 

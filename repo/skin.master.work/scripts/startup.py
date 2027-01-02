@@ -8,6 +8,7 @@ Sport tabs, the helper). Every one of them is its own Python interpreter, and on
 the video add-on and the widgets that load at that moment. Now the quick jobs run here after each other, and the long-running
 helper is started last, in this same interpreter.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import xbmc
 
 from arabic import AR, ar
@@ -283,17 +284,13 @@ def run():
     step("stop and statistics buttons", osd_stop_stats)
     step("glass player bar", osd_glass)
     step("fresh icons", fresh_icons)
-    import keymap
-    step("keymap", keymap.main)
-    import settings
-    step("logos", settings.scan_logos)
+    step("keymap", lambda: __import__("keymap").main())
+    step("logos", lambda: __import__("settings").scan_logos())
     # calendar tab removed — agenda.py deleted
     if xbmc.getCondVisibility("Pvr.HasTVChannels"):
-        import sport
-        step("sport tab", sport.ensure_tab)
+        step("sport tab", lambda: __import__("sport").ensure_tab())
     step("continue watching notice", cw_notice)
-    import homefocus
-    step("start focus", homefocus.start)
+    step("start focus", lambda: __import__("homefocus").start())
     import helper
     helper.run()                                     # keeps running until Kodi stops or the skin is updated
 

@@ -14,6 +14,7 @@ Restoring: the skin settings are put back one by one with Kodi's own commands (K
 overwrite a file put back underneath it); everything else is copied back, after which Kodi restarts so add-ons read it.
 Only paths under userdata/ are ever written.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import os
 import sys
 import time

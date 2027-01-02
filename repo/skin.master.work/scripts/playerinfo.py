@@ -6,6 +6,7 @@ title, time, the badges (b.*), the six tiles on the left (t1..t6), the rows (r.*
 Bars are given as a step 0..40 (cores 0..27): Kodi cannot size a picture from a property.
 Only the name of the server is shown as location, never the whole address (it can hold a login or a key).
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import os
 import re

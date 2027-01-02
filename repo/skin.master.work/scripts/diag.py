@@ -8,6 +8,7 @@
 The log copy removes: user names / passwords in links (?username=, /live/user/pass/),
 tokens / API keys, and the server address of the provider. Nothing is sent anywhere; the file stays on the box.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import re
 import sys

@@ -7,6 +7,7 @@ RunScript(special://skin/scripts/menu.py,reset)    ask, then restore the default
 
 Everything is stored in skin strings (see gen_home.py for the names), so Home.xml can read it.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import os
 import re

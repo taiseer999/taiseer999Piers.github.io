@@ -8,6 +8,7 @@ RunScript(special://skin/scripts/info.py,watched)   mark as watched / unwatched 
 Trakt calls use MasterWork's own Trakt login (traktlogin.py); without it, the Trakt login of a video add-on that shares it.
 Everything shown on the page goes through Window(home) properties named masterwork.info.*.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import re
 import sys

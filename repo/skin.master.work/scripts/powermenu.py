@@ -8,6 +8,7 @@ Stored in skin settings, read by DialogButtonMenu.xml:
   Skin.HasSetting(masterwork.pm.hide.<key>)                hide one of Kodi's own buttons
   Skin.String(masterwork.pm.cN.label / .action)  N=1..6    own buttons, shown at the top
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import sys
 
 import xbmc

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """MasterWork: Inline Spotlight Search & Side-Menu Scope Switcher."""
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import re
 import sys

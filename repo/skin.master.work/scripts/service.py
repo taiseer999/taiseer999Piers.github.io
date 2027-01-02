@@ -5,6 +5,7 @@
 Opened by the video add-on (its streaming service rows); the lists come from that add-on. OK on a title opens its
 page, Back closes the pop-up.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import sys
 import threading
 import urllib.parse

@@ -5,6 +5,7 @@ A list of the installed skins; the one you pick becomes the skin (Kodi's own set
 
     RunScript(special://skin/scripts/skinpick.py)
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 
 import xbmc

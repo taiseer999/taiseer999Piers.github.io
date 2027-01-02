@@ -1,4 +1,5 @@
 """About MasterWork: version, what it is, credits and where to find it - in one pop-up."""
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import xbmc
 import xbmcgui
 

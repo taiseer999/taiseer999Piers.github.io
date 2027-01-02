@@ -18,6 +18,7 @@ plugin://skin.master.work/?rows=1&id=<row>&rev=<n> (plugin.py -> serve()), which
 - 'Only not seen' per row, 'All' opens the source itself, a 'new' counter per tab in the menu, and how often you
   watch something from each row (for the row manager).
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import hashlib
 import json
 import os

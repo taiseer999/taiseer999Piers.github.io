@@ -8,6 +8,7 @@ When the time is there, playback stops (and what was queued next - the next epis
 starts by itself). The timer runs in this script; Window(home).Property(masterwork.sleep.label) shows what is set
 (the player menu shows it under the moon button). Choosing again replaces the running timer.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import time
 
 import xbmc

@@ -7,6 +7,7 @@ RunScript(special://skin/scripts/updater.py,check)     look now (Skin settings >
 
 All updates come in one pop-up: Update now / Later / Skip these versions. "Update now" refreshes the repositories and installs the new version.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import os
 import re

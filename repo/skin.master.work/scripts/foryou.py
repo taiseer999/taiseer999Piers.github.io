@@ -11,6 +11,7 @@ those, leaves out what you have seen and fills Window(home).Property(masterwork.
 Without Trakt it falls back to what is trending this week on TMDB. A click opens the title's own page
 (info.py open), Play there goes to the video add-on.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import concurrent.futures
 import datetime
 import json

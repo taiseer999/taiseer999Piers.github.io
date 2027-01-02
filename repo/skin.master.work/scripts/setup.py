@@ -8,6 +8,7 @@ Every step says what it is for, shows how it stands right now (green tick / oran
 up. The state is looked at again every two seconds, so after linking Trakt or installing an add-on the tick appears
 by itself. Nothing is required: every step can be skipped, and the assistant can be opened again later.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import urllib.parse
 import sys

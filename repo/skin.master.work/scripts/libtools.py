@@ -6,6 +6,7 @@
     RunScript(special://skin/scripts/libtools.py,nextinset,<videodb://movies/sets/<id>/...>)
         play the next film of a collection: the one you started, else the first unseen one (by year)
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import random
 import re

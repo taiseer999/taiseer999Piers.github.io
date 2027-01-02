@@ -9,6 +9,7 @@ TVDb and Gemini in modules of their own (script.module.tmdbhelper.sync.*): the k
 installed yet gets its settings file first and is then offered for installation. A key is checked before it is saved: one
 the service refuses is not saved, one that cannot be checked now (no network) is.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import concurrent.futures
 import json
 import os

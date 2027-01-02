@@ -8,6 +8,7 @@ In kids mode the side menu only shows the items you chose (plus "Kids mode off")
 page is gone, and the settings windows ask for the PIN. It is a lock on the menu, not a filter on what the add-ons show.
 Skin settings: masterwork.kids (on/off), masterwork.kids.pin, masterwork.kids.tab1 … tab12 (which menu items stay).
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import sys
 
 import xbmc

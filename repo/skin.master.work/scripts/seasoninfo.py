@@ -8,6 +8,7 @@ Window(home).Property:
 How many episodes a season has: the video add-on's own property (masterwork.season.count) when it gives one, else the Kodi
 library (a library episode), else TMDB (with the series' TMDB id). Remembered per season for this session.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import concurrent.futures
 import json
 import datetime

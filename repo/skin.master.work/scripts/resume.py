@@ -6,6 +6,7 @@ in the look of a custom resume screen, instead of Kodi's small menu.
 
 Continue watching / Start over plays the library item itself (Player.Open with its id), so Kodi resumes, marks it as
 watched and keeps the library up to date as always. Back closes without playing."""
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 
 import xbmc

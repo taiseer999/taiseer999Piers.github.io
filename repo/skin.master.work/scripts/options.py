@@ -9,6 +9,7 @@ The same choices as Kodi's own Manage menu (which Kodi only offers from a list's
 A title the video add-on put in the library is removed through that add-on (and from your account's collection),
 otherwise it would simply come back at its next library run.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import time
 

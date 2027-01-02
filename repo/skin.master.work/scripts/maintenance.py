@@ -13,6 +13,7 @@ What it cleans - only things Kodi makes again by itself when it needs them:
   - and, when you ask for it, titles in the Kodi library whose file is gone ('clean library')
 Nothing of your settings, add-ons, library or watched marks is touched.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import datetime
 import json
 import os

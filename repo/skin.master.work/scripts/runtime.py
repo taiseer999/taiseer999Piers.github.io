@@ -9,6 +9,7 @@ fit: MasterWork reads the list and shows the films that fit in its own list
 
     RunScript(special://skin/scripts/runtime.py)      the Runtime button in the side panel of a film list
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import urllib.parse
 

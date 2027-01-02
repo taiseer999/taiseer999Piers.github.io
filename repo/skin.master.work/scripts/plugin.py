@@ -7,6 +7,7 @@
 in the last 30 days, newest first), then the episode you stopped halfway (last watched first). Works for every add-on that fills the Kodi library
 (NLZiet, Videoland, MasterWork Video ...). Each tile is the library episode itself, so playing it resumes and marks it as
 watched in the library like any library item."""
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import json
 import os
 import sys

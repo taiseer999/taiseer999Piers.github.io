@@ -9,6 +9,7 @@ between the two slots, so the colour flows from one poster to the next.
 Kodi's Python has no image library, so the colour is read straight from the JPEG: only the DC value (the
 average) of every 8x8 block is decoded, which is enough for a colour and fast on any box.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import colorsys
 import json
 import re

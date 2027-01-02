@@ -16,6 +16,7 @@ The slow jobs (they ask the internet) run one after another in a worker thread, 
 never waits for them. A small heartbeat thread tells a new start that this helper is still alive,
 also while a job takes long. After a skin update (masterwork.helper.stop) this helper stops so the new one can start.
 """
+import masterwork_path  # noqa: F401 - first: our own modules before those of other add-ons
 import threading
 import time
 
