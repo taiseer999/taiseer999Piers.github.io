@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- made by scripts/tools/search_build.py -->
+<includes>
+    <variable name="MWSearchSources">
+        <value condition="!String.IsEmpty(Window.Property(SkinVariables.MultiSearch.Sources.Label))">$INFO[Window.Property(SkinVariables.MultiSearch.Sources.Label)]</value>
+        <value>$LOCALIZE[593]</value>
+    </variable>
+    <variable name="MWSearchGenre">
+        <value condition="!String.IsEmpty(Window.Property(SkinVariables.MultiSearch.Genre))">$INFO[Window.Property(SkinVariables.MultiSearch.Genre)]</value>
+        <value>$LOCALIZE[593]</value>
+    </variable>
+    <variable name="MWSearchDecade">
+        <value condition="!String.IsEmpty(Window.Property(SkinVariables.MultiSearch.Decade))">$INFO[Window.Property(SkinVariables.MultiSearch.Decade)]</value>
+        <value>$LOCALIZE[593]</value>
+    </variable>
+    <variable name="MWSearchType">
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),movie)">$LOCALIZE[20338]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),set)">$LOCALIZE[20434]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),tvshow)">$LOCALIZE[36903]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),season)">$LOCALIZE[20373]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),episode)">$LOCALIZE[20359]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),musicvideo)">$LOCALIZE[20391]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),artist)">$LOCALIZE[557]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),album)">$LOCALIZE[558]</value>
+        <value condition="String.IsEqual(Window.Property(SkinVariables.MultiSearch.DBType),song)">$LOCALIZE[179]</value>
+        <value>$LOCALIZE[593]</value>
+    </variable>
+    <variable name="MWSearchTitle">
+        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Label]</value>
+        <value condition="Control.HasFocus(502)">$INFO[Container(502).ListItem.Label]</value>
+        <value condition="Control.HasFocus(503)">$INFO[Container(503).ListItem.Label]</value>
+        <value condition="Control.HasFocus(504)">$INFO[Container(504).ListItem.Label]</value>
+        <value condition="Control.HasFocus(505)">$INFO[Container(505).ListItem.Label]</value>
+        <value condition="Control.HasFocus(506)">$INFO[Container(506).ListItem.Label]</value>
+        <value condition="Control.HasFocus(507)">$INFO[Container(507).ListItem.Label]</value>
+        <value condition="Control.HasFocus(508)">$INFO[Container(508).ListItem.Label]</value>
+        <value condition="Control.HasFocus(509)">$INFO[Container(509).ListItem.Label]</value>
+        <value condition="Control.HasFocus(510)">$INFO[Container(510).ListItem.Label]</value>
+    </variable>
+    <variable name="MWSearchPlot">
+        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(502)">$INFO[Container(502).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(503)">$INFO[Container(503).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(504)">$INFO[Container(504).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(505)">$INFO[Container(505).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(506)">$INFO[Container(506).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(507)">$INFO[Container(507).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(508)">$INFO[Container(508).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(509)">$INFO[Container(509).ListItem.Plot]</value>
+        <value condition="Control.HasFocus(510)">$INFO[Container(510).ListItem.Plot]</value>
+    </variable>
+    <variable name="MWSearchFanart">
+        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(502)">$INFO[Container(502).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(503)">$INFO[Container(503).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(504)">$INFO[Container(504).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(505)">$INFO[Container(505).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(506)">$INFO[Container(506).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(507)">$INFO[Container(507).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(508)">$INFO[Container(508).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(509)">$INFO[Container(509).ListItem.Art(fanart)]</value>
+        <value condition="Control.HasFocus(510)">$INFO[Container(510).ListItem.Art(fanart)]</value>
+    </variable>
+    <variable name="MWSearchYear">
+        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Year]</value>
+        <value condition="Control.HasFocus(502)">$INFO[Container(502).ListItem.Year]</value>
+        <value condition="Control.HasFocus(503)">$INFO[Container(503).ListItem.Year]</value>
+        <value condition="Control.HasFocus(504)">$INFO[Container(504).ListItem.Year]</value>
+        <value condition="Control.HasFocus(505)">$INFO[Container(505).ListItem.Year]</value>
+        <value condition="Control.HasFocus(506)">$INFO[Container(506).ListItem.Year]</value>
+        <value condition="Control.HasFocus(507)">$INFO[Container(507).ListItem.Year]</value>
+        <value condition="Control.HasFocus(508)">$INFO[Container(508).ListItem.Year]</value>
+        <value condition="Control.HasFocus(509)">$INFO[Container(509).ListItem.Year]</value>
+        <value condition="Control.HasFocus(510)">$INFO[Container(510).ListItem.Year]</value>
+    </variable>
+    <variable name="MWSearchRating">
+        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(502)">$INFO[Container(502).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(503)">$INFO[Container(503).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(504)">$INFO[Container(504).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(505)">$INFO[Container(505).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(506)">$INFO[Container(506).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(507)">$INFO[Container(507).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(508)">$INFO[Container(508).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(509)">$INFO[Container(509).ListItem.Rating,  •  ★ ]</value>
+        <value condition="Control.HasFocus(510)">$INFO[Container(510).ListItem.Rating,  •  ★ ]</value>
+    </variable>
+    <variable name="MWSearchGenres">
+        <value condition="Control.HasFocus(501)">$INFO[Container(501).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(502)">$INFO[Container(502).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(503)">$INFO[Container(503).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(504)">$INFO[Container(504).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(505)">$INFO[Container(505).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(506)">$INFO[Container(506).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(507)">$INFO[Container(507).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(508)">$INFO[Container(508).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(509)">$INFO[Container(509).ListItem.Genre,  •  ]</value>
+        <value condition="Control.HasFocus(510)">$INFO[Container(510).ListItem.Genre,  •  ]</value>
+    </variable>
+</includes>

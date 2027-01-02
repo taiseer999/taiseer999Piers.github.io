@@ -180,8 +180,59 @@ def run_query(query):
         xbmc.executebuiltin(f"ActivateWindow(Videos,{target},return)")
 
 
+# ----------------------------------------------------------------------------- 0.79.0: the search of Arctic Fuse 3
+# script.skinvariables has the search of Arctic Fuse 3 (results while you type, several sources, filters); the window is
+# MasterWork's own (xml/script-skinvariables-multisearch.xml). Without that add-on the library search below is used.
+ENGINE = "special://home/addons/script.skinvariables/resources/lib/multisearch/controller.py"
+AF3 = "skin.arctic.fuse.3"
+AF3_SOURCES = f"special://profile/addon_data/script.skinvariables/nodes/{AF3}/skinvariables-shortcut-searchwidgets.json"
+AF3_PATHS = f"special://home/addons/{AF3}/shortcuts/skinvariables-multisearch-paths.json"
+AF3_SETTINGS = f"special://profile/addon_data/{AF3}/settings.xml"
+LAST = "SkinVariables.MultiSearch.searchwidgets.Query"
+
+
+def af3_search():
+    return xbmc.getCondVisibility("System.HasAddon(script.skinvariables)") and xbmcvfs.exists(ENGINE)
+
+
+def _af3_params():
+    """The sources you chose for the search in Arctic Fuse 3, when it is installed; else MasterWork's own four."""
+    out = ""
+    if xbmcvfs.exists(AF3_SOURCES) and xbmcvfs.exists(AF3_PATHS):
+        out = f",skin={AF3},paths={AF3_PATHS}"
+    try:
+        with open(xbmcvfs.translatePath(AF3_SETTINGS), encoding="utf-8") as fh:
+            if re.search(r'id="HomeSwitcher\.Search\.DisableDiscover"[^>]*>\s*true', fh.read(), re.I):
+                out += ",no_discover"
+    except OSError:
+        pass
+    return out
+
+
+def open_af3(query=None):
+    """Open the search; with a query it starts with that text (the window reads its last text from Home)."""
+    if query is not None:
+        HOME.setProperty(LAST, query)
+    xbmc.executebuiltin("RunScript(script.skinvariables,run_multisearch,mediatype_lists,no_all_list,progress_dialog"
+                        + _af3_params() + ")")
+
+
+def remember_last():
+    """Put the last text of the search window in the recent searches on Home."""
+    query = HOME.getProperty(LAST).strip()
+    history = _load_history()
+    if len(query) > 1 and query != HOME.getProperty("masterwork.search.query") and (not history or history[0].lower() != query.lower()):
+        HOME.setProperty("masterwork.search.query", query)
+        _save_history([query] + [h for h in history if h.lower() != query.lower()])
+        return True
+    return False
+
+
 def open_input():
     sync_home()
+    if af3_search():
+        open_af3()
+        return
     typed = xbmcgui.Dialog().input(t("Search library", "Zoek in bibliotheek"), "")
     if typed and typed.strip():
         run_query(typed.strip())
@@ -200,13 +251,17 @@ def cycle_scope():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "input"
     if cmd == "sync":
+        remember_last()
         sync_home()
+        xbmc.sleep(1500)                                    # the search window stores its text just after Home is back
+        if remember_last():
+            sync_home()
     elif cmd == "cycle":
         cycle_scope()
     elif cmd == "hist" and len(sys.argv) > 2:
         idx = int(sys.argv[2]) - 1
         hist = _load_history()
         if 0 <= idx < len(hist):
-            run_query(hist[idx])
+            open_af3(hist[idx]) if af3_search() else run_query(hist[idx])
     else:
         open_input()

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="skin.master.work" version="0.78.8" name="MasterWork" provider-name="Jamiesturn">
+<addon id="skin.master.work" version="0.79.0" name="MasterWork" provider-name="Jamiesturn">
     <requires>
         <import addon="xbmc.gui" version="5.17.0"/>
         <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.skinvariables" version="2.3.19" optional="true"/>
         <import addon="resource.images.studios.white" optional="true"/>
         <import addon="resource.images.studios.coloured" optional="true"/>
     </requires>

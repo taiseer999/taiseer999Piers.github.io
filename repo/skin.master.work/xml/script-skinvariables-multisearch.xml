@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- made by scripts/tools/search_build.py - do not edit, run the script again -->
+<window>
+    <defaultcontrol always="false">100</defaultcontrol>
+    <controls>
+        <control type="image"><width>100%</width><height>100%</height><texture colordiffuse="bg">white.png</texture></control>
+        <control type="image"><width>100%</width><height>100%</height><aspectratio>scale</aspectratio><fadetime>300</fadetime><texture background="true">$VAR[MWSearchFanart]</texture><animation effect="fade" start="28" end="28" condition="true">Conditional</animation><visible>ControlGroup(49).HasFocus()</visible></control>
+        <control type="button" id="109"><left>-50</left><top>-50</top><width>1</width><height>1</height><texturefocus/><texturenofocus/><label/></control>
+
+        <!-- search field, quick keys and options -->
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+            <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+            <visible allowhiddenfocus="true">!ControlGroup(49).HasFocus()</visible>
+            <control type="group">
+                <left>460</left><top>60</top><width>1000</width><height>78</height>
+                <control type="image"><left>-4</left><top>-4</top><width>1008</width><height>86</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(100)</visible></control>
+                <control type="image"><width>1000</width><height>78</height><texture border="14" colordiffuse="field">rr14.png</texture></control>
+                <control type="image"><left>26</left><top>23</top><width>32</width><height>32</height><aspectratio>keep</aspectratio><texture colordiffuse="text4">icons/search.png</texture></control>
+                <control type="edit" id="100">
+                    <left>76</left><top>0</top><width>890</width><height>78</height>
+                    <font>font13</font><align>left</align><aligny>center</aligny><textoffsetx>0</textoffsetx><textcolor>text2</textcolor><focusedcolor>text</focusedcolor>
+                    <hinttext>[COLOR text4]$LOCALIZE[31093][/COLOR]</hinttext><label/>
+                    <texturefocus/><texturenofocus/>
+                    <onup>noop</onup><ondown>101</ondown>
+                    <onback>SendClick(109)</onback>
+                </control>
+            </control>
+            <control type="panel" id="101">
+                <left>568</left><top>158</top><width>784</width><height>100</height><orientation>vertical</orientation>
+                <onup>100</onup><ondown>102</ondown><onleft>noop</onleft><onright>noop</onright><onback>SetFocus(100)</onback>
+                <itemlayout width="56" height="50"><control type="label"><width>56</width><height>50</height><font>font13</font><align>center</align><textcolor>text3</textcolor><label>$INFO[ListItem.Label]</label></control></itemlayout>
+                <focusedlayout width="56" height="50">
+                    <control type="image"><left>3</left><width>50</width><height>50</height><texture border="14" colordiffuse="focus">rr14.png</texture><visible>Control.HasFocus(101)</visible></control>
+                    <control type="group"><visible>Control.HasFocus(101)</visible><control type="label"><width>56</width><height>50</height><font>font13</font><align>center</align><textcolor>on_focus</textcolor><label>$INFO[ListItem.Label]</label></control></control>
+                    <control type="group"><visible>!Control.HasFocus(101)</visible><control type="label"><width>56</width><height>50</height><font>font13</font><align>center</align><textcolor>text3</textcolor><label>$INFO[ListItem.Label]</label></control></control>
+                </focusedlayout>
+            </control>
+            <control type="grouplist" id="9200">
+                <left>40</left><top>290</top><width>1840</width><height>54</height><orientation>horizontal</orientation><align>center</align><itemgap>14</itemgap><usecontrolcoords>true</usecontrolcoords>
+                <control type="button" id="102"><width min="120" max="520">auto</width><height>54</height><font>dlg_small</font><align>center</align><textoffsetx>26</textoffsetx>
+                    <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus><texturenofocus border="14" colordiffuse="glass_strong">rr14.png</texturenofocus>
+                    <onleft>106</onleft><onright>107</onright><onup>101</onup><ondown>501</ondown><onback>SetFocus(100)</onback><label>$LOCALIZE[31338]: $VAR[MWSearchSources]</label></control>
+                <control type="button" id="107"><width min="120" max="520">auto</width><height>54</height><font>dlg_small</font><align>center</align><textoffsetx>26</textoffsetx>
+                    <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus><texturenofocus border="14" colordiffuse="glass_strong">rr14.png</texturenofocus>
+                    <onleft>102</onleft><onright>103</onright><onup>101</onup><ondown>501</ondown><onback>SetFocus(100)</onback><label>$LOCALIZE[31339]: $VAR[MWSearchType]</label></control>
+                <control type="button" id="103"><width min="120" max="520">auto</width><height>54</height><font>dlg_small</font><align>center</align><textoffsetx>26</textoffsetx>
+                    <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus><texturenofocus border="14" colordiffuse="glass_strong">rr14.png</texturenofocus>
+                    <onleft>107</onleft><onright>104</onright><onup>101</onup><ondown>501</ondown><onback>SetFocus(100)</onback><label>$LOCALIZE[31340]$INFO[Window.Property(SkinVariables.MultiSearch.SortBy),: ]</label></control>
+                <control type="button" id="104"><width min="120" max="520">auto</width><height>54</height><font>dlg_small</font><align>center</align><textoffsetx>26</textoffsetx>
+                    <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus><texturenofocus border="14" colordiffuse="glass_strong">rr14.png</texturenofocus>
+                    <onleft>103</onleft><onright>105</onright><onup>101</onup><ondown>501</ondown><onback>SetFocus(100)</onback><label>$LOCALIZE[515]: $VAR[MWSearchGenre]</label></control>
+                <control type="button" id="105"><width min="120" max="520">auto</width><height>54</height><font>dlg_small</font><align>center</align><textoffsetx>26</textoffsetx>
+                    <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus><texturenofocus border="14" colordiffuse="glass_strong">rr14.png</texturenofocus>
+                    <onleft>104</onleft><onright>106</onright><onup>101</onup><ondown>501</ondown><onback>SetFocus(100)</onback><label>$LOCALIZE[31341]: $VAR[MWSearchDecade]</label></control>
+                <control type="button" id="106"><width min="120" max="520">auto</width><height>54</height><font>dlg_small</font><align>center</align><textoffsetx>26</textoffsetx>
+                    <texturefocus border="14" colordiffuse="focus">rr14.png</texturefocus><texturenofocus border="14" colordiffuse="glass_strong">rr14.png</texturenofocus>
+                    <onleft>105</onleft><onright>102</onright><onup>101</onup><ondown>501</ondown><onback>SetFocus(100)</onback><label>$LOCALIZE[13007]</label></control>
+            </control>
+        </control>
+
+        <!-- the focused result -->
+        <control type="group">
+            <animation effect="fade" start="0" end="100" time="250">Visible</animation>
+            <visible>ControlGroup(49).HasFocus()</visible>
+            <left>90</left><top>50</top>
+            <control type="label"><width>1500</width><height>70</height><font>font_heading</font><textcolor>text</textcolor><label>$VAR[MWSearchTitle]</label></control>
+            <control type="label"><top>74</top><width>1500</width><height>40</height><font>font13</font><textcolor>text3</textcolor><label>$VAR[MWSearchYear]$VAR[MWSearchRating]$VAR[MWSearchGenres]</label></control>
+            <control type="textbox"><top>126</top><width>1300</width><height>190</height><font>font_body</font><textcolor>text2</textcolor><align>left</align><label>$VAR[MWSearchPlot]</label></control>
+        </control>
+
+        <!-- results: a row for each kind of title -->
+        <control type="group" id="49">
+            <control type="grouplist" id="48">
+                <left>0</left><top>390</top><width>1920</width><height>690</height><orientation>vertical</orientation><itemgap>10</itemgap>
+                <scrolltime tween="cubic" easing="out">260</scrolltime>
+                <control type="group">
+                    <height>420</height>
+                    <visible>Integer.IsGreater(Container(501).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[342]$INFO[Container(501).NumItems, (,)]</label></control>
+                    <control type="list" id="501">
+                        <left>80</left><top>44</top><width>1840</width><height>376</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>103</onup><ondown>502</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(501).CurrentItem,1)">SetFocus(501,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(501).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>212</width><height>312</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(501)</visible></control>
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>420</height>
+                    <visible>Integer.IsGreater(Container(502).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[20434]$INFO[Container(502).NumItems, (,)]</label></control>
+                    <control type="list" id="502">
+                        <left>80</left><top>44</top><width>1840</width><height>376</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>501</onup><ondown>503</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(502).CurrentItem,1)">SetFocus(502,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(502).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>212</width><height>312</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(502)</visible></control>
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>420</height>
+                    <visible>Integer.IsGreater(Container(503).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[20343]$INFO[Container(503).NumItems, (,)]</label></control>
+                    <control type="list" id="503">
+                        <left>80</left><top>44</top><width>1840</width><height>376</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>502</onup><ondown>504</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(503).CurrentItem,1)">SetFocus(503,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(503).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>212</width><height>312</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(503)</visible></control>
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>420</height>
+                    <visible>Integer.IsGreater(Container(504).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[33054]$INFO[Container(504).NumItems, (,)]</label></control>
+                    <control type="list" id="504">
+                        <left>80</left><top>44</top><width>1840</width><height>376</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>503</onup><ondown>505</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(504).CurrentItem,1)">SetFocus(504,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(504).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>212</width><height>312</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(504)</visible></control>
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>345</height>
+                    <visible>Integer.IsGreater(Container(505).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[20360]$INFO[Container(505).NumItems, (,)]</label></control>
+                    <control type="list" id="505">
+                        <left>80</left><top>44</top><width>1840</width><height>301</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>504</onup><ondown>506</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(505).CurrentItem,1)">SetFocus(505,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(505).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="424" height="301"><control type="group"><left>10</left><top>12</top><width>400</width><height>275</height>
+                                <control type="image"><width>400</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>400</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                                
+                                <control type="label"><top>235</top><width>400</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="424" height="301"><control type="group"><left>10</left><top>12</top><width>400</width><height>275</height>
+                                <control type="image"><width>400</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>400</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>412</width><height>237</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(505)</visible></control>
+                                <control type="label"><top>235</top><width>400</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>345</height>
+                    <visible>Integer.IsGreater(Container(506).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[20389]$INFO[Container(506).NumItems, (,)]</label></control>
+                    <control type="list" id="506">
+                        <left>80</left><top>44</top><width>1840</width><height>301</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>505</onup><ondown>507</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(506).CurrentItem,1)">SetFocus(506,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(506).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="424" height="301"><control type="group"><left>10</left><top>12</top><width>400</width><height>275</height>
+                                <control type="image"><width>400</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>400</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                                
+                                <control type="label"><top>235</top><width>400</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="424" height="301"><control type="group"><left>10</left><top>12</top><width>400</width><height>275</height>
+                                <control type="image"><width>400</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>400</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_landscape.png" background="true">$VAR[ItemLandscape]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>412</width><height>237</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(506)</visible></control>
+                                <control type="label"><top>235</top><width>400</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>345</height>
+                    <visible>Integer.IsGreater(Container(507).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[133]$INFO[Container(507).NumItems, (,)]</label></control>
+                    <control type="list" id="507">
+                        <left>80</left><top>44</top><width>1840</width><height>301</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>506</onup><ondown>508</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(507).CurrentItem,1)">SetFocus(507,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(507).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="249" height="301"><control type="group"><left>10</left><top>12</top><width>225</width><height>275</height>
+                                <control type="image"><width>225</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>225</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                                
+                                <control type="label"><top>235</top><width>225</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="249" height="301"><control type="group"><left>10</left><top>12</top><width>225</width><height>275</height>
+                                <control type="image"><width>225</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>225</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>237</width><height>237</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(507)</visible></control>
+                                <control type="label"><top>235</top><width>225</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>345</height>
+                    <visible>Integer.IsGreater(Container(508).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[132]$INFO[Container(508).NumItems, (,)]</label></control>
+                    <control type="list" id="508">
+                        <left>80</left><top>44</top><width>1840</width><height>301</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>507</onup><ondown>509</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(508).CurrentItem,1)">SetFocus(508,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(508).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="249" height="301"><control type="group"><left>10</left><top>12</top><width>225</width><height>275</height>
+                                <control type="image"><width>225</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>225</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                                
+                                <control type="label"><top>235</top><width>225</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="249" height="301"><control type="group"><left>10</left><top>12</top><width>225</width><height>275</height>
+                                <control type="image"><width>225</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>225</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>237</width><height>237</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(508)</visible></control>
+                                <control type="label"><top>235</top><width>225</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>345</height>
+                    <visible>Integer.IsGreater(Container(509).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[134]$INFO[Container(509).NumItems, (,)]</label></control>
+                    <control type="list" id="509">
+                        <left>80</left><top>44</top><width>1840</width><height>301</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>508</onup><ondown>510</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(509).CurrentItem,1)">SetFocus(509,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(509).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="249" height="301"><control type="group"><left>10</left><top>12</top><width>225</width><height>275</height>
+                                <control type="image"><width>225</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>225</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                                
+                                <control type="label"><top>235</top><width>225</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="249" height="301"><control type="group"><left>10</left><top>12</top><width>225</width><height>275</height>
+                                <control type="image"><width>225</width><height>225</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>225</width><height>225</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_square.png" background="true">$INFO[ListItem.Icon]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>237</width><height>237</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(509)</visible></control>
+                                <control type="label"><top>235</top><width>225</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+                <control type="group">
+                    <height>420</height>
+                    <visible>Integer.IsGreater(Container(510).NumItems,0)</visible>
+                    <control type="label"><left>90</left><top>0</top><width>1740</width><height>44</height><font>font_heading_small</font><textcolor>text</textcolor><label>$LOCALIZE[31350]$INFO[Container(510).NumItems, (,)]</label></control>
+                    <control type="list" id="510">
+                        <left>80</left><top>44</top><width>1840</width><height>376</height>
+                        <orientation>horizontal</orientation>
+                        <scrolltime tween="cubic" easing="out">260</scrolltime>
+                        <onup>509</onup><ondown>510</ondown><onleft>noop</onleft><onright>noop</onright>
+                        <onback condition="Integer.IsGreater(Container(510).CurrentItem,1)">SetFocus(510,0,absolute)</onback>
+                        <onback condition="!Integer.IsGreater(Container(510).CurrentItem,1)">SetFocus(100)</onback>
+                        <itemlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text3</textcolor><scroll>false</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></itemlayout>
+                        <focusedlayout width="224" height="376"><control type="group"><left>10</left><top>12</top><width>200</width><height>350</height>
+                                <control type="image"><width>200</width><height>300</height><texture border="14" colordiffuse="card_focus">rr14.png</texture></control>
+                                <control type="image"><width>200</width><height>300</height><aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="mask_poster.png" background="true">$VAR[ItemPoster]</texture></control>
+                                <control type="image"><left>-6</left><top>-6</top><width>212</width><height>312</height><texture border="14" colordiffuse="focus">rr14_edge.png</texture><visible>Control.HasFocus(510)</visible></control>
+                                <control type="label"><top>310</top><width>200</width><height>36</height><font>dlg_small</font><align>center</align><textcolor>text</textcolor><scroll>true</scroll><label>$INFO[ListItem.Label]</label></control>
+                            </control></focusedlayout>
+                    </control>
+                </control>
+            </control>
+            <!-- the script always asks for the list of all results; MasterWork shows the rows, so it stays empty -->
+            <control type="list" id="50"><left>-100</left><top>-100</top><width>10</width><height>10</height><itemlayout width="10" height="10"/><focusedlayout width="10" height="10"/></control>
+        </control>
+
+        <control type="group">
+            <left>460</left><top>560</top>
+            <visible>!ControlGroup(49).HasFocus() + ![Integer.IsGreater(Container(501).NumItems,0) | Integer.IsGreater(Container(502).NumItems,0) | Integer.IsGreater(Container(503).NumItems,0) | Integer.IsGreater(Container(504).NumItems,0) | Integer.IsGreater(Container(505).NumItems,0) | Integer.IsGreater(Container(506).NumItems,0) | Integer.IsGreater(Container(507).NumItems,0) | Integer.IsGreater(Container(508).NumItems,0) | Integer.IsGreater(Container(509).NumItems,0) | Integer.IsGreater(Container(510).NumItems,0)]</visible>
+            <control type="label"><width>1000</width><height>60</height><align>center</align><font>font_heading_small</font><textcolor>text2</textcolor><label>$LOCALIZE[31342]</label><visible>String.IsEmpty(Window.Property(SkinVariables.MultiSearch.Busy))</visible></control>
+            <control type="group"><left>468</left><top>0</top><visible>!String.IsEmpty(Window.Property(SkinVariables.MultiSearch.Busy))</visible><include content="Spinner"><param name="size">64</param></include></control>
+        </control>
+    </controls>
+</window>

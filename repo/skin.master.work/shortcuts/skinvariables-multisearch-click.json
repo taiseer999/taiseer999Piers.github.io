@@ -1,0 +1,10 @@
+{
+    "actions": [
+        {
+            "rules": [
+                "[Skin.HasSetting(masterwork.ok.movie.page) + String.IsEqual(ListItem.DBType,movie)] | [Skin.HasSetting(masterwork.ok.show.page) + String.IsEqual(ListItem.DBType,tvshow)] | [Skin.HasSetting(masterwork.ok.episode.page) + String.IsEqual(ListItem.DBType,episode)]"
+            ],
+            "value": "Action(Info)"
+        }
+    ]
+}
