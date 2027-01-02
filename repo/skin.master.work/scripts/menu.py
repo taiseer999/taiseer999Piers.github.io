@@ -390,7 +390,7 @@ def plain_tabs():
     return abukarim_tabs() or library_tabs()
 
 
-def library_tabs():
+def library_tabs(has_tmdb=None):
     """The default menu without a video add-on: the Kodi library, search, add-ons and favourites."""
     rows = {p: (n, st) for n, p, st in WIDGETS_LIBRARY}
 
@@ -401,7 +401,7 @@ def library_tabs():
     by_en = {(n if isinstance(n, tuple) else T[n])[0]: p for n, p, _s in WIDGETS_LIBRARY}
     pick = by_en.__getitem__                          # a library row by its English name
 
-    has_tmdb = _has_tmdb()
+    has_tmdb = _has_tmdb() if has_tmdb is None else has_tmdb
 
     # ---- Home tab: 15 widgets ----
     home = [
@@ -505,6 +505,11 @@ def default_tabs():
     return plain_tabs()
 
 
+def own_rows(tabs):
+    """The rows of the menu, without the add-on rows an Add-ons item always gets."""
+    return [w for tab in tabs for w in tab["widgets"] if not w["path"].startswith(("addons://", "favourites://"))]
+
+
 # ----------------------------------------------------------------------------- load / save
 class Menu:
     def __init__(self):
@@ -537,6 +542,7 @@ class Menu:
                 self.start = tab
         for name in [f"masterwork.home.w{w}.{p}" for w in range(1, NWIDGETS + 1) for p in ("label", "path", "style", "sort", "limit", "timg", "bg", "notitle", "folder")] + ["masterwork.homepos"]:
             self._read(name)
+        self.had_rows = bool(own_rows(self.tabs))
 
     def _read(self, name):
         value = get(name)
@@ -580,6 +586,11 @@ class Menu:
             for p in ("label", "path", "style", "sort", "limit", "timg", "bg", "notitle", "folder"):
                 wanted[f"masterwork.home.w{w}.{p}"] = wd.get(p, "") if wd else ""
         wanted["masterwork.menu.version"] = VERSION
+        # 0.78.8: you took the last row away yourself: ensure_rows() must not bring the default ones back
+        has_rows = bool(own_rows(self.tabs))
+        if has_rows or self.had_rows:
+            wanted["masterwork.menu.norows"] = "" if has_rows else "1"
+        self.had_rows = has_rows
 
         changes = [(k, v) for k, v in wanted.items() if self.snapshot.get(k, get(k)) != v]
         progress = None
@@ -1185,6 +1196,37 @@ def init():
         homefocus.select_start()
         if xbmc.getCondVisibility("Control.IsVisible(9991)"):        # only when the start tab has rows already
             xbmc.executebuiltin("SetFocus(9100)")
+
+
+def ensure_rows():
+    """0.78.8, at every start: the default widgets without 'Restore the default menu'.
+
+    The menu is written once; when that went wrong (tabs without one row), or when it was written before TMDb Helper was
+    there (rows of the Kodi library, and that library is empty), Home stayed without widgets until you restored the
+    default menu by hand. A menu with any row you chose yourself, or that you emptied yourself, is never touched."""
+    if not _has_tmdb():
+        return
+    menu = Menu()
+    rows = own_rows(menu.tabs)
+    library = library_tabs(True)[0]
+    if rows:
+        standard = {w["path"] for tab in library for w in tab["widgets"]}
+        if any(w["path"] not in standard for w in rows) \
+                or xbmc.getCondVisibility("Library.HasContent(movies) | Library.HasContent(tvshows)"):
+            return
+    elif get("masterwork.menu.norows"):
+        return
+    found = abukarim_tabs()
+    if not found:
+        return
+    tabs, start = found
+    known = {tab["action"] for tab in tabs + library}
+    mine = [tab for tab in menu.tabs if tab["action"] not in known]         # tabs you made yourself stay, at the end
+    menu.tabs = (tabs + mine)[:NTABS] if len(tabs) + len(mine) <= NTABS else tabs[:NTABS - len(mine)] + mine
+    menu.start = tabs[start - 1]
+    menu.save()
+    abukarim_power()
+    xbmc.log(f"[skin.master.work] menu: default widgets restored by itself ({len(own_rows(menu.tabs))} rows)", xbmc.LOGINFO)
 
 
 # MDBList lists that no longer exist: TMDb Helper gives an error for them at every start

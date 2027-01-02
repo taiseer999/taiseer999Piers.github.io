@@ -8,6 +8,7 @@ happened; a fetch that fails keeps the last good copy.
 """
 import hashlib
 import json
+import threading
 import os
 import time
 import urllib.parse
@@ -72,7 +73,7 @@ def clear():
 
 def save(src, data):
     os.makedirs(xbmcvfs.translatePath(FOLDER), exist_ok=True)
-    tmp = path_of(src) + ".tmp"
+    tmp = f"{path_of(src)}.{threading.get_ident()}.tmp"      # two threads can save the same row at once
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(data, fh)
     os.replace(tmp, path_of(src))

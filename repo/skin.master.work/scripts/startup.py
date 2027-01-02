@@ -165,6 +165,7 @@ def first_start():
     elif not _skin("masterwork.addonw4"):
         import menu
         step("add-ons row", menu.addons_once)
+    step("default widgets", lambda: __import__("menu").ensure_rows())
     if not _skin("masterwork.deadlists"):
         import menu
         step("lists that are gone", menu.dead_lists_once)
